@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\DependencyInjection;
 
+use Sylius\Bundle\CoreBundle\Application\Kernel;
 use Sylius\Bundle\ResourceBundle\DependencyInjection\Extension\AbstractResourceExtension;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -54,7 +55,7 @@ final class SyliusCoreExtension extends AbstractResourceExtension implements Pre
 
         $loader->load('services.xml');
 
-        $this->configureTelemetry($config['telemetry'], $container, $loader);
+        $this->configureTelemetry($config['telemetry'], $container);
 
         /** @var string $env */
         $env = $container->getParameter('kernel.environment');
@@ -117,39 +118,30 @@ final class SyliusCoreExtension extends AbstractResourceExtension implements Pre
     /**
      * @param array{enabled: bool, business: bool, technical: bool, plugins: bool, salt: string|null, url: string, query_timeout: int} $telemetryConfig
      */
-    private function configureTelemetry(array $telemetryConfig, ContainerBuilder $container, XmlFileLoader $loader): void
+    private function configureTelemetry(array $telemetryConfig, ContainerBuilder $container): void
     {
         $telemetrySalt = $telemetryConfig['salt'] ?? (string) $container->getParameter('kernel.secret');
 
-        $container->setParameter('sylius_core.telemetry.enabled', $telemetryConfig['enabled']);
-        $container->setParameter('sylius_core.telemetry.salt', $telemetrySalt);
-        $container->setParameter('sylius_core.telemetry.url', $telemetryConfig['url']);
         $queryTimeout = $telemetryConfig['query_timeout'];
         $envQueryTimeout = $_ENV['SYLIUS_TELEMETRY_QUERY_TIMEOUT'] ?? $_SERVER['SYLIUS_TELEMETRY_QUERY_TIMEOUT'] ?? getenv('SYLIUS_TELEMETRY_QUERY_TIMEOUT');
         if ($envQueryTimeout !== false) {
             $queryTimeout = max(1000, (int) $envQueryTimeout);
         }
-        $container->setParameter('sylius_core.telemetry.query_timeout', $queryTimeout);
 
+        $enabled = $this->isTelemetryCategoryEnabled($telemetryConfig['enabled'], 'SYLIUS_TELEMETRY_ENABLED');
         $businessEnabled = $this->isTelemetryCategoryEnabled($telemetryConfig['business'], 'SYLIUS_TELEMETRY_BUSINESS');
         $technicalEnabled = $this->isTelemetryCategoryEnabled($telemetryConfig['technical'], 'SYLIUS_TELEMETRY_TECHNICAL');
         $pluginsEnabled = $this->isTelemetryCategoryEnabled($telemetryConfig['plugins'], 'SYLIUS_TELEMETRY_PLUGINS');
 
+        $container->setParameter('sylius_core.telemetry.enabled', $enabled);
+        $container->setParameter('sylius_core.telemetry.salt', $telemetrySalt);
+        $container->setParameter('sylius_core.telemetry.url', $telemetryConfig['url']);
+        $container->setParameter('sylius_core.telemetry.query_timeout', $queryTimeout);
         $container->setParameter('sylius_core.telemetry.business', $businessEnabled);
         $container->setParameter('sylius_core.telemetry.technical', $technicalEnabled);
         $container->setParameter('sylius_core.telemetry.plugins', $pluginsEnabled);
-
-        if (!$this->isTelemetryCategoryEnabled($telemetryConfig['enabled'], 'SYLIUS_TELEMETRY_ENABLED')) {
-            return;
-        }
-
-        /** @var string $env */
-        $env = $container->getParameter('kernel.environment');
-        if (str_starts_with($env, 'dev') || str_starts_with($env, 'test')) {
-            return;
-        }
-
-        $loader->load('services/telemetry/telemetry.xml');
+        $container->setParameter('sylius_core.telemetry.admin_route_prefix', (string) $container->getParameter('sylius.security.new_api_admin_route'));
+        $container->setParameter('sylius_core.telemetry.sylius_version', Kernel::VERSION);
     }
 
     private function isTelemetryCategoryEnabled(bool $configValue, string $envVarName): bool
