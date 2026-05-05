@@ -17,6 +17,7 @@ use Doctrine\Bundle\MigrationsBundle\DependencyInjection\DoctrineMigrationsExten
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractExtensionTestCase;
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\DefinitionHasTagConstraint;
 use Sylius\Bundle\CoreBundle\DependencyInjection\SyliusCoreExtension;
+use Sylius\Telemetry\LoadTelemetryServicesPass;
 use SyliusLabs\DoctrineMigrationsExtraBundle\DependencyInjection\SyliusLabsDoctrineMigrationsExtraExtension;
 
 final class SyliusCoreExtensionTest extends AbstractExtensionTestCase
@@ -26,6 +27,7 @@ final class SyliusCoreExtensionTest extends AbstractExtensionTestCase
         parent::setUp();
 
         $this->container->setParameter('kernel.secret', 'test_secret');
+        $this->container->setParameter('sylius.security.new_api_admin_route', '/api/v2/admin');
     }
 
     /** @test */
@@ -99,6 +101,7 @@ final class SyliusCoreExtensionTest extends AbstractExtensionTestCase
         $this->container->setParameter('kernel.environment', 'dev');
 
         $this->load(['telemetry' => ['enabled' => false]]);
+        (new LoadTelemetryServicesPass())->process($this->container);
 
         $this->assertContainerBuilderHasParameter('sylius_core.telemetry.enabled', false);
         $this->assertContainerBuilderNotHasService('sylius.telemetry.listener');
@@ -117,6 +120,7 @@ final class SyliusCoreExtensionTest extends AbstractExtensionTestCase
 
         try {
             $this->load();
+            (new LoadTelemetryServicesPass())->process($this->container);
 
             $this->assertContainerBuilderNotHasService('sylius.telemetry.listener');
         } finally {
@@ -140,6 +144,7 @@ final class SyliusCoreExtensionTest extends AbstractExtensionTestCase
         $this->container->setParameter('kernel.environment', 'dev');
 
         $this->load();
+        (new LoadTelemetryServicesPass())->process($this->container);
 
         $this->assertContainerBuilderNotHasService('sylius.telemetry.listener');
     }
@@ -150,6 +155,7 @@ final class SyliusCoreExtensionTest extends AbstractExtensionTestCase
         $this->container->setParameter('kernel.environment', 'test');
 
         $this->load();
+        (new LoadTelemetryServicesPass())->process($this->container);
 
         $this->assertContainerBuilderNotHasService('sylius.telemetry.listener');
     }
@@ -160,6 +166,7 @@ final class SyliusCoreExtensionTest extends AbstractExtensionTestCase
         $this->container->setParameter('kernel.environment', 'prod');
 
         $this->load();
+        (new LoadTelemetryServicesPass())->process($this->container);
 
         $this->assertContainerBuilderHasService('sylius.telemetry.listener');
     }
@@ -170,6 +177,7 @@ final class SyliusCoreExtensionTest extends AbstractExtensionTestCase
         $this->container->setParameter('kernel.environment', 'staging');
 
         $this->load();
+        (new LoadTelemetryServicesPass())->process($this->container);
 
         $this->assertContainerBuilderHasService('sylius.telemetry.listener');
     }
@@ -183,6 +191,7 @@ final class SyliusCoreExtensionTest extends AbstractExtensionTestCase
         $this->container->setParameter('kernel.environment', $env);
 
         $this->load();
+        (new LoadTelemetryServicesPass())->process($this->container);
 
         if ($shouldLoad) {
             $this->assertContainerBuilderHasService('sylius.telemetry.listener');
