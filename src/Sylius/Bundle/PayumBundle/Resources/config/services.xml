@@ -23,6 +23,7 @@
         <import resource="services/factory.xml" />
         <import resource="services/form.xml" />
         <import resource="services/provider.xml" />
+        <import resource="services/validator.xml" />
     </imports>
 
     <services>

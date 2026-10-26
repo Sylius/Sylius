@@ -3,6 +3,8 @@
 
 sylius:
     gateway_config:
+        config:
+            forbidden_value: "Cette valeur n'est pas autorisée dans la configuration de la passerelle."
         paypal:
             password:
                 not_blank: Veuillez entrer votre mot de passe PayPal.
