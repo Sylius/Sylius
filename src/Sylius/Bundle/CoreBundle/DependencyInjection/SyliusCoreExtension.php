@@ -24,6 +24,7 @@ use Sylius\Bundle\CoreBundle\Attribute\AsOrdersTotalsProvider;
 use Sylius\Bundle\CoreBundle\Attribute\AsProductVariantMapProvider;
 use Sylius\Bundle\CoreBundle\Attribute\AsTaxCalculationStrategy;
 use Sylius\Bundle\CoreBundle\Attribute\AsUriBasedSectionResolver;
+use Sylius\Bundle\CoreBundle\SyliusCoreBundle;
 use Sylius\Bundle\ResourceBundle\DependencyInjection\Extension\AbstractResourceExtension;
 use Sylius\Component\Core\Filesystem\Adapter\FilesystemAdapterInterface;
 use Symfony\Component\Config\FileLocator;
@@ -69,7 +70,7 @@ final class SyliusCoreExtension extends AbstractResourceExtension implements Pre
 
         $loader->load('services.php');
 
-        $this->configureTelemetry($config['telemetry'], $container, $loader);
+        $this->configureTelemetry($config['telemetry'], $container);
 
         $container->setParameter('sylius_core.taxation.shipping_address_based_taxation', $config['shipping_address_based_taxation']);
         $container->setParameter('sylius_core.order_by_identifier', $config['order_by_identifier']);
@@ -255,11 +256,11 @@ final class SyliusCoreExtension extends AbstractResourceExtension implements Pre
     /**
      * @param array{enabled: bool, business: bool, technical: bool, plugins: bool, salt: string|null, url: string, query_timeout: int} $telemetryConfig
      */
-    private function configureTelemetry(array $telemetryConfig, ContainerBuilder $container, PhpFileLoader $loader): void
+    private function configureTelemetry(array $telemetryConfig, ContainerBuilder $container): void
     {
         $telemetrySalt = $telemetryConfig['salt'] ?? (string) $container->getParameter('kernel.secret');
 
-        $container->setParameter('sylius_core.telemetry.enabled', $telemetryConfig['enabled']);
+        $container->setParameter('sylius_core.telemetry.enabled', $this->isTelemetryCategoryEnabled($telemetryConfig['enabled'], 'SYLIUS_TELEMETRY_ENABLED'));
         $container->setParameter('sylius_core.telemetry.salt', $telemetrySalt);
         $container->setParameter('sylius_core.telemetry.url', $telemetryConfig['url']);
         $queryTimeout = $telemetryConfig['query_timeout'];
@@ -276,18 +277,8 @@ final class SyliusCoreExtension extends AbstractResourceExtension implements Pre
         $container->setParameter('sylius_core.telemetry.business', $businessEnabled);
         $container->setParameter('sylius_core.telemetry.technical', $technicalEnabled);
         $container->setParameter('sylius_core.telemetry.plugins', $pluginsEnabled);
-
-        if (!$this->isTelemetryCategoryEnabled($telemetryConfig['enabled'], 'SYLIUS_TELEMETRY_ENABLED')) {
-            return;
-        }
-
-        /** @var string $env */
-        $env = $container->getParameter('kernel.environment');
-        if (str_starts_with($env, 'dev') || str_starts_with($env, 'test')) {
-            return;
-        }
-
-        $loader->load('services/telemetry/telemetry.php');
+        $container->setParameter('sylius_core.telemetry.admin_route_prefix', (string) $container->getParameter('sylius.security.api_admin_route'));
+        $container->setParameter('sylius_core.telemetry.sylius_version', SyliusCoreBundle::VERSION);
     }
 
     private function isTelemetryCategoryEnabled(bool $configValue, string $envVarName): bool
