@@ -46,13 +46,6 @@ references related issues.
 
    Probably introduced in: https://github.com/symfony/symfony/pull/40811
 
- - `symfony/dependency-injection:4.4.38|5.4.5`:
-   
-   These versions are causing a problem with mink session:
-  `InvalidArgumentException: Specify session name to get in vendor/friends-of-behat/mink/src/Mink.php:198`,
-   Psalm error: 
-   `UndefinedDocblockClass: Docblock-defined class, interface or enum named UnitEnum does not exist`.
-
  - `symfony/framework-bundle:^4.4.38|^5.4.5`:
 
    These versions are causing a problem with returning null as token from `Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage`
