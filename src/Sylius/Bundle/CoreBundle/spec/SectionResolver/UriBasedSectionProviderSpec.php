@@ -74,7 +74,7 @@ final class UriBasedSectionProviderSpec extends ObjectBehavior
         UriBasedSectionResolverInterface $firstSectionResolver,
         SectionInterface $section,
     ): void {
-        $requestStack->getMainRequest()->willReturn($request);
+        $requestStack->getMasterRequest()->willReturn($request);
 
         $request->getPathInfo()->willReturn('/api/v%32/shop');
 
@@ -89,7 +89,7 @@ final class UriBasedSectionProviderSpec extends ObjectBehavior
         UriBasedSectionResolverInterface $firstSectionResolver,
         SectionInterface $section,
     ): void {
-        $requestStack->getMainRequest()->willReturn($request);
+        $requestStack->getMasterRequest()->willReturn($request);
 
         $request->getPathInfo()->willReturn('/api/v%2532/shop');
 
