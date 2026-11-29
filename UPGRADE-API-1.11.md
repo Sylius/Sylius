@@ -38,6 +38,18 @@ the corresponding user.
 `Sylius\Bundle\ApiBundle\Doctrine\QueryCollectionExtension\AcceptedProductReviewsExtension` now also implements
 `QueryItemExtensionInterface` and is tagged with `api_platform.doctrine.orm.query_extension.item`.
 
+### Changing the e-mail address through the Shop API requires a new verification (PKSA-9hkr-rfsw-bmqz)
+
+`PUT /api/v2/shop/customers/{id}` is now handled by the new
+`Sylius\Bundle\ApiBundle\DataPersister\ShopCustomerDataPersister`. When the e-mail address changes:
+
+- the shop user is no longer verified,
+- on a channel with **Account verification required** enabled, the shop user is also disabled and the account
+  verification e-mail is sent to the new address. The customer cannot obtain a new API token until the address is
+  verified.
+
+A request that does not change the e-mail address behaves as before.
+
 # UPGRADE FROM `v1.11.16` TO `v1.11.17`
 
 1. The `api/v2/shop/adjustments/{id}` endpoint has been disabled.

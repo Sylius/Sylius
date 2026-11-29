@@ -99,7 +99,7 @@ final class CustomersTest extends JsonApiTestCase
     /** @test */
     public function it_allows_customer_to_update_its_data(): void
     {
-        $loadedData = $this->loadFixturesFromFiles(['authentication/customer.yaml']);
+        $loadedData = $this->loadFixturesFromFiles(['authentication/customer.yaml', 'channel.yaml']);
         $token = $this->logInShopUser('oliver@doe.com');
 
         /** @var CustomerInterface $customer */
