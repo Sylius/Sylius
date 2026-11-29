@@ -112,11 +112,11 @@ final class ShopCustomerDataPersisterSpec extends ObjectBehavior
         $decoratedDataPersister->persist($customer, self::CONTEXT)->willReturn($customer)->shouldBeCalled();
 
         $commandBus
-            ->dispatch(Argument::that(static fn ($command): bool =>
-                $command instanceof ResendVerificationEmail &&
+            ->dispatch(Argument::that(
+                static fn ($command): bool => $command instanceof ResendVerificationEmail &&
                 42 === $command->getShopUserId() &&
                 'WEB' === $command->getChannelCode() &&
-                'en_US' === $command->getLocaleCode()
+                'en_US' === $command->getLocaleCode(),
             ))
             ->willReturn(new Envelope(new \stdClass()))
             ->shouldBeCalled()
