@@ -23,6 +23,9 @@
             <option name="message">sylius.user.username.unique</option>
             <option name="groups">sylius</option>
         </constraint>
+        <property name="avatar">
+            <constraint name="Valid" />
+        </property>
         <property name="email">
             <constraint name="NotBlank">
                 <option name="message">sylius.user.email.not_blank</option>

@@ -50,6 +50,19 @@ the corresponding user.
 
 A request that does not change the e-mail address behaves as before.
 
+### Uploaded avatar images are validated before they are stored (PKSA-4j8y-7y7g-12nz)
+
+`POST /api/v2/admin/avatar-images` now validates the uploaded file with the constraints defined for
+`Sylius\Component\Core\Model\AvatarImage` (group `sylius`) before it is uploaded. A file that is not an image or exceeds
+the size limit is rejected with `422 Unprocessable Entity` and nothing is written to the filesystem. The `avatar`
+property of `Sylius\Component\Core\Model\AdminUser` is now validated (`Valid`) as well.
+
+The constructor of `Sylius\Bundle\ApiBundle\Controller\UploadAvatarImageAction` has a new, required
+`Symfony\Component\Validator\Validator\ValidatorInterface $validator` argument. If you instantiate or decorate this
+service with your own definition, pass the new argument.
+
+Files that are already stored are not modified. Review the media directory for files that are not images.
+
 # UPGRADE FROM `v1.11.16` TO `v1.11.17`
 
 1. The `api/v2/shop/adjustments/{id}` endpoint has been disabled.
