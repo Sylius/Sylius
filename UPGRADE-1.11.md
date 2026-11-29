@@ -1,3 +1,31 @@
+# UPGRADE FROM `v1.11.19` TO `v1.11.20`
+
+This is a **security release** backporting fixes published for Sylius 1.14. Updating is strongly recommended.
+
+### [Shop] Host header injection in e-mail links of a channel without a hostname (PKSA-78zd-mp8b-y5gw, GHSA-v78h-66q4-h9px)
+
+The links in the password-reset, account-verification and order-confirmation e-mails were built with `url()`
+when the channel had no `hostname`, i.e. from the scheme and host of the incoming request. An attacker could trigger
+a password-reset e-mail with a spoofed `Host` header and capture the reset token.
+
+These links are now built by the new `sylius_channel_url` Twig function
+(`Sylius\Bundle\CoreBundle\Twig\ChannelUrlExtension`). When the channel has no hostname, the request host is used
+only when `framework.trusted_hosts` is configured; otherwise the path alone is returned. Outside of a request
+(console command, Messenger worker) the router request context is used, as before.
+
+**Action required if any of your channels has no hostname.** Without `trusted_hosts` the affected links become
+relative paths. Set the hostname on each channel (**Configuration > Channels**) and/or configure a strict trusted hosts
+pattern (a permissive pattern such as `.*` restores the vulnerable behaviour):
+
+```yaml
+# config/packages/framework.yaml
+framework:
+    trusted_hosts: ['^shop\.example\.com$']
+```
+
+If you have overridden `@SyliusCore/Email/passwordReset.html.twig`, `accountVerification.html.twig` or
+`Blocks/OrderConfirmation/_content.html.twig`, replace `url(...)` with `sylius_channel_url(path(...), channel)`.
+
 # UPGRADE FROM `v1.11.17` TO `v1.11.18`
 
 ### Telemetry improvements

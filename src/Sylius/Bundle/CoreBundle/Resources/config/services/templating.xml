@@ -30,6 +30,12 @@
             <tag name="templating.helper" alias="sylius_calculate_price" />
         </service>
 
+        <service id="sylius.twig.extension.channel_url" class="Sylius\Bundle\CoreBundle\Twig\ChannelUrlExtension" public="false">
+            <argument type="service" id="url_helper" />
+            <argument type="service" id="request_stack" />
+            <tag name="twig.extension" />
+        </service>
+
         <service id="sylius.twig.extension.price" class="Sylius\Bundle\CoreBundle\Twig\PriceExtension" public="false">
             <argument type="service" id="sylius.templating.helper.price" />
             <tag name="twig.extension" />
