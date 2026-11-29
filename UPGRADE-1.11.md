@@ -26,6 +26,19 @@ framework:
 If you have overridden `@SyliusCore/Email/passwordReset.html.twig`, `accountVerification.html.twig` or
 `Blocks/OrderConfirmation/_content.html.twig`, replace `url(...)` with `sylius_channel_url(path(...), channel)`.
 
+### [Admin] Payment gateway configuration values are validated (PKSA-4bv5-whyg-w8m1, GHSA-vhpc-rcxq-vfgr)
+
+Payum resolves gateway configuration values that look like container parameters (`%...%`), service references
+(`@...`) or callables. An administrator could therefore make a gateway read container parameters (e.g. secrets) or
+call arbitrary PHP functions.
+
+The `config` of `Sylius\Bundle\PayumBundle\Model\GatewayConfig` is now validated (group `sylius`) by the new
+`Sylius\Bundle\PayumBundle\Validator\Constraints\SafeGatewayConfigValues` constraint, which rejects string values
+wrapped in `%`, starting with `@` or naming a callable, as well as callable arrays.
+
+Existing gateway configurations are not modified. Review them, as editing a payment method with such a value now fails
+validation.
+
 # UPGRADE FROM `v1.11.17` TO `v1.11.18`
 
 ### Telemetry improvements

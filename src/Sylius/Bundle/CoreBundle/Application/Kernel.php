@@ -31,15 +31,15 @@ use Webmozart\Assert\Assert;
 
 class Kernel extends HttpKernel
 {
-    public const VERSION = '1.11.19';
+    public const VERSION = '1.11.20';
 
-    public const VERSION_ID = '11119';
+    public const VERSION_ID = '11120';
 
     public const MAJOR_VERSION = '1';
 
     public const MINOR_VERSION = '11';
 
-    public const RELEASE_VERSION = '19';
+    public const RELEASE_VERSION = '20';
 
     public const EXTRA_VERSION = '';
 
