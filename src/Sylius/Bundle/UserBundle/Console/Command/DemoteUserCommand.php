@@ -19,6 +19,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'sylius:user:demote',
@@ -47,26 +48,29 @@ EOT
 
     protected function executeRoleCommand(InputInterface $input, OutputInterface $output, UserInterface $user, array $securityRoles): void
     {
+        $outputStyle = new SymfonyStyle($input, $output);
         $error = false;
         $successMessages = [];
 
         foreach ($securityRoles as $securityRole) {
             if (!$user->hasRole($securityRole)) {
-                $output->writeln(sprintf('<error>User "%s" doesn\'t have "%s" Security role.</error>', $user->getEmail(), $securityRole));
+                $outputStyle->warning(sprintf('User "%s" doesn\'t have "%s" security role.', $user->getEmail(), $securityRole));
                 $error = true;
 
                 continue;
             }
 
             $user->removeRole($securityRole);
-            $successMessages[] = sprintf('Security role <comment>%s</comment> has been removed from user <comment>%s</comment>', $securityRole, $user->getEmail());
+            $successMessages[] = sprintf('Security role "%s" has been removed from user "%s".', $securityRole, $user->getEmail());
         }
 
         if (!$error) {
-            $output->writeln($successMessages);
+            if ([] !== $successMessages) {
+                $outputStyle->success($successMessages);
+            }
             $this->getEntityManager($input->getOption('user-type'))->flush();
         } else {
-            $output->writeln(sprintf('<error>No roles removed from User "%s".</error>', $user->getEmail()));
+            $outputStyle->error(sprintf('No roles removed from user "%s".', $user->getEmail()));
         }
     }
 }
