@@ -19,6 +19,28 @@ use Symfony\Component\HttpFoundation\Response;
 
 final class ProductReviewsTest extends JsonApiTestCase
 {
+    /**
+     * @test
+     *
+     * @dataProvider getNonAcceptedReviewFixtureKeys
+     */
+    public function it_does_not_get_a_non_accepted_product_review(string $fixtureKey): void
+    {
+        $fixtures = $this->loadFixturesFromFile('product/product_review_not_accepted.yaml');
+        /** @var ReviewInterface $review */
+        $review = $fixtures[$fixtureKey];
+
+        $this->client->request('GET', sprintf('/api/v2/shop/product-reviews/%s', $review->getId()), [], [], self::CONTENT_TYPE_HEADER);
+
+        $this->assertResponseCode($this->client->getResponse(), Response::HTTP_NOT_FOUND);
+    }
+
+    public function getNonAcceptedReviewFixtureKeys(): iterable
+    {
+        yield 'new review' => ['new_review'];
+        yield 'rejected review' => ['rejected_review'];
+    }
+
     /** @test */
     public function it_gets_product_review(): void
     {

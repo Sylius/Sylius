@@ -32,6 +32,12 @@ entries alongside your own. Configuring an entry here only affects JWT validatio
 still be defined in `security.yaml`, and the `principal` must be an existing class or interface implemented by
 the corresponding user.
 
+### Unpublished product reviews are no longer exposed by the Shop API item endpoint (PKSA-m1mn-d52b-bcqs)
+
+`GET /api/v2/shop/product-reviews/{id}` now returns `404` for reviews that are not `accepted`.
+`Sylius\Bundle\ApiBundle\Doctrine\QueryCollectionExtension\AcceptedProductReviewsExtension` now also implements
+`QueryItemExtensionInterface` and is tagged with `api_platform.doctrine.orm.query_extension.item`.
+
 # UPGRADE FROM `v1.11.16` TO `v1.11.17`
 
 1. The `api/v2/shop/adjustments/{id}` endpoint has been disabled.
