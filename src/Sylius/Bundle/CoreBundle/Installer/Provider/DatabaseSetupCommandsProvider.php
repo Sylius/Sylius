@@ -39,10 +39,10 @@ final class DatabaseSetupCommandsProvider implements DatabaseSetupCommandsProvid
         $outputStyle = new SymfonyStyle($input, $output);
 
         if ($this->isSQLite()) {
-            $outputStyle->writeln('Sylius dont support officially SQLite, do you want to continue?');
-            $outputStyle->writeln('<error>Warning! This action will erase your database.</error>');
+            $outputStyle->warning('Sylius does not officially support SQLite.');
+            $outputStyle->caution('This action will erase your database.');
 
-            $question = new ConfirmationQuestion('Do you want to drop all of them? (y/N) ', false);
+            $question = new ConfirmationQuestion('Do you want to drop all of them?', false);
             if ($questionHelper->ask($input, $output, $question)) {
                 return [
                     'doctrine:schema:drop' => ['--force' => true],
@@ -54,10 +54,10 @@ final class DatabaseSetupCommandsProvider implements DatabaseSetupCommandsProvid
         }
 
         if ($this->isSchemaHasAnyTable()) {
-            $outputStyle->writeln(sprintf('The database <info>%s</info> exists and it contains some tables.', $this->getDatabaseName()));
-            $outputStyle->writeln('<error>Warning! This action will erase your database.</error>');
+            $outputStyle->text(sprintf('The database <info>%s</info> exists and it contains some tables.', $this->getDatabaseName()));
+            $outputStyle->caution('This action will erase your database.');
 
-            $question = new ConfirmationQuestion('Do you want to drop all of them? (y/N) ', false);
+            $question = new ConfirmationQuestion('Do you want to drop all of them?', false);
             if ($questionHelper->ask($input, $output, $question)) {
                 return [
                     'doctrine:schema:drop' => ['--force' => true],
@@ -70,7 +70,7 @@ final class DatabaseSetupCommandsProvider implements DatabaseSetupCommandsProvid
         }
 
         if ($this->isEmptyDatabasePresent()) {
-            $outputStyle->writeln(
+            $outputStyle->text(
                 sprintf('The database <info>%s</info> already exists and it has no tables.', $this->getDatabaseName()),
             );
 
