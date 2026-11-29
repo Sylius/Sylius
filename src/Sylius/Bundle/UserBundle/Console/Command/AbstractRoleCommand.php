@@ -74,6 +74,10 @@ abstract class AbstractRoleCommand extends Command
         }
 
         $roles = $input->getArgument('roles');
+        if ([] === $roles && !$input->getOption('super-admin')) {
+            // An omitted IS_ARRAY argument is an empty array, treat it as "not provided"
+            $roles = null;
+        }
 
         if ($roles === null) {
             $question = new Question('Please enter user\'s roles (separated by space):');
@@ -101,6 +105,12 @@ abstract class AbstractRoleCommand extends Command
 
         if ($superAdmin) {
             $securityRoles[] = 'ROLE_ADMINISTRATION_ACCESS';
+        }
+
+        if ([] === $securityRoles) {
+            $output->writeln('<error>No roles given. Pass at least one role or use the --super-admin option.</error>');
+
+            return Command::FAILURE;
         }
 
         /** @var UserInterface $user */
