@@ -1,0 +1,538 @@
+{
+    "files": {
+        "src/Sylius/Bundle/AdminBundle/Action/RemoveAvatarAction.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->avatarRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/AdminBundle/CommandHandler/CreateAdminUserHandler.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->adminUserRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/AdminBundle/Console/Command/ChangeAdminUserPasswordCommand.php": [
+            {
+                "message": "Mutation of state 'io' in ChangeAdminUserPasswordCommand::initialize()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            },
+            {
+                "message": "Mutation detected on an injected dependency ($this->adminUserRepository). Risk of State Leak in a worker.",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/AdminBundle/Console/Command/CreateAdminUserCommand.php": [
+            {
+                "message": "Mutation of state 'io' in CreateAdminUserCommand::initialize()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/AdminBundle/Console/Command/ListAdminUsersCommand.php": [
+            {
+                "message": "Mutation of state 'io' in ListAdminUsersCommand::initialize()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/AdminBundle/Controller/RemoveCatalogPromotionAction.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->catalogPromotionRemovalProcessor). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/AdminBundle/EventListener/AdminFilterSubscriber.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->filterStorage). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/AdminBundle/Form/DataTransformer/ProductsToProductAssociationsTransformer.php": [
+            {
+                "message": "Mutation of state 'productAssociations' in ProductsToProductAssociationsTransformer::setProductAssociations()",
+                "reason": "Set in transform(), which the form always calls on setData() before reverseTransform() in the same request"
+            }
+        ],
+        "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/AddItemToCartHandler.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->orderModifier). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/RemoveItemFromCartHandler.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->orderModifier). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ApiBundle/CommandHandler/Catalog/AddProductReviewHandler.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->productReviewRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ApiBundle/CommandHandler/Customer/RemoveShopUserHandler.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->shopUserRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ApiBundle/CommandHandler/Payment/AddPaymentRequestHandler.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->paymentRequestRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ApiBundle/Controller/RemoveCatalogPromotionAction.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->catalogPromotionRemovalProcessor). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ApiBundle/Serializer/ContextBuilder/PaymentRequestActionAwareContextBuilder.php": [
+            {
+                "message": "Property 'request' of PaymentRequestActionAwareContextBuilder keeps the HTTP request (Symfony\\Component\\HttpFoundation\\Request) across requests.",
+                "reason": "Overwritten at the start of every createFromRequest() before being read; only keeps a reference to the last Request"
+            },
+            {
+                "message": "Mutation of state 'request' in PaymentRequestActionAwareContextBuilder::createFromRequest()",
+                "reason": "Overwritten at the start of every createFromRequest() before being read; only keeps a reference to the last Request"
+            }
+        ],
+        "src/Sylius/Bundle/ApiBundle/StateProcessor/Admin/AvatarImage/PersistProcessor.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->avatarImageRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ChannelBundle/Collector/ChannelCollector.php": [
+            {
+                "message": "ChannelCollector has reset() but its service is never reset between requests (missing kernel.reset tag).",
+                "reason": "Profiler data collector, dev environment only"
+            },
+            {
+                "message": "Mutation of state 'data' in ChannelCollector::collect()",
+                "reason": "Profiler data collector, dev environment only"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/CatalogPromotion/CommandHandler/ApplyCatalogPromotionsOnVariantsHandler.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->clearer). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Collector/CartCollector.php": [
+            {
+                "message": "CartCollector has reset() but its service is never reset between requests (missing kernel.reset tag).",
+                "reason": "Profiler data collector, dev environment only"
+            },
+            {
+                "message": "Mutation of state 'data' in CartCollector::collect()",
+                "reason": "Profiler data collector, dev environment only"
+            },
+            {
+                "message": "Mutation of state 'data' in CartCollector::collect()",
+                "reason": "Profiler data collector, dev environment only"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Collector/SyliusCollector.php": [
+            {
+                "message": "SyliusCollector has reset() but its service is never reset between requests (missing kernel.reset tag).",
+                "reason": "Profiler data collector, dev environment only"
+            },
+            {
+                "message": "Mutation of state 'data' in SyliusCollector::collect()",
+                "reason": "Profiler data collector, dev environment only"
+            },
+            {
+                "message": "Mutation of state 'data' in SyliusCollector::collect()",
+                "reason": "Profiler data collector, dev environment only"
+            },
+            {
+                "message": "Mutation of state 'data' in SyliusCollector::collect()",
+                "reason": "Profiler data collector, dev environment only"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Console/Command/AbstractInstallCommand.php": [
+            {
+                "message": "Mutation of state 'commandExecutor' in AbstractInstallCommand::initialize()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            },
+            {
+                "message": "Mutation detected on an injected dependency ($this->commandDirectoryChecker). Risk of State Leak in a worker.",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Context/SessionAndChannelBasedCartContext.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->cartStorage). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/EventListener/ChannelDeletionListener.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->shippingMethodUpdater). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/EventListener/ImagesRemoveListener.php": [
+            {
+                "message": "Mutation of state 'imagesToDelete' in ImagesRemoveListener::onFlush()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            },
+            {
+                "message": "Mutation detected on an injected dependency ($this->imageUploader). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            },
+            {
+                "message": "Mutation detected on an injected dependency ($this->cacheManager). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/EventListener/TaxonDeletionListener.php": [
+            {
+                "message": "Mutation detected on a local reference to a shared service ($flashes). Risk of State Leak in a worker.",
+                "reason": "Call on a local variable (flash bag, exception), not state stored on the service"
+            },
+            {
+                "message": "Mutation detected on a local reference to a shared service ($flashes). Risk of State Leak in a worker.",
+                "reason": "Call on a local variable (flash bag, exception), not state stored on the service"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/EventListener/Workflow/Order/RemoveUnusedPromotionCouponListener.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->unusedPromotionCouponRemover). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Form/Type/Product/ChannelPricingType.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->channelPricingRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Installer/Checker/CommandDirectoryChecker.php": [
+            {
+                "message": "Mutation of state 'name' in CommandDirectoryChecker::setCommandName()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Installer/Checker/SyliusRequirementsChecker.php": [
+            {
+                "message": "Mutation of state 'fulfilled' in SyliusRequirementsChecker::getRequirementRequiredMessage()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Installer/Provider/DatabaseSetupCommandsProvider.php": [
+            {
+                "message": "Mutation of state 'schemaManager' in DatabaseSetupCommandsProvider::createSchemaManager()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Installer/Requirement/RequirementCollection.php": [
+            {
+                "message": "Mutation of state 'requirements' in RequirementCollection::add()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Installer/Requirement/SyliusRequirements.php": [
+            {
+                "message": "Mutation of state 'collections' in SyliusRequirements::add()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Installer/Setup/CountrySetup.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->countryRepository). Risk of State Leak in a worker.",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Installer/Setup/CurrencySetup.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->currencyRepository). Risk of State Leak in a worker.",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Installer/Setup/LocaleSetup.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->localeRepository). Risk of State Leak in a worker.",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/OrderPay/Provider/PaymentRequestAfterPayResponseProvider.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->paymentRequestRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/OrderPay/Provider/PaymentRequestPayResponseProvider.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->paymentRequestRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/PriceHistory/Console/Command/ClearPriceHistoryCommand.php": [
+            {
+                "message": "Mutation of state 'io' in ClearPriceHistoryCommand::initialize()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            },
+            {
+                "message": "Mutation detected on an injected dependency ($this->channelPricingLogEntriesRemover). Risk of State Leak in a worker.",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/PriceHistory/EntityObserver/ProcessLowestPricesOnChannelChangeObserver.php": [
+            {
+                "message": "Mutation of state 'channelsCurrentlyProcessed' in ProcessLowestPricesOnChannelChangeObserver::onChange()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/PriceHistory/EntityObserver/ProcessLowestPricesOnChannelPriceHistoryConfigChangeObserver.php": [
+            {
+                "message": "Mutation of state 'configsCurrentlyProcessed' in ProcessLowestPricesOnChannelPriceHistoryConfigChangeObserver::onChange()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            }
+        ],
+        "src/Sylius/Bundle/CoreBundle/Validator/Constraints/ChannelCodeCollectionValidator.php": [
+            {
+                "message": "Mutation of state 'channelsCache' in ChannelCodeCollectionValidator::getAllChannelsCodes()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            }
+        ],
+        "src/Sylius/Bundle/LocaleBundle/Context/RequestHeaderBasedLocaleContext.php": [
+            {
+                "message": "RequestHeaderBasedLocaleContext has reset() but its service is never reset between requests (missing kernel.reset tag).",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            },
+            {
+                "message": "Mutation of state 'availableLocalesCodes' in RequestHeaderBasedLocaleContext::getLocaleCode()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            }
+        ],
+        "src/Sylius/Bundle/OrderBundle/Console/Command/RemoveExpiredCartsCommand.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->expiredCartsRemover). Risk of State Leak in a worker.",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/OrderBundle/Controller/OrderController.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->flashHelper). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            },
+            {
+                "message": "Mutation detected on an injected dependency ($this->flashHelper). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/PaymentBundle/Action/PaymentMethodNotifyAction.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->paymentRequestRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/PaymentBundle/Console/Command/GenerateEncryptionKeyCommand.php": [
+            {
+                "message": "Mutation of state 'io' in GenerateEncryptionKeyCommand::initialize()",
+                "reason": "Console/installer code, never runs during an HTTP request"
+            }
+        ],
+        "src/Sylius/Bundle/PaymentBundle/Doctrine/DBAL/Type/ObjectType.php": [
+            {
+                "message": "Function 'set_error_handler' modifies global process error handlers.",
+                "reason": "Error handler restored in a finally block"
+            }
+        ],
+        "src/Sylius/Bundle/PayumBundle/PaymentRequest/Context/PaymentRequestContext.php": [
+            {
+                "message": "Mutation of state 'paymentRequest' in PaymentRequestContext::enable()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            },
+            {
+                "message": "Mutation of state 'paymentRequest' in PaymentRequestContext::disable()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            }
+        ],
+        "src/Sylius/Bundle/PayumBundle/PaymentRequest/Processor/AfterTokenRequestProcessor.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->paymentRequestRepository). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/PayumBundle/PaymentRequest/Processor/RequestProcessor.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->payumApiContext). Risk of State Leak in a worker.",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380 (enable()/disable() without try/finally)"
+            },
+            {
+                "message": "Mutation detected on an injected dependency ($this->payumApiContext). Risk of State Leak in a worker.",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380 (enable()/disable() without try/finally)"
+            }
+        ],
+        "src/Sylius/Bundle/ProductBundle/Form/DataTransformer/ProductsToProductAssociationsTransformer.php": [
+            {
+                "message": "Mutation of state 'productAssociations' in ProductsToProductAssociationsTransformer::setProductAssociations()",
+                "reason": "Set in transform(), which the form always calls on setData() before reverseTransform() in the same request"
+            }
+        ],
+        "src/Sylius/Bundle/PromotionBundle/Controller/PromotionCouponController.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->flashHelper). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ShopBundle/Controller/CurrencySwitchController.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->currencyStorage). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ShopBundle/EventListener/CartItemAddListener.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->orderModifier). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ShopBundle/EventListener/CartItemRemoveListener.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->orderModifier). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ShopBundle/EventListener/CustomerEmailUpdaterListener.php": [
+            {
+                "message": "Mutation detected on a local reference to a shared service ($flashBag). Risk of State Leak in a worker.",
+                "reason": "Call on a local variable (flash bag, exception), not state stored on the service"
+            }
+        ],
+        "src/Sylius/Bundle/ShopBundle/EventListener/SessionCartSubscriber.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->cartStorage). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ShopBundle/EventListener/ShopUserLogoutHandler.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->cartStorage). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ShopBundle/EventListener/UserImpersonatedListener.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->cartStorage). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            },
+            {
+                "message": "Mutation detected on an injected dependency ($this->cartStorage). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Bundle/ShopBundle/Theme/ChannelBasedThemeContext.php": [
+            {
+                "message": "Mutation of state 'theme' in ChannelBasedThemeContext::getTheme()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            }
+        ],
+        "src/Sylius/Bundle/ShopBundle/Twig/Component/Product/Trait/ProductLivePropTrait.php": [
+            {
+                "message": "Mutation of state 'productRepository' in ProductLivePropTrait::initializeProduct()",
+                "reason": "Twig components are not shared services: a new instance is created for each render"
+            }
+        ],
+        "src/Sylius/Bundle/ShopBundle/Twig/Component/Product/Trait/ProductVariantLivePropTrait.php": [
+            {
+                "message": "Mutation of state 'productVariantRepository' in ProductVariantLivePropTrait::initializeProductVariant()",
+                "reason": "Twig components are not shared services: a new instance is created for each render"
+            }
+        ],
+        "src/Sylius/Bundle/UiBundle/Twig/Component/ResourceFormComponentTrait.php": [
+            {
+                "message": "Mutation of state 'repository' in ResourceFormComponentTrait::initialize()",
+                "reason": "Twig components are not shared services: a new instance is created for each render"
+            },
+            {
+                "message": "Mutation of state 'formFactory' in ResourceFormComponentTrait::initialize()",
+                "reason": "Twig components are not shared services: a new instance is created for each render"
+            },
+            {
+                "message": "Mutation of state 'resourceClass' in ResourceFormComponentTrait::initialize()",
+                "reason": "Twig components are not shared services: a new instance is created for each render"
+            },
+            {
+                "message": "Mutation of state 'formClass' in ResourceFormComponentTrait::initialize()",
+                "reason": "Twig components are not shared services: a new instance is created for each render"
+            }
+        ],
+        "src/Sylius/Bundle/UiBundle/Twig/Component/ResourceLivePropTrait.php": [
+            {
+                "message": "Mutation of state 'repository' in ResourceLivePropTrait::initialize()",
+                "reason": "Twig components are not shared services: a new instance is created for each render"
+            }
+        ],
+        "src/Sylius/Bundle/UserBundle/Form/Type/UserType.php": [
+            {
+                "message": "Mutation of state 'validationGroups' in UserType::configureOptions()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            }
+        ],
+        "src/Sylius/Component/Channel/Context/CachedPerRequestChannelContext.php": [
+            {
+                "message": "Mutation of state 'requestToChannelMap' in CachedPerRequestChannelContext::getChannel()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            },
+            {
+                "message": "Mutation of state 'requestToExceptionMap' in CachedPerRequestChannelContext::getChannel()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            }
+        ],
+        "src/Sylius/Component/Core/Cart/Context/ShopBasedCartContext.php": [
+            {
+                "message": "ShopBasedCartContext has reset() but its service is never reset between requests (missing kernel.reset tag).",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            },
+            {
+                "message": "Mutation of state 'cart' in ShopBasedCartContext::getCart()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            }
+        ],
+        "src/Sylius/Component/Core/Currency/CurrencyStorage.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->storage). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            },
+            {
+                "message": "Mutation detected on an injected dependency ($this->storage). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Component/Core/Customer/CustomerOrderAddressesSaver.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->addressAdder). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Component/Core/OrderProcessing/OrderPaymentProcessor.php": [
+            {
+                "message": "Mutation detected on an injected dependency ($this->orderPaymentsRemover). Risk of State Leak in a worker.",
+                "reason": "Stateless call on an injected service (repository, modifier, storage); no state is stored on this service"
+            }
+        ],
+        "src/Sylius/Component/Currency/Converter/CurrencyConverter.php": [
+            {
+                "message": "Mutation of state 'cache' in CurrencyConverter::findExchangeRate()",
+                "reason": "Real leak in worker mode, tracked in https://github.com/Sylius/Sylius/issues/19380"
+            }
+        ],
+        "src/Sylius/Component/Payment/Encryption/Encrypter.php": [
+            {
+                "message": "Mutation of state 'key' in Encrypter::getKey()",
+                "reason": "Lazily loaded encryption key from a file path that does not change between requests"
+            }
+        ],
+        "src/Sylius/Component/User/Security/Checker/EnabledUserChecker.php": [
+            {
+                "message": "Mutation detected on a local reference to a shared service ($exception). Risk of State Leak in a worker.",
+                "reason": "Call on a local variable (flash bag, exception), not state stored on the service"
+            }
+        ]
+    }
+}

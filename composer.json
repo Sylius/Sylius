@@ -200,6 +200,7 @@
         "friends-of-behat/symfony-extension": "^2.6",
         "friends-of-behat/variadic-extension": "^1.7.0",
         "hwi/oauth-bundle": "^2.5",
+        "igor-php/igor-php": "^0.11.0",
         "lchrusciel/api-test-case": "^6.0",
         "matthiasnoback/symfony-config-test": "^6.2",
         "matthiasnoback/symfony-dependency-injection-test": "^6.3",
@@ -292,6 +293,12 @@
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
-        }
+        },
+        "igor": [
+            "igor-php --check-baseline ."
+        ]
+    },
+    "scripts-descriptions": {
+        "igor": "Audit shared services for state leaking between requests in worker mode (FrankenPHP, RoadRunner)"
     }
 }

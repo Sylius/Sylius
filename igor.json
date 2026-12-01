@@ -1,0 +1,10 @@
+{
+    "baseline": "igor-baseline.json",
+    "env": "dev",
+    "exclude": [
+        "src/Sylius/Behat",
+        "tests",
+        "vendor"
+    ],
+    "ignore_vendors": true
+}
