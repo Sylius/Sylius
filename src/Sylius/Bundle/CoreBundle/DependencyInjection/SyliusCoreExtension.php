@@ -159,8 +159,6 @@ final class SyliusCoreExtension extends AbstractResourceExtension implements Pre
 
     private function prependDoctrineDisableTypeComments(ContainerBuilder $container): void
     {
-        // DBAL 4 no longer writes "(DC2Type:...)" column comments; disabling them on DBAL 3 keeps
-        // a single schema state, so migrations stay valid whichever DBAL version is installed.
         if (
             !$container->hasExtension('doctrine') ||
             version_compare((string) InstalledVersions::getVersion('doctrine/dbal'), '4.0.0', '>=')

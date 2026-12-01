@@ -102,7 +102,7 @@ jobs:
                     node_version: "24.x"
 
             -   name: Validate database schema
-                run: bin/console doctrine:schema:validate --skip-mapping
+                run: bin/console doctrine:schema:validate
 
             -   name: Fix permissions for Symfony logs directory
                 run: |
