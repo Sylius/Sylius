@@ -21,7 +21,7 @@
     ],
     "require": {
         "php": "^8.3",
-        "sylius/telemetry": "^2.0",
+        "sylius/telemetry": "^1.1",
         "ext-dom": "*",
         "ext-exif": "*",
         "ext-fileinfo": "*",
