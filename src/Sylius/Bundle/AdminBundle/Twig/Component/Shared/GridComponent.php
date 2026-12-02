@@ -16,7 +16,7 @@ namespace Sylius\Bundle\AdminBundle\Twig\Component\Shared;
 use Sylius\Bundle\UiBundle\Twig\Component\TemplatePropTrait;
 use Sylius\Component\Grid\Definition\Grid;
 use Sylius\Component\Grid\Parameters;
-use Sylius\Component\Grid\Twig\Component\ComponentWithGridFiltersFormTrait;
+use Sylius\Component\Grid\Twig\Component\ComponentWithGridTrait;
 use Sylius\Resource\Grid\View\ContextualGridView;
 use Sylius\Resource\Grid\View\Factory\ContextualGridViewFactoryInterface;
 use Sylius\Resource\Grid\View\GridContext;
@@ -40,7 +40,7 @@ use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
  */
 class GridComponent
 {
-    use ComponentWithGridFiltersFormTrait;
+    use ComponentWithGridTrait;
     use DefaultActionTrait;
     use HookableLiveComponentTrait;
     use TemplatePropTrait;
