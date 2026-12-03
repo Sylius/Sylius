@@ -22,6 +22,7 @@ use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Yaml\Yaml;
@@ -188,21 +189,18 @@ final class LocaleSetupTest extends KernelTestCase
             ->method('add')
             ->with($locale);
 
-        $output = $this->createMock(OutputInterface::class);
-        $output
-            ->expects($this->exactly(3))
-            ->method('writeln')
-            ->with($this->logicalOr(
-                'Adding <info>French</info> Language.',
-                'Adding <info>fr_FR</info> locale.',
-                '<info>You may also need to add this locale into config/parameters.yaml configuration.</info>',
-            ));
+        $output = new BufferedOutput();
 
         $this->localeSetup->setup(
             $this->createMock(InputInterface::class),
             $output,
             $questionHelper,
         );
+
+        $display = $output->fetch();
+        $this->assertStringContainsString('Adding French language.', $display);
+        $this->assertStringContainsString('Adding fr_FR locale.', $display);
+        $this->assertStringContainsString('[NOTE] You may also need to add this locale into config/parameters.yaml', $display);
     }
 
     #[Test]
@@ -247,21 +245,18 @@ final class LocaleSetupTest extends KernelTestCase
             ->method('add')
             ->with($locale);
 
-        $output = $this->createMock(OutputInterface::class);
-        $output
-            ->expects($this->exactly(3))
-            ->method('writeln')
-            ->with($this->logicalOr(
-                'Adding <info>French</info> Language.',
-                'Adding <info>fr_FR</info> locale.',
-                '<info>You may also need to add this locale into config/parameters.yaml configuration.</info>',
-            ));
+        $output = new BufferedOutput();
 
         $this->localeSetup->setup(
             $this->createMock(InputInterface::class),
             $output,
             $questionHelper,
         );
+
+        $display = $output->fetch();
+        $this->assertStringContainsString('Adding French language.', $display);
+        $this->assertStringContainsString('Adding fr_FR locale.', $display);
+        $this->assertStringContainsString('[NOTE] You may also need to add this locale into config/parameters.yaml', $display);
 
         $this->assertEquals('en_US', Yaml::parseFile($this->localeParameterFilePath)['parameters']['locale']);
 
