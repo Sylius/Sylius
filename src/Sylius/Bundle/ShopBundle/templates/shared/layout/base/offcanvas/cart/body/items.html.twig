@@ -1,6 +1,6 @@
 {% set cart = hookable_metadata.context.cart %}
 
-{% if cart.empty %}
+{% if cart is null or cart.empty %}
     {{ 'sylius.ui.your_cart_is_empty'|trans }}.
 {% else %}
     <table class="table table-borderless align-middle">
