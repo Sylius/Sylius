@@ -23,6 +23,7 @@ use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInter
 use ApiPlatform\Metadata\UriVariablesConverterInterface;
 use ApiPlatform\State\UriVariablesResolverTrait;
 use Sylius\Bundle\ApiBundle\Exception\NoRouteMatchesException;
+use Symfony\Component\HttpFoundation\Exception\RequestExceptionInterface;
 use Symfony\Component\Routing\Exception\ExceptionInterface as RoutingExceptionInterface;
 use Symfony\Component\Routing\RouterInterface;
 
@@ -97,7 +98,7 @@ final class IriToIdentifierConverter implements IriToIdentifierConverterInterfac
 
         try {
             $parameters = $this->router->match($fieldValue);
-        } catch (RoutingExceptionInterface) {
+        } catch (RequestExceptionInterface|RoutingExceptionInterface) {
             return false;
         }
 
