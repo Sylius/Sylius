@@ -48,6 +48,7 @@ return static function (ContainerConfigurator $container) {
         ->args([
             service('sylius.repository.channel'),
             service('sylius.provider.statistics'),
+            service('clock'),
         ])
         ->tag('sylius.live_component.admin', ['key' => 'sylius_admin:dashboard:statistics'])
     ;
