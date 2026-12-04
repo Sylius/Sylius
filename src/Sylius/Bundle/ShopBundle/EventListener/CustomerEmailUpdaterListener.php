@@ -54,7 +54,6 @@ final readonly class CustomerEmailUpdaterListener
         /** @var ShopUserInterface|null $user */
         $user = $customer->getUser();
         Assert::isInstanceOf($user, ShopUserInterface::class);
-        Assert::methodExists($user, 'getUsername');
 
         if ($customer->getEmail() !== $user->getUsername()) {
             $user->setVerifiedAt(null);
