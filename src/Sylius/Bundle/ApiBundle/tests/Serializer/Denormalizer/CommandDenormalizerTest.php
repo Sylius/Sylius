@@ -25,6 +25,7 @@ use Symfony\Component\Serializer\Exception\UnexpectedValueException;
 use Symfony\Component\Serializer\NameConverter\AdvancedNameConverterInterface;
 use Symfony\Component\Serializer\NameConverter\NameConverterInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
+use Symfony\Component\Serializer\Serializer;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CommandDenormalizerTest extends TestCase
@@ -66,6 +67,26 @@ final class CommandDenormalizerTest extends TestCase
     public function testDoesNotSupportDenormalizationForNotSpecifiedInputClass(): void
     {
         self::assertFalse($this->commandDenormalizer->supportsDenormalization(null, ''));
+    }
+
+    public function testDoesNotReuseSupportDecisionWithoutInputContext(): void
+    {
+        $commandResult = new \stdClass();
+        $fallbackResult = new \stdClass();
+
+        $this->baseNormalizer->method('denormalize')->willReturn($commandResult);
+
+        $fallback = $this->createMock(DenormalizerInterface::class);
+        $fallback->method('getSupportedTypes')->willReturn(['object' => false]);
+        $fallback->method('supportsDenormalization')->willReturn(true);
+        $fallback->method('denormalize')->willReturn($fallbackResult);
+
+        $serializer = new Serializer([$this->commandDenormalizer, $fallback]);
+
+        self::assertSame($commandResult, $serializer->denormalize([], \stdClass::class, null, [
+            'input' => ['class' => \stdClass::class],
+        ]));
+        self::assertSame($fallbackResult, $serializer->denormalize([], \stdClass::class));
     }
 
     public function testThrowsExceptionIfNotAllRequiredParametersArePresentInTheContext(): void

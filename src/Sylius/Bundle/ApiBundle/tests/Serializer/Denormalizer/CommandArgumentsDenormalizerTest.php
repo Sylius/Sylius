@@ -22,6 +22,7 @@ use Sylius\Bundle\ApiBundle\Converter\IriToIdentifierConverterInterface;
 use Sylius\Bundle\ApiBundle\Serializer\Denormalizer\CommandArgumentsDenormalizer;
 use Sylius\Component\Core\Model\Order;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
+use Symfony\Component\Serializer\Serializer;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CommandArgumentsDenormalizerTest extends TestCase
@@ -67,6 +68,27 @@ final class CommandArgumentsDenormalizerTest extends TestCase
                 null,
                 $context,
             ));
+    }
+
+    public function testDoesNotReuseSupportDecisionWithoutInputContext(): void
+    {
+        $command = new class() implements IriToIdentifierConversionAwareInterface {
+        };
+        $fallbackResult = new \stdClass();
+
+        $this->commandDenormalizer->method('denormalize')->willReturn($command);
+
+        $fallback = $this->createMock(DenormalizerInterface::class);
+        $fallback->method('getSupportedTypes')->willReturn(['object' => false]);
+        $fallback->method('supportsDenormalization')->willReturn(true);
+        $fallback->method('denormalize')->willReturn($fallbackResult);
+
+        $serializer = new Serializer([$this->commandArgumentsDenormalizer, $fallback]);
+
+        self::assertSame($command, $serializer->denormalize([], $command::class, null, [
+            'input' => ['class' => $command::class],
+        ]));
+        self::assertSame($fallbackResult, $serializer->denormalize([], $command::class));
     }
 
     public function testDenormalizesAddProductReviewAndConvertsProductFieldFromIriToCode(): void
