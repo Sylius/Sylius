@@ -72,21 +72,17 @@ final class CommandDenormalizerTest extends TestCase
     public function testDoesNotReuseSupportDecisionWithoutInputContext(): void
     {
         $commandResult = new \stdClass();
-        $fallbackResult = new \stdClass();
 
         $this->baseNormalizer->method('denormalize')->willReturn($commandResult);
 
-        $fallback = $this->createMock(DenormalizerInterface::class);
-        $fallback->method('getSupportedTypes')->willReturn(['object' => false]);
-        $fallback->method('supportsDenormalization')->willReturn(true);
-        $fallback->method('denormalize')->willReturn($fallbackResult);
-
-        $serializer = new Serializer([$this->commandDenormalizer, $fallback]);
+        $serializer = new Serializer([$this->commandDenormalizer]);
 
         self::assertSame($commandResult, $serializer->denormalize([], \stdClass::class, null, [
             'input' => ['class' => \stdClass::class],
         ]));
-        self::assertSame($fallbackResult, $serializer->denormalize([], \stdClass::class));
+
+        $this->expectException(NotNormalizableValueException::class);
+        $serializer->denormalize([], \stdClass::class);
     }
 
     public function testThrowsExceptionIfNotAllRequiredParametersArePresentInTheContext(): void
