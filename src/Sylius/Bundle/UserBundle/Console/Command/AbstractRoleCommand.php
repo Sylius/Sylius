@@ -18,11 +18,11 @@ use Doctrine\Persistence\ObjectManager;
 use Sylius\Component\User\Model\UserInterface;
 use Sylius\Component\User\Repository\UserRepositoryInterface;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\ChoiceQuestion;
 use Symfony\Component\Console\Question\Question;
+use Symfony\Component\Console\Style\SymfonyStyle;
 use Webmozart\Assert\Assert;
 
 abstract class AbstractRoleCommand extends Command
@@ -44,16 +44,15 @@ abstract class AbstractRoleCommand extends Command
             throw new \Exception(sprintf('At least one user type should implement %s', UserInterface::class));
         }
 
-        $helper = $this->getHelper('question');
-        Assert::isInstanceOf($helper, QuestionHelper::class);
+        $outputStyle = new SymfonyStyle($input, $output);
         if (!$input->getOption('user-type')) {
             // Do not ask if there's only 1 user type configured
             if (count($availableUserTypes) === 1) {
                 $input->setOption('user-type', $availableUserTypes[0]);
             } else {
-                $question = new ChoiceQuestion('Please enter the user type:', $availableUserTypes, 1);
+                $question = new ChoiceQuestion('Please enter the user type', $availableUserTypes, 1);
                 $question->setErrorMessage('Choice %s is invalid.');
-                $userType = $helper->ask($input, $output, $question);
+                $userType = $outputStyle->askQuestion($question);
                 $input->setOption('user-type', $userType);
             }
         }
@@ -61,7 +60,7 @@ abstract class AbstractRoleCommand extends Command
         $email = $input->getArgument('email');
 
         if ($email === null) {
-            $question = new Question('Please enter an email:');
+            $question = new Question('Please enter an email');
             $question->setValidator(function (?string $email) {
                 if (!filter_var($email, \FILTER_VALIDATE_EMAIL)) {
                     throw new \RuntimeException('The email you entered is invalid.');
@@ -69,14 +68,14 @@ abstract class AbstractRoleCommand extends Command
 
                 return $email;
             });
-            $email = $helper->ask($input, $output, $question);
+            $email = $outputStyle->askQuestion($question);
             $input->setArgument('email', $email);
         }
 
         $roles = $input->getArgument('roles');
 
         if ($roles === null) {
-            $question = new Question('Please enter user\'s roles (separated by space):');
+            $question = new Question('Please enter user\'s roles (separated by space)');
             $question->setValidator(function (?string $roles) {
                 if ('' === $roles) {
                     throw new \RuntimeException('The value cannot be blank.');
@@ -84,7 +83,7 @@ abstract class AbstractRoleCommand extends Command
 
                 return $roles;
             });
-            $roles = $helper->ask($input, $output, $question);
+            $roles = $outputStyle->askQuestion($question);
 
             if (!empty($roles)) {
                 $input->setArgument('roles', explode(' ', $roles));
