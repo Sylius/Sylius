@@ -13,7 +13,7 @@ sylius:
             birthday: Data de Nascimento
             billing_address: Endereço para fatura
             only_customer_registration: Criar conta?
-            subscribed_to_newsletter: Increver-se ao newsletter
+            subscribed_to_newsletter: Inscrever-se na newsletter
         customer_group:
             name: Nome
             roles: Papéis
