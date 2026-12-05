@@ -1,3 +1,27 @@
+# UPGRADE FROM `2.3.3` TO `2.3.4`
+
+## Doctrine
+
+1. Doctrine type comments are disabled on DBAL 3.
+
+   DBAL 4 no longer writes `(DC2Type:...)` column comments. To keep one database schema valid on both
+   DBAL versions, Sylius now enables `doctrine.dbal.disable_type_comments` on every configured connection
+   when DBAL 3 is installed.
+
+   Two new migrations remove these comments from the Sylius tables:
+
+   - `Version20261016120000` (MySQL and MariaDB)
+   - `Version20261016120001` (PostgreSQL)
+
+   They cover `sylius_payment_request.hash`, `sylius_payment_request.payload`,
+   `sylius_payment_security_token.details` and, when the table exists, the date columns of
+   `messenger_messages`. Only the comments are removed, no data or column types change.
+   Run them as usual:
+
+   ```bash
+   bin/console doctrine:migrations:migrate
+   ```
+
 # UPGRADE FROM `2.3.2` TO `2.3.3`
 
 This is a **security release**. Updating is strongly recommended.
