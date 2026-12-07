@@ -241,7 +241,9 @@ final class SyliusCoreExtension extends AbstractResourceExtension implements Pre
         $container->setParameter('sylius_core.telemetry.business', $businessEnabled);
         $container->setParameter('sylius_core.telemetry.technical', $technicalEnabled);
         $container->setParameter('sylius_core.telemetry.plugins', $pluginsEnabled);
-        $container->setParameter('sylius_core.telemetry.admin_route_prefix', (string) $container->getParameter('sylius.security.api_admin_route'));
+        if ($container->hasParameter('sylius.security.api_admin_route')) {
+            $container->setParameter('sylius_core.telemetry.admin_route_prefix', (string) $container->getParameter('sylius.security.api_admin_route'));
+        }
         $container->setParameter('sylius_core.telemetry.sylius_version', SyliusCoreBundle::VERSION);
     }
 
