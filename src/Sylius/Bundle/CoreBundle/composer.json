@@ -59,6 +59,7 @@
         "sylius/state-machine-abstraction": "^2.0",
         "sylius/taxation-bundle": "^2.0",
         "sylius/taxonomy-bundle": "^2.0",
+        "sylius/telemetry": "^1.1",
         "sylius/user-bundle": "^2.0",
         "symfony/clock": "^6.4 || ^7.2",
         "symfony/framework-bundle": "^6.4.1 || ^7.2",
