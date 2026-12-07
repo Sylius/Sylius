@@ -63,6 +63,7 @@
         "sylius/taxation-bundle": "^1.13",
         "sylius/taxonomy-bundle": "^1.13",
         "sylius/mailer-bundle": "^1.8 || ^2.0@beta",
+        "sylius/telemetry": "^1.1",
         "sylius/theme-bundle": "^2.1.1 || ^2.3",
         "sylius/ui-bundle": "^1.13",
         "sylius/user-bundle": "^1.13",
