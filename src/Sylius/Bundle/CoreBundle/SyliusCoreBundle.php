@@ -32,6 +32,7 @@ use Sylius\Bundle\CoreBundle\DependencyInjection\Compiler\TranslatableEntityLoca
 use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
 use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
 use Sylius\Component\Resource\Metadata\Metadata;
+use Sylius\Telemetry\LoadTelemetryServicesPass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 final class SyliusCoreBundle extends AbstractResourceBundle
@@ -71,6 +72,7 @@ final class SyliusCoreBundle extends AbstractResourceBundle
         $container->addCompilerPass(new ResolveShopUserTargetEntityPass());
         $container->addCompilerPass(new RegisterUriBasedSectionResolverPass());
         $container->addCompilerPass(new LiipImageFiltersPass());
+        $container->addCompilerPass(new LoadTelemetryServicesPass());
     }
 
     /**
