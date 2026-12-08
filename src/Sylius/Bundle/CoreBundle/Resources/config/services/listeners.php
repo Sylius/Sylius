@@ -34,7 +34,7 @@ use Sylius\Bundle\CoreBundle\EventListener\SimpleProductLockingListener;
 use Sylius\Bundle\CoreBundle\EventListener\TaxonDeletionListener;
 use Sylius\Bundle\CoreBundle\EventListener\UserImpersonatorSubscriber;
 use Sylius\Bundle\CoreBundle\EventListener\XFrameOptionsSubscriber;
-use Sylius\Bundle\CoreBundle\Telemetry\EventListener\TelemetryIndexSchemaListener;
+use Sylius\Telemetry\EventListener\TelemetryIndexSchemaListener;
 
 return static function (ContainerConfigurator $container) {
     $container->import('listeners/workflow/*.php');
