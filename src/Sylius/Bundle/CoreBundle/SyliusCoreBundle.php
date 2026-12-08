@@ -41,17 +41,17 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 final class SyliusCoreBundle extends AbstractResourceBundle
 {
-    public const VERSION = '1.12.26';
+    public const VERSION = '1.12.27-DEV';
 
-    public const VERSION_ID = '11226';
+    public const VERSION_ID = '11227';
 
     public const MAJOR_VERSION = '1';
 
     public const MINOR_VERSION = '12';
 
-    public const RELEASE_VERSION = '26';
+    public const RELEASE_VERSION = '27';
 
-    public const EXTRA_VERSION = '';
+    public const EXTRA_VERSION = 'DEV';
 
     public function getSupportedDrivers(): array
     {
