@@ -1,3 +1,16 @@
+# UPGRADE FROM `v1.11.18` TO `v1.11.19`
+
+### Telemetry moved to `sylius/telemetry`
+
+Telemetry has been extracted from Sylius core to the `sylius/telemetry` package (`^1.1`), which is
+installed automatically. Collected data and configuration are unchanged: `SYLIUS_TELEMETRY_ENABLED`,
+the other `SYLIUS_TELEMETRY_*` variables and the `sylius_core.telemetry` node work as before.
+
+The internal classes `Sylius\Bundle\CoreBundle\Telemetry\*`, `Sylius\Component\Core\Telemetry\*`
+and `Sylius\Bundle\CoreBundle\EventListener\TelemetryNoticeListener` have been removed;
+their counterparts live in the `Sylius\Telemetry\` namespace. Service ids (`sylius.telemetry.*`) and tags
+(`sylius.telemetry.*_data_provider`, `sylius.telemetry.collector`) are unchanged.
+
 # UPGRADE FROM `v1.11.17` TO `v1.11.18`
 
 ### Telemetry improvements
