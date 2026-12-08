@@ -79,6 +79,7 @@ class GridComponent
             'metadata' => $this->getMetadata(),
             'live_grid' => true,
             'are_criteria_set' => $this->hasActiveCriteria(),
+            'fields' => $this->getFields(),
         ];
     }
 
