@@ -134,6 +134,7 @@ return static function (ContainerConfigurator $container) {
 
     $services
         ->set('sylius_shop.twig.component.product.grid.filter.string', StringFilterComponent::class)
+        ->call('setGridProvider', [service('sylius.grid.provider')])
         ->call('setFormFactory', [service('form.factory')])
         ->call('setFilterFormTypeRegistry', [service('sylius.form_registry.grid_filter')])
         ->call('setLiveResponder', [service('ux.live_component.live_responder')])
@@ -145,6 +146,7 @@ return static function (ContainerConfigurator $container) {
 
     $services
         ->set('sylius_shop.twig.component.product.grid.filter.taxon', TaxonFilterComponent::class)
+        ->call('setGridProvider', [service('sylius.grid.provider')])
         ->call('setFormFactory', [service('form.factory')])
         ->call('setFilterFormTypeRegistry', [service('sylius.form_registry.grid_filter')])
         ->call('setLiveResponder', [service('ux.live_component.live_responder')])
