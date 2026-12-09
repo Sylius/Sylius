@@ -67,10 +67,27 @@ final class AdminSessionInvalidationTest extends JsonApiTestCase
         $this->assertAdminUserIsLoggedIn();
     }
 
+    #[Test]
+    public function it_keeps_an_administrator_logged_in_after_failing_to_revoke_their_own_administration_access(): void
+    {
+        $this->loginAdminUser();
+
+        $crawler = $this->client->request('GET', sprintf('/admin/users/%s/edit', $this->findAdminUser()->getId()));
+        $form = $crawler->filter('form[name="sylius_admin_admin_user"]')->form();
+        $form['sylius_admin_admin_user[administrationAccess]']->untick();
+        $this->client->submit($form);
+
+        $this->assertResponseStatusCodeSame(422);
+
+        $this->assertAdminUserIsLoggedIn();
+    }
+
     /** @return iterable<string, array{callable(AdminUserInterface): void}> */
     public static function provideChangesRequiringReauthentication(): iterable
     {
         yield 'account disabled' => [static fn (AdminUserInterface $adminUser) => $adminUser->setEnabled(false)];
+        yield 'administration access revoked' => [static fn (AdminUserInterface $adminUser) => $adminUser->setAdministrationAccess(false)];
+        yield 'api access granted' => [static fn (AdminUserInterface $adminUser) => $adminUser->setApiAccess(true)];
         yield 'password changed' => [static fn (AdminUserInterface $adminUser) => $adminUser->setPassword('changed-password-hash')];
         yield 'username changed' => [static fn (AdminUserInterface $adminUser) => $adminUser->setUsername('changed')];
     }
