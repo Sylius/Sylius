@@ -162,4 +162,56 @@ final class AdminUserTest extends TestCase
             $this->adminUser->getRoles(),
         );
     }
+
+    public function testShouldBeEqualToAdminUserWithSameEnabledStateAndPassword(): void
+    {
+        $this->adminUser->setPassword('hash');
+
+        $otherAdminUser = new AdminUser();
+        $otherAdminUser->setPassword('hash');
+
+        $this->assertTrue($this->adminUser->isEqualTo($otherAdminUser));
+    }
+
+    public function testShouldBeEqualRegardlessOfRoles(): void
+    {
+        $otherAdminUser = new AdminUser();
+        $otherAdminUser->setAdministrationAccess(false);
+        $otherAdminUser->setApiAccess(true);
+
+        $this->assertTrue($this->adminUser->isEqualTo($otherAdminUser));
+    }
+
+    public function testShouldNotBeEqualToAdminUserWithDifferentEnabledState(): void
+    {
+        $otherAdminUser = new AdminUser();
+        $otherAdminUser->setEnabled(true);
+
+        $this->assertFalse($this->adminUser->isEqualTo($otherAdminUser));
+    }
+
+    public function testShouldNotBeEqualToAdminUserWithDifferentPassword(): void
+    {
+        $this->adminUser->setPassword('hash');
+
+        $otherAdminUser = new AdminUser();
+        $otherAdminUser->setPassword('changed-hash');
+
+        $this->assertFalse($this->adminUser->isEqualTo($otherAdminUser));
+    }
+
+    public function testShouldNotBeEqualToAdminUserWithDifferentIdentifier(): void
+    {
+        $this->adminUser->setUsernameCanonical('sylius');
+
+        $otherAdminUser = new AdminUser();
+        $otherAdminUser->setUsernameCanonical('changed');
+
+        $this->assertFalse($this->adminUser->isEqualTo($otherAdminUser));
+    }
+
+    public function testShouldNotBeEqualToNonAdminUser(): void
+    {
+        $this->assertFalse($this->adminUser->isEqualTo($this->createMock(UserInterface::class)));
+    }
 }
