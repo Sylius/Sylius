@@ -1,5 +1,5 @@
 name: 🐛 Bug Report
-description: ⚠️ NEVER report security issues, read https://docs.sylius.com/the-book/contributing/contributing-code/security-issues instead
+description: ⚠️ NEVER report security issues, read https://docs.sylius.com/public/open-source/contributing/contributing-code/security-issues instead
 labels: Potential Bug
 
 body:
