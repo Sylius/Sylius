@@ -55,8 +55,8 @@
         "phpunit/phpunit": "^12.5",
         "symfony/dependency-injection": "^6.4.1 || ^7.4 || ^8.0",
         "symfony/dotenv": "^6.4 || ^7.4 || ^8.0",
-        "sylius/resource-bundle": "^1.15@dev",
-        "sylius/grid-bundle": "^1.17@dev",
+        "sylius/resource-bundle": "^1.15@alpha",
+        "sylius/grid-bundle": "^1.17@alpha",
         "sylius/stack": "dev-main as 0.14.99"
     },
     "config": {
@@ -83,18 +83,6 @@
         {
             "type": "path",
             "url": "../../*/*"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/loic425/SyliusGridBundle"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/loic425/SyliusResourceBundle"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/loic425/SyliusStack"
         }
     ],
     "minimum-stability": "dev",
