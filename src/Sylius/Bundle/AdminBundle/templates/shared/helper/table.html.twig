@@ -1,4 +1,4 @@
-{% macro headers(grid, definition, request_attributes) %}
+{% macro headers(grid, definition, request_attributes, fields = null) %}
     {% import '@SyliusAdmin/shared/helper/sorting.html.twig' as sorting %}
 
     {% if definition.actionGroups.bulk is defined and definition.getEnabledActions('bulk')|length > 0 %}
@@ -7,13 +7,11 @@
         </th>
     {% endif %}
 
-    {% for field in definition.fields|sylius_sort_by('position') %}
-        {% if field.enabled %}
-            {% if field.isSortable %}
-                {{ sorting.table_header(grid, field, request_attributes) }}
-            {% else %}
-                <th class="text-body sylius-table-column-{{ field.name }} {{ field.options.vars.th_class|default('') }}">{{ field.label|trans }}</th>
-            {% endif %}
+    {% for field in (fields ?? definition.enabledFields)|sylius_sort_by('position') %}
+        {% if field.isSortable %}
+            {{ sorting.table_header(grid, field, request_attributes) }}
+        {% else %}
+            <th class="text-body sylius-table-column-{{ field.name }} {{ field.options.vars.th_class|default('') }}">{{ field.label|trans }}</th>
         {% endif %}
     {% endfor %}
     {% if definition.actionGroups.item is defined and definition.getEnabledActions('item')|length > 0 %}
@@ -21,14 +19,14 @@
     {% endif %}
 {% endmacro %}
 
-{% macro row(grid, definition, row) %}
+{% macro row(grid, definition, row, fields = null) %}
     {% import '@SyliusAdmin/shared/helper/dropdown.html.twig' as dropdown %}
 
     <tr class="item" {{ sylius_test_html_attribute('row') }} {{ sylius_test_html_attribute('resource-id', row.id|default(null)) }}>
         {% if definition.actionGroups.bulk is defined and definition.getEnabledActions('bulk')|length > 0 and row.id is defined %}
             <td class="text-center"><input data-check-all-group="index" class="form-check-input" type="checkbox" value="{{ row.id }}" /></td>
         {% endif %}
-        {% for field in definition.enabledFields|sylius_sort_by('position') %}
+        {% for field in (fields ?? definition.enabledFields)|sylius_sort_by('position') %}
             <td{% if field.options.vars.td_class is defined %} class="{{ field.options.vars.td_class }}"{% endif %}>
                 {{ sylius_grid_render_field(grid, field, row) }}
             </td>
