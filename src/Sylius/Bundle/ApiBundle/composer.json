@@ -25,9 +25,10 @@
     "require": {
         "php": "^8.3",
         "doctrine/dbal": "^3.10 || ^4.4",
-        "api-platform/doctrine-orm": "^4.3 || ^5.0",
-        "api-platform/metadata": "^4.2.1 || ^5.0",
-        "api-platform/symfony": "^4.3.17 || ^5.0",
+        "api-platform/doctrine-orm": ">=4.3.22 <4.4 || ^4.4.9 || ^5.0.8",
+        "api-platform/metadata": ">=4.3.22 <4.4 || ^4.4.9 || ^5.0.8",
+        "api-platform/state": ">=4.3.22 <4.4 || ^4.4.9 || ^5.0.8",
+        "api-platform/symfony": ">=4.3.22 <4.4 || ^4.4.9 || ^5.0.8",
         "lexik/jwt-authentication-bundle": "^3.2",
         "sylius/core-bundle": "^2.0",
         "sylius/payum-bundle": "^2.0",
@@ -48,6 +49,19 @@
         "theofidry/alice-data-fixtures": "^1.7"
     },
     "config": {
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-zv16-w3h2-shzm": "patched in api-platform 4.3.22 by api-platform/core#8992, advisory range still lists the 4.3 line",
+                    "PKSA-ynkn-ffpp-t7kj": "patched in api-platform 4.3.22 by api-platform/core#8992, advisory range still lists the 4.3 line",
+                    "PKSA-8n97-592t-zqn7": "patched in api-platform 4.3.22 by api-platform/core#8992, advisory range still lists the 4.3 line",
+                    "PKSA-jqcy-c6jv-nz7g": "patched in api-platform 4.3.22 by api-platform/core#8992, advisory range still lists the 4.3 line",
+                    "PKSA-5y1y-5nxq-5nds": "patched in api-platform 4.3.22 by api-platform/core#8992, advisory range still lists the 4.3 line",
+                    "PKSA-7vk1-5sxn-bn56": "patched in api-platform 4.3.22 by api-platform/core#8992, advisory range still lists the 4.3 line",
+                    "PKSA-dnc8-62hq-gp6t": "patched in api-platform 4.3.22 by api-platform/core#8992, advisory range still lists the 4.3 line"
+                }
+            }
+        },
         "allow-plugins": {
             "symfony/flex": true
         }

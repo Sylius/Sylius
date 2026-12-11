@@ -67,7 +67,6 @@ final class OverridenGridsTest extends KernelTestCase
             if ($field->getType() === 'datetime') {
                 $options = [
                     'format' => 'Y-m-d H:i:s',
-                    'timezone' => null,
                     ...$field->getOptions(),
                 ];
                 $field->setOptions($options);
