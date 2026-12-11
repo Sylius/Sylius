@@ -41,15 +41,15 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 final class SyliusCoreBundle extends AbstractResourceBundle
 {
-    public const VERSION = '2.2.15-DEV';
+    public const VERSION = '2.3.5-DEV';
 
-    public const VERSION_ID = '20215';
+    public const VERSION_ID = '20305';
 
     public const MAJOR_VERSION = '2';
 
-    public const MINOR_VERSION = '2';
+    public const MINOR_VERSION = '3';
 
-    public const RELEASE_VERSION = '15';
+    public const RELEASE_VERSION = '5';
 
     public const EXTRA_VERSION = 'DEV';
 
