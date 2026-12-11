@@ -109,6 +109,10 @@ jobs:
             -   name: "Validate Container"
                 run: bin/console lint:container
 
+            -   name: "Audit shared services for worker mode state leaks"
+                run: vendor/bin/igor-php --check-baseline .
+                continue-on-error: true
+
             -   name: Validate Yaml files
                 run: bin/console lint:yaml src --parse-tags
 
