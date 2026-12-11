@@ -115,6 +115,11 @@ class AdminUser extends User implements AdminUserInterface, EquatableInterface
 
     public function isEqualTo(UserInterface $user): bool
     {
-        return $user instanceof AdminUserInterface && $this->isEnabled() === $user->isEnabled();
+        return
+            $user instanceof AdminUserInterface &&
+            $this->isEnabled() === $user->isEnabled() &&
+            $this->getPassword() === $user->getPassword() &&
+            $this->getUserIdentifier() === $user->getUserIdentifier()
+        ;
     }
 }
