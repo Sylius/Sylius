@@ -155,7 +155,7 @@ sylius:
         country: 'País'
         country_details: 'Detalhes do país'
         coupon: 'Cupom'
-        coupon_based: 'Cupom com base'
+        coupon_based: 'Baseada em cupom'
         coupons: 'Cupons'
         create: 'Criar'
         create_a_new_address: 'Criar um novo endereço'
