@@ -21,4 +21,4 @@ See [the documentation to learn more about how to contribute to our translations
 Security Issues
 ---------------
 
-We treat security very seriously, you can read about security procedures [here](https://docs.sylius.com/en/latest/contributing/code/security.html).
+We treat security very seriously, you can read about security procedures [here](https://docs.sylius.com/public/open-source/contributing/contributing-code/security-issues).
