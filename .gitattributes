@@ -1,6 +1,7 @@
 /.bunnyshell                    export-ignore
 /.docker                        export-ignore
 /.github                        export-ignore
+/.oss-scanner                   export-ignore
 /adr                            export-ignore
 /bin                            export-ignore
 /config                         export-ignore

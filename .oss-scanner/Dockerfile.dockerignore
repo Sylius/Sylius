@@ -1,0 +1,18 @@
+# BuildKit reads this file in place of the root .dockerignore when it builds .oss-scanner/Dockerfile. The root one is
+# written for the development image and leaves out .git, phpunit.xml.dist and behat.dist.php, which the scanner needs.
+# The scanner builds a fresh clone; the files Git ignores are left out so a local build resolves the same way.
+/.env.local
+/.env.*.local
+/behat.php
+/composer.lock
+/config/reference.php
+/etc/build/*
+!/etc/build/.gitignore
+/node_modules
+/phpunit.xml
+/public/build
+/public/bundles
+/public/media
+!/public/media/image/.gitkeep
+/var
+/vendor
