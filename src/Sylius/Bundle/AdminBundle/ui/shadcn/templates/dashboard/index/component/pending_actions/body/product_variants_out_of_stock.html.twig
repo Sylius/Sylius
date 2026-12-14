@@ -1,0 +1,6 @@
+{{ include('@SyliusAdmin/dashboard/index/component/pending_actions/item.html.twig', {
+    url: path('sylius_admin_inventory_index'),
+    icon: 'lucide:package-x',
+    label: 'sylius.ui.product_variants'|trans ~ ' ' ~ 'sylius.ui.out_of_stock'|trans|lower,
+    test_attribute: 'product-variants-out-of-stock',
+}) }}

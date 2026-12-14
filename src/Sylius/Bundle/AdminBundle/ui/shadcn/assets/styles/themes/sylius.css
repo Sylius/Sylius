@@ -1,0 +1,137 @@
+/*
+ * "sylius" theme for sylius/shadcn-admin-ui: the look of the Sylius 2 admin panel.
+ *
+ * - Inter font (the one of the Bootstrap admin panel),
+ * - navy sidebar with light texts and green active items,
+ * - light gray pages with white cards, navy dark mode,
+ * - Sylius greens for the primary actions (#1A9F83 buttons, #22B99A accents), charts in the Sylius palette.
+ *
+ * Complete theme (base colors + accent): use it alone.
+ *     sylius_shadcn_admin_ui:
+ *         themes: ['@sylius/admin-bundle/styles/themes/sylius.css']
+ * Plain CSS (no Tailwind directive): switching themes needs no rebuild.
+ */
+
+@font-face {
+    font-family: 'InterVariable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../../../../../Resources/assets/fonts/InterVariable.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'InterVariable';
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../../../../../Resources/assets/fonts/InterVariable-Italic.woff2') format('woff2');
+}
+
+/* Unlayered: wins over the Tailwind preflight font stack. */
+html {
+    font-family: 'InterVariable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01'; /* Inter: single-storey "a", open digits */
+}
+
+:root {
+    --radius: 0.5rem;
+
+    /* Pages: light gray background, white cards */
+    --background: oklch(0.978 0.005 258.3); /* #F6F8FB */
+    --foreground: oklch(0.262 0.009 248.2); /* #212529 */
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.262 0.009 248.2);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.262 0.009 248.2);
+
+    --primary: oklch(0.629 0.115 173.6); /* #1A9F83, logo green */
+    --primary-foreground: oklch(0.985 0.010 175);
+    --secondary: oklch(0.963 0.005 258.3); /* #F1F3F6 */
+    --secondary-foreground: oklch(0.262 0.009 248.2);
+    --muted: oklch(0.963 0.005 258.3);
+    --muted-foreground: oklch(0.558 0.016 244.9); /* #6C757D */
+    --accent: oklch(0.955 0.020 174); /* green tinted hover */
+    --accent-foreground: oklch(0.262 0.009 248.2);
+    --border: oklch(0.927 0.009 258.3); /* #E3E7ED */
+    --input: oklch(0.867 0.011 247.9); /* #CED4DA */
+    --ring: oklch(0.704 0.127 174.2); /* #22B99A */
+
+    --chart-1: oklch(0.704 0.127 174.2); /* #22B99A */
+    --chart-2: oklch(0.663 0.136 246.8); /* #4299E1 */
+    --chart-3: oklch(0.770 0.166 71.0); /* #F59F00 */
+    --chart-4: oklch(0.578 0.219 319.1); /* #AE3EC9 */
+    --chart-5: oklch(0.262 0.030 267.5); /* #1E2433 */
+
+    /* Navy sidebar, as in the Bootstrap admin panel */
+    --sidebar: oklch(0.262 0.030 267.5); /* #1E2433 */
+    --sidebar-foreground: oklch(0.985 0 0 / 82%);
+    --sidebar-primary: oklch(0.704 0.127 174.2); /* #22B99A */
+    --sidebar-primary-foreground: oklch(0.200 0.028 262.3);
+    --sidebar-accent: oklch(1 0 0 / 8%);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 8%);
+    --sidebar-ring: oklch(0.704 0.127 174.2);
+}
+
+.dark {
+    /* Navy dark mode of the Bootstrap admin panel */
+    --background: oklch(0.200 0.028 262.3); /* #0F1623 */
+    --foreground: oklch(0.965 0.006 258);
+    --card: oklch(0.262 0.030 267.5); /* #1E2433 */
+    --card-foreground: oklch(0.965 0.006 258);
+    --popover: oklch(0.262 0.030 267.5);
+    --popover-foreground: oklch(0.965 0.006 258);
+
+    --primary: oklch(0.704 0.127 174.2); /* #22B99A */
+    --primary-foreground: oklch(0.200 0.028 262.3);
+    --secondary: oklch(0.318 0.034 265.9); /* #2A3244 */
+    --secondary-foreground: oklch(0.965 0.006 258);
+    --muted: oklch(0.318 0.034 265.9);
+    --muted-foreground: oklch(0.716 0.027 261.1); /* #9AA4B5 */
+    --accent: oklch(0.318 0.034 265.9);
+    --accent-foreground: oklch(0.965 0.006 258);
+    --border: oklch(1 0 0 / 9%);
+    --input: oklch(1 0 0 / 14%);
+    --ring: oklch(0.629 0.115 173.6);
+
+    --chart-1: oklch(0.704 0.127 174.2);
+    --chart-2: oklch(0.663 0.136 246.8);
+    --chart-3: oklch(0.770 0.166 71.0);
+    --chart-4: oklch(0.640 0.200 319);
+    --chart-5: oklch(0.716 0.027 261.1);
+
+    --sidebar: oklch(0.229 0.030 265); /* between #0F1623 and #1E2433 */
+    --sidebar-foreground: oklch(0.985 0 0 / 82%);
+    --sidebar-primary: oklch(0.704 0.127 174.2);
+    --sidebar-primary-foreground: oklch(0.200 0.028 262.3);
+    --sidebar-accent: oklch(1 0 0 / 7%);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 7%);
+    --sidebar-ring: oklch(0.629 0.115 173.6);
+}
+
+/* Active menu items in Sylius green, as in the Bootstrap admin panel. */
+[data-slot="sidebar"] [data-active="true"] {
+    color: var(--sidebar-primary);
+}
+
+/* Sidebar icons dimmed like the Tabler navbar. */
+[data-slot="sidebar"] [data-slot="sidebar-menu-button"] > svg:first-child {
+    opacity: 0.6;
+}
+
+/* Menu search: translucent field on the navy sidebar. */
+[data-slot="sidebar"] [data-slot="sidebar-input"] {
+    background: var(--sidebar-accent);
+    border-color: transparent;
+    color: var(--sidebar-accent-foreground);
+    box-shadow: none;
+}
+
+[data-slot="sidebar"] [data-slot="sidebar-input"]::placeholder,
+[data-slot="sidebar"] [data-slot="sidebar-input"] ~ svg,
+[data-slot="sidebar"] .relative > svg {
+    color: var(--sidebar-foreground);
+    opacity: 0.6;
+}

@@ -1,0 +1,183 @@
+/*
+ * Bootstrap/Tabler → shadcn bridge ("sylius_admin.ui: shadcn").
+ *
+ * SyliusAdminBundle templates (forms, order page, dashboard...) are still written with Bootstrap/Tabler classes.
+ * Instead of rewriting them all for the PoC, the most used classes are mapped onto the shadcn design tokens.
+ * In a real migration, each template would move to <twig:shadcn:*> components and this file would shrink to nothing.
+ *
+ * Import it from the Tailwind entry of the application, after the ShadcnAdminUi theme.
+ */
+
+/* Templates of SyliusAdminBundle (Bootstrap ones and shadcn ones). */
+@source "../../../../templates";
+@source "../../templates";
+@layer components {
+    /* Icons (Tabler "icon" class) */
+    .icon { @apply inline-block size-4 shrink-0 align-middle; }
+    .icon-lg, .icon-md { @apply size-5; }
+    .text-green { @apply text-emerald-600 dark:text-emerald-400; }
+    .text-red, .text-danger { @apply text-destructive; }
+    .text-muted { @apply text-muted-foreground; }
+    .text-body { @apply text-foreground; }
+    .fw-bold { @apply font-semibold; }
+    .fw-medium { @apply font-medium; }
+    .h2 { @apply text-xl font-semibold tracking-tight; }
+    .h3 { @apply text-lg font-semibold; }
+    .fs-5 { @apply text-sm; }
+
+    /* Layout */
+    .container-xl { @apply mx-auto w-full; }
+    .page-body { @apply flex flex-col gap-4; }
+    .d-flex { @apply flex; }
+    .d-inline-flex { @apply inline-flex; }
+    .d-none { @apply hidden; }
+    .d-md-flex { @apply md:flex; }
+    .flex-column { @apply flex-col; }
+    .align-items-center { @apply items-center; }
+    .justify-content-between { @apply justify-between; }
+    .justify-content-center { @apply justify-center; }
+
+    .row { @apply -mx-2 flex flex-wrap gap-y-4; }
+    .row > * { @apply w-full px-2; }
+    .col { @apply flex-1; }
+    .col-auto { @apply w-auto flex-none; }
+    .col-4 { @apply w-1/3; }
+    .col-8 { @apply w-2/3; }
+    .col-md-4 { @apply md:w-1/3; }
+    .col-md-6 { @apply md:w-1/2; }
+    .col-md-8 { @apply md:w-2/3; }
+    .col-md-auto { @apply md:w-auto md:flex-none; }
+    .col-sm-6 { @apply sm:w-1/2; }
+    .col-md-3 { @apply md:w-1/4; }
+    .col-md-9 { @apply md:w-3/4; }
+    .sticky-md-top { @apply md:sticky md:top-4; }
+    .col-lg-3 { @apply lg:w-1/4; }
+    .col-lg-4 { @apply lg:w-1/3; }
+    .col-lg-6 { @apply lg:w-1/2; }
+    .col-lg-8 { @apply lg:w-2/3; }
+    .col-lg-9 { @apply lg:w-3/4; }
+    .col-xl-3 { @apply xl:w-1/4; }
+    .col-xl-9 { @apply xl:w-3/4; }
+
+    /* Cards */
+    .card { @apply flex flex-col gap-0 overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm; }
+    .card-header { @apply flex items-center gap-2 border-b px-6 py-4; }
+    .card-title { @apply text-base leading-none font-semibold; }
+    .card-body { @apply flex flex-col gap-4 px-6 py-5; }
+    .card-footer { @apply flex items-center gap-2 border-t px-6 py-4; }
+    .card-table { @apply border-0; }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border bg-background px-4 text-sm font-medium whitespace-nowrap shadow-xs transition-all outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50;
+    }
+    .btn-primary { @apply border-transparent bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground; }
+    .btn-danger, .btn-outline-danger { @apply border-transparent bg-destructive text-white hover:bg-destructive/90 hover:text-white; }
+    .btn-ghost-secondary, .btn-link { @apply border-transparent bg-transparent shadow-none; }
+    .btn-icon { @apply size-9 px-0; }
+    .btn-sm { @apply h-8 px-3 text-xs; }
+    .btn-list { @apply flex flex-wrap items-center gap-2; }
+
+    /* Dropdowns (opened by the data-bs-toggle shim of assets/admin.js) */
+    .dropdown { @apply relative inline-block; }
+    .dropdown-toggle::after { content: none; }
+    .dropdown-menu { @apply absolute end-0 top-full z-50 mt-1 hidden min-w-48 flex-col rounded-md border bg-popover p-1 text-popover-foreground shadow-md; }
+    .dropdown-menu.show { @apply flex; }
+    .dropdown-item { @apply flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm hover:bg-accent hover:text-accent-foreground; }
+    .dropdown-header { @apply px-2 py-1.5 text-xs font-medium text-muted-foreground; }
+    .dropdown-divider { @apply -mx-1 my-1 h-px bg-border; }
+
+    .btn-group { @apply relative inline-flex items-center gap-1; }
+    .btn-group-sm .btn, .btn-group .btn-sm { @apply h-8 px-2 text-xs; }
+    .btn-group .btn-icon.btn-sm { @apply size-8 px-0; }
+
+    /* Taxon trees (infinite-tree, rendered by the taxon-tree and product-taxon-tree controllers) */
+    .infinite-tree-scroll { @apply max-h-[800px] overflow-auto; }
+    .infinite-tree-content { @apply relative outline-none; }
+    .infinite-tree-item { @apply flex min-w-0 items-center justify-between gap-2 rounded-md px-1 py-0.5 text-sm hover:bg-muted; }
+    .infinite-tree-node { @apply flex min-w-0 flex-1 items-center overflow-hidden; }
+    .infinite-tree-title { @apply cursor-default truncate select-none; }
+    .taxon-disabled .infinite-tree-title { @apply text-muted-foreground line-through decoration-muted-foreground/50; }
+    .infinite-tree-toggler { @apply flex h-6 shrink-0 items-center justify-center text-muted-foreground select-none; }
+    .infinite-tree-open, .infinite-tree-closed { @apply cursor-pointer hover:text-foreground; }
+    .infinite-tree-open::before, .infinite-tree-closed::before {
+        @apply block size-4 bg-current transition-transform;
+        content: '';
+        mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 6l6 6l-6 6"/></svg>') center / contain no-repeat;
+    }
+    .infinite-tree-open::before { @apply rotate-90; }
+    .infinite-tree-leaf::before { @apply block size-1.5 rounded-full bg-current opacity-40; content: ''; }
+    .infinite-tree-title.infinite-tree-toggler { @apply h-auto shrink justify-start text-foreground; }
+    .infinite-tree-item .btn-group { @apply opacity-60 transition-opacity; }
+    .infinite-tree-item:hover .btn-group { @apply opacity-100; }
+    /* infinite-tree reads "className" of the click target as a string, which fails on <svg>: let clicks reach the button. */
+    .infinite-tree-item svg { @apply pointer-events-none; }
+    .infinite-tree-no-data { @apply py-6 text-center text-sm text-muted-foreground; }
+
+    /* Modals (opened by the window.bootstrap.Modal shim of bootstrap_bridge.js) */
+    .modal { @apply fixed inset-0 z-50 hidden items-center justify-center p-4; }
+    .modal.show { @apply flex; }
+    .modal-backdrop { @apply fixed inset-0 z-40 bg-black/50; }
+    .modal-dialog { @apply w-full max-w-md; }
+    .modal-content { @apply flex flex-col gap-4 rounded-xl border bg-background p-6 text-foreground shadow-lg; }
+    .modal-title { @apply py-0 text-lg leading-snug font-semibold; }
+    .modal-body { @apply text-sm text-muted-foreground; }
+    .modal-footer, .modal-footer form { @apply flex flex-wrap items-center justify-end gap-2; }
+
+    /* Badges, alerts, avatars */
+    .badge { @apply inline-flex w-fit items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap; }
+    .bg-success-lt, .bg-green-lt { @apply border-transparent bg-emerald-500/10 text-emerald-700 dark:text-emerald-300; }
+    .bg-danger-lt, .bg-red-lt { @apply border-transparent bg-destructive/10 text-destructive; }
+    .bg-warning-lt, .bg-yellow-lt, .bg-orange-lt { @apply border-transparent bg-amber-500/10 text-amber-700 dark:text-amber-300; }
+    .bg-info-lt, .bg-blue-lt, .bg-azure-lt { @apply border-transparent bg-sky-500/10 text-sky-700 dark:text-sky-300; }
+    .bg-secondary-lt, .bg-gray-lt { @apply border-transparent bg-muted text-muted-foreground; }
+    .alert { @apply relative flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-sm; }
+    .alert-danger { @apply text-destructive; }
+    .avatar { @apply inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted bg-cover bg-center; }
+    .avatar svg { @apply size-5; }
+    .bg-primary.avatar, .bg-primary-lt { @apply bg-primary/10 text-primary; }
+    .subheader { @apply text-xs font-medium tracking-wide text-muted-foreground uppercase; }
+    .card-sm .card-body { @apply py-4; }
+
+    /* Tables */
+    .table-responsive { @apply w-full overflow-x-auto; }
+    .table { @apply w-full caption-bottom text-sm; }
+    .table th { @apply h-10 px-3 text-start align-middle font-medium whitespace-nowrap text-muted-foreground; }
+    .table td { @apply border-t p-3 align-middle; }
+
+    /* Forms */
+    .form-label, .required { @apply mb-2 flex items-center gap-1 text-sm leading-none font-medium; }
+    .form-control, .form-select {
+        @apply flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs outline-none md:text-sm focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30;
+    }
+    textarea.form-control { @apply h-auto min-h-16 py-2; }
+    .form-check { @apply flex items-center gap-2 text-sm; }
+    .form-check-input { @apply size-4 accent-primary; }
+    .form-hint, .form-text { @apply mt-1 text-xs text-muted-foreground; }
+    .invalid-feedback { @apply mt-1 text-xs text-destructive; }
+    .input-group { @apply flex w-full items-stretch; }
+    .input-group-text { @apply flex items-center rounded-s-md border border-e-0 bg-muted px-3 text-sm text-muted-foreground; }
+
+    /* Tabs and accordions (product, promotion forms) */
+    .nav-tabs { @apply inline-flex h-9 w-fit items-center rounded-lg bg-muted p-[3px] text-muted-foreground; }
+    .nav-link { @apply inline-flex h-full cursor-pointer items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap; }
+    .nav-link.active { @apply bg-background text-foreground shadow-sm; }
+    .tab-pane { @apply hidden; }
+    .tab-pane.active { @apply block; }
+    .list-group { @apply flex flex-col gap-1; }
+    .list-group-item { @apply flex h-9 w-full cursor-pointer items-center rounded-md px-3 text-start text-sm text-muted-foreground hover:bg-muted hover:text-foreground; }
+    .list-group-item.active { @apply bg-muted font-medium text-foreground; }
+    .accordion-item { @apply border-b; }
+    .accordion-button { @apply flex w-full px-6 items-center justify-between py-4 text-start text-sm font-medium; }
+    .accordion-body { @apply px-6 pb-4; }
+    .collapse:not(.show) { @apply hidden; }
+}
+
+/*
+ * Bootstrap class names that collide with shadcn utilities ("text-secondary" is a text color in Bootstrap,
+ * a near-white background token in shadcn): unlayered, so they win over the Tailwind utilities.
+ */
+.text-secondary { color: var(--muted-foreground); }
+/* "collapse" is "visibility: collapse" in Tailwind, a hidden/shown block in Bootstrap. */
+.collapse { visibility: visible; }
+.collapse:not(.show) { display: none; }

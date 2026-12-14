@@ -73,6 +73,7 @@
         "stof/doctrine-extensions-bundle": "^1.15",
         "sylius-labs/association-hydrator": "^1.4",
         "sylius-labs/doctrine-migrations-extra-bundle": "^0.3",
+        "sylius/admin-ui": "^0.14",
         "sylius/fixtures-bundle": "^1.10",
         "sylius/grid": "^1.16",
         "sylius/grid-bundle": "^1.16",
@@ -81,10 +82,12 @@
         "sylius/registry": "^1.6",
         "sylius/resource": "^1.14.2",
         "sylius/resource-bundle": "^1.14.2",
+        "sylius/shadcn-admin-ui": "0.14.x-dev@dev",
         "sylius/theme-bundle": "^2.5",
-        "sylius/twig-extra": "^0.12 || ^0.14",
-        "sylius/twig-hooks": "^0.12 || ^0.14",
+        "sylius/twig-extra": "^0.14",
+        "sylius/twig-hooks": "^0.14",
         "symfony/asset": "^6.4 || ^7.4 || ^8.0",
+        "symfony/asset-mapper": "^7.4",
         "symfony/cache-contracts": "^3.5",
         "symfony/clock": "^6.4 || ^7.4 || ^8.0",
         "symfony/config": "^6.4 || ^7.4 || ^8.0",
@@ -136,7 +139,10 @@
         "symfony/workflow": "^6.4 || ^7.4 || ^8.0",
         "symfony/yaml": "^6.4 || ^7.4 || ^8.0",
         "symfonycasts/dynamic-forms": "^0.2",
+        "symfonycasts/tailwind-bundle": "^0.13",
+        "tales-from-a-dev/twig-tailwind-extra": "*",
         "twig/extra-bundle": "^3.21",
+        "twig/html-extra": "*",
         "twig/intl-extra": "^3.21",
         "twig/string-extra": "^3.21",
         "twig/twig": "^3.21",
@@ -291,7 +297,8 @@
         ],
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
-            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+            "assets:install %PUBLIC_DIR%": "symfony-cmd",
+            "importmap:install": "symfony-cmd"
         }
     }
 }

@@ -1,0 +1,6 @@
+{{ include('@SyliusAdmin/dashboard/index/component/pending_actions/item.html.twig', {
+    url: path('sylius_admin_product_review_index', {criteria: {status: constant('Sylius\\Component\\Review\\Model\\ReviewInterface::STATUS_NEW')}}),
+    icon: 'lucide:message-square-text',
+    label: 'sylius.ui.product_reviews'|trans ~ ' ' ~ 'sylius.ui.to_approve'|trans,
+    test_attribute: 'product-reviews-to-approve',
+}) }}

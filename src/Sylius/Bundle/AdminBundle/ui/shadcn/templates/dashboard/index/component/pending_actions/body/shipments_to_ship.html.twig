@@ -1,0 +1,6 @@
+{{ include('@SyliusAdmin/dashboard/index/component/pending_actions/item.html.twig', {
+    url: path('sylius_admin_shipment_index', {criteria: {state: constant('Sylius\\Component\\Shipping\\Model\\ShipmentInterface::STATE_READY'), channel: channel.id}}),
+    icon: 'lucide:truck',
+    label: 'sylius.ui.shipments'|trans ~ ' ' ~ 'sylius.ui.to_ship'|trans,
+    test_attribute: 'shipments-to-ship',
+}) }}

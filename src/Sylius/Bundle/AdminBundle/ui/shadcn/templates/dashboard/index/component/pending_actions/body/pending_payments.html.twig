@@ -1,0 +1,6 @@
+{{ include('@SyliusAdmin/dashboard/index/component/pending_actions/item.html.twig', {
+    url: path('sylius_admin_payment_index', {criteria: {state: constant('Sylius\\Component\\Payment\\Model\\PaymentInterface::STATE_NEW'), channel: channel.id}}),
+    icon: 'lucide:credit-card',
+    label: 'sylius.ui.pending'|trans ~ ' ' ~ 'sylius.ui.payments'|trans|lower,
+    test_attribute: 'pending-payments',
+}) }}

@@ -1,0 +1,8 @@
+sylius_admin:
+    ui: shadcn
+
+sylius_shadcn_admin_ui:
+    sidebar:
+        variant: sidebar
+    # Complete Sylius look (navy sidebar, Inter, Sylius greens); or a ShadcnAdminUi base + accent, e.g. [zinc, green]
+    themes: ['@sylius/admin-bundle/styles/themes/sylius.css']
