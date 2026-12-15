@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: Ta nastavljivi izdelek še nima različic. Ustvarite vsaj eno različico, da ga boste lahko omogočili.
         sku:
             not_blank: Prosimo, vnesite SKU izdelka.
             unique: SKU izdelka mora biti edinstven.

@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: इस कॉन्फ़िगर करने योग्य उत्पाद में अभी तक कोई वेरिएंट नहीं है। इसे सक्षम करने के लिए कम से कम एक वेरिएंट बनाएं।
         sku:
             not_blank: 'कृपया उत्पाद SKU दर्ज करें।'
             unique: 'उत्पाद SKU अद्वितीय होना चाहिए।'

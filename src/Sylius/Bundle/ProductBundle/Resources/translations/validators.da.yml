@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: Dette konfigurerbare produkt har endnu ingen varianter. Opret mindst én variant for at kunne aktivere det.
         sku:
             not_blank: Angiv produkt SKU.
             unique: Produkt SKU skal være unik.
