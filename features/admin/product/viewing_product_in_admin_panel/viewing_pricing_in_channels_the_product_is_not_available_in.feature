@@ -2,7 +2,7 @@
 Feature: Viewing pricing in channels the product is not available in
     In order to see all the prices defined for a product
     As an Administrator
-    I want to see prices from channels the product is not available in as separate rows
+    I want the pricing table to skip prices from channels the product is not available in
 
     Background:
         Given the store operates on a channel named "Web-US" in "USD" currency
@@ -17,7 +17,7 @@ Feature: Viewing pricing in channels the product is not available in
         And I am browsing products
         When I access the "Dice Brewing" product
         Then I should see price "$10.00" for channel "Web-US"
-        And I should see a pricing row without a price for the "Web-GB" channel
+        And I should not see a pricing row for the "Web-GB" channel
 
     @no-api @ui
     Scenario: Viewing pricing of a product variant priced in a channel the product is not available in
@@ -29,4 +29,5 @@ Feature: Viewing pricing in channels the product is not available in
         And this product is disabled in "Web-GB" channel
         And I am browsing products
         When I access the "Dice Brewing" product
-        Then I should see a pricing row without a price for the "Dice Brewing - big" variant in the "Web-GB" channel
+        Then I should see price "$10.00" for the "Dice Brewing - big" variant in the "Web-US" channel
+        And I should not see a pricing row for the "Dice Brewing - big" variant in the "Web-GB" channel

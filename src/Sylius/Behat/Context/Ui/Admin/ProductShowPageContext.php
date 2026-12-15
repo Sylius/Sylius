@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Context\Ui\Admin;
 
 use Behat\Behat\Context\Context;
+use Behat\Mink\Exception\ElementNotFoundException;
 use Sylius\Behat\Element\Product\ShowPage\AssociationsElementInterface;
 use Sylius\Behat\Element\Product\ShowPage\AttributesElementInterface;
 use Sylius\Behat\Element\Product\ShowPage\DetailsElementInterface;
@@ -224,23 +225,45 @@ final readonly class ProductShowPageContext implements Context
     }
 
     /**
-     * @Then I should see a pricing row without a price for the :channel channel
+     * @Then I should see price :price for the :variant variant in the :channel channel
      */
-    public function iShouldSeePricingRowWithoutPriceForChannel(ChannelInterface $channel): void
-    {
-        $pricingRow = $this->pricingElement->getSimpleProductPricingRowForChannel($channel->getCode());
-
-        Assert::null($pricingRow->find('css', '[data-test-price]'));
-    }
-
-    /**
-     * @Then I should see a pricing row without a price for the :variant variant in the :channel channel
-     */
-    public function iShouldSeePricingRowWithoutPriceForVariantInChannel(ProductVariantInterface $variant, ChannelInterface $channel): void
+    public function iShouldSeePriceForVariantInChannel(string $price, ProductVariantInterface $variant, ChannelInterface $channel): void
     {
         $pricingRow = $this->pricingElement->getVariantPricingRowForChannel($variant->getCode(), $channel->getCode());
 
-        Assert::null($pricingRow->find('css', '[data-test-price]'));
+        Assert::same($pricingRow->find('css', '[data-test-price]')?->getText(), $price);
+    }
+
+    /**
+     * @Then I should not see a pricing row for the :channel channel
+     */
+    public function iShouldNotSeePricingRowForChannel(ChannelInterface $channel): void
+    {
+        try {
+            $this->pricingElement->getSimpleProductPricingRowForChannel($channel->getCode());
+        } catch (ElementNotFoundException) {
+            return;
+        }
+
+        throw new \RuntimeException(sprintf('Pricing row for the "%s" channel should not be rendered.', $channel->getCode()));
+    }
+
+    /**
+     * @Then I should not see a pricing row for the :variant variant in the :channel channel
+     */
+    public function iShouldNotSeePricingRowForVariantInChannel(ProductVariantInterface $variant, ChannelInterface $channel): void
+    {
+        try {
+            $this->pricingElement->getVariantPricingRowForChannel($variant->getCode(), $channel->getCode());
+        } catch (ElementNotFoundException) {
+            return;
+        }
+
+        throw new \RuntimeException(sprintf(
+            'Pricing row for the "%s" variant in the "%s" channel should not be rendered.',
+            $variant->getCode(),
+            $channel->getCode(),
+        ));
     }
 
     /**
