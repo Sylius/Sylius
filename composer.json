@@ -1,7 +1,7 @@
 {
     "name": "sylius/sylius",
     "type": "library",
-    "version": "v2.3.4-dev",
+    "version": "v2.3.5-dev",
     "description": "E-Commerce platform for PHP, based on Symfony framework.",
     "homepage": "https://sylius.com",
     "license": "MIT",
@@ -21,6 +21,7 @@
     ],
     "require": {
         "php": "^8.3",
+        "sylius/telemetry": "^1.1",
         "ext-dom": "*",
         "ext-exif": "*",
         "ext-fileinfo": "*",

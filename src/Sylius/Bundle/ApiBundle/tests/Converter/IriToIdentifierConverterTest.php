@@ -27,6 +27,7 @@ use Sylius\Bundle\ApiBundle\Command\Catalog\AddProductReview;
 use Sylius\Bundle\ApiBundle\Converter\IriToIdentifierConverter;
 use Sylius\Bundle\ApiBundle\Converter\IriToIdentifierConverterInterface;
 use Sylius\Bundle\ApiBundle\Exception\NoRouteMatchesException as ApiRouteNotFoundException;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\Routing\Exception\RouteNotFoundException as SymfonyRouteNotFoundException;
 use Symfony\Component\Routing\RouterInterface;
 
@@ -75,6 +76,18 @@ final class IriToIdentifierConverterTest extends TestCase
             ->willThrowException(new SymfonyRouteNotFoundException());
 
         $this->assertFalse($this->converter->isIdentifier('test'));
+    }
+
+    #[Test]
+    public function it_treats_strings_rejected_as_bad_requests_as_not_identifiers(): void
+    {
+        $this->router
+            ->expects($this->once())
+            ->method('match')
+            ->with('Wipes(packof100):great')
+            ->willThrowException(new BadRequestException('Invalid URI: Scheme is malformed.'));
+
+        $this->assertFalse($this->converter->isIdentifier('Wipes (pack of 100) : great'));
     }
 
     #[Test]

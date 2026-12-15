@@ -36,19 +36,20 @@ use Sylius\Bundle\CoreBundle\Doctrine\ORM\SqlWalker\OrderByIdentifierSqlWalker;
 use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
 use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
 use Sylius\Resource\Metadata\Metadata;
+use Sylius\Telemetry\LoadTelemetryServicesPass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 final class SyliusCoreBundle extends AbstractResourceBundle
 {
-    public const VERSION = '2.3.4-DEV';
+    public const VERSION = '2.3.5-DEV';
 
-    public const VERSION_ID = '20304';
+    public const VERSION_ID = '20305';
 
     public const MAJOR_VERSION = '2';
 
     public const MINOR_VERSION = '3';
 
-    public const RELEASE_VERSION = '4';
+    public const RELEASE_VERSION = '5';
 
     public const EXTRA_VERSION = 'DEV';
 
@@ -94,6 +95,7 @@ final class SyliusCoreBundle extends AbstractResourceBundle
         $container->addCompilerPass(new TranslatableEntityLocalePass());
         $container->addCompilerPass(new CheckStatisticsOrdersTotalsProviderTypePass());
         $container->addCompilerPass(new OverrideResourceControllerStateMachinePass(), priority: -1024);
+        $container->addCompilerPass(new LoadTelemetryServicesPass());
     }
 
     protected function getModelNamespace(): string

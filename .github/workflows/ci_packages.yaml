@@ -91,13 +91,6 @@ jobs:
                     composer global require --no-progress --no-scripts --no-plugins "symfony/flex:^2.4"
                     composer config extra.symfony.require "${{ matrix.symfony }}"
 
-            # API Platform 4.3.19 calls setBrowserKitAssertionsAsVerbose() in its ApiTestCase,
-            # and that method has been introduced in symfony/framework-bundle 7.4
-            # see https://github.com/api-platform/core/pull/8523
-            -   name: Restrict API Platform version for the ApiBundle on Symfony 6.4
-                if: matrix.package == 'Bundle/ApiBundle' && matrix.symfony == '~6.4.0'
-                run: composer require --no-update --no-interaction "api-platform/symfony:^4.3.17 <4.3.19"
-
             # API Platform 5 moved ApiTestCase to the api-platform/test package, which is not available for API Platform 4
             -   name: Require API Platform test package for the ApiBundle on Symfony 7.4+
                 if: matrix.package == 'Bundle/ApiBundle' && matrix.symfony != '~6.4.0' && inputs.branch != '2.2'

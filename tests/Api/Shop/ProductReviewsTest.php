@@ -106,6 +106,38 @@ final class ProductReviewsTest extends JsonApiTestCase
     }
 
     #[Test]
+    public function it_creates_a_product_review_with_a_colon_in_its_title(): void
+    {
+        $fixtures = $this->loadFixturesFromFiles([
+            'channel/channel.yaml',
+            'tax_category.yaml',
+            'shipping_category.yaml',
+            'product/product_variant.yaml',
+        ]);
+        /** @var ProductInterface $product */
+        $product = $fixtures['product'];
+
+        $this->client->request(
+            method: 'POST',
+            uri: '/api/v2/shop/product-reviews',
+            server: self::CONTENT_TYPE_HEADER,
+            content: json_encode([
+                'title' => 'Wipes (pack of 100) : great',
+                'rating' => 5,
+                'comment' => 'ok',
+                'email' => 'john.doe@example.com',
+                'product' => '/api/v2/shop/products/' . $product->getCode(),
+            ], \JSON_THROW_ON_ERROR),
+        );
+
+        $this->assertResponse(
+            $this->client->getResponse(),
+            'shop/product_review/create_product_review_with_colon_in_title',
+            Response::HTTP_CREATED,
+        );
+    }
+
+    #[Test]
     public function it_prevents_from_creating_a_product_review_with_non_existing_product(): void
     {
         $this->loadFixturesFromFiles([
