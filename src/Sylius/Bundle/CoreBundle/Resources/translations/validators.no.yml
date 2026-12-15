@@ -94,7 +94,7 @@ sylius:
             not_exist: 'Kundegruppe med kode {{ code }} eksisterer ikke.'
     cart_item:
         not_available: "'%itemName%' har ikke tilstrekkelig lager."
-        insufficient_stock: "'Utilstrekkelig lager'"
+        insufficient_stock: "Utilstrekkelig lager"
         quantity:
             not_in_range: 'Antall må være mellom {{ min }} og {{ max }}.'
         variant:
