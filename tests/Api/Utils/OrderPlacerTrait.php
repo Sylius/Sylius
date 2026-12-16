@@ -257,6 +257,28 @@ trait OrderPlacerTrait
         return $envelope->last(HandledStamp::class)->getResult();
     }
 
+    protected function pickUpCartWithoutTokenValue(
+        string $productVariantCode = 'MUG_BLUE',
+        int $quantity = 1,
+        string $email = 'shop@example.com',
+    ): OrderInterface {
+        $this->checkSetUpOrderPlacerCalled();
+
+        $tokenValue = 'cart_without_token_value';
+
+        $this->pickUpCart(tokenValue: $tokenValue, email: $email);
+        $this->addItemToCart($productVariantCode, $quantity, $tokenValue, $email);
+
+        $cart = $this->orderRepository->findCartByTokenValue($tokenValue);
+        Assert::notNull($cart);
+
+        $cart->setTokenValue(null);
+
+        $this->get('doctrine.orm.entity_manager')->flush();
+
+        return $cart;
+    }
+
     private function setCheckoutCompletedAt(
         OrderInterface $order,
         ?\DateTimeImmutable $checkoutCompletedAt,
