@@ -41,6 +41,7 @@
             class="Sylius\Bundle\AdminBundle\Twig\Component\Product\ProductAttributeAutocompleteComponent"
         >
             <argument type="service" id="ux.autocomplete.checksum_calculator" />
+            <argument type="service" id="router" />
 
             <call method="setLiveResponder">
                 <argument type="service" id="ux.live_component.live_responder"/>
