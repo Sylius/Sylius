@@ -50,4 +50,18 @@ final class AdjustmentsTest extends JsonApiTestCase
 
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
+
+    #[Test]
+    public function it_returns_not_found_on_getting_adjustments_of_a_non_existing_order(): void
+    {
+        $this->loadFixturesFromFiles(['channel/channel.yaml']);
+
+        $this->client->request(
+            method: 'GET',
+            uri: '/api/v2/shop/orders/non-existing/adjustments',
+            server: $this->headerBuilder()->withJsonLdAccept()->build(),
+        );
+
+        $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
+    }
 }

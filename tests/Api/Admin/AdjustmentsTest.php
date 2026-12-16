@@ -55,4 +55,32 @@ final class AdjustmentsTest extends JsonApiTestCase
             Response::HTTP_OK,
         );
     }
+
+    #[Test]
+    public function it_returns_not_found_on_getting_adjustments_of_a_non_existing_order(): void
+    {
+        $this->loadFixturesFromFiles(['authentication/api_administrator.yaml', 'channel/channel.yaml']);
+
+        $this->client->request(
+            method: 'GET',
+            uri: '/api/v2/admin/orders/non-existing/adjustments',
+            server: $this->headerBuilder()->withJsonLdAccept()->withAdminUserAuthorization('api@example.com')->build(),
+        );
+
+        $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
+    }
+
+    #[Test]
+    public function it_returns_not_found_on_getting_adjustments_of_a_non_existing_order_item(): void
+    {
+        $this->loadFixturesFromFiles(['authentication/api_administrator.yaml', 'channel/channel.yaml']);
+
+        $this->client->request(
+            method: 'GET',
+            uri: '/api/v2/admin/order-items/999999/adjustments',
+            server: $this->headerBuilder()->withJsonLdAccept()->withAdminUserAuthorization('api@example.com')->build(),
+        );
+
+        $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
+    }
 }
