@@ -71,17 +71,17 @@ export default class extends Controller {
 
         const titleElement = itemPrototyp.querySelector('.infinite-tree-title');
         if (titleElement) {
-            titleElement.textContent = name;
+            titleElement.textContent = '__TAXON_NAME__';
         }
 
         if (itemPrototyp.dataset.testTreeTaxon !== undefined) {
-            itemPrototyp.dataset.testTreeTaxon = name;
+            itemPrototyp.dataset.testTreeTaxon = '__TAXON_NAME__';
         }
 
         const div = document.createElement('div');
         div.textContent = name;
-        const escapedName = div.innerHTML;
+        const escapedName = div.innerHTML.replaceAll('"', '&quot;').replaceAll('\'', '&#39;');
 
-        return itemPrototyp.outerHTML.replaceAll('__TAXON_ID__', id).replaceAll('__TAXON_NAME__', escapedName);
+        return itemPrototyp.outerHTML.replaceAll('__TAXON_ID__', id).replaceAll('__TAXON_NAME__', () => escapedName);
     }
 }
