@@ -232,4 +232,23 @@ final class PaymentsTest extends JsonApiTestCase
 
         $this->assertResponseSuccessful('admin/payment/get_payments');
     }
+
+    #[Test]
+    public function it_does_not_get_payment_of_cart(): void
+    {
+        $this->loadFixturesFromFiles([
+            'authentication/api_administrator.yaml',
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        $cart = $this->pickUpCartWithoutTokenValue();
+
+        $this->requestGet(uri: '/api/v2/admin/payments/' . $cart->getLastPayment()->getId());
+
+        $this->assertResponseNotFound();
+    }
 }
