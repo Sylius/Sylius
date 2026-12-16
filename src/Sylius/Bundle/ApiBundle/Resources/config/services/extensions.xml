@@ -217,6 +217,7 @@
             class="Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Admin\Payment\StateBasedExtension"
         >
             <argument type="service" id="sylius.section_resolver.uri_based" />
+            <argument>%sylius_api.payment_states_to_filter_out%</argument>
             <tag name="api_platform.doctrine.orm.query_extension.collection" />
             <tag name="api_platform.doctrine.orm.query_extension.item" />
         </service>
@@ -226,6 +227,7 @@
             class="Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Admin\Shipment\StateBasedExtension"
         >
             <argument type="service" id="sylius.section_resolver.uri_based" />
+            <argument>%sylius_api.shipment_states_to_filter_out%</argument>
             <tag name="api_platform.doctrine.orm.query_extension.collection" />
             <tag name="api_platform.doctrine.orm.query_extension.item" />
         </service>

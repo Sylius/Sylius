@@ -19,6 +19,8 @@ use Sylius\Bundle\ApiBundle\Attribute\AsDocumentationModifier;
 use Sylius\Bundle\ApiBundle\Attribute\AsPaymentConfigurationProvider;
 use Sylius\Bundle\ApiBundle\DependencyInjection\SyliusApiExtension;
 use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Component\Core\Model\PaymentInterface;
+use Sylius\Component\Core\Model\ShipmentInterface;
 use Symfony\Component\DependencyInjection\Definition;
 use Tests\Sylius\Bundle\ApiBundle\Stub\DocumentationModifierStub;
 use Tests\Sylius\Bundle\ApiBundle\Stub\PaymentConfigurationProviderStub;
@@ -221,5 +223,41 @@ final class SyliusApiExtensionTest extends AbstractExtensionTestCase
         return [
             new SyliusApiExtension(),
         ];
+    }
+
+    #[Test]
+    public function it_loads_payment_states_to_filter_out_parameter_properly(): void
+    {
+        $this->container->setParameter('kernel.bundles_metadata', ['SyliusApiBundle' => ['path' => __DIR__ . '../..']]);
+
+        $this->load([
+            'payment_states_to_filter_out' => [
+                PaymentInterface::STATE_CART,
+                PaymentInterface::STATE_NEW,
+            ],
+        ]);
+
+        $this->assertContainerBuilderHasParameter(
+            'sylius_api.payment_states_to_filter_out',
+            [PaymentInterface::STATE_CART, PaymentInterface::STATE_NEW],
+        );
+    }
+
+    #[Test]
+    public function it_loads_shipment_states_to_filter_out_parameter_properly(): void
+    {
+        $this->container->setParameter('kernel.bundles_metadata', ['SyliusApiBundle' => ['path' => __DIR__ . '../..']]);
+
+        $this->load([
+            'shipment_states_to_filter_out' => [
+                ShipmentInterface::STATE_CART,
+                ShipmentInterface::STATE_READY,
+            ],
+        ]);
+
+        $this->assertContainerBuilderHasParameter(
+            'sylius_api.shipment_states_to_filter_out',
+            [ShipmentInterface::STATE_CART, ShipmentInterface::STATE_READY],
+        );
     }
 }

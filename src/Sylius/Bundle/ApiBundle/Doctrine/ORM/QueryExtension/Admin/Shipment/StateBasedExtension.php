@@ -17,6 +17,7 @@ use ApiPlatform\Doctrine\Orm\Extension\QueryCollectionExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Extension\QueryItemExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\QueryBuilder;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
@@ -24,8 +25,13 @@ use Sylius\Component\Core\Model\ShipmentInterface;
 
 final readonly class StateBasedExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
 {
-    public function __construct(private SectionProviderInterface $sectionProvider)
-    {
+    /**
+     * @param array<string> $shipmentStatesToFilterOut
+     */
+    public function __construct(
+        private SectionProviderInterface $sectionProvider,
+        private array $shipmentStatesToFilterOut,
+    ) {
     }
 
     /**
@@ -38,7 +44,7 @@ final readonly class StateBasedExtension implements QueryCollectionExtensionInte
         ?Operation $operation = null,
         array $context = [],
     ): void {
-        $this->filterOutCartShipments($queryBuilder, $queryNameGenerator, $resourceClass);
+        $this->filterOutShipments($queryBuilder, $queryNameGenerator, $resourceClass);
     }
 
     /**
@@ -53,10 +59,10 @@ final readonly class StateBasedExtension implements QueryCollectionExtensionInte
         ?Operation $operation = null,
         array $context = [],
     ): void {
-        $this->filterOutCartShipments($queryBuilder, $queryNameGenerator, $resourceClass);
+        $this->filterOutShipments($queryBuilder, $queryNameGenerator, $resourceClass);
     }
 
-    private function filterOutCartShipments(
+    private function filterOutShipments(
         QueryBuilder $queryBuilder,
         QueryNameGeneratorInterface $queryNameGenerator,
         string $resourceClass,
@@ -73,8 +79,8 @@ final readonly class StateBasedExtension implements QueryCollectionExtensionInte
         $rootAlias = $queryBuilder->getRootAliases()[0];
 
         $queryBuilder
-            ->andWhere($queryBuilder->expr()->neq(sprintf('%s.state', $rootAlias), sprintf(':%s', $stateParameter)))
-            ->setParameter($stateParameter, ShipmentInterface::STATE_CART)
+            ->andWhere($queryBuilder->expr()->notIn(sprintf('%s.state', $rootAlias), sprintf(':%s', $stateParameter)))
+            ->setParameter($stateParameter, $this->shipmentStatesToFilterOut, ArrayParameterType::STRING)
         ;
     }
 }
