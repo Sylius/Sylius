@@ -71,11 +71,11 @@ export default class extends Controller {
 
         const titleElement = itemPrototyp.querySelector('.infinite-tree-title');
         if (titleElement) {
-            titleElement.textContent = name;
+            titleElement.textContent = '__TAXON_NAME__';
         }
 
         if (itemPrototyp.dataset.testTreeTaxon !== undefined) {
-            itemPrototyp.dataset.testTreeTaxon = name;
+            itemPrototyp.dataset.testTreeTaxon = '__TAXON_NAME__';
         }
 
         const div = document.createElement('div');
