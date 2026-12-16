@@ -39,22 +39,18 @@ final class CommandDenormalizer implements DenormalizerInterface
             return $this->itemNormalizer->denormalize($data, $type, $format, $context);
         } catch (UnexpectedValueException $exception) {
             $previousException = $exception->getPrevious();
-            if ($previousException instanceof NotNormalizableValueException && null === $previousException->getPath()) {
-                throw new InvalidRequestArgumentException(
-                    sprintf(
-                        'Request body should be of type "%s".',
-                        implode(', ', $previousException->getExpectedTypes() ?? []),
-                    ),
-                );
-            }
-
             if ($previousException instanceof NotNormalizableValueException) {
+                $path = $previousException->getPath();
+                $expectedTypes = implode(', ', $previousException->getExpectedTypes() ?? []);
+
                 throw new InvalidRequestArgumentException(
-                    sprintf(
-                        'Request field "%s" should be of type "%s".',
-                        $this->normalizeFieldName($previousException->getPath(), $context['input']['class']),
-                        implode(', ', $previousException->getExpectedTypes()),
-                    ),
+                    null === $path
+                        ? sprintf('Request body should be of type "%s".', $expectedTypes)
+                        : sprintf(
+                            'Request field "%s" should be of type "%s".',
+                            $this->normalizeFieldName($path, $context['input']['class']),
+                            $expectedTypes,
+                        ),
                 );
             }
 
