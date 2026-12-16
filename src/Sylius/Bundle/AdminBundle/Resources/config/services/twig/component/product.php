@@ -38,7 +38,10 @@ return static function (ContainerConfigurator $container) {
 
     $services
         ->set('sylius_admin.twig.component.product.product_attribute_autocomplete', ProductAttributeAutocompleteComponent::class)
-        ->args([service('ux.autocomplete.checksum_calculator')])
+        ->args([
+            service('ux.autocomplete.checksum_calculator'),
+            service('router'),
+        ])
         ->call('setLiveResponder', [service('ux.live_component.live_responder')])
         ->tag('sylius.live_component.admin', ['key' => 'sylius_admin:product:product_attribute_autocomplete'])
     ;

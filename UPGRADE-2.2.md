@@ -1,3 +1,10 @@
+# UPGRADE FROM `2.2.14` TO `2.2.15`
+
+1. The `Sylius\Bundle\AdminBundle\Twig\Component\Product\ProductAttributeAutocompleteComponent` constructor accepts
+   a `Symfony\Component\Routing\Generator\UrlGeneratorInterface` as an optional second argument. If you define
+   this service yourself, pass the `router` service to it: without it, the attribute search on the product form
+   does not work with `symfony/ux-autocomplete` 2.36.5, 3.9.1 or newer.
+
 # UPGRADE FROM `2.2.13` TO `2.2.14`
 
 ### Telemetry moved to `sylius/telemetry`
