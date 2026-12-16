@@ -7,7 +7,7 @@
  * file that was distributed with this source code.
  */
 
-import {default as SlugController} from './SlugController';
+import {default as SlugController} from './SlugController.js';
 
 export default class extends SlugController {
     static debounces = [ 'generateSlug' ];

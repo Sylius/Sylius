@@ -1,0 +1,6 @@
+{{ include('@SyliusAdmin/dashboard/index/component/pending_actions/item.html.twig', {
+    url: path('sylius_admin_order_index', {criteria: {state: constant('Sylius\\Component\\Order\\Model\\OrderInterface::STATE_NEW'), channel: channel.id}}),
+    icon: 'lucide:shopping-cart',
+    label: 'sylius.ui.orders'|trans ~ ' ' ~ 'sylius.ui.to_process'|trans,
+    test_attribute: 'orders-to-process',
+}) }}

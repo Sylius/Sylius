@@ -1,0 +1,7 @@
+{% set form = hookable_metadata.context.form %}
+
+{% form_theme form '@SyliusShadcnAdminUi/shared/form_theme.html.twig' %}
+
+{{ form_start(form, {action: path('sylius_admin_password_reset', {token: app.request.attributes.get('token')}), attr: {class: 'flex flex-col gap-5', novalidate: 'novalidate'}}) }}
+    {% hook 'form' with {form} %}
+{{ form_end(form, {render_rest: false}) }}

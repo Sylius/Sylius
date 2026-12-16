@@ -27,6 +27,11 @@ final class Configuration implements ConfigurationInterface
 
         $rootNode
             ->children()
+                ->enumNode('ui')
+                    ->info('Flavour of the admin templates: "bootstrap" (Webpack Encore, Tabler) or "shadcn" (AssetMapper, Tailwind CSS, requires sylius/shadcn-admin-ui).')
+                    ->values(['bootstrap', 'shadcn'])
+                    ->defaultValue('bootstrap')
+                ->end()
                 ->arrayNode('notifications')
                     ->addDefaultsIfNotSet()
                     ->children()

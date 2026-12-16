@@ -1,0 +1,7 @@
+{% import '@SyliusShadcnAdminUi/shared/helper/button.html.twig' as button %}
+
+{{ button.primary({text: 'sylius.ui.reset_password'|trans, type: 'submit', class: 'w-full', size: 'large'}) }}
+
+<a href="{{ path('sylius_admin_login') }}" class="-mt-2 self-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+    {{ 'sylius.ui.back'|trans }}
+</a>

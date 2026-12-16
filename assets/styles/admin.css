@@ -1,0 +1,8 @@
+@import "tailwindcss";
+/* Theme of ShadcnAdminUi (tokens, components, scans its templates). */
+@import "../../vendor/sylius/shadcn-admin-ui/assets/styles/theme.css";
+/* Bootstrap/Tabler classes still used by SyliusAdminBundle templates ("sylius_admin.ui: shadcn"). */
+@import "../../src/Sylius/Bundle/AdminBundle/ui/shadcn/assets/styles/bootstrap_bridge.css";
+
+/* Templates of the application. */
+@source "../../templates";

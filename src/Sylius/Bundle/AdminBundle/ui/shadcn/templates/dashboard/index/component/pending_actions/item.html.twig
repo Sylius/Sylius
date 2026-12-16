@@ -1,0 +1,23 @@
+{#
+ # One pending action of the dashboard (rendered by the pending_actions/body/*.html.twig templates of the shadcn UI).
+ # Variables: url, icon, label (HTML), count, test_attribute; "attributes" comes from the live component.
+ #}
+{% set has_items = count > 0 %}
+<a
+    href="{{ url }}"
+    class="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+    {{ attributes }}
+    {{ sylius_test_html_attribute(test_attribute) }}
+>
+    <span class="flex size-9 shrink-0 items-center justify-center rounded-md {{ has_items ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground' }}">
+        {{ ux_icon(icon, {class: 'size-4', 'aria-hidden': 'true'}) }}
+    </span>
+    <span class="min-w-0 flex-1 truncate text-sm font-medium">{{ label }}</span>
+    <span
+        class="inline-flex min-w-8 items-center justify-center rounded-full px-2 py-0.5 text-sm font-semibold tabular-nums {{ has_items ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground' }}"
+        {{ sylius_test_html_attribute(test_attribute ~ '-count') }}
+    >
+        {{ count }}
+    </span>
+    {{ ux_icon('lucide:chevron-right', {class: 'size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:rotate-180', 'aria-hidden': 'true'}) }}
+</a>

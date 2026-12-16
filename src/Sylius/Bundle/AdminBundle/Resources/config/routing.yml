@@ -119,3 +119,13 @@ sylius_admin_tax_rate:
 
 sylius_admin_zone:
     resource: "@SyliusAdminBundle/Resources/config/routing/zone.yml"
+
+# Route names used by the sylius/admin-ui templates ("sylius_admin.ui: shadcn")
+sylius_admin_ui_dashboard:
+    alias: sylius_admin_dashboard
+
+sylius_admin_ui_login_check:
+    alias: sylius_admin_login_check
+
+sylius_admin_ui_logout:
+    alias: sylius_admin_logout
