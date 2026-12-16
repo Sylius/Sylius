@@ -22,6 +22,7 @@ use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\ApiBundle\StateProvider\Shop\Order\Shipment\ShippingMethod\CollectionProvider;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\Model\ShippingMethod;
 use Sylius\Component\Core\Model\ShippingMethodInterface;
@@ -55,10 +56,15 @@ final class CollectionProviderTest extends TestCase
     {
         /** @var ChannelInterface|MockObject $channelMock */
         $channelMock = $this->createMock(ChannelInterface::class);
+        /** @var OrderInterface|MockObject $orderMock */
+        $orderMock = $this->createMock(OrderInterface::class);
         /** @var ShipmentInterface|MockObject $shipmentMock */
         $shipmentMock = $this->createMock(ShipmentInterface::class);
         /** @var ShippingMethodInterface|MockObject $methodMock */
         $methodMock = $this->createMock(ShippingMethodInterface::class);
+
+        $orderMock->method('getState')->willReturn(OrderInterface::STATE_CART);
+        $shipmentMock->method('getOrder')->willReturn($orderMock);
 
         $operation = new GetCollection(class: ShippingMethod::class);
 
@@ -117,5 +123,33 @@ final class CollectionProviderTest extends TestCase
         self::expectException(\InvalidArgumentException::class);
 
         $this->collectionProvider->provide($operation);
+    }
+
+    public function testProvidesNoShippingMethodsForShipmentOfOrderThatIsNotCart(): void
+    {
+        /** @var ChannelInterface|MockObject $channelMock */
+        $channelMock = $this->createMock(ChannelInterface::class);
+        /** @var OrderInterface|MockObject $orderMock */
+        $orderMock = $this->createMock(OrderInterface::class);
+        /** @var ShipmentInterface|MockObject $shipmentMock */
+        $shipmentMock = $this->createMock(ShipmentInterface::class);
+
+        $operation = new GetCollection(class: ShippingMethod::class);
+
+        $this->sectionProvider->expects(self::once())->method('getSection')->willReturn(new ShopApiSection());
+
+        $orderMock->method('getState')->willReturn(OrderInterface::STATE_NEW);
+        $shipmentMock->method('getOrder')->willReturn($orderMock);
+
+        $this->shipmentRepository->expects(self::once())
+            ->method('findOneByOrderTokenAndChannel')
+            ->with(1, 'TOKEN', $channelMock)
+            ->willReturn($shipmentMock);
+
+        $this->shippingMethodsResolver->expects(self::never())->method('getSupportedMethods');
+
+        self::assertSame([], $this->collectionProvider
+            ->provide($operation, ['tokenValue' => 'TOKEN', 'shipmentId' => 1], ['sylius_api_channel' => $channelMock]))
+        ;
     }
 }
