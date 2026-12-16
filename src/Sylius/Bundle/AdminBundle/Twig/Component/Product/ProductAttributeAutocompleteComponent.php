@@ -15,6 +15,7 @@ namespace Sylius\Bundle\AdminBundle\Twig\Component\Product;
 
 use Sylius\Bundle\UiBundle\Twig\Component\TemplatePropTrait;
 use Sylius\TwigHooks\LiveComponent\HookableLiveComponentTrait;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\UX\Autocomplete\Checksum\ChecksumCalculator;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\ComponentToolsTrait;
@@ -39,16 +40,22 @@ class ProductAttributeAutocompleteComponent
 
     public function __construct(
         protected readonly ChecksumCalculator $checksumCalculator,
+        protected readonly ?UrlGeneratorInterface $urlGenerator = null,
     ) {
     }
 
     #[ExposeInTemplate(name: 'extra_options')]
     public function getExtraOptions(): string
     {
+        $path = rawurldecode((string) $this->urlGenerator?->generate(
+            'sylius_admin_entity_autocomplete',
+            ['alias' => 'sylius_admin_product_attribute'],
+        ));
+
         return base64_encode(json_encode(
             [
                 'attributeCodes' => $this->excludedAttributeCodes,
-                '@checksum' => $this->checksumCalculator->calculateForArray(['attributeCodes' => $this->excludedAttributeCodes]),
+                '@checksum' => $this->checksumCalculator->calculateForArray(['attributeCodes' => $this->excludedAttributeCodes], $path),
             ],
         ));
     }
