@@ -5,5 +5,7 @@ sylius_payment_method_notify:
 
 sylius_payment_request_notify:
     path: /payment-requests/{hash}
+    requirements:
+        hash: !php/const Symfony\Component\Routing\Requirement\Requirement::UUID
     defaults:
         _controller: sylius.controller.payment_request_notify
