@@ -24,6 +24,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'sylius:promotion:generate-coupons',
@@ -50,6 +51,8 @@ final class GenerateCouponsCommand extends Command
 
     public function execute(InputInterface $input, OutputInterface $output): int
     {
+        $outputStyle = new SymfonyStyle($input, $output);
+
         /** @var string $promotionCode */
         $promotionCode = $input->getArgument('promotion-code');
 
@@ -57,15 +60,15 @@ final class GenerateCouponsCommand extends Command
         $promotion = $this->promotionRepository->findOneBy(['code' => $promotionCode]);
 
         if ($promotion === null) {
-            $output->writeln('<error>No promotion found with this code</error>');
+            $outputStyle->error('No promotion found with this code');
 
-            return 1;
+            return Command::FAILURE;
         }
 
         if (!$promotion->isCouponBased()) {
-            $output->writeln('<error>This promotion is not coupon based</error>');
+            $outputStyle->error('This promotion is not coupon based');
 
-            return 1;
+            return Command::FAILURE;
         }
 
         $instruction = $this->getGeneratorInstructions(
@@ -76,14 +79,14 @@ final class GenerateCouponsCommand extends Command
         try {
             $this->couponGenerator->generate($promotion, $instruction);
         } catch (\Exception $exception) {
-            $output->writeln('<error>' . $exception->getMessage() . '</error>');
+            $outputStyle->error($exception->getMessage());
 
-            return 1;
+            return Command::FAILURE;
         }
 
-        $output->writeln('<info>Coupons have been generated</info>');
+        $outputStyle->success('Coupons have been generated');
 
-        return 0;
+        return Command::SUCCESS;
     }
 
     public function getGeneratorInstructions(int $count, int $codeLength): ReadablePromotionCouponGeneratorInstructionInterface
