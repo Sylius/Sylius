@@ -16,6 +16,7 @@ namespace Sylius\Behat\Context\Setup;
 use Behat\Behat\Context\Context;
 use Behat\Step\Given;
 use Behat\Step\When;
+use Psr\Container\ContainerInterface;
 use Sylius\Behat\Context\Setup\Checkout\AddressContext;
 use Sylius\Behat\Context\Setup\Checkout\PaymentContext;
 use Sylius\Behat\Context\Setup\Checkout\ShippingContext;
@@ -57,7 +58,7 @@ final readonly class CartContext implements Context
         private ShippingContext $shippingContext,
         private PaymentContext $paymentContext,
         private string $guestCartTokenFilePath,
-        private ?TokenStorageInterface $tokenStorage = null,
+        private ?ContainerInterface $tokenStorageLocator = null,
     ) {
     }
 
@@ -299,16 +300,18 @@ final readonly class CartContext implements Context
 
     private function runWithSecurityToken(callable $callback): void
     {
-        $previousToken = $this->tokenStorage?->getToken();
+        /** @var TokenStorageInterface|null $tokenStorage */
+        $tokenStorage = $this->tokenStorageLocator?->get('security.token_storage');
+        $previousToken = $tokenStorage?->getToken();
 
         if (
-            null !== $this->tokenStorage &&
+            null !== $tokenStorage &&
             $this->sharedStorage->has('user') &&
             $this->sharedStorage->get('user') instanceof ShopUserInterface
         ) {
             /** @var ShopUserInterface $user */
             $user = $this->sharedStorage->get('user');
-            $this->tokenStorage->setToken(
+            $tokenStorage->setToken(
                 new UsernamePasswordToken($user, 'api_shop', $user->getRoles()),
             );
         }
@@ -316,7 +319,7 @@ final readonly class CartContext implements Context
         try {
             $callback();
         } finally {
-            $this->tokenStorage?->setToken($previousToken);
+            $tokenStorage?->setToken($previousToken);
         }
     }
 
