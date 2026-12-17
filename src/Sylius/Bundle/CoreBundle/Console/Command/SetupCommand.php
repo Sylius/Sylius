@@ -26,7 +26,7 @@ use Sylius\Component\User\Repository\UserRepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Helper\QuestionHelper;
+use Symfony\Component\Console\Helper\SymfonyQuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\Question;
@@ -102,8 +102,7 @@ EOT
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        /** @var QuestionHelper $questionHelper */
-        $questionHelper = $this->getHelper('question');
+        $questionHelper = new SymfonyQuestionHelper();
 
         $currency = $this->currencySetup->setup($input, $output, $questionHelper);
         $locale = $this->localeSetup->setup($input, $output, $questionHelper);
@@ -125,10 +124,10 @@ EOT
     protected function setupAdministratorUser(InputInterface $input, OutputInterface $output, string $localeCode): void
     {
         $outputStyle = new SymfonyStyle($input, $output);
-        $outputStyle->writeln('Create your administrator account.');
+        $outputStyle->section('Create your administrator account');
 
         try {
-            $user = $this->configureNewUser($this->adminUserFactory->createNew(), $input, $output);
+            $user = $this->configureNewUser($this->adminUserFactory->createNew(), $input, $outputStyle);
         } catch (\InvalidArgumentException) {
             return;
         }
@@ -139,14 +138,13 @@ EOT
         $this->entityManager->persist($user);
         $this->entityManager->flush();
 
-        $outputStyle->writeln('<info>Administrator account successfully registered.</info>');
-        $outputStyle->newLine();
+        $outputStyle->success('Administrator account successfully registered.');
     }
 
     private function configureNewUser(
         AdminUserInterface $user,
         InputInterface $input,
-        OutputInterface $output,
+        SymfonyStyle $outputStyle,
     ): AdminUserInterface {
         if ($input->getOption('no-interaction')) {
             Assert::null($this->adminUserRepository->findOneByEmail('sylius@example.com'));
@@ -158,19 +156,22 @@ EOT
             return $user;
         }
 
-        $email = $this->getAdministratorEmail($input, $output);
+        $email = $this->getAdministratorEmail($outputStyle);
         $user->setEmail($email);
-        $user->setUsername($this->getAdministratorUsername($input, $output, $email));
-        $user->setFirstName($this->getAdministratorFirstName($input, $output));
-        $user->setLastName($this->getAdministratorLastName($input, $output));
-        $user->setPlainPassword($this->getAdministratorPassword($input, $output));
+        $user->setUsername($this->getAdministratorUsername($outputStyle, $email));
+
+        $outputStyle->info('First name and last name are optional, press enter to leave them blank. The password is hidden while typing.');
+
+        $user->setFirstName($this->getAdministratorFirstName($outputStyle));
+        $user->setLastName($this->getAdministratorLastName($outputStyle));
+        $user->setPlainPassword($this->getAdministratorPassword($outputStyle));
 
         return $user;
     }
 
     private function createEmailQuestion(): Question
     {
-        return (new Question('E-mail: '))
+        return (new Question('E-mail'))
             ->setValidator(
                 /**
                  * @param mixed $value
@@ -188,77 +189,57 @@ EOT
         ;
     }
 
-    private function getAdministratorEmail(InputInterface $input, OutputInterface $output): string
+    private function getAdministratorEmail(SymfonyStyle $outputStyle): string
     {
-        /** @var QuestionHelper $questionHelper */
-        $questionHelper = $this->getHelper('question');
-
         do {
-            $question = $this->createEmailQuestion();
-            $email = $questionHelper->ask($input, $output, $question);
+            $email = $outputStyle->askQuestion($this->createEmailQuestion());
             $exists = null !== $this->adminUserRepository->findOneByEmail($email);
 
             if ($exists) {
-                $output->writeln('<error>E-Mail is already in use!</error>');
+                $outputStyle->error('E-Mail is already in use!');
             }
         } while ($exists);
 
         return $email;
     }
 
-    private function getAdministratorUsername(InputInterface $input, OutputInterface $output, string $email): string
+    private function getAdministratorUsername(SymfonyStyle $outputStyle, string $email): string
     {
-        /** @var QuestionHelper $questionHelper */
-        $questionHelper = $this->getHelper('question');
-
         do {
-            $question = new Question('Username (press enter to use email): ', $email);
-            $username = $questionHelper->ask($input, $output, $question);
+            $username = $outputStyle->askQuestion(new Question('Username', $email));
             $exists = null !== $this->adminUserRepository->findOneBy(['username' => $username]);
 
             if ($exists) {
-                $output->writeln('<error>Username is already in use!</error>');
+                $outputStyle->error('Username is already in use!');
             }
         } while ($exists);
 
         return $username;
     }
 
-    private function getAdministratorFirstName(InputInterface $input, OutputInterface $output): string
+    private function getAdministratorFirstName(SymfonyStyle $outputStyle): string
     {
-        /** @var QuestionHelper $questionHelper */
-        $questionHelper = $this->getHelper('question');
-        $question = new Question('First name (press enter to leave blank): ', '');
-        $firstName = $questionHelper->ask($input, $output, $question);
-
-        return $firstName;
+        return (string) $outputStyle->askQuestion(new Question('First name'));
     }
 
-    private function getAdministratorLastName(InputInterface $input, OutputInterface $output): string
+    private function getAdministratorLastName(SymfonyStyle $outputStyle): string
     {
-        /** @var QuestionHelper $questionHelper */
-        $questionHelper = $this->getHelper('question');
-        $question = new Question('Last name (press enter to leave blank): ', '');
-        $lastName = $questionHelper->ask($input, $output, $question);
-
-        return $lastName;
+        return (string) $outputStyle->askQuestion(new Question('Last name'));
     }
 
-    private function getAdministratorPassword(InputInterface $input, OutputInterface $output): string
+    private function getAdministratorPassword(SymfonyStyle $outputStyle): string
     {
-        /** @var QuestionHelper $questionHelper */
-        $questionHelper = $this->getHelper('question');
         $validator = $this->getPasswordQuestionValidator();
 
         do {
-            $passwordQuestion = $this->createPasswordQuestion('Choose password (password is hidden while typing): ', $validator);
-            $confirmPasswordQuestion = $this->createPasswordQuestion('Confirm password:', $validator);
+            $passwordQuestion = $this->createPasswordQuestion('Choose password', $validator);
+            $confirmPasswordQuestion = $this->createPasswordQuestion('Confirm password', $validator);
 
-            $password = $questionHelper->ask($input, $output, $passwordQuestion);
-            $repeatedPassword = $questionHelper->ask($input, $output, $confirmPasswordQuestion);
+            $password = $outputStyle->askQuestion($passwordQuestion);
+            $repeatedPassword = $outputStyle->askQuestion($confirmPasswordQuestion);
 
             if ($repeatedPassword !== $password) {
-                $output->writeln('<error>Passwords do not match!</error>');
+                $outputStyle->error('Passwords do not match!');
             }
         } while ($repeatedPassword !== $password);
 

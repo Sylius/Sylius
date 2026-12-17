@@ -20,6 +20,7 @@ use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\Question;
+use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Intl\Countries;
 use Symfony\Component\Intl\Exception\MissingResourceException;
 
@@ -39,7 +40,7 @@ final class CountrySetup implements CountrySetupInterface
 
     public function setup(InputInterface $input, OutputInterface $output, QuestionHelper $questionHelper): CountryInterface
     {
-        $code = $this->getCountryCodeFromUser($input, $output, $questionHelper);
+        $code = $this->getCountryCodeFromUser($input, new SymfonyStyle($input, $output), $questionHelper);
 
         /** @var CountryInterface|null $existingCountry */
         $existingCountry = $this->countryRepository->findOneBy(['code' => $code]);
@@ -57,28 +58,26 @@ final class CountrySetup implements CountrySetupInterface
         return $country;
     }
 
-    private function getCountryCodeFromUser(InputInterface $input, OutputInterface $output, QuestionHelper $questionHelper): string
+    private function getCountryCodeFromUser(InputInterface $input, SymfonyStyle $output, QuestionHelper $questionHelper): string
     {
         $code = $this->getNewCountryCode($input, $output, $questionHelper);
         $name = $this->getCountryName($code);
 
         while (null === $name) {
-            $output->writeln(
-                sprintf('<comment>Country with code <info>%s</info> could not be resolved.</comment>', $code),
-            );
+            $output->warning(sprintf('Country with code "%s" could not be resolved.', $code));
 
             $code = $this->getNewCountryCode($input, $output, $questionHelper);
             $name = $this->getCountryName($code);
         }
 
-        $output->writeln(sprintf('Adding <info>%s</info> country.', $name));
+        $output->text(sprintf('Adding <info>%s</info> country.', $name));
 
         return $code;
     }
 
     private function getNewCountryCode(InputInterface $input, OutputInterface $output, QuestionHelper $questionHelper): string
     {
-        $question = new Question(sprintf('Country (press enter to use %s): ', $this->country), $this->country);
+        $question = new Question('Country', $this->country);
 
         return strtoupper(trim($questionHelper->ask($input, $output, $question)));
     }

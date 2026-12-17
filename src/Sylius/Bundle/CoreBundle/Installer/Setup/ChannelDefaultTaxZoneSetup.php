@@ -46,7 +46,7 @@ final readonly class ChannelDefaultTaxZoneSetup implements ChannelDefaultTaxZone
             return;
         }
 
-        $question = new ConfirmationQuestion('Assign created zone as default tax zone? (yes/no) [no]: ', false);
+        $question = new ConfirmationQuestion('Assign created zone as default tax zone?', false);
         if (!$questionHelper->ask($input, $output, $question)) {
             return;
         }
