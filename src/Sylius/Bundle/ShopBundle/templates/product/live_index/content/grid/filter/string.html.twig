@@ -1,0 +1,7 @@
+{# Renders a "shop_string" filter of a live grid #}
+{{ component('sylius_shop:product:grid:filter:string', {
+    form,
+    gridName: grid.definition.code,
+    filterName: filter.name,
+    criteria: grid.parameters.get('criteria', []),
+}) }}
