@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: Šis konfigūruojamas produktas dar neturi variantų. Sukurkite bent vieną variantą, kad galėtumėte jį įjungti.
         sku:
             not_blank: Įveskite produkto kodą.
             unique: Produkto kodas turi būti unikalus.

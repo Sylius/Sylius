@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: Produk yang dapat dikonfigurasi ini belum memiliki varian. Buat setidaknya satu varian agar dapat mengaktifkannya.
         sku:
             not_blank: SIlahkan masukkan SKU produk.
             unique: SKU produk harus unik.
