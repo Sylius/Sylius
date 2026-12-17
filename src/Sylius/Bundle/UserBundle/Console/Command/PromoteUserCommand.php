@@ -19,6 +19,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'sylius:user:promote',
@@ -47,26 +48,29 @@ EOT
 
     protected function executeRoleCommand(InputInterface $input, OutputInterface $output, UserInterface $user, array $securityRoles): void
     {
+        $outputStyle = new SymfonyStyle($input, $output);
         $error = false;
         $successMessages = [];
 
         foreach ($securityRoles as $securityRole) {
             if ($user->hasRole($securityRole)) {
-                $output->writeln(sprintf('<error>User "%s" already has "%s" security role.</error>', $user->getEmail(), $securityRole));
+                $outputStyle->warning(sprintf('User "%s" already has "%s" security role.', $user->getEmail(), $securityRole));
                 $error = true;
 
                 continue;
             }
 
             $user->addRole($securityRole);
-            $successMessages[] = sprintf('Security role <comment>%s</comment> has been added to user <comment>%s</comment>', $securityRole, $user->getEmail());
+            $successMessages[] = sprintf('Security role "%s" has been added to user "%s".', $securityRole, $user->getEmail());
         }
 
         if (!$error) {
-            $output->writeln($successMessages);
+            if ([] !== $successMessages) {
+                $outputStyle->success($successMessages);
+            }
             $this->getEntityManager($input->getOption('user-type'))->flush();
         } else {
-            $output->writeln(sprintf('<error>No roles added to User "%s".</error>', $user->getEmail()));
+            $outputStyle->error(sprintf('No roles added to user "%s".', $user->getEmail()));
         }
     }
 }
