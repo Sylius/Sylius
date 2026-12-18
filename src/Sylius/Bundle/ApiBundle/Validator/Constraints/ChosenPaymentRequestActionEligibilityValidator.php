@@ -16,8 +16,11 @@ namespace Sylius\Bundle\ApiBundle\Validator\Constraints;
 use Sylius\Bundle\ApiBundle\Command\Payment\AddPaymentRequest;
 use Sylius\Bundle\PaymentBundle\CommandProvider\ServiceProviderAwareCommandProviderInterface;
 use Sylius\Bundle\PaymentBundle\Provider\GatewayFactoryNameProviderInterface;
+use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
+use Sylius\Component\Core\Repository\PaymentRepositoryInterface;
+use Sylius\Component\Payment\Model\PaymentRequestInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Webmozart\Assert\Assert;
@@ -25,15 +28,22 @@ use Webmozart\Assert\Assert;
 /** @experimental */
 final class ChosenPaymentRequestActionEligibilityValidator extends ConstraintValidator
 {
+    private const NEW_PAYMENT_ONLY_ACTIONS = [
+        PaymentRequestInterface::ACTION_CAPTURE,
+        PaymentRequestInterface::ACTION_AUTHORIZE,
+    ];
+
     /**
      * @param PaymentMethodRepositoryInterface<PaymentMethodInterface> $paymentMethodRepository
      * @param list<string> $shopAllowedActions
+     * @param PaymentRepositoryInterface<PaymentInterface>|null $paymentRepository
      */
     public function __construct(
         private PaymentMethodRepositoryInterface $paymentMethodRepository,
         private ServiceProviderAwareCommandProviderInterface $gatewayFactoryCommandProvider,
         private GatewayFactoryNameProviderInterface $gatewayFactoryNameProvider,
         private array $shopAllowedActions = [],
+        private ?PaymentRepositoryInterface $paymentRepository = null,
     ) {
     }
 
@@ -52,6 +62,15 @@ final class ChosenPaymentRequestActionEligibilityValidator extends ConstraintVal
             $this->context->addViolation($constraint->notAllowed, ['%action%' => $value->action]);
 
             return;
+        }
+
+        if (null !== $this->paymentRepository && in_array($value->action, self::NEW_PAYMENT_ONLY_ACTIONS, true)) {
+            $payment = $this->paymentRepository->findOneByOrderToken($value->paymentId, $value->orderTokenValue);
+            if (null !== $payment && PaymentInterface::STATE_NEW !== $payment->getState()) {
+                $this->context->addViolation($constraint->invalidPaymentState, ['%action%' => $value->action]);
+
+                return;
+            }
         }
 
         /** @var PaymentMethodInterface|null $paymentMethod */

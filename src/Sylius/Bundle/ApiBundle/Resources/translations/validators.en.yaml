@@ -30,6 +30,7 @@ sylius:
         action_not_available: 'The payment request (method code: %code% and payment id: %id%) has no handler. Please choose another payment method.'
         action_not_allowed: 'The "%action%" action is not allowed from the shop.'
         invalid_order_checkout_state: 'Payment requests can only be created for placed orders.'
+        invalid_payment_state: 'The "%action%" action can only be requested for a payment in the "new" state.'
         not_available: 'The payment request is not supporting this action.'
     product:
         not_exist: 'The product %productName% does not exist.'

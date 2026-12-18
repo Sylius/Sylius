@@ -1,3 +1,22 @@
+# UPGRADE FROM `2.2.15` TO `2.2.16`
+
+1. The `Sylius\Bundle\ApiBundle\Validator\Constraints\ChosenPaymentRequestActionEligibilityValidator` constructor
+   accepts a `Sylius\Component\Core\Repository\PaymentRepositoryInterface` as an optional last argument:
+
+   ```diff
+    public function __construct(
+        private PaymentMethodRepositoryInterface $paymentMethodRepository,
+        private ServiceProviderAwareCommandProviderInterface $gatewayFactoryCommandProvider,
+        private GatewayFactoryNameProviderInterface $gatewayFactoryNameProvider,
+        private array $shopAllowedActions = [],
+   +    private ?PaymentRepositoryInterface $paymentRepository = null,
+    )
+   ```
+
+   The `sylius_api.validator.chosen_payment_request_action_eligibility` service now passes `sylius.repository.payment`
+   as the last argument. If you have overwritten that service or its arguments, add the argument. Without it the
+   validator does not reject `capture` and `authorize` payment requests for payments that are not in the `new` state.
+
 # UPGRADE FROM `2.2.14` TO `2.2.15`
 
 This is a **security release**. Updating is strongly recommended.
