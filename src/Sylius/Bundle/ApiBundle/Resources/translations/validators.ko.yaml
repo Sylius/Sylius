@@ -27,6 +27,7 @@ sylius:
         not_found: '해당 결제가 존재하지 않습니다.'
     payment_method:
         cannot_change_payment_method_for_cancelled_order: '취소된 주문의 결제 방법은 변경할 수 없습니다.'
+        cannot_change_payment_method_for_non_new_payment: '결제 방법은 아직 시작되지 않은 결제에 대해서만 변경할 수 있습니다.'
         not_available: '결제 방법 %name% 은(는) 이 주문에 사용할 수 없습니다. 다른 방법을 선택하세요.'
         not_exist: '코드 %code% 의 결제 방법이 존재하지 않습니다.'
     payment_request:

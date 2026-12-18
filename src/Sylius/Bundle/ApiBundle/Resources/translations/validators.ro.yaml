@@ -27,6 +27,7 @@ sylius:
         not_found: 'Plata nu există.'
     payment_method:
         cannot_change_payment_method_for_cancelled_order: 'Nu puteți schimba metoda de plată pentru o comandă anulată.'
+        cannot_change_payment_method_for_non_new_payment: 'Metoda de plată poate fi schimbată doar pentru o plată care nu a fost încă inițiată.'
         not_available: 'Metoda de plată %name% nu este disponibilă pentru această comandă. Vă rugăm să alegeți alta.'
         not_exist: 'Metoda de plată cu codul %code% nu există.'
     payment_request:

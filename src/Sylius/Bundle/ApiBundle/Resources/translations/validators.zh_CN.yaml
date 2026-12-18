@@ -24,6 +24,7 @@ sylius:
         not_found: '该付款不存在。'
     payment_method:
         cannot_change_payment_method_for_cancelled_order: '您不能为已取消的订单更改付款方式。'
+        cannot_change_payment_method_for_non_new_payment: '只能为尚未开始的付款更改付款方式。'
         not_available: '订单无法使用付款方式 %name%。请选择其他付款方式。'
         not_exist: '付款方式代码为 %code% 的付款方式不存在。'
     payment_request:

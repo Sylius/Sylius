@@ -504,7 +504,7 @@ final class OrdersTest extends JsonApiTestCase
 
         $this->assertResponseViolations(
             [
-                ['propertyPath' => '', 'message' => 'The payment method can only be changed for a new payment.'],
+                ['propertyPath' => '', 'message' => 'The payment method can only be changed for a payment that has not been started yet.'],
             ],
         );
     }
@@ -573,7 +573,7 @@ final class OrdersTest extends JsonApiTestCase
 
         $this->assertResponseViolations(
             [
-                ['propertyPath' => '', 'message' => 'The payment method can only be changed for a new payment.'],
+                ['propertyPath' => '', 'message' => 'The payment method can only be changed for a payment that has not been started yet.'],
             ],
         );
     }
