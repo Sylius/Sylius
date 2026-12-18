@@ -14,9 +14,12 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Shop;
 
 use PHPUnit\Framework\Attributes\Test;
+use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\ApiBundle\Provider\CompositePaymentConfigurationProviderInterface;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Customer\Model\CustomerInterface;
+use Sylius\Component\Order\OrderTransitions;
+use Sylius\Component\Payment\PaymentTransitions;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Sylius\Tests\Api\Utils\OrderPlacerTrait;
 use Sylius\Tests\Api\Utils\ShopUserLoginTrait;
@@ -458,6 +461,180 @@ final class OrdersTest extends JsonApiTestCase
             content: json_encode([
                 'paymentMethod' => $paymentMethod->getCode(),
             ], \JSON_THROW_ON_ERROR),
+        );
+
+        $this->assertResponseViolations(
+            [
+                ['propertyPath' => '', 'message' => 'You cannot change the payment method for a cancelled order.'],
+            ],
+        );
+    }
+
+    #[Test]
+    public function it_does_not_allow_to_update_payment_method_for_non_new_payment(): void
+    {
+        $fixtures = $this->loadFixturesFromFiles([
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'customer.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        /** @var PaymentMethodInterface $paymentMethod */
+        $paymentMethod = $fixtures['payment_method_bank_transfer'];
+
+        $tokenValue = 'token';
+        $order = $this->placeOrder($tokenValue, 'oliver@doe.com');
+
+        /** @var StateMachineInterface $stateMachine */
+        $stateMachine = $this->get('sylius_abstraction.state_machine');
+        $stateMachine->apply($order->getLastPayment(), PaymentTransitions::GRAPH, PaymentTransitions::TRANSITION_PROCESS);
+        $this->get('doctrine.orm.entity_manager')->flush();
+
+        $this->client->request(
+            method: 'PATCH',
+            uri: sprintf('/api/v2/shop/account/orders/%s/payments/%s', $tokenValue, $order->getLastPayment()->getId()),
+            server: $this->headerBuilder()->withMergePatchJsonContentType()->withJsonLdAccept()->withShopUserAuthorization('oliver@doe.com')->build(),
+            content: json_encode([
+                'paymentMethod' => $paymentMethod->getCode(),
+            ], \JSON_THROW_ON_ERROR),
+        );
+
+        $this->assertResponseViolations(
+            [
+                ['propertyPath' => '', 'message' => 'The payment method can only be changed for a new payment.'],
+            ],
+        );
+    }
+
+    #[Test]
+    public function it_does_not_allow_to_update_payment_method_for_cart(): void
+    {
+        $fixtures = $this->loadFixturesFromFiles([
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'customer.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        /** @var PaymentMethodInterface $paymentMethod */
+        $paymentMethod = $fixtures['payment_method_bank_transfer'];
+
+        $tokenValue = 'token';
+        $this->pickUpCart(tokenValue: $tokenValue, email: 'oliver@doe.com');
+        $this->addItemToCart('MUG_BLUE', 3, $tokenValue, 'oliver@doe.com');
+        $cart = $this->updateCartWithAddress($tokenValue, 'oliver@doe.com');
+
+        $this->client->request(
+            method: 'PATCH',
+            uri: sprintf('/api/v2/shop/account/orders/%s/payments/%s', $tokenValue, $cart->getLastPayment()->getId()),
+            server: $this->headerBuilder()->withMergePatchJsonContentType()->withJsonLdAccept()->withShopUserAuthorization('oliver@doe.com')->build(),
+            content: json_encode([
+                'paymentMethod' => $paymentMethod->getCode(),
+            ], \JSON_THROW_ON_ERROR),
+        );
+
+        $this->assertResponseErrorMessage('Payment method can not be changed');
+    }
+
+    #[Test]
+    public function it_does_not_allow_to_choose_payment_method_for_non_new_payment(): void
+    {
+        $this->setUpDefaultPatchHeaders();
+
+        $fixtures = $this->loadFixturesFromFiles([
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'customer.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        /** @var PaymentMethodInterface $paymentMethod */
+        $paymentMethod = $fixtures['payment_method_bank_transfer'];
+        $order = $this->placeOrder('token', 'guest@doe.com');
+
+        /** @var StateMachineInterface $stateMachine */
+        $stateMachine = $this->get('sylius_abstraction.state_machine');
+        $stateMachine->apply($order->getLastPayment(), PaymentTransitions::GRAPH, PaymentTransitions::TRANSITION_PROCESS);
+        $this->get('doctrine.orm.entity_manager')->flush();
+
+        $this->requestPatch(
+            uri: sprintf('/api/v2/shop/orders/token/payments/%s', $order->getLastPayment()->getId()),
+            body: [
+                'paymentMethod' => $paymentMethod->getCode(),
+            ],
+        );
+
+        $this->assertResponseViolations(
+            [
+                ['propertyPath' => '', 'message' => 'The payment method can only be changed for a new payment.'],
+            ],
+        );
+    }
+
+    #[Test]
+    public function it_does_not_allow_to_choose_payment_method_for_fulfilled_order(): void
+    {
+        $this->setUpDefaultPatchHeaders();
+
+        $fixtures = $this->loadFixturesFromFiles([
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'customer.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        /** @var PaymentMethodInterface $paymentMethod */
+        $paymentMethod = $fixtures['payment_method_bank_transfer'];
+        $order = $this->placeOrder('token', 'guest@doe.com');
+
+        /** @var StateMachineInterface $stateMachine */
+        $stateMachine = $this->get('sylius_abstraction.state_machine');
+        $stateMachine->apply($order, OrderTransitions::GRAPH, OrderTransitions::TRANSITION_FULFILL);
+        $this->get('doctrine.orm.entity_manager')->flush();
+
+        $this->requestPatch(
+            uri: sprintf('/api/v2/shop/orders/token/payments/%s', $order->getLastPayment()->getId()),
+            body: [
+                'paymentMethod' => $paymentMethod->getCode(),
+            ],
+        );
+
+        $this->assertResponseErrorMessage('Payment method can not be changed');
+    }
+
+    #[Test]
+    public function it_does_not_allow_to_choose_payment_method_for_cancelled_order(): void
+    {
+        $this->setUpDefaultPatchHeaders();
+
+        $fixtures = $this->loadFixturesFromFiles([
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'customer.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        /** @var PaymentMethodInterface $paymentMethod */
+        $paymentMethod = $fixtures['payment_method_bank_transfer'];
+        $order = $this->placeOrder('token', 'guest@doe.com');
+        $this->cancelOrder('token');
+
+        $this->requestPatch(
+            uri: sprintf('/api/v2/shop/orders/token/payments/%s', $order->getLastPayment()->getId()),
+            body: [
+                'paymentMethod' => $paymentMethod->getCode(),
+            ],
         );
 
         $this->assertResponseViolations(

@@ -20,6 +20,8 @@ final class CanPaymentMethodBeChanged extends Constraint
 {
     public const CANNOT_CHANGE_PAYMENT_METHOD_FOR_CANCELLED_ORDER = 'sylius.payment_method.cannot_change_payment_method_for_cancelled_order';
 
+    public const CANNOT_CHANGE_PAYMENT_METHOD_FOR_NON_NEW_PAYMENT = 'sylius.payment_method.cannot_change_payment_method_for_non_new_payment';
+
     public function validatedBy(): string
     {
         return 'sylius_api_validator_can_payment_method_be_changed';
