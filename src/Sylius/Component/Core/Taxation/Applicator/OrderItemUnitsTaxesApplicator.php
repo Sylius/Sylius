@@ -43,17 +43,21 @@ class OrderItemUnitsTaxesApplicator implements OrderTaxesApplicatorInterface
             }
 
             $units = $item->getUnits()->getValues();
+            $unitTotals = [];
             $unitTaxFloatAmounts = [];
             $unitTaxRates = [];
 
             foreach ($units as $index => $unit) {
-                $unitTaxFloatAmounts[$index] = $this->calculator->calculate($unit->getTotal(), $taxRate);
+                $unitTotals[$index] = $unit->getTotal();
+                $unitTaxFloatAmounts[$index] = $this->calculator->calculate($unitTotals[$index], $taxRate);
                 $unitTaxRates[$index] = $taxRate;
             }
 
             $unitTaxWholeAmounts = array_map(fn (float $amount) => (int) round($amount), $unitTaxFloatAmounts);
             $unitTotalTaxWholeAmount = (int) round(array_sum($unitTaxFloatAmounts));
-            $unitSplitTaxes = $this->proportionalIntegerDistributor->distribute($unitTaxWholeAmounts, $unitTotalTaxWholeAmount);
+            // The rounded taxes of units can all be 0 even if the tax of the item isn't, so they can't be used as shares
+            $unitShares = array_sum($unitTaxWholeAmounts) === $unitTotalTaxWholeAmount ? $unitTaxWholeAmounts : $unitTotals;
+            $unitSplitTaxes = $this->proportionalIntegerDistributor->distribute($unitShares, $unitTotalTaxWholeAmount);
 
             /** @var OrderItemUnitInterface $unit */
             foreach ($units as $index => $unit) {
