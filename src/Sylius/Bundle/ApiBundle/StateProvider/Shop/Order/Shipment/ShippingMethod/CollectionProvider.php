@@ -20,6 +20,7 @@ use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\ApiBundle\Serializer\ContextKeys;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\Model\ShippingMethodInterface;
 use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
@@ -54,7 +55,7 @@ final readonly class CollectionProvider implements ProviderInterface
             $channel,
         );
 
-        if ($shipment === null) {
+        if ($shipment === null || $shipment->getOrder()?->getState() !== OrderInterface::STATE_CART) {
             return [];
         }
 
