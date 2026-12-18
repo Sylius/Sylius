@@ -11,7 +11,7 @@ sylius:
             actions: Ações
             add_action: Adicionar ação
             add_rule: Adicionar regra
-            coupon_based: Cupom com base
+            coupon_based: Baseada em cupom
             description: Descrição
             ends_at: Termina em
             exclusive: Exclusivo
