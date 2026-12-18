@@ -24,6 +24,7 @@ sylius:
         not_found: '指定された支払いは存在しません。'
     payment_method:
         cannot_change_payment_method_for_cancelled_order: 'キャンセルされた注文の支払い方法は変更できません。'
+        cannot_change_payment_method_for_non_new_payment: '支払い方法は、まだ開始されていない支払いに対してのみ変更できます。'
         not_available: '支払い方法 %name% はこの注文では利用できません。別の方法を選択してください。'
         not_exist: 'コード %code% の支払い方法は存在しません。'
     payment_request:

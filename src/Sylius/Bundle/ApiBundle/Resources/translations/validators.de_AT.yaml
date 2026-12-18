@@ -24,6 +24,7 @@ sylius:
         not_found: 'Die Zahlung existiert nicht.'
     payment_method:
         cannot_change_payment_method_for_cancelled_order: 'Die Zahlungsmethode kann für eine stornierte Bestellung nicht geändert werden.'
+        cannot_change_payment_method_for_non_new_payment: 'Die Zahlungsmethode kann nur für eine noch nicht begonnene Zahlung geändert werden.'
         not_available: 'Die Zahlungsmethode %name% ist für diese Bestellung nicht verfügbar. Bitte wählen Sie eine andere aus.'
         not_exist: 'Die Zahlungsmethode mit dem Code %code% existiert nicht.'
     payment_request:

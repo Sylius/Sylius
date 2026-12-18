@@ -24,6 +24,7 @@ sylius:
         not_found: 'El pago no existe.'
     payment_method:
         cannot_change_payment_method_for_cancelled_order: 'No se puede cambiar el método de pago para un pedido cancelado.'
+        cannot_change_payment_method_for_non_new_payment: 'El método de pago solo se puede cambiar para un pago que aún no se ha iniciado.'
         not_available: 'El método de pago %name% no está disponible para este pedido. Por favor, elija otro.'
         not_exist: 'El método de pago con el código %code% no existe.'
     payment_request:
