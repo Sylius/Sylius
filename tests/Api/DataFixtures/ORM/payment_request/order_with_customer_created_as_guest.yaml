@@ -2,7 +2,7 @@ Sylius\Component\Core\Model\Payment:
     payment:
         method: "@payment_method_cash_on_delivery"
         order: "@order"
-        state: "processing"
+        state: "new"
         amount: 1000
         currencyCode: "USD"
 
