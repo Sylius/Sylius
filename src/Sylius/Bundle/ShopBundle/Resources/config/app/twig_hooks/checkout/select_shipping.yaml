@@ -12,7 +12,8 @@ sylius_twig_hooks:
             form:
                 component: 'sylius_shop:checkout:shipping:form'
                 props:
-                    order: '@=_context.order'
+                    resource: '@=_context.order'
+                    form: '@=_context.form'
                     template: '@SyliusShop/checkout/select_shipping/content/form.html.twig'
                 priority: 0
 
