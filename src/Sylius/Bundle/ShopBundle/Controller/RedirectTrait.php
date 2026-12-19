@@ -38,7 +38,7 @@ trait RedirectTrait
                 unset($match['_route'], $match['_controller']);
 
                 return $router->generate($route, array_merge($match, $fallbackParameters));
-            } catch (\Exception $e) {
+            } catch (\Exception) {
             }
         }
 

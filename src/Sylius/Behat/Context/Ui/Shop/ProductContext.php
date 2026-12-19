@@ -487,7 +487,7 @@ final readonly class ProductContext implements Context
     {
         try {
             $validationMessage = $this->showPage->getValidationMessage('quantity');
-        } catch (ElementNotFoundException $exception) {
+        } catch (ElementNotFoundException) {
             $validationMessage = '';
         }
 
