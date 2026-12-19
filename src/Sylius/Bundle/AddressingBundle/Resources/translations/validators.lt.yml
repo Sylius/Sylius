@@ -26,7 +26,7 @@ sylius:
             unique: Šalies ISO kodas turi būti unikalus.
     province:
         code:
-            min_length: Provincijos kodas turi būti bent 5 simboliai | Provincijos kodas turi būti ne mažiau kaip 5 simboliai.
+            min_length: Provincijos kodas turi būti bent 5 simboliai | Provincijos kodas turi būti ne mažiau kaip 5 simboliai.| Provincijos kodas turi būti ne mažiau kaip 5 simboliai.
             not_blank: Prašome įvesti provincijos kodą.
             regex: Provincijos kodas turėtų būti formato XX-XX (pvz., JAV-FL).
             unique: Provincijos kodas turi būti unikalus.

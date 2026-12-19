@@ -4,29 +4,29 @@
 sylius:
     address:
         city:
-            max_length: 'Orașul nu poate avea mai mult de {{ limit }} caracter.|Orașul nu poate avea mai mult de {{ limit }} caractere.'
-            min_length: 'Orașul trebuie să aibă cel puțin {{ limit }} caracter.|Orașul trebuie să aibă cel puțin {{ limit }} caractere.'
+            max_length: 'Orașul nu poate avea mai mult de {{ limit }} caracter.|Orașul nu poate avea mai mult de {{ limit }} caractere.|Orașul nu poate avea mai mult de {{ limit }} de caractere.'
+            min_length: 'Orașul trebuie să aibă cel puțin {{ limit }} caracter.|Orașul trebuie să aibă cel puțin {{ limit }} caractere.|Orașul trebuie să aibă cel puțin {{ limit }} de caractere.'
             not_blank: 'Vă rugăm să introduceți orașul.'
         country:
             not_blank: 'Vă rugăm să selectați țara.'
             disabled: 'Țara aleasă este dezactivată. Vă rugăm să alegeți una diferită.'
         first_name:
-            max_length: 'Prenumele nu poate avea mai mult de {{ limit }} caracter.|Prenumele nu poate avea mai mult de {{ limit }} caractere.'
-            min_length: 'Prenumele trebuie să aibă cel puțin {{ limit }} caracter.|Prenumele trebuie să aibă cel puțin {{ limit }} caractere.'
+            max_length: 'Prenumele nu poate avea mai mult de {{ limit }} caracter.|Prenumele nu poate avea mai mult de {{ limit }} caractere.|Prenumele nu poate avea mai mult de {{ limit }} de caractere.'
+            min_length: 'Prenumele trebuie să aibă cel puțin {{ limit }} caracter.|Prenumele trebuie să aibă cel puțin {{ limit }} caractere.|Prenumele trebuie să aibă cel puțin {{ limit }} de caractere.'
             not_blank: 'Vă rugăm să introduceți prenumele.'
         last_name:
-            max_length: 'Numele de familie nu poate avea mai mult de {{ limit }} caracter.|Numele de familie nu poate avea mai mult de {{ limit }} caractere.'
-            min_length: 'Numele de familie trebuie să aibă cel puțin {{ limit }} caracter.|Numele de familie trebuie să aibă cel puțin {{ limit }} caractere.'
+            max_length: 'Numele de familie nu poate avea mai mult de {{ limit }} caracter.|Numele de familie nu poate avea mai mult de {{ limit }} caractere.|Numele de familie nu poate avea mai mult de {{ limit }} de caractere.'
+            min_length: 'Numele de familie trebuie să aibă cel puțin {{ limit }} caracter.|Numele de familie trebuie să aibă cel puțin {{ limit }} caractere.|Numele de familie trebuie să aibă cel puțin {{ limit }} de caractere.'
             not_blank: 'Vă rugăm să introduceți numele de familie.'
         postcode:
-            max_length: 'Codul poștal nu poate avea mai mult de {{ limit }} caracter.|Codul poștal nu poate avea mai mult de {{ limit }} caractere.'
-            min_length: 'Codul poștal trebuie să aibă cel puțin {{ limit }} caracter.|Codul poștal trebuie să aibă cel puțin {{ limit }} caractere.'
+            max_length: 'Codul poștal nu poate avea mai mult de {{ limit }} caracter.|Codul poștal nu poate avea mai mult de {{ limit }} caractere.|Codul poștal nu poate avea mai mult de {{ limit }} de caractere.'
+            min_length: 'Codul poștal trebuie să aibă cel puțin {{ limit }} caracter.|Codul poștal trebuie să aibă cel puțin {{ limit }} caractere.|Codul poștal trebuie să aibă cel puțin {{ limit }} de caractere.'
             not_blank: 'Vă rugăm să introduceți codul poștal.'
         province:
             valid: 'Vă rugăm să selectați o provincie validă.'
         street:
-            max_length: 'Strada nu poate avea mai mult de {{ limit }} caracter.|Strada nu poate avea mai mult de {{ limit }} caractere.'
-            min_length: 'Strada trebuie să aibă cel puțin {{ limit }} caracter.|Strada trebuie să aibă cel puțin {{ limit }} caractere.'
+            max_length: 'Strada nu poate avea mai mult de {{ limit }} caracter.|Strada nu poate avea mai mult de {{ limit }} caractere.|Strada nu poate avea mai mult de {{ limit }} de caractere.'
+            min_length: 'Strada trebuie să aibă cel puțin {{ limit }} caracter.|Strada trebuie să aibă cel puțin {{ limit }} caractere.|Strada trebuie să aibă cel puțin {{ limit }} de caractere.'
             not_blank: 'Vă rugăm să introduceți strada.'
         not_shippable: 'Această adresă nu este o destinație de livrare validă.'
     country:
@@ -42,8 +42,8 @@ sylius:
             regex: 'Codul provinciei trebuie să aibă următorul format XX-XX (ex: US-FL).'
             unique: 'Codul provinciei trebuie să fie unic.'
         name:
-            max_length: 'Denumirea provinciei nu poate avea mai mult de {{ limit }} caracter.|Denumirea provinciei nu poate avea mai mult de {{ limit }} caractere.'
-            min_length: 'Denumirea provinciei trebuie să aibă cel puțin {{ limit }} caracter.|Denumirea provinciei trebuie să aibă cel puțin {{ limit }} caractere.'
+            max_length: 'Denumirea provinciei nu poate avea mai mult de {{ limit }} caracter.|Denumirea provinciei nu poate avea mai mult de {{ limit }} caractere.|Denumirea provinciei nu poate avea mai mult de {{ limit }} de caractere.'
+            min_length: 'Denumirea provinciei trebuie să aibă cel puțin {{ limit }} caracter.|Denumirea provinciei trebuie să aibă cel puțin {{ limit }} caractere.|Denumirea provinciei trebuie să aibă cel puțin {{ limit }} de caractere.'
             not_blank: 'Vă rugăm să introduceți denumirea provinciei.'
             unique: 'Denumirea provinciei trebuie să fie unică.'
     zone:
@@ -59,8 +59,8 @@ sylius:
         members:
             min_count: 'Vă rugăm să adăugați cel puțin {{ limit }} membru de zonă.'
         name:
-            max_length: 'Numele zonei nu poate avea mai mult de {{ limit }} caracter.|Numele zonei nu poate avea mai mult de {{ limit }} caractere.'
-            min_length: 'Numele zonei trebuie să aibă cel puțin {{ limit }} caracter.|Numele zonei trebuie să aibă cel puțin {{ limit }} caractere.'
+            max_length: 'Numele zonei nu poate avea mai mult de {{ limit }} caracter.|Numele zonei nu poate avea mai mult de {{ limit }} caractere.|Numele zonei nu poate avea mai mult de {{ limit }} de caractere.'
+            min_length: 'Numele zonei trebuie să aibă cel puțin {{ limit }} caracter.|Numele zonei trebuie să aibă cel puțin {{ limit }} caractere.|Numele zonei trebuie să aibă cel puțin {{ limit }} de caractere.'
             not_blank: 'Vă rugăm să introduceți numele zonei.'
     zone_member:
         cannot_be_the_same_as_zone: 'Membrul de zonă nu poate fi aceeași zonă.'

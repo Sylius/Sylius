@@ -5,8 +5,8 @@ sylius:
     tax_category:
         name:
             not_blank: 'Prosím zadejte název daňové kategorie.'
-            min_length: 'Název daňové kategorie musí mít alespoň 1 znak.|Název daňové kategorie musí mít alespoň {{ limit }} znaků.'
-            max_length: 'Název daňové kategorie nesmí být delší než 1 znak.|Název daňové kategorie nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Název daňové kategorie musí mít alespoň 1 znak.|Název daňové kategorie musí mít alespoň {{ limit }} znaky.|Název daňové kategorie musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Název daňové kategorie nesmí být delší než 1 znak.|Název daňové kategorie nesmí být delší než {{ limit }} znaky.|Název daňové kategorie nesmí být delší než {{ limit }} znaků.'
         code:
             max_length: 'Kód nesmí být delší než {{ limit }} znaků.'
             not_blank: 'Prosím zadejte kód daňové kategorie.'
@@ -17,8 +17,8 @@ sylius:
             not_blank: 'Prosím vyberte daňovou kategorii.'
         name:
             not_blank: 'Prosím zadejte název daňové sazby.'
-            min_length: 'Název daňové sazby musí mít alespoň 1 znak.|Název daňové sazby musí mít alespoň {{ limit }} znaků.'
-            max_length: 'Název daňové sazby nesmí být delší než 1 znak.|Název daňové sazby nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Název daňové sazby musí mít alespoň 1 znak.|Název daňové sazby musí mít alespoň {{ limit }} znaky.|Název daňové sazby musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Název daňové sazby nesmí být delší než 1 znak.|Název daňové sazby nesmí být delší než {{ limit }} znaky.|Název daňové sazby nesmí být delší než {{ limit }} znaků.'
         amount:
             invalid: 'Výše daňové sazby je neplatná.'
             not_blank: 'Prosím zadejte výši daňové sazby.'

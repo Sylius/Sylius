@@ -26,7 +26,7 @@ sylius:
             unique: ISO koda države mora biti edinstvena.
     province:
         code:
-            min_length: Koda province mora biti dolga vsaj 5 znakov|Koda province mora biti dolga vsaj 5 znakov.
+            min_length: Koda province mora biti dolga vsaj 5 znakov|Koda province mora biti dolga vsaj 5 znakov.|Koda province mora biti dolga vsaj 5 znakov.|Koda province mora biti dolga vsaj 5 znakov.
             not_blank: Prosimo, vnesite kodo province.
             regex: Koda province mora imeti naslednjo obliko XX-XX (npr. US-FL).
             unique: Koda province mora biti edinstvena.

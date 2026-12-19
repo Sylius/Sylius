@@ -9,7 +9,7 @@ sylius:
         slug:
             not_blank: 'Vă rugăm să introduceți slug-ul produsului.'
             unique: 'Slug-ul produsului trebuie să fie unic.'
-            max_length: 'Slug-ul produsului nu poate avea mai mult de 1 caracter.|Slug-ul produsului nu poate avea mai mult de {{ limit }} caractere.'
+            max_length: 'Slug-ul produsului nu poate avea mai mult de 1 caracter.|Slug-ul produsului nu poate avea mai mult de {{ limit }} caractere.|Slug-ul produsului nu poate avea mai mult de {{ limit }} de caractere.'
         code:
             max_length: 'Codul nu poate avea mai mult de {{ limit }} caractere.'
             not_blank: 'Vă rugăm să introduceți codul produsului.'
@@ -17,12 +17,12 @@ sylius:
             unique: 'Codul produsului trebuie să fie unic.'
         name:
             not_blank: 'Vă rugăm să introduceți numele produsului.'
-            min_length: 'Numele produsului trebuie să aibă cel puțin 1 caracter.|Numele produsului trebuie să aibă cel puțin {{ limit }} caractere.'
-            max_length: 'Numele produsului nu poate avea mai mult de 1 caracter.|Numele produsului nu poate avea mai mult de {{ limit }} caractere.'
+            min_length: 'Numele produsului trebuie să aibă cel puțin 1 caracter.|Numele produsului trebuie să aibă cel puțin {{ limit }} caractere.|Numele produsului trebuie să aibă cel puțin {{ limit }} de caractere.'
+            max_length: 'Numele produsului nu poate avea mai mult de 1 caracter.|Numele produsului nu poate avea mai mult de {{ limit }} caractere.|Numele produsului nu poate avea mai mult de {{ limit }} de caractere.'
         meta_keywords:
-            max_length: 'Meta cuvintele cheie ale produsului nu pot avea mai mult de 1 caracter.|Meta cuvintele cheie ale produsului nu pot avea mai mult de {{ limit }} caractere.'
+            max_length: 'Meta cuvintele cheie ale produsului nu pot avea mai mult de 1 caracter.|Meta cuvintele cheie ale produsului nu pot avea mai mult de {{ limit }} caractere.|Meta cuvintele cheie ale produsului nu pot avea mai mult de {{ limit }} de caractere.'
         meta_description:
-            max_length: 'Meta descrierea produsului nu poate avea mai mult de 1 caracter.|Meta descrierea produsului nu poate avea mai mult de {{ limit }} caractere.'
+            max_length: 'Meta descrierea produsului nu poate avea mai mult de 1 caracter.|Meta descrierea produsului nu poate avea mai mult de {{ limit }} caractere.|Meta descrierea produsului nu poate avea mai mult de {{ limit }} de caractere.'
     product_variant:
         combination: 'O variantă cu acest set de opțiuni există deja.'
         code:
@@ -44,10 +44,10 @@ sylius:
             unique: 'Opțiunea cu codul furnizat există deja.'
         name:
             not_blank: 'Vă rugăm să introduceți numele opțiunii.'
-            min_length: 'Numele opțiunii trebuie să aibă cel puțin 1 caracter.|Numele opțiunii trebuie să aibă cel puțin {{ limit }} caractere.'
-            max_length: 'Numele opțiunii nu poate avea mai mult de 1 caracter.|Numele opțiunii nu poate avea mai mult de {{ limit }} caractere.'
+            min_length: 'Numele opțiunii trebuie să aibă cel puțin 1 caracter.|Numele opțiunii trebuie să aibă cel puțin {{ limit }} caractere.|Numele opțiunii trebuie să aibă cel puțin {{ limit }} de caractere.'
+            max_length: 'Numele opțiunii nu poate avea mai mult de 1 caracter.|Numele opțiunii nu poate avea mai mult de {{ limit }} caractere.|Numele opțiunii nu poate avea mai mult de {{ limit }} de caractere.'
         values:
-            min_count: 'Vă rugăm să adăugați cel puțin {{ limit }} valoare a opțiunii.|Vă rugăm să adăugați cel puțin {{ limit }} valori ale opțiunii.'
+            min_count: 'Vă rugăm să adăugați cel puțin {{ limit }} valoare a opțiunii.|Vă rugăm să adăugați cel puțin {{ limit }} valori ale opțiunii.|Vă rugăm să adăugați cel puțin {{ limit }} de valori ale opțiunii.'
     option_value:
         code:
             max_length: 'Codul nu poate avea mai mult de {{ limit }} caractere.'
@@ -65,11 +65,11 @@ sylius:
     association_type:
         name:
             not_blank: 'Vă rugăm să introduceți numele tipului de asociere.'
-            min_length: 'Numele tipului de asociere trebuie să aibă cel puțin 1 caracter.|Numele tipului de asociere trebuie să aibă cel puțin {{ limit }} caractere.'
-            max_length: 'Numele tipului de asociere nu poate avea mai mult de 1 caracter.|Numele tipului de asociere nu poate avea mai mult de {{ limit }} caractere.'
+            min_length: 'Numele tipului de asociere trebuie să aibă cel puțin 1 caracter.|Numele tipului de asociere trebuie să aibă cel puțin {{ limit }} caractere.|Numele tipului de asociere trebuie să aibă cel puțin {{ limit }} de caractere.'
+            max_length: 'Numele tipului de asociere nu poate avea mai mult de 1 caracter.|Numele tipului de asociere nu poate avea mai mult de {{ limit }} caractere.|Numele tipului de asociere nu poate avea mai mult de {{ limit }} de caractere.'
         code:
-            min_length: 'Codul tipului de asociere trebuie să aibă cel puțin 1 caracter.|Codul tipului de asociere trebuie să aibă cel puțin {{ limit }} caractere.'
-            max_length: 'Codul tipului de asociere nu poate avea mai mult de 1 caracter.|Codul tipului de asociere nu poate avea mai mult de {{ limit }} caractere.'
+            min_length: 'Codul tipului de asociere trebuie să aibă cel puțin 1 caracter.|Codul tipului de asociere trebuie să aibă cel puțin {{ limit }} caractere.|Codul tipului de asociere trebuie să aibă cel puțin {{ limit }} de caractere.'
+            max_length: 'Codul tipului de asociere nu poate avea mai mult de 1 caracter.|Codul tipului de asociere nu poate avea mai mult de {{ limit }} caractere.|Codul tipului de asociere nu poate avea mai mult de {{ limit }} de caractere.'
             not_blank: 'Vă rugăm să introduceți codul tipului de asociere.'
             regex: 'Codul tipului de asociere poate conține doar litere, cifre, cratime și underscore-uri.'
             unique: 'Tipul de asociere cu codul furnizat există deja.'
