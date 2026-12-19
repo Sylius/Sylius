@@ -113,9 +113,7 @@ final class DatabaseSetupCommandsProvider implements DatabaseSetupCommandsProvid
      */
     private function createSchemaManager(): AbstractSchemaManager
     {
-        if (null === $this->schemaManager) {
-            $this->schemaManager = $this->entityManager->getConnection()->createSchemaManager();
-        }
+        $this->schemaManager ??= $this->entityManager->getConnection()->createSchemaManager();
 
         return $this->schemaManager;
     }

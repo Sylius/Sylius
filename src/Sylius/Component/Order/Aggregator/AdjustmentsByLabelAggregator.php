@@ -24,9 +24,7 @@ final class AdjustmentsByLabelAggregator implements AdjustmentsAggregatorInterfa
         foreach ($adjustments as $adjustment) {
             Assert::isInstanceOf($adjustment, AdjustmentInterface::class);
 
-            if (!isset($aggregatedAdjustments[$adjustment->getLabel()])) {
-                $aggregatedAdjustments[$adjustment->getLabel()] = 0;
-            }
+            $aggregatedAdjustments[$adjustment->getLabel()] ??= 0;
 
             $aggregatedAdjustments[$adjustment->getLabel()] += $adjustment->getAmount();
         }

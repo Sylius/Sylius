@@ -62,9 +62,7 @@ final class CartContext implements Context
     #[When('/^the (?:visitor|customer) see the summary of ((?:|their )cart)$/')]
     public function iSeeTheSummaryOfMyCart(?string $tokenValue): void
     {
-        if ($tokenValue === null) {
-            $tokenValue = $this->pickupCart();
-        }
+        $tokenValue ??= $this->pickupCart();
 
         $this->shopClient->show(Resources::ORDERS, $tokenValue);
     }
