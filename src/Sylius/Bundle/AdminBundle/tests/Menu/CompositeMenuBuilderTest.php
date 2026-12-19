@@ -43,8 +43,8 @@ final class CompositeMenuBuilderTest extends TestCase
 
     private function createProvider(string $childName): MenuProviderInterface
     {
-        return new class($childName) implements MenuProviderInterface {
-            public function __construct(private readonly string $childName)
+        return new readonly class($childName) implements MenuProviderInterface {
+            public function __construct(private string $childName)
             {
             }
 

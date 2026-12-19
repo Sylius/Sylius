@@ -69,8 +69,8 @@ final class InStockValidatorTest extends TestCase
         /** @var StockableInterface&MockObject $stockable */
         $stockable = $this->createMock(StockableInterface::class);
 
-        $inventoryUnit = new class($stockable) {
-            public function __construct(private readonly mixed $stockable)
+        $inventoryUnit = new readonly class($stockable) {
+            public function __construct(private mixed $stockable)
             {
             }
 
@@ -109,8 +109,8 @@ final class InStockValidatorTest extends TestCase
         /** @var StockableInterface&MockObject $stockable */
         $stockable = $this->createMock(StockableInterface::class);
 
-        $inventoryUnit = new class($stockable) {
-            public function __construct(private readonly mixed $stockable)
+        $inventoryUnit = new readonly class($stockable) {
+            public function __construct(private mixed $stockable)
             {
             }
 
