@@ -51,6 +51,6 @@ final class Hour extends FunctionNode
             return sprintf('CAST(STRFTIME("%%H", %s) AS NUMBER)', $sqlWalker->walkArithmeticPrimary($this->date));
         }
 
-        throw new \RuntimeException(sprintf('Platform "%s" is not supported!', get_class($platform)));
+        throw new \RuntimeException(sprintf('Platform "%s" is not supported!', $platform::class));
     }
 }
