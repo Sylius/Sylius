@@ -28,7 +28,7 @@ final class ShopUriBasedSectionResolver implements UriBasedSectionResolverInterf
 
     public function getSection(string $uri): SectionInterface
     {
-        if (strpos($uri, $this->shopCustomerAccountUri) !== false) {
+        if (str_contains($uri, $this->shopCustomerAccountUri)) {
             return new ShopCustomerAccountSubSection();
         }
 

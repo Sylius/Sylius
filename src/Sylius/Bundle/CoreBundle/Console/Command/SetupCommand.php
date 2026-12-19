@@ -108,7 +108,7 @@ EOT
         $currency = $this->currencySetup->setup($input, $output, $questionHelper);
         $locale = $this->localeSetup->setup($input, $output, $questionHelper);
 
-        $country = null !== $this->countrySetup ? $this->countrySetup->setup($input, $output, $questionHelper) : null;
+        $country = $this->countrySetup?->setup($input, $output, $questionHelper);
         $zone = null !== $this->zoneSetup && null !== $country ? $this->zoneSetup->setup($country) : null;
 
         $this->channelSetup->setup($locale, $currency, $country);
