@@ -56,9 +56,7 @@ final class AcceptLanguageHeaderDocumentationModifier implements DocumentationMo
                 $parameters = $operation->getParameters();
                 $parameters[] = $acceptLanguageHeaderParameter;
 
-                if (!isset($pathItems[$path])) {
-                    $pathItems[$path] = $pathItem;
-                }
+                $pathItems[$path] ??= $pathItem;
 
                 $operation = $operation->withParameters($parameters);
                 $pathItems[$path] = $pathItems[$path]->{'with' . ucfirst($method)}($operation);

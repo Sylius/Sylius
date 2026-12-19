@@ -29,9 +29,7 @@ final readonly class LocaleSwitchController
 
     public function switchAction(Request $request, ?string $code = null): Response
     {
-        if (null === $code) {
-            $code = $this->localeProvider->getDefaultLocaleCode();
-        }
+        $code ??= $this->localeProvider->getDefaultLocaleCode();
 
         if (!in_array($code, $this->localeProvider->getAvailableLocalesCodes(), true)) {
             throw new HttpException(

@@ -207,9 +207,7 @@ final readonly class CartContext implements Context
     #[Given('/^this (cart) has promotion applied with coupon "([^"]+)"$/')]
     public function thisCartHasCouponAppliedWithCode(?string $tokenValue, string $couponCode): void
     {
-        if ($tokenValue === null) {
-            $tokenValue = $this->pickupCart();
-        }
+        $tokenValue ??= $this->pickupCart();
 
         $updateCart = new UpdateCart(
             orderTokenValue: $tokenValue,
@@ -221,7 +219,7 @@ final readonly class CartContext implements Context
 
     private function pickupCart(?string $tokenValue = 'cart'): string
     {
-        $tokenValue = $tokenValue ?? $this->generator->generateUriSafeString(10);
+        $tokenValue ??= $this->generator->generateUriSafeString(10);
 
         /** @var ChannelInterface $channel */
         $channel = $this->sharedStorage->get('channel');

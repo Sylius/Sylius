@@ -79,7 +79,7 @@ final class DefaultChannelFactory implements DefaultChannelFactoryInterface
 
     private function provideCurrency(?string $currencyCode): CurrencyInterface
     {
-        $currencyCode = $currencyCode ?? self::DEFAULT_CHANNEL_CURRENCY;
+        $currencyCode ??= self::DEFAULT_CHANNEL_CURRENCY;
 
         /** @var CurrencyInterface|null $currency */
         $currency = $this->currencyRepository->findOneBy(['code' => $currencyCode]);

@@ -40,9 +40,7 @@ final class CachedPerRequestChannelContext implements ChannelContextInterface
         }
 
         try {
-            if (!isset($this->requestToChannelMap[$objectIdentifier])) {
-                $this->requestToChannelMap[$objectIdentifier] = $this->decoratedChannelContext->getChannel();
-            }
+            $this->requestToChannelMap[$objectIdentifier] ??= $this->decoratedChannelContext->getChannel();
 
             return $this->requestToChannelMap[$objectIdentifier];
         } catch (ChannelNotFoundException $exception) {

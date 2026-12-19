@@ -178,9 +178,7 @@ final class TaxationContext implements Context
     {
         /** @var TaxCategoryInterface $taxCategory */
         $taxCategory = $this->taxCategoryFactory->createNew();
-        if (null === $taxCategoryCode) {
-            $taxCategoryCode = $this->getCodeFromName($taxCategoryName);
-        }
+        $taxCategoryCode ??= $this->getCodeFromName($taxCategoryName);
 
         $taxCategory->setName($taxCategoryName);
         $taxCategory->setCode($taxCategoryCode);
@@ -233,9 +231,7 @@ final class TaxationContext implements Context
     ): void {
         $taxCategory = $this->getOrCreateTaxCategory($taxCategoryName);
 
-        if (null === $taxRateCode) {
-            $taxRateCode = $this->getCodeFromNameAndZoneCode($taxRateName, $zone->getCode());
-        }
+        $taxRateCode ??= $this->getCodeFromNameAndZoneCode($taxRateName, $zone->getCode());
 
         /** @var TaxRateInterface $taxRate */
         $taxRate = $this->taxRateFactory->createNew();
