@@ -111,3 +111,14 @@ Feature: Removing images of an existing product
         Then I should be notified that it has been successfully edited
         And this product should have an image with "main" type
         But it should not have any images with "thumbnail" type
+
+    @no-api @ui @mink:chromedriver
+    Scenario: Removing a single image of a simple product does not restore it when a new empty image is added
+        Given the store has a product "Lamborghini Gallardo Model"
+        And this product has an image "lamborghini.jpg" with "thumbnail" type
+        When I want to modify this product
+        And I remove an image with "thumbnail" type
+        And I add a new image without attaching any file
+        And I save my changes to the images
+        Then I should be notified that the changes have been successfully applied
+        And this product should not have any images

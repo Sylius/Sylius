@@ -17,6 +17,8 @@ use Sylius\Component\Core\Model\ProductVariantInterface;
 
 interface MediaFormElementInterface
 {
+    public function addImage(): void;
+
     public function attachImage(string $path, ?string $type = null, ?ProductVariantInterface $productVariant = null): void;
 
     public function changeImageWithType(string $type, string $path): void;
