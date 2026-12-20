@@ -15,6 +15,7 @@ use Behat\Config\Config;
 use Behat\Config\Filter\TagFilter;
 use Behat\Config\Profile;
 use Behat\Config\Suite;
+use Sylius\Behat\Context\Setup\CatalogPromotionContext;
 
 return (new Config())
     ->withProfile(
@@ -52,6 +53,7 @@ return (new Config())
                 'sylius.behat.context.setup.taxonomy',
                 'sylius.behat.context.setup.user',
                 'sylius.behat.context.setup.zone',
+                CatalogPromotionContext::class,
             )
             ->withContexts(
                 'sylius.behat.context.transform.address',

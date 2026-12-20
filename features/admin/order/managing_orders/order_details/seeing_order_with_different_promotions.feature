@@ -35,3 +35,20 @@ Feature: Seeing order with different promotions
         And the "Symfony Mug" product's item discount should be "$0.00"
         And the "Symfony Mug" product's order discount should be "~ -$3.33"
         And the "Symfony Mug" product's subtotal should be "$36.67"
+
+    @ui @no-api
+    Scenario: Seeing prices and discount prices of order item with catalog promotions applied
+        Given there is a catalog promotion "PHP T-Shirt sale" that reduces price by "50%" and applies on "PHP T-Shirt" variant
+        And there is a catalog promotion "Symfony Mug sale" that reduces price by "25%" and applies on "Symfony Mug" variant
+        And the customer bought 2 "PHP T-Shirt" products
+        And the customer bought a single "Symfony Mug"
+        And the customer chose "Free" shipping method to "United States" with "Offline" payment
+        When I view the summary of the order "#00000666"
+        Then the "PHP T-Shirt" product's unit price should be "$60.00"
+        And the "PHP T-Shirt" product's item discount should be "-$50.00"
+        And the "PHP T-Shirt" product's discounted unit price should be "$8.00"
+        And the "PHP T-Shirt" product's subtotal should be "$16.00"
+        And the "Symfony Mug" product's unit price should be "$40.00"
+        And the "Symfony Mug" product's item discount should be "-$10.00"
+        And the "Symfony Mug" product's discounted unit price should be "$24.00"
+        And the "Symfony Mug" product's subtotal should be "$24.00"

@@ -4,7 +4,8 @@
 
 {% set order = hookable_metadata.context.resource %}
 {% set item = hookable_metadata.context.item %}
+{% set catalog_promotion_discount = max((item.originalUnitPrice ?? item.unitPrice) - item.unitPrice, 0) %}
 
 <td class="text-end" {{ sylius_test_html_attribute('unit-discount') }}>
-    {{ money.format(item.units.first.adjustmentsTotal(unit_promotion_adjustment), order.currencyCode) }}
+    {{ money.format(item.units.first.adjustmentsTotal(unit_promotion_adjustment) - catalog_promotion_discount, order.currencyCode) }}
 </td>
