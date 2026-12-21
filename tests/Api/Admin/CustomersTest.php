@@ -332,4 +332,32 @@ final class CustomersTest extends JsonApiTestCase
 
         $this->assertResponseSuccessful('admin/customer/get_customer_without_shop_user_response');
     }
+
+    #[Test]
+    public function it_updates_customer_user_given_without_iri(): void
+    {
+        $fixtures = $this->loadFixturesFromFiles(['authentication/api_administrator.yaml', 'customer.yaml']);
+        $header = array_merge($this->logInAdminUser('api@example.com'), self::CONTENT_TYPE_HEADER);
+
+        /** @var CustomerInterface $customer */
+        $customer = $fixtures['customer_tony'];
+
+        $this->client->request(
+            method: 'PUT',
+            uri: '/api/v2/admin/customers/' . $customer->getId(),
+            server: $header,
+            content: json_encode([
+                'user' => [
+                    'enabled' => false,
+                ],
+            ], \JSON_THROW_ON_ERROR),
+        );
+
+        $response = $this->client->getResponse();
+        $this->assertResponseCode($response, Response::HTTP_OK);
+
+        $user = json_decode($response->getContent(), true, flags: \JSON_THROW_ON_ERROR)['user'];
+        $this->assertSame('/api/v2/admin/shop-users/' . $customer->getUser()->getId(), $user['@id']);
+        $this->assertFalse($user['enabled']);
+    }
 }
