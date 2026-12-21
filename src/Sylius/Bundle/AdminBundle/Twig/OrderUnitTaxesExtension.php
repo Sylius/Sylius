@@ -24,8 +24,8 @@ final class OrderUnitTaxesExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sylius_admin_order_unit_tax_included', [$this, 'getIncludedTax']),
-            new TwigFunction('sylius_admin_order_unit_tax_excluded', [$this, 'getExcludedTax']),
+            new TwigFunction('sylius_admin_order_unit_tax_included', $this->getIncludedTax(...)),
+            new TwigFunction('sylius_admin_order_unit_tax_excluded', $this->getExcludedTax(...)),
         ];
     }
 

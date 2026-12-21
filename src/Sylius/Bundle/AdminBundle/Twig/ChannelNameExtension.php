@@ -26,7 +26,7 @@ final class ChannelNameExtension extends AbstractExtension
     public function getFilters(): array
     {
         return [
-            new TwigFilter('sylius_channel_name', [$this, 'getChannelNameByCode']),
+            new TwigFilter('sylius_channel_name', $this->getChannelNameByCode(...)),
         ];
     }
 

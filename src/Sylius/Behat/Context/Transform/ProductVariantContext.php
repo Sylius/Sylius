@@ -87,9 +87,7 @@ final class ProductVariantContext implements Context
     #[Transform('/^"([^"]+)", "([^"]+)" and "([^"]+)" variants$/')]
     public function getVariantsByNames(string ...$variantNames): array
     {
-        return array_map(function ($variantName) {
-            return $this->getProductVariantByName($variantName);
-        }, $variantNames);
+        return array_map($this->getProductVariantByName(...), $variantNames);
     }
 
     #[Transform('/^variant with code "([^"]+)"$/')]

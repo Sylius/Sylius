@@ -27,7 +27,7 @@ final class ChannelsCurrenciesExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sylius_channels_currencies', [$this, 'getAllCurrencies']),
+            new TwigFunction('sylius_channels_currencies', $this->getAllCurrencies(...)),
         ];
     }
 
