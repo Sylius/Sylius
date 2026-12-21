@@ -968,16 +968,12 @@ final readonly class ManagingProductsContext implements Context
         ProductAttributeInterface $productAttribute,
         string $value,
     ): bool|float|int|string {
-        switch ($productAttribute->getStorageType()) {
-            case AttributeValueInterface::STORAGE_BOOLEAN:
-                return (bool) $value;
-            case AttributeValueInterface::STORAGE_FLOAT:
-                return (float) $value;
-            case AttributeValueInterface::STORAGE_INTEGER:
-                return (int) $value;
-        }
-
-        return $value;
+        return match ($productAttribute->getStorageType()) {
+            AttributeValueInterface::STORAGE_BOOLEAN => (bool) $value,
+            AttributeValueInterface::STORAGE_FLOAT => (float) $value,
+            AttributeValueInterface::STORAGE_INTEGER => (int) $value,
+            default => $value,
+        };
     }
 
     private function getSelectAttributeValueUuidByChoiceValue(
