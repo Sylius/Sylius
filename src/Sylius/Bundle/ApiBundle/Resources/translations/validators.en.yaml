@@ -13,6 +13,9 @@ sylius:
         email_is_invalid: 'The provided email is invalid.'
     country:
         not_exist: 'The country %countryCode% does not exist.'
+    customer:
+        user:
+            unique: 'This customer already has a shop user. Use its IRI to update it.'
     date_interval:
         empty: 'The date interval cannot be empty.'
         invalid: 'The date interval is not valid ISO 8601 interval.'

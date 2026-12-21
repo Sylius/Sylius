@@ -117,7 +117,6 @@
             >
                 <denormalizationContext>
                     <values>
-                        <value name="deep_object_to_populate">true</value>
                         <value name="groups">
                             <values>
                                 <value>sylius:admin:customer:update</value>
