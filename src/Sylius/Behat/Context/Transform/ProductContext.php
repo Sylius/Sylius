@@ -49,6 +49,6 @@ final class ProductContext implements Context
     #[Transform('/^products "([^"]+)", "([^"]+)" and "([^"]+)"$/')]
     public function getProductsByNames(...$productsNames)
     {
-        return array_map(fn ($productName) => $this->getProductByName($productName), $productsNames);
+        return array_map($this->getProductByName(...), $productsNames);
     }
 }
