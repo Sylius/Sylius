@@ -18,11 +18,9 @@ use Symfony\Component\Security\Core\User\UserInterface;
 
 final class CreatedByGuestFlagResolver implements CreatedByGuestFlagResolverInterface
 {
-    private TokenStorageInterface $tokenStorage;
-
-    public function __construct(TokenStorageInterface $tokenStorage)
-    {
-        $this->tokenStorage = $tokenStorage;
+    public function __construct(
+        private TokenStorageInterface $tokenStorage,
+    ) {
     }
 
     public function resolveFlag(): bool
