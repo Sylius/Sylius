@@ -182,12 +182,6 @@ final class TranslationOrderLocaleExtensionTest extends TestCase
             ->willReturn(true)
         ;
 
-        $this->queryBuilder
-            ->expects($this->once())
-            ->method('getRootAliases')
-            ->willReturn(['alias'])
-        ;
-
         $this->sectionProvider
             ->expects($this->once())
             ->method('getSection')
@@ -207,6 +201,56 @@ final class TranslationOrderLocaleExtensionTest extends TestCase
                 ],
             ],
         ]);
+    }
+
+    #[DataProvider('getLocaleCodeContexts')]
+    #[Test]
+    public function it_does_nothing_when_locale_code_has_been_resolved_from_filters_and_it_is_shop_section(
+        array $contextWithLocaleCode,
+    ): void {
+        $this->queryBuilder
+            ->expects($this->once())
+            ->method('getEntityManager')
+            ->willReturn($this->entityManager)
+        ;
+
+        $this->entityManager
+            ->expects($this->once())
+            ->method('getClassMetadata')
+            ->with(ProductInterface::class)
+            ->willReturn($this->classMetadata)
+        ;
+
+        $this->classMetadata
+            ->expects($this->once())
+            ->method('hasAssociation')
+            ->with('translations')
+            ->willReturn(true)
+        ;
+
+        $this->sectionProvider
+            ->expects($this->once())
+            ->method('getSection')
+            ->willReturn(new ShopApiSection())
+        ;
+
+        $this->queryBuilder
+            ->expects($this->never())
+            ->method('addSelect')
+        ;
+
+        $this->queryBuilder
+            ->expects($this->never())
+            ->method('leftJoin')
+        ;
+
+        $this->doApplyToCollection(ProductInterface::class, array_merge_recursive([
+            'filters' => [
+                'order' => [
+                    'translation.name' => 'test',
+                ],
+            ],
+        ], $contextWithLocaleCode));
     }
 
     #[DataProvider('getLocaleCodeContexts')]

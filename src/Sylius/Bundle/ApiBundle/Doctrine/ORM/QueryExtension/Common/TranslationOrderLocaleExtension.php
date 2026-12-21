@@ -46,15 +46,14 @@ final class TranslationOrderLocaleExtension implements QueryCollectionExtensionI
         if (!$queryBuilder->getEntityManager()->getClassMetadata($resourceClass)->hasAssociation('translations')) {
             return;
         }
+        if ($this->sectionProvider->getSection() instanceof ShopApiSection) {
+            return;
+        }
 
         $localeCode = $this->resolveContextLocaleCode($context);
         $rootAlias = $queryBuilder->getRootAliases()[0];
 
         if (empty($localeCode)) {
-            if ($this->sectionProvider->getSection() instanceof ShopApiSection) {
-                return;
-            }
-
             $queryBuilder
                 ->addSelect('translation')
                 ->leftJoin(
