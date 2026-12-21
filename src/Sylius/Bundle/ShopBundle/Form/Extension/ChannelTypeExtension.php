@@ -22,7 +22,7 @@ final class ChannelTypeExtension extends AbstractTypeExtension
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        if (class_exists('\Sylius\Bundle\ThemeBundle\Form\Type\ThemeNameChoiceType')) {
+        if (class_exists(ThemeNameChoiceType::class)) {
             $builder->add('themeName', ThemeNameChoiceType::class, [
                 'label' => 'sylius.form.channel.theme',
                 'required' => false,
