@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
 use Sylius\Bundle\ProductBundle\Form\EventSubscriber\BuildAttributesFormSubscriber;
+use Sylius\Bundle\ProductBundle\Form\EventSubscriber\ConfigurableProductSubscriber;
 use Sylius\Bundle\ProductBundle\Form\EventSubscriber\ProductOptionFieldSubscriber;
 use Sylius\Bundle\ProductBundle\Form\EventSubscriber\SimpleProductSubscriber;
 use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
@@ -52,6 +53,7 @@ final class ProductType extends AbstractResourceType
             ->addEventSubscriber(new ProductOptionFieldSubscriber($this->variantResolver, $this->productOptionClass))
             ->addEventSubscriber(new SimpleProductSubscriber())
             ->addEventSubscriber(new BuildAttributesFormSubscriber($this->attributeValueFactory, $this->localeProvider))
+            ->addEventSubscriber(new ConfigurableProductSubscriber())
             ->addEventListener(FormEvents::PRE_SET_DATA, $this->addCodeField(...))
             ->add('enabled', CheckboxType::class, [
                 'required' => false,

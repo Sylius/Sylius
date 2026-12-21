@@ -1,5 +1,7 @@
 sylius:
     product:
+        enabled:
+            configurable_without_variants: This configurable product has no variants yet. Create at least one variant to be able to enable it.
         sku:
             not_blank: Please enter product SKU.
             unique: Product SKU must be unique.

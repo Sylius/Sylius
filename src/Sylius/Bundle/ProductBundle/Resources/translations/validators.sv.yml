@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: Den här konfigurerbara produkten har inga varianter ännu. Skapa minst en variant för att kunna aktivera den.
         sku:
             not_blank: 'Ange produktens SKU.'
             unique: 'Produktens SKU måste vara unik.'

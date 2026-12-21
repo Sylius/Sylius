@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: لا يحتوي هذا المنتج القابل للتهيئة على أي متغيرات بعد. أنشئ متغيرًا واحدًا على الأقل لتتمكن من تفعيله.
         sku:
             not_blank: يرجى إدخال رمز SKU للمنتج.
             unique: يجب أن يكون رمز SKU للمنتج فريدًا.
