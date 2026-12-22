@@ -30,7 +30,7 @@ sylius_grid:
                     type: twig
                     label: sylius.ui.code
                     sortable: product.code
-                    path: product
+                    path: product.code
                     options:
                         template: "@SyliusAdmin/shared/grid/field/code.html.twig"
                         vars:
