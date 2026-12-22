@@ -163,14 +163,14 @@ final readonly class CheckoutAddressingContext implements Context
         $this->addressPage->selectBillingAddressProvince($provinceName);
     }
 
-    #[Given('/^the customer specify the billing (address as "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)" for "([^"]+)")$/')]
+    #[Given('/^the customer specify the billing (address as "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)" for "(?:[^"]+)")$/')]
     #[Given('the customer specify the billing address')]
     #[Given('the visitor specify the billing address')]
-    #[Given('/^the visitor specify the billing (address as "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)" for "([^"]+)")$/')]
-    #[Given('/^the visitor has specified (address as "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)" for "([^"]+)")$/')]
-    #[Given('/^the customer has specified (address as "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)" for "([^"]+)")$/')]
-    #[When('/^I specify the billing (address as "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)" for "([^"]+)")$/')]
-    #[When('/^I specify the billing (address for "([^"]+)" from "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)")$/')]
+    #[Given('/^the visitor specify the billing (address as "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)" for "(?:[^"]+)")$/')]
+    #[Given('/^the visitor has specified (address as "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)" for "(?:[^"]+)")$/')]
+    #[Given('/^the customer has specified (address as "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)" for "(?:[^"]+)")$/')]
+    #[When('/^I specify the billing (address as "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)" for "(?:[^"]+)")$/')]
+    #[When('/^I specify the billing (address for "(?:[^"]+)" from "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)")$/')]
     #[When('/^I (do not specify any billing address) information$/')]
     public function iSpecifyTheBillingAddressAs(?AddressInterface $address = null): void
     {
@@ -198,7 +198,7 @@ final readonly class CheckoutAddressingContext implements Context
         $this->addressPage->specifyBillingAddress($address);
     }
 
-    #[When('/^I specify different billing (address as "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)" for "([^"]+)")$/')]
+    #[When('/^I specify different billing (address as "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)" for "(?:[^"]+)")$/')]
     public function iSpecifyDifferentBillingAddressAs(AddressInterface $address): void
     {
         $this->addressPage->chooseDifferentBillingAddress();
