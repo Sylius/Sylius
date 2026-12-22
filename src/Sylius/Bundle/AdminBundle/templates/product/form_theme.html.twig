@@ -14,7 +14,7 @@
     {% set locale = form.parent.vars.name %}
 
     {{ form_label(form) }}
-    <div class="input-group mb-3">
+    <div class="input-group">
         {{ form_widget(form, sylius_test_form_attribute('slug', locale)) }}
         <button
             class="btn btn-outline-secondary"
