@@ -12,6 +12,8 @@ sylius_admin_payment_request_index:
 sylius_admin_payment_request_show:
     path: /{hash}
     methods: [GET]
+    requirements:
+        hash: !php/const Symfony\Component\Routing\Requirement\Requirement::UUID
     defaults:
         _controller: sylius.controller.payment_request::showAction
         _sylius:
