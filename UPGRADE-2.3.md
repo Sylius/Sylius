@@ -1,5 +1,21 @@
 # UPGRADE FROM `2.3.4` TO `2.3.5`
 
+This is a **security release**. Updating is strongly recommended.
+
+## Security fixes
+
+### [Admin] Taxon names are escaped in the whole row of the taxon tree (Medium)
+
+The taxon tree of the administration panel now escapes quotes in the taxon name it inserts into a row, and inserts
+the name in one step. A name is shown exactly as it was saved, also when it contains quotes, `$` sequences or the
+`__TAXON_ID__` and `__TAXON_NAME__` markers of the row template.
+
+**Action required.** The change is in `TaxonTreeController.js` of the AdminBundle, so it takes effect only after the
+assets of the administration panel are rebuilt. After updating, run `yarn install` and `yarn build`.
+
+If you have replaced `TaxonTreeController.js` with your own copy, apply the same change to it. A customised row
+template needs no changes.
+
 1. The `Sylius\Bundle\AdminBundle\Twig\Component\Product\ProductAttributeAutocompleteComponent` constructor accepts
    a `Symfony\Component\Routing\Generator\UrlGeneratorInterface` as an optional second argument. If you define
    this service yourself, pass the `router` service to it: without it, the attribute search on the product form

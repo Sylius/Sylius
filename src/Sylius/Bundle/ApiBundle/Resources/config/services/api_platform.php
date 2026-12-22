@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+use ApiPlatform\Metadata\UriVariablesFromIriInterface;
 use ApiPlatform\State\DenormalizationViolationFactoryInterface;
 use Sylius\Bundle\ApiBundle\ApiPlatform\Hydra\Serializer\EmptyCollectionFiltersNormalizer;
 use Sylius\Bundle\ApiBundle\ApiPlatform\Metadata\Resource\Factory\DuplicateOperationReplacerResourceMetadataCollectionFactory;
@@ -43,6 +44,12 @@ return static function (ContainerConfigurator $container) {
             service('api_platform.resource_class_resolver'),
         ])
     ;
+
+    // TODO: Remove the condition once API Platform 5.1 is the lowest supported version
+    // Sylius decorators do not implement UriVariablesFromIriInterface, so point it at the decorated API Platform converter
+    if (interface_exists(UriVariablesFromIriInterface::class)) {
+        $services->alias(UriVariablesFromIriInterface::class, 'sylius_api.api_platform.routing.iri_converter.inner');
+    }
 
     $services
         ->set('sylius_api.api_platform.routing.api_loader', ApiLoader::class)

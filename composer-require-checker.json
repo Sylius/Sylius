@@ -32,6 +32,7 @@
     "ApiPlatform\\Metadata\\Resource\\ResourceMetadataCollection",
     "ApiPlatform\\Metadata\\ResourceClassResolverInterface",
     "ApiPlatform\\Metadata\\UriVariablesConverterInterface",
+    "ApiPlatform\\Metadata\\UriVariablesFromIriInterface",
     "ApiPlatform\\Metadata\\UrlGeneratorInterface",
     "ApiPlatform\\Metadata\\Util\\ClassInfoTrait",
     "ApiPlatform\\OpenApi\\Factory\\OpenApiFactoryInterface",
