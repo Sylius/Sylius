@@ -27,6 +27,7 @@ sylius:
         not_found: 'Platba neexistuje.'
     payment_method:
         cannot_change_payment_method_for_cancelled_order: 'Nelze změnit platební metodu pro zrušenou objednávku.'
+        cannot_change_payment_method_for_non_new_payment: 'Platební metodu lze změnit pouze u platby, která ještě nebyla zahájena.'
         not_available: 'Platební metoda %name% není pro tuto objednávku k dispozici. Prosím vyberte jinou.'
         not_exist: 'Platební metoda s kódem %code% neexistuje.'
     payment_request:
