@@ -16,12 +16,22 @@ namespace Sylius\Bundle\UiBundle\Twig\Component;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveArg;
+use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\ComponentWithFormTrait;
 
 /** @see \Symfony\UX\LiveComponent\LiveCollectionTrait */
 trait LiveCollectionTrait
 {
     use ComponentWithFormTrait;
+
+    /**
+     * Indexes removed from each collection (keyed by its property path). A newly added item must never take
+     * one of them, as the form would bind it to the item that was originally stored under that index.
+     *
+     * @var array<string, list<int|string>>
+     */
+    #[LiveProp]
+    public array $liveCollectionRemovedKeys = [];
 
     #[LiveAction]
     public function addCollectionItem(
@@ -39,7 +49,8 @@ trait LiveCollectionTrait
             $data = [];
         }
 
-        $index = $this->provideNewCollectionItemIndex($data);
+        $removedKeys = array_fill_keys($this->liveCollectionRemovedKeys[$propertyPath] ?? [], null);
+        $index = $this->provideNewCollectionItemIndex($data + $removedKeys);
         $propertyAccessor->setValue(
             $this->formValues,
             sprintf('%s[%s]', $propertyPath, $index),
@@ -57,8 +68,14 @@ trait LiveCollectionTrait
     ): void {
         $propertyPath = $this->fieldNameToPropertyPath($name, $this->formName);
         $data = $propertyAccessor->getValue($this->formValues, $propertyPath);
+        if (!\is_array($data) || !array_key_exists($index, $data)) {
+            return;
+        }
+
         unset($data[$index]);
         $propertyAccessor->setValue($this->formValues, $propertyPath, $data);
+
+        $this->liveCollectionRemovedKeys[$propertyPath][] = $index;
     }
 
     protected function fieldNameToPropertyPath(string $collectionFieldName, string $rootFormName): string
