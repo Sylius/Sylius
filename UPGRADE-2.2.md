@@ -1,3 +1,24 @@
+# UPGRADE FROM `2.2.15` TO `2.2.16`
+
+### [Admin] Catalog promotion discount is shown on the order page
+
+The order items table of the order page in the administration panel now shows the discount of a catalog promotion.
+For an item bought with a catalog promotion applied:
+
+- the **Unit price** column shows the original unit price (`OrderItem::getOriginalUnitPrice()`) instead of the
+  already discounted unit price,
+- the **Unit discount** column includes the catalog promotion discount (the original unit price minus the unit price)
+  in addition to the cart promotion discount.
+
+The other columns and the totals are unchanged. Items without a catalog promotion, and items without an original unit
+price, are shown as before. As in the shop, a manually set original price of a product variant is also shown as a
+discount.
+
+If you have overridden the `@SyliusAdmin/order/show/content/sections/items/body/unit_price.html.twig` or
+`@SyliusAdmin/order/show/content/sections/items/body/unit_discount.html.twig` templates, apply the same change to them
+to show the catalog promotion discount. If you have tests that check these columns for orders with catalog promotions,
+update the expected values.
+
 # UPGRADE FROM `2.2.14` TO `2.2.15`
 
 This is a **security release**. Updating is strongly recommended.
