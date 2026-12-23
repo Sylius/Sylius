@@ -22,6 +22,7 @@ use Sylius\Behat\Page\Admin\Crud\IndexPageInterface;
 use Sylius\Behat\Page\Admin\Crud\UpdatePageInterface;
 use Sylius\Behat\Page\Admin\Customer\IndexPageInterface as CustomerIndexPageInterface;
 use Sylius\Behat\Page\Admin\Customer\ShowPageInterface;
+use Sylius\Behat\Page\Admin\Order\IndexPageInterface as OrderIndexPageInterface;
 use Sylius\Behat\Service\Resolver\CurrentPageResolverInterface;
 use Sylius\Component\Core\Formatter\StringInflector;
 use Sylius\Component\Core\Model\ChannelInterface;
@@ -32,6 +33,7 @@ final class ManagingCustomersContext implements Context
 {
     /**
      * @param CustomerIndexPageInterface $indexPage
+     * @param OrderIndexPageInterface $ordersIndexPage
      */
     public function __construct(
         private CreatePageInterface $createPage,
@@ -321,6 +323,20 @@ final class ManagingCustomersContext implements Context
     public function iSortTheOrderByField(string $field): void
     {
         $this->ordersIndexPage->sort(ucfirst($field));
+    }
+
+    #[When('I filter the orders by product :productName')]
+    public function iFilterTheOrdersByProduct(string $productName): void
+    {
+        $this->ordersIndexPage->specifyFilterProduct($productName);
+        $this->ordersIndexPage->filter();
+    }
+
+    #[When('I filter the orders by variant :variantName')]
+    public function iFilterTheOrdersByVariant(string $variantName): void
+    {
+        $this->ordersIndexPage->specifyFilterVariant($variantName);
+        $this->ordersIndexPage->filter();
     }
 
     #[Then('the customer :customer should have an account created')]

@@ -23,7 +23,7 @@ return static function (ContainerConfigurator $container) {
 
     $parameters->set('sylius.behat.page.admin.customer.create.class', '%sylius.behat.page.admin.crud.create.class%');
     $parameters->set('sylius.behat.page.admin.customer.index.class', IndexPage::class);
-    $parameters->set('sylius.behat.page.admin.customer.order_index.class', '%sylius.behat.page.admin.crud.index.class%');
+    $parameters->set('sylius.behat.page.admin.customer.order_index.class', '%sylius.behat.page.admin.order.index.class%');
     $parameters->set('sylius.behat.page.admin.customer.update.class', '%sylius.behat.page.admin.crud.update.class%');
     $parameters->set('sylius.behat.page.admin.customer.show.class', ShowPage::class);
 
@@ -45,7 +45,10 @@ return static function (ContainerConfigurator $container) {
     $services
         ->set('sylius.behat.page.admin.customer.order_index', '%sylius.behat.page.admin.customer.order_index.class%')
         ->parent('sylius.behat.page.admin.crud.index')
-        ->args(['sylius_admin_customer_order_index'])
+        ->args([
+            'sylius_admin_customer_order_index',
+            service(AutocompleteHelperInterface::class),
+        ])
     ;
 
     $services
