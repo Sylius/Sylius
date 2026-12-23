@@ -47,10 +47,10 @@ final class GenerateEncryptionKeyCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $this->io->writeln('Generating encryption key for Sylius payment encryption');
+        $this->io->text('Generating encryption key for Sylius payment encryption');
 
         if (false === $input->getOption('overwrite') && $this->filesystem->exists($this->keyPath)) {
-            $this->io->writeln(sprintf('Key file "%s" already exists.', $this->keyPath));
+            $this->io->warning(sprintf('Key file "%s" already exists.', $this->keyPath));
 
             $answer = $this->io->confirm('Do you want to overwrite it?', false);
             if (false === $answer) {
