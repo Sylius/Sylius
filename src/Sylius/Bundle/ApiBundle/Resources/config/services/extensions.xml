@@ -213,6 +213,26 @@
         </service>
 
         <service
+            id="sylius_api.doctrine.orm.query_extension.admin.payment.state_based"
+            class="Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Admin\Payment\StateBasedExtension"
+        >
+            <argument type="service" id="sylius.section_resolver.uri_based" />
+            <argument>%sylius_api.payment_states_to_filter_out%</argument>
+            <tag name="api_platform.doctrine.orm.query_extension.collection" />
+            <tag name="api_platform.doctrine.orm.query_extension.item" />
+        </service>
+
+        <service
+            id="sylius_api.doctrine.orm.query_extension.admin.shipment.state_based"
+            class="Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Admin\Shipment\StateBasedExtension"
+        >
+            <argument type="service" id="sylius.section_resolver.uri_based" />
+            <argument>%sylius_api.shipment_states_to_filter_out%</argument>
+            <tag name="api_platform.doctrine.orm.query_extension.collection" />
+            <tag name="api_platform.doctrine.orm.query_extension.item" />
+        </service>
+
+        <service
             id="sylius_api.doctrine.orm.query_extension.admin.promotion.promotion_coupon.post_result"
             class="Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Admin\Promotion\PromotionCoupon\PostResultExtension"
         >

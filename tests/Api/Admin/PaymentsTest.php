@@ -212,4 +212,43 @@ final class PaymentsTest extends JsonApiTestCase
 
         $this->assertResponseErrorMessage('Transition "complete" cannot be applied on "completed" payment.');
     }
+
+    #[Test]
+    public function it_gets_payments_without_payments_of_carts(): void
+    {
+        $this->loadFixturesFromFiles([
+            'authentication/api_administrator.yaml',
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        $this->placeOrder();
+        $this->pickUpCartWithoutTokenValue();
+
+        $this->requestGet(uri: '/api/v2/admin/payments');
+
+        $this->assertResponseSuccessful('admin/payment/get_payments');
+    }
+
+    #[Test]
+    public function it_does_not_get_payment_of_cart(): void
+    {
+        $this->loadFixturesFromFiles([
+            'authentication/api_administrator.yaml',
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        $cart = $this->pickUpCartWithoutTokenValue();
+
+        $this->requestGet(uri: '/api/v2/admin/payments/' . $cart->getLastPayment()->getId());
+
+        $this->assertResponseNotFound();
+    }
 }
