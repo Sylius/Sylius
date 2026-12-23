@@ -20,6 +20,7 @@ use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Core\Model\AdjustmentInterface;
 use Sylius\Component\Order\Model\RecursiveAdjustmentsAwareInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Webmozart\Assert\Assert;
 
 /** @implements ProviderInterface<AdjustmentInterface> */
@@ -48,7 +49,7 @@ final readonly class CollectionProvider implements ProviderInterface
         /** @var RecursiveAdjustmentsAwareInterface|null $adjustable */
         $adjustable = $this->repository->findOneBy([$this->identifier => $identifier]);
         if (null === $adjustable) {
-            throw new \RuntimeException(sprintf('Adjustable with %s="%s" not found.', $this->identifier, $identifier));
+            throw new NotFoundHttpException(sprintf('Adjustable with %s="%s" not found.', $this->identifier, $identifier));
         }
 
         return $adjustable->getAdjustmentsRecursively($context['request']->query->get('type'));
