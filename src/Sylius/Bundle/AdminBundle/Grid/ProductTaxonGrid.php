@@ -55,7 +55,7 @@ final class ProductTaxonGrid implements ProductTaxonGridInterface
                     ]),
                 TwigField::create('code', '@SyliusAdmin/shared/grid/field/code.html.twig')
                     ->setLabel('sylius.ui.code')
-                    ->setPath('product')
+                    ->setPath('product.code')
                     ->setSortable(true, 'product.code')
                     ->withOptions([
                         'vars' => [

@@ -25,7 +25,7 @@ final class CustomerOrderGrid implements CustomerOrderGridInterface
     {
         $gridBuilder
             ->setRepositoryMethod('createByCustomerIdCriteriaAwareQueryBuilder', [
-                'criteria' => null,
+                'criteria' => '$criteria',
                 'customerId' => '$id',
             ])
             ->extends('sylius_admin_order')
