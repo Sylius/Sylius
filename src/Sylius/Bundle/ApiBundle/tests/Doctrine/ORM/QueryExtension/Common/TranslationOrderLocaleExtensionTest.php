@@ -276,6 +276,55 @@ final class TranslationOrderLocaleExtensionTest extends TestCase
         ], $contextWithLocaleCode));
     }
 
+    #[DataProvider('getLocaleCodeContexts')]
+    #[Test]
+    public function it_does_nothing_when_translation_has_already_been_joined(array $contextWithLocaleCode): void
+    {
+        $this->queryBuilder
+            ->expects($this->once())
+            ->method('getEntityManager')
+            ->willReturn($this->entityManager)
+        ;
+
+        $this->entityManager
+            ->expects($this->once())
+            ->method('getClassMetadata')
+            ->with(ProductInterface::class)
+            ->willReturn($this->classMetadata)
+        ;
+
+        $this->classMetadata
+            ->expects($this->once())
+            ->method('hasAssociation')
+            ->with('translations')
+            ->willReturn(true)
+        ;
+
+        $this->queryBuilder
+            ->expects($this->once())
+            ->method('getAllAliases')
+            ->willReturn(['alias', 'translation'])
+        ;
+
+        $this->queryBuilder
+            ->expects($this->never())
+            ->method('addSelect')
+        ;
+
+        $this->queryBuilder
+            ->expects($this->never())
+            ->method('leftJoin')
+        ;
+
+        $this->doApplyToCollection(ProductInterface::class, array_merge_recursive([
+            'filters' => [
+                'order' => [
+                    'translation.name' => 'test',
+                ],
+            ],
+        ], $contextWithLocaleCode));
+    }
+
     /** @param array<string, mixed> $context */
     private function doApplyToCollection(string $resourceClass, array $context = []): void
     {
