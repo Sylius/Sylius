@@ -214,7 +214,7 @@ the database first, then run the tests of the application at the root:
   shown to others; an injection that needs an account; an administrator reaching secrets, services or files of the
   server, or storing files that are not images; an open redirect.
 - Low: XSS that only an administrator can write and only the panel shows; a token left valid after use; a check skipped
-  in a narrow configuration; disclosure of non-sensitive internals; defense in depth.
+  in a narrow configuration; disclosure of non-sensitive internals.
 
 For calibration, the published advisories were rated as follows:
 
@@ -250,18 +250,20 @@ For calibration, the published advisories were rated as follows:
 - What administrators are trusted with: the content and the configuration of the store, impersonating customers,
   reading customer data, managing the other administrators. An administrator who reaches beyond that, as described
   above, is in scope.
-- Brute force of logins and tokens, and enumeration of products, taxons or channels that the shop shows anyway: rate
-  limiting is left to the application and its infrastructure. A token short or predictable enough to be guessed is in
-  scope.
+- Brute force of logins and tokens, missing rate limiting, login throttling bypasses, enumeration of routes, of users,
+  or of products, taxons and channels that the shop shows anyway, denial of service, timing attacks, missing
+  `#[\SensitiveParameter]` attributes. Rate limiting is left to the application and its infrastructure. A token short
+  or predictable enough to be guessed is in scope.
 - Preconditions that are already a compromise: knowing `APP_SECRET`, the JWT keys or the payment encryption key, writing
   to the database, the cache, the session storage, the media filesystem or a Messenger transport, controlling the
   configuration or the environment.
 - Bugs in the third-party dependencies (Symfony, API Platform, Doctrine, Payum and its gateways, Twig, Symfony UX,
   LiipImagine, `lexik/jwt-authentication-bundle`) and in the Sylius plugins: they are separate projects. The way Sylius
   configures and uses them is in scope. The Sylius packages listed above are not in this list.
-- The fixtures and their default passwords, the development and test environments (`dev`, `test`, `test_cached`: the
-  web profiler, the plaintext password hasher of the test configuration), `src/Sylius/Behat`, `tests/`, the `tests`
-  and `test` directories of the packages, `features/`, `.github/`, `.docker/` and `.bunnyshell/`.
+- The fixtures and their default passwords, anything that is only available with `APP_DEBUG=1` or an `APP_ENV` other
+  than `prod` (the `dev`, `test` and `test_cached` environments: the web profiler, the plaintext password hasher of the
+  test configuration), the classes in `Test` namespaces, `src/Sylius/Behat`, `tests/`, the `tests` and `test`
+  directories of the packages, `features/`, `.github/`, `.docker/` and `.bunnyshell/`.
 
 ## Reports
 
