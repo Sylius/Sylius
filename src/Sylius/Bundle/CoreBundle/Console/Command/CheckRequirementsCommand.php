@@ -19,6 +19,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'sylius:install:check-requirements',
@@ -53,7 +54,7 @@ EOT
             );
         }
 
-        $output->writeln('<info>Success! Your system can run Sylius properly.</info>');
+        (new SymfonyStyle($input, $output))->success('Your system can run Sylius properly.');
 
         return Command::SUCCESS;
     }

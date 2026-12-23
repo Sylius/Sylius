@@ -77,8 +77,8 @@ EOT
         $suite = $input->getOption('fixture-suite');
 
         $outputStyle = new SymfonyStyle($input, $output);
-        $outputStyle->writeln('<info>Installing Sylius...</info>');
         $outputStyle->writeln($this->getSyliusLogo());
+        $outputStyle->title('Installing Sylius');
 
         $commandExecutor = new CommandExecutor($input, $output, $this->getApplication());
 
@@ -104,9 +104,8 @@ EOT
             }
         }
 
-        $outputStyle->newLine(2);
         $outputStyle->success($this->getProperFinalMessage($errored));
-        $outputStyle->writeln('You can now open your store at the following path under the website root: /');
+        $outputStyle->note('You can now open your store at the following path under the website root: /');
 
         return $errored ? Command::FAILURE : Command::SUCCESS;
     }
