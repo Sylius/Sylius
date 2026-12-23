@@ -7,7 +7,7 @@ sylius_grid:
                     repository:
                         method: createByCustomerIdCriteriaAwareQueryBuilder
                         arguments:
-                            criteria: ~
+                            criteria: $criteria
                             customerId: $id
             fields:
                 customer:
