@@ -33,7 +33,7 @@ COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /u
 
 RUN install-php-extensions exif gd intl pdo_mysql pdo_pgsql zip \
     && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && printf '%s\n' date.timezone=UTC memory_limit=-1 > "$PHP_INI_DIR/conf.d/zz-ci.ini"
+    && printf '%s\n' date.timezone=UTC memory_limit=-1 variables_order=EGPCS > "$PHP_INI_DIR/conf.d/zz-ci.ini"
 
 COPY . /src
 WORKDIR /src
