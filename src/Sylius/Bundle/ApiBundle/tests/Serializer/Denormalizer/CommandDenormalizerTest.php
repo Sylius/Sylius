@@ -148,4 +148,31 @@ final class CommandDenormalizerTest extends TestCase
 
         $this->commandDenormalizer->denormalize($data, '', null, $context);
     }
+
+    public function testThrowsExceptionForMismatchedRequestBodyType(): void
+    {
+        $previousException = NotNormalizableValueException::createForUnexpectedDataType(
+            '',
+            123,
+            ['array', 'string'],
+        );
+
+        $exception = new UnexpectedValueException('', 400, $previousException);
+
+        $context = ['input' => ['class' => RegisterShopUser::class]];
+
+        $this->nameConverter->expects(self::never())->method('normalize');
+
+        $this->baseNormalizer
+            ->expects(self::once())
+            ->method('denormalize')
+            ->with(123, '', null, $context)
+            ->willThrowException($exception);
+
+        self::expectException(InvalidRequestArgumentException::class);
+
+        self::expectExceptionMessage('Request body should be of type "array, string".');
+
+        $this->commandDenormalizer->denormalize(123, '', null, $context);
+    }
 }

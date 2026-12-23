@@ -328,4 +328,29 @@ final class PaymentMethodTest extends JsonApiTestCase
             ],
         );
     }
+
+    #[Test]
+    public function it_does_not_allow_to_select_payment_method_with_request_body_that_is_not_an_object(): void
+    {
+        $this->loadFixturesFromFiles([
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        $tokenValue = $this->pickUpCart();
+        $this->addItemToCart('MUG_BLUE', 3, $tokenValue);
+        $cart = $this->updateCartWithAddress($tokenValue);
+
+        $this->client->request(
+            method: 'PATCH',
+            uri: sprintf('/api/v2/shop/orders/%s/payments/%s', $tokenValue, $cart->getLastPayment()->getId()),
+            server: $this->headerBuilder()->withMergePatchJsonContentType()->withJsonLdAccept()->build(),
+            content: '123',
+        );
+
+        $this->assertResponseErrorMessage('Request body should be of type "array, string".', Response::HTTP_BAD_REQUEST);
+    }
 }
