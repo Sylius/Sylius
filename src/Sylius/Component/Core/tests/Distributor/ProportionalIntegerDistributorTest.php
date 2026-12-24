@@ -61,6 +61,16 @@ final class ProportionalIntegerDistributorTest extends TestCase
         $this->assertSame([0], $this->distributor->distribute([0], -299));
     }
 
+    public function testShouldNotDistributeRemainderToElementsWithoutParticipationInTotal(): void
+    {
+        $this->assertSame([0, -34, -33, -33], $this->distributor->distribute([0, 100, 100, 100], -100));
+    }
+
+    public function testShouldDistributeIntegerSmallerThanNumberOfItems(): void
+    {
+        $this->assertSame([1, 1, 0, 0, 0], $this->distributor->distribute([100, 100, 100, 100, 100], 2));
+    }
+
     public function testShouldKeepOriginalKeysAfterComputation(): void
     {
         $this->assertSame(
