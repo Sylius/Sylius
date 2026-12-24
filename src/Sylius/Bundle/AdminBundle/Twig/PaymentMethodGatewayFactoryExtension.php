@@ -27,7 +27,7 @@ final class PaymentMethodGatewayFactoryExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sylius_has_payment_method_with_gateway_factory', [$this, 'hasPaymentMethodWithGatewayFactory']),
+            new TwigFunction('sylius_has_payment_method_with_gateway_factory', $this->hasPaymentMethodWithGatewayFactory(...)),
         ];
     }
 

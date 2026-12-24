@@ -31,7 +31,7 @@ final class PaymentMethodExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sylius_admin_get_payment_gateways', [$this, 'getPaymentGateways']),
+            new TwigFunction('sylius_admin_get_payment_gateways', $this->getPaymentGateways(...)),
         ];
     }
 

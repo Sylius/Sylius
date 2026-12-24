@@ -46,7 +46,7 @@ final class ChannelUrlExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sylius_channel_url', [$this, 'generateChannelUrl']),
+            new TwigFunction('sylius_channel_url', $this->generateChannelUrl(...)),
         ];
     }
 
