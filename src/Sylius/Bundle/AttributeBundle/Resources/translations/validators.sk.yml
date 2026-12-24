@@ -5,11 +5,11 @@ sylius:
     attribute:
         name:
             not_blank: 'Zadajte názov atribútu.'
-            min_length: 'Názov atribútu musí mať aspoň 1 znak.|Názov atribútu musí mať aspoň {{ limit }} znakov.'
-            max_length: 'Názov atribútu nesmie byť dlhší ako 1 znak.|Názov atribútu nesmie byť dlhší ako {{ limit }} znakov.'
+            min_length: 'Názov atribútu musí mať aspoň 1 znak.|Názov atribútu musí mať aspoň {{ limit }} znaky.|Názov atribútu musí mať aspoň {{ limit }} znakov.'
+            max_length: 'Názov atribútu nesmie byť dlhší ako 1 znak.|Názov atribútu nesmie byť dlhší ako {{ limit }} znaky.|Názov atribútu nesmie byť dlhší ako {{ limit }} znakov.'
         code:
-            min_length: 'Kód atribútu musí mať aspoň 1 znak.|Kód atribútu musí mať aspoň {{ limit }} znakov.'
-            max_length: 'Kód atribútu nesmie byť dlhší ako 1 znak.|Kód atribútu nesmie byť dlhší ako {{ limit }} znakov.'
+            min_length: 'Kód atribútu musí mať aspoň 1 znak.|Kód atribútu musí mať aspoň {{ limit }} znaky.|Kód atribútu musí mať aspoň {{ limit }} znakov.'
+            max_length: 'Kód atribútu nesmie byť dlhší ako 1 znak.|Kód atribútu nesmie byť dlhší ako {{ limit }} znaky.|Kód atribútu nesmie byť dlhší ako {{ limit }} znakov.'
             not_blank: 'Zadajte kód atribútu.'
             regex: 'Kód atribútu môže obsahovať iba písmená, čísla, pomlčky a podčiarkovníky.'
             unique: 'Tento kód už je použiteľný.'
@@ -20,8 +20,8 @@ sylius:
             multiple: 'Konfigurácia multiple musí byť pravda, ak je zadaný minimálny alebo maximálny počet položiek.'
         presentation:
             not_blank: 'Zadajte popis atribútu.'
-            min_length: 'Popis atribútu musí mať aspoň 1 znak.|Popis atribútu musí mať aspoň {{ limit }} znakov.'
-            max_length: 'Popis atribútu nesmie byť dlhší ako 1 znak.|Popis atribútu nesmie byť dlhší ako {{ limit }} znakov.'
+            min_length: 'Popis atribútu musí mať aspoň 1 znak.|Popis atribútu musí mať aspoň {{ limit }} znaky.|Popis atribútu musí mať aspoň {{ limit }} znakov.'
+            max_length: 'Popis atribútu nesmie byť dlhší ako 1 znak.|Popis atribútu nesmie byť dlhší ako {{ limit }} znaky.|Popis atribútu nesmie byť dlhší ako {{ limit }} znakov.'
         type:
             unregistered: 'Typ atribútu "%type%" nie je zaregistrovaný. Dostupné typy atribútov: %available_types%.'
     attribute_value:

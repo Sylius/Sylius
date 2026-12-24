@@ -9,7 +9,7 @@ sylius:
         slug:
             not_blank: 'Prosím zadejte slug produktu.'
             unique: 'Slug produktu musí být jedinečný.'
-            max_length: 'Slug produktu nesmí být delší než 1 znak.|Slug produktu nesmí být delší než {{ limit }} znaků.'
+            max_length: 'Slug produktu nesmí být delší než 1 znak.|Slug produktu nesmí být delší než {{ limit }} znaky.|Slug produktu nesmí být delší než {{ limit }} znaků.'
         code:
             max_length: 'Kód nesmí být delší než {{ limit }} znaků.'
             not_blank: 'Prosím zadejte kód produktu.'
@@ -17,12 +17,12 @@ sylius:
             unique: 'Kód produktu musí být jedinečný.'
         name:
             not_blank: 'Prosím zadejte název produktu.'
-            min_length: 'Název produktu musí mít alespoň 1 znak.|Název produktu musí mít alespoň {{ limit }} znaků.'
-            max_length: 'Název produktu nesmí být delší než 1 znak.|Název produktu nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Název produktu musí mít alespoň 1 znak.|Název produktu musí mít alespoň {{ limit }} znaky.|Název produktu musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Název produktu nesmí být delší než 1 znak.|Název produktu nesmí být delší než {{ limit }} znaky.|Název produktu nesmí být delší než {{ limit }} znaků.'
         meta_keywords:
-            max_length: 'Meta klíčová slova produktu nesmí být delší než 1 znak.|Meta klíčová slova produktu nesmí být delší než {{ limit }} znaků.'
+            max_length: 'Meta klíčová slova produktu nesmí být delší než 1 znak.|Meta klíčová slova produktu nesmí být delší než {{ limit }} znaky.|Meta klíčová slova produktu nesmí být delší než {{ limit }} znaků.'
         meta_description:
-            max_length: 'Meta popis produktu nesmí být delší než 1 znak.|Meta popis produktu nesmí být delší než {{ limit }} znaků.'
+            max_length: 'Meta popis produktu nesmí být delší než 1 znak.|Meta popis produktu nesmí být delší než {{ limit }} znaky.|Meta popis produktu nesmí být delší než {{ limit }} znaků.'
     product_variant:
         combination: 'Varianta s touto sadou možností již existuje.'
         code:
@@ -44,10 +44,10 @@ sylius:
             unique: 'Možnost s daným kódem již existuje.'
         name:
             not_blank: 'Prosím zadejte název možnosti.'
-            min_length: 'Název možnosti musí mít alespoň 1 znak.|Název možnosti musí mít alespoň {{ limit }} znaků.'
-            max_length: 'Název možnosti nesmí být delší než 1 znak.|Název možnosti nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Název možnosti musí mít alespoň 1 znak.|Název možnosti musí mít alespoň {{ limit }} znaky.|Název možnosti musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Název možnosti nesmí být delší než 1 znak.|Název možnosti nesmí být delší než {{ limit }} znaky.|Název možnosti nesmí být delší než {{ limit }} znaků.'
         values:
-            min_count: 'Prosím přidejte alespoň {{ limit }} hodnotu možnosti.|Prosím přidejte alespoň {{ limit }} hodnoty možnosti.'
+            min_count: 'Prosím přidejte alespoň {{ limit }} hodnotu možnosti.|Prosím přidejte alespoň {{ limit }} hodnoty možnosti.|Prosím přidejte alespoň {{ limit }} hodnot možnosti.'
     option_value:
         code:
             max_length: 'Kód nesmí být delší než {{ limit }} znaků.'
@@ -65,11 +65,11 @@ sylius:
     association_type:
         name:
             not_blank: 'Prosím zadejte název typu asociace.'
-            min_length: 'Název typu asociace musí mít alespoň 1 znak.|Název asociace musí mít alespoň {{ limit }} znaků.'
-            max_length: 'Název typu asociace nesmí být delší než 1 znak.|Název asociace nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Název typu asociace musí mít alespoň 1 znak.|Název asociace musí mít alespoň {{ limit }} znaky.|Název asociace musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Název typu asociace nesmí být delší než 1 znak.|Název asociace nesmí být delší než {{ limit }} znaky.|Název asociace nesmí být delší než {{ limit }} znaků.'
         code:
-            min_length: 'Kód typu asociace musí mít alespoň 1 znak.|Kód typu asociace musí mít alespoň {{ limit }} znaků.'
-            max_length: 'Kód typu asociace nesmí být delší než 1 znak.|Kód typu asociace nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Kód typu asociace musí mít alespoň 1 znak.|Kód typu asociace musí mít alespoň {{ limit }} znaky.|Kód typu asociace musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Kód typu asociace nesmí být delší než 1 znak.|Kód typu asociace nesmí být delší než {{ limit }} znaky.|Kód typu asociace nesmí být delší než {{ limit }} znaků.'
             not_blank: 'Prosím zadejte kód typu asociace.'
             regex: 'Kód typu asociace může obsahovat pouze písmena, číslice, pomlčky a podtržítka.'
             unique: 'Typ asociace s daným kódem již existuje.'

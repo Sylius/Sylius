@@ -5,8 +5,8 @@ sylius:
     tax_category:
         name:
             not_blank: 'Vă rugăm să introduceți numele categoriei de taxă.'
-            min_length: 'Numele categoriei de taxă trebuie să aibă cel puțin 1 caracter.|Numele categoriei de taxă trebuie să aibă cel puțin {{ limit }} caractere.'
-            max_length: 'Numele categoriei de taxă nu poate avea mai mult de 1 caracter.|Numele categoriei de taxă nu poate avea mai mult de {{ limit }} caractere.'
+            min_length: 'Numele categoriei de taxă trebuie să aibă cel puțin 1 caracter.|Numele categoriei de taxă trebuie să aibă cel puțin {{ limit }} caractere.|Numele categoriei de taxă trebuie să aibă cel puțin {{ limit }} de caractere.'
+            max_length: 'Numele categoriei de taxă nu poate avea mai mult de 1 caracter.|Numele categoriei de taxă nu poate avea mai mult de {{ limit }} caractere.|Numele categoriei de taxă nu poate avea mai mult de {{ limit }} de caractere.'
         code:
             max_length: 'Codul nu poate avea mai mult de {{ limit }} caractere.'
             not_blank: 'Vă rugăm să introduceți codul categoriei de taxă.'
@@ -17,8 +17,8 @@ sylius:
             not_blank: 'Vă rugăm să selectați categoria de taxă.'
         name:
             not_blank: 'Vă rugăm să introduceți numele cotei de taxă.'
-            min_length: 'Numele cotei de taxă trebuie să aibă cel puțin 1 caracter.|Numele cotei de taxă trebuie să aibă cel puțin {{ limit }} caractere.'
-            max_length: 'Numele cotei de taxă nu poate avea mai mult de 1 caracter.|Numele cotei de taxă nu poate avea mai mult de {{ limit }} caractere.'
+            min_length: 'Numele cotei de taxă trebuie să aibă cel puțin 1 caracter.|Numele cotei de taxă trebuie să aibă cel puțin {{ limit }} caractere.|Numele cotei de taxă trebuie să aibă cel puțin {{ limit }} de caractere.'
+            max_length: 'Numele cotei de taxă nu poate avea mai mult de 1 caracter.|Numele cotei de taxă nu poate avea mai mult de {{ limit }} caractere.|Numele cotei de taxă nu poate avea mai mult de {{ limit }} de caractere.'
         amount:
             invalid: 'Valoarea cotei de taxă este invalidă.'
             not_blank: 'Vă rugăm să introduceți valoarea cotei de taxă.'
