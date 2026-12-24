@@ -119,6 +119,27 @@ final class OrderShipmentTaxesApplicatorTest extends TestCase
         $this->applicator->apply($this->order, $this->zone);
     }
 
+    public function testShouldRoundShipmentTaxes(): void
+    {
+        $this->order->method('getShippingTotal')->willReturn(999);
+        $this->order->method('hasShipments')->willReturn(true);
+        $this->order->method('getShipments')->willReturn(new ArrayCollection([$this->firstShipment]));
+        $this->firstShipment->method('getAdjustmentsTotal')->willReturn(999);
+        $this->firstShipment->method('getMethod')->willReturn($this->firstShippingMethod);
+        $this->taxRateResolver->method('resolve')->willReturn($this->taxRate);
+        $this->taxRate->method('getLabel')->willReturn('VAT (23%)');
+        $this->taxRate->method('isIncludedInPrice')->willReturn(true);
+        $this->calculator->method('calculate')->with(999, $this->taxRate)->willReturn(186.80);
+        $this->adjustmentsFactory
+            ->expects($this->once())
+            ->method('createWithData')
+            ->with(AdjustmentInterface::TAX_ADJUSTMENT, 'VAT (23%)', 187, true)
+            ->willReturn($this->shippingTaxAdjustment);
+        $this->firstShipment->expects($this->once())->method('addAdjustment')->with($this->shippingTaxAdjustment);
+
+        $this->applicator->apply($this->order, $this->zone);
+    }
+
     public function testShouldApplyTaxesOnMultipleShipmentsBasedOnShipmentAdjustmentsPromotionsAndRate(): void
     {
         $secondShippingTaxAdjustment = $this->createMock(AdjustmentInterface::class);
