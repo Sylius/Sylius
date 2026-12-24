@@ -29,6 +29,7 @@ final readonly class PersistProcessor implements ProcessorInterface
         private ProcessorInterface $processor,
         private ImageCreatorInterface $productImageCreator,
         private ValidatorInterface $validator,
+        private string $productImageClass,
     ) {
     }
 
@@ -36,14 +37,27 @@ final readonly class PersistProcessor implements ProcessorInterface
     {
         Assert::notInstanceOf($operation, DeleteOperationInterface::class);
 
+        $file = $context['request']->files->get('file');
+        $validationGroups = $operation->getValidationContext()['groups'] ?? [];
+
+        $violations = $this->validator
+            ->startContext()
+            ->atPath('file')
+            ->validatePropertyValue($this->productImageClass, 'file', $file, $validationGroups)
+            ->getViolations()
+        ;
+        if (0 !== \count($violations)) {
+            throw new ValidationException($violations);
+        }
+
         $image = $this->productImageCreator->create(
             $context['request']->attributes->get('code', ''),
-            $context['request']->files->get('file'),
+            $file,
             $context['request']->request->get('type'),
             ['productVariants' => $context['request']->request->all('productVariants')],
         );
 
-        $violations = $this->validator->validate($image, null, $operation->getValidationContext()['groups'] ?? []);
+        $violations = $this->validator->validate($image, null, $validationGroups);
         if (0 !== \count($violations)) {
             throw new ValidationException($violations);
         }

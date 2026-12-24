@@ -301,6 +301,34 @@ final class ProductImagesTest extends JsonApiTestCase
     }
 
     #[Test]
+    public function it_prevents_product_image_creation_with_a_disallowed_file_type(): void
+    {
+        $fixtures = $this->loadFixturesFromFiles(['authentication/api_administrator.yaml', 'product/product_image.yaml']);
+
+        /** @var ProductInterface $product */
+        $product = $fixtures['product_mug'];
+
+        $storedImagesCount = $this->countStoredImages();
+
+        $this->requestPost(
+            sprintf('/api/v2/admin/products/%s/images', $product->getCode()),
+            headers: $this->headerBuilder()->withMultipartFormDataContentType()->build(),
+            files: ['file' => $this->getUploadedFile('xss.svg', 'xss.svg', 'image/svg+xml')],
+        );
+
+        $this->assertResponseViolations(
+            [
+                [
+                    'propertyPath' => 'file',
+                    'message' => 'The file is not a valid image. Allowed types are image/jpeg, image/png, image/gif, image/webp.',
+                ],
+            ],
+        );
+
+        $this->assertSame($storedImagesCount, $this->countStoredImages());
+    }
+
+    #[Test]
     public function it_prevents_product_image_creation_with_unrelated_variant(): void
     {
         $fixtures = $this->loadFixturesFromFiles(['authentication/api_administrator.yaml', 'product/product_image.yaml']);
@@ -407,5 +435,17 @@ final class ProductImagesTest extends JsonApiTestCase
         );
 
         $this->assertResponseCode($this->client->getResponse(), Response::HTTP_NO_CONTENT);
+    }
+
+    private function countStoredImages(): int
+    {
+        $imagesDirectory = self::getContainer()->getParameter('sylius_core.images_dir');
+        if (!is_dir($imagesDirectory)) {
+            return 0;
+        }
+
+        return iterator_count(new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($imagesDirectory, \FilesystemIterator::SKIP_DOTS),
+        ));
     }
 }

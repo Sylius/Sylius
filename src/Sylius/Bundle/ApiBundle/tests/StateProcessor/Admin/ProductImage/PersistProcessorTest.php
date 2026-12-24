@@ -26,8 +26,11 @@ use Symfony\Component\HttpFoundation\FileBag;
 use Symfony\Component\HttpFoundation\InputBag;
 use Symfony\Component\HttpFoundation\ParameterBag;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Validator\ConstraintViolation;
 use Symfony\Component\Validator\ConstraintViolationInterface;
+use Symfony\Component\Validator\ConstraintViolationList;
 use Symfony\Component\Validator\ConstraintViolationListInterface;
+use Symfony\Component\Validator\Validator\ContextualValidatorInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 final class PersistProcessorTest extends TestCase
@@ -46,7 +49,12 @@ final class PersistProcessorTest extends TestCase
         $this->processor = $this->createMock(ProcessorInterface::class);
         $this->productImageCreator = $this->createMock(ImageCreatorInterface::class);
         $this->validator = $this->createMock(ValidatorInterface::class);
-        $this->persistProcessor = new PersistProcessor($this->processor, $this->productImageCreator, $this->validator);
+        $this->persistProcessor = new PersistProcessor(
+            $this->processor,
+            $this->productImageCreator,
+            $this->validator,
+            ProductImageInterface::class,
+        );
     }
 
     public function testImplementsProcessorInterface(): void
@@ -80,6 +88,8 @@ final class PersistProcessorTest extends TestCase
         $filesMock->expects(self::once())->method('get')->with('file')->willReturn($file);
 
         $requestMock->files = $filesMock;
+
+        $this->expectFileValidation($file, new ConstraintViolationList());
 
         $requestParams = new InputBag([
             'type' => 'type',
@@ -137,6 +147,8 @@ final class PersistProcessorTest extends TestCase
 
         $requestMock->files = $filesMock;
 
+        $this->expectFileValidation($file, new ConstraintViolationList());
+
         $requestParams = new InputBag([
             'type' => 'type',
             'productVariants' => ['/api/v2/admin/product-variants/MUG'],
@@ -175,6 +187,36 @@ final class PersistProcessorTest extends TestCase
         $this->persistProcessor->process($productImageMock, $operation, [], ['request' => $requestMock]);
     }
 
+    public function testThrowsAValidationExceptionAndDoesNotCreateAProductImageIfTheFileIsNotValid(): void
+    {
+        /** @var Request|MockObject $requestMock */
+        $requestMock = $this->createMock(Request::class);
+        /** @var FileBag|MockObject $filesMock */
+        $filesMock = $this->createMock(FileBag::class);
+
+        $operation = new Post(validationContext: ['groups' => ['sylius']]);
+
+        $file = new \SplFileInfo(__FILE__);
+
+        $filesMock->expects(self::once())->method('get')->with('file')->willReturn($file);
+
+        $requestMock->files = $filesMock;
+
+        $this->expectFileValidation($file, new ConstraintViolationList([
+            new ConstraintViolation('message', null, [], null, 'file', $file),
+        ]));
+
+        $this->productImageCreator->expects(self::never())->method('create');
+
+        $this->validator->expects(self::never())->method('validate');
+
+        $this->processor->expects(self::never())->method('process');
+
+        $this->expectException(ValidationException::class);
+
+        $this->persistProcessor->process(null, $operation, [], ['request' => $requestMock]);
+    }
+
     public function testThrowsAnExceptionForDeleteOperation(): void
     {
         $deleteOperation = new Delete();
@@ -184,5 +226,22 @@ final class PersistProcessorTest extends TestCase
         self::expectException(\InvalidArgumentException::class);
 
         $this->persistProcessor->process($productImageMock, $deleteOperation, [], []);
+    }
+
+    private function expectFileValidation(\SplFileInfo $file, ConstraintViolationList $violations): void
+    {
+        /** @var ContextualValidatorInterface|MockObject $contextualValidatorMock */
+        $contextualValidatorMock = $this->createMock(ContextualValidatorInterface::class);
+
+        $this->validator->expects(self::once())->method('startContext')->willReturn($contextualValidatorMock);
+
+        $contextualValidatorMock->expects(self::once())->method('atPath')->with('file')->willReturnSelf();
+
+        $contextualValidatorMock->expects(self::once())
+            ->method('validatePropertyValue')
+            ->with(ProductImageInterface::class, 'file', $file, ['sylius'])
+            ->willReturnSelf();
+
+        $contextualValidatorMock->expects(self::once())->method('getViolations')->willReturn($violations);
     }
 }
