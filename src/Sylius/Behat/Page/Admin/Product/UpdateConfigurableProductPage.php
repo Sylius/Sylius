@@ -133,9 +133,7 @@ class UpdateConfigurableProductPage extends BaseUpdatePage implements UpdateConf
 
     protected function getElement(string $name, array $parameters = []): NodeElement
     {
-        if (!isset($parameters['%locale%'])) {
-            $parameters['%locale%'] = 'en_US';
-        }
+        $parameters['%locale%'] ??= 'en_US';
 
         return parent::getElement($name, $parameters);
     }

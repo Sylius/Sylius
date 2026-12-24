@@ -178,9 +178,7 @@ final readonly class CheckoutAddressingContext implements Context
             $this->addressPage->open();
         }
 
-        if ($address === null) {
-            $address = $this->addressFactory->createDefault();
-        }
+        $address ??= $this->addressFactory->createDefault();
 
         $billingKey = sprintf(
             'billing_address_%s_%s',
@@ -211,9 +209,7 @@ final readonly class CheckoutAddressingContext implements Context
     #[When('/^I define the billing (address as "[^"]+", "[^"]+", "[^"]+", "[^"]+" for "[^"]+")$/')]
     public function iSpecifiedTheBillingAddress(?AddressInterface $address = null): void
     {
-        if (null === $address) {
-            $address = $this->addressFactory->createDefault();
-        }
+        $address ??= $this->addressFactory->createDefault();
 
         if (!$this->addressPage->isOpen()) {
             $this->addressPage->open();

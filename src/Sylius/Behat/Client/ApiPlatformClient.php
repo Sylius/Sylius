@@ -335,9 +335,7 @@ final class ApiPlatformClient implements ApiClientInterface
 
     public function request(?RequestInterface $request = null, bool $forgetResponse = false): Response
     {
-        if ($request === null) {
-            $request = $this->request;
-        }
+        $request ??= $this->request;
 
         $this->setServerParameters();
 

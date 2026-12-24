@@ -43,9 +43,7 @@ final class OrderByIdentifierSqlWalker extends SqlWalker
             return;
         }
 
-        if (null === $ast->orderByClause) {
-            $ast->orderByClause = new OrderByClause([]);
-        }
+        $ast->orderByClause ??= new OrderByClause([]);
 
         if (!$metadata->isIdentifierComposite) {
             $ast->orderByClause->orderByItems[] = $this->createOrderByItem($dqlAlias, $identifierFieldNames[0]);

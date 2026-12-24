@@ -53,9 +53,7 @@ final class NotificationType implements \Stringable
 
     private static function getTyped(string $type): self
     {
-        if (!isset(static::$types[$type])) {
-            static::$types[$type] = new self($type);
-        }
+        static::$types[$type] ??= new self($type);
 
         return static::$types[$type];
     }
