@@ -1,0 +1,56 @@
+{% set statistics_data = hookable_metadata.context.statistics_data %}
+{% set period = hookable_metadata.context.period %}
+{% set periods = {
+    '2 weeks': {label: 'sylius.ui.statistics.2weeks', interval: 'day'},
+    'month': {label: 'sylius.ui.statistics.month', interval: 'day'},
+    'year': {label: 'sylius.ui.statistics.year', interval: 'month', test_attribute: 'year-split-into-months'},
+} %}
+
+<twig:shadcn:Card class="mb-4" data-loading="addClass(opacity-60)">
+    <twig:shadcn:Card:Header>
+        <twig:shadcn:Card:Title>{{ 'sylius.ui.sales'|trans }}</twig:shadcn:Card:Title>
+        <twig:shadcn:Card:Description>{{ statistics_data.sales_summary.intervals|first }} – {{ statistics_data.sales_summary.intervals|last }}</twig:shadcn:Card:Description>
+        <twig:shadcn:Card:Action class="flex items-center gap-2">
+            <div class="inline-flex rounded-lg bg-muted p-[3px]" role="group">
+                {% for value, option in periods %}
+                    <button
+                        type="button"
+                        class="{{ 'inline-flex h-7 cursor-pointer items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground'
+                            ~ (period == value ? ' bg-background text-foreground shadow-sm') }}"
+                        aria-pressed="{{ period == value ? 'true' : 'false' }}"
+                        data-action="live#action"
+                        data-live-action-param="prevent|changeRange"
+                        data-live-period-param="{{ value }}"
+                        data-live-interval-param="{{ option.interval }}"
+                        {% if option.test_attribute is defined %}{{ sylius_test_html_attribute(option.test_attribute) }}{% endif %}
+                    >
+                        {{ option.label|trans }}
+                    </button>
+                {% endfor %}
+            </div>
+            <div class="inline-flex gap-1">
+                {% set nav_class = 'inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border bg-background hover:bg-muted dark:border-input dark:bg-input/30 [&_svg]:size-4' %}
+                <button type="button" class="{{ nav_class }}" aria-label="{{ 'sylius.ui.previous'|trans }}" data-action="live#action" data-live-action-param="prevent|getPreviousPeriod" {{ sylius_test_html_attribute('previous-period') }}>
+                    {{ ux_icon('lucide:chevron-left', {class: 'rtl:rotate-180'}) }}
+                </button>
+                <button type="button" class="{{ nav_class }}" aria-label="{{ 'sylius.ui.next'|trans }}" data-action="live#action" data-live-action-param="prevent|getNextPeriod" {{ sylius_test_html_attribute('next-period') }}>
+                    {{ ux_icon('lucide:chevron-right', {class: 'rtl:rotate-180'}) }}
+                </button>
+            </div>
+        </twig:shadcn:Card:Action>
+    </twig:shadcn:Card:Header>
+    <twig:shadcn:Card:Content>
+        <div
+            id="statistics-chart"
+            data-controller="sylius-admin--statistics-chart"
+            data-sylius-admin--statistics-chart-intervals-value="{{ statistics_data.sales_summary.intervals|json_encode }}"
+            data-sylius-admin--statistics-chart-sales-value="{{ statistics_data.sales_summary.sales|json_encode }}"
+            data-sylius-admin--statistics-chart-paid-orders-count-value="{{ statistics_data.sales_summary.paid_orders_count|json_encode }}"
+            data-sylius-admin--statistics-chart-currency-value="{{ statistics_data.currency_symbol }}"
+            data-sylius-admin--statistics-chart-sales-label-value="{{ 'sylius.ui.sales'|trans }}"
+            data-sylius-admin--statistics-chart-paid-orders-label-value="{{ 'sylius.ui.paid_orders'|trans }}"
+        >
+            <div class="min-h-80" data-sylius-admin--statistics-chart-target="canvas" data-live-ignore></div>
+        </div>
+    </twig:shadcn:Card:Content>
+</twig:shadcn:Card>

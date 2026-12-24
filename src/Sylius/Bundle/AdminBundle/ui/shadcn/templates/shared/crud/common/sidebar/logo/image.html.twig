@@ -1,0 +1,9 @@
+{# Sylius mark in the square (the only part left when the sidebar is collapsed to icons), then the wordmark. #}
+{% set configuration = hookable_metadata.configuration %}
+<div class="flex aspect-square size-8 shrink-0 items-center justify-center">
+    {{ include('@SyliusAdmin/shared/helper/sylius_logo.html.twig', {variant: 'mark', class: 'size-7!'}) }}
+</div>
+<div class="grid flex-1 text-start leading-tight">
+    {{ include('@SyliusAdmin/shared/helper/sylius_logo.html.twig', {variant: 'wordmark', class: 'h-4! w-auto! self-start text-sidebar-foreground'}) }}
+    <span class="truncate text-xs text-sidebar-foreground/70">{{ 'sylius.ui.administration'|trans }}</span>
+</div>
