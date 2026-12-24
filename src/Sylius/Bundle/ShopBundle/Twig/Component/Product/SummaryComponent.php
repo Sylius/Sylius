@@ -68,6 +68,10 @@ class SummaryComponent
 
         $changedVariant = $this->productVariantRepository->find($variantId);
 
+        if (null === $changedVariant) {
+            return;
+        }
+
         if ($changedVariant === $this->variant) {
             return;
         }
