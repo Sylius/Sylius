@@ -21,17 +21,14 @@ use Doctrine\DBAL\Driver\Result;
  */
 class DriverResultMock implements Result
 {
-    /** @var list<array<string, mixed>> */
-    private array $resultSet;
-
     /**
      * Creates a new mock statement that will serve the provided fake result set to clients.
      *
      * @param list<array<string, mixed>> $resultSet The faked SQL result set.
      */
-    public function __construct(array $resultSet = [])
-    {
-        $this->resultSet = $resultSet;
+    public function __construct(
+        private array $resultSet = [],
+    ) {
     }
 
     public function fetchNumeric(): array|false

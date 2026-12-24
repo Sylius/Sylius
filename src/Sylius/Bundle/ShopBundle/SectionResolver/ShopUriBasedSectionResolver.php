@@ -18,12 +18,9 @@ use Sylius\Bundle\CoreBundle\SectionResolver\UriBasedSectionResolverInterface;
 
 final class ShopUriBasedSectionResolver implements UriBasedSectionResolverInterface
 {
-    /** @var string */
-    private $shopCustomerAccountUri;
-
-    public function __construct(string $shopCustomerAccountUri = 'account')
-    {
-        $this->shopCustomerAccountUri = $shopCustomerAccountUri;
+    public function __construct(
+        private string $shopCustomerAccountUri = 'account',
+    ) {
     }
 
     public function getSection(string $uri): SectionInterface
