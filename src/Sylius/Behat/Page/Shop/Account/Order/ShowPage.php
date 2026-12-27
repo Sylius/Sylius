@@ -38,9 +38,8 @@ class ShowPage extends SyliusPage implements ShowPageInterface
     public function getNumber(): string
     {
         $numberText = $this->getElement('number')->getText();
-        $numberText = str_replace('#', '', $numberText);
 
-        return $numberText;
+        return str_replace('#', '', $numberText);
     }
 
     public function hasShippingAddress(
