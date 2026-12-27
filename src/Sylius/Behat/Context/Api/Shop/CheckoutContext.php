@@ -1478,20 +1478,6 @@ final class CheckoutContext implements Context
         return $this->client->executeCustomRequest($request);
     }
 
-    private function selectShippingMethod(ShippingMethodInterface $shippingMethod): Response
-    {
-        $request = $this->requestFactory->customItemAction(
-            'shop',
-            Resources::ORDERS,
-            $this->sharedStorage->get('cart_token'),
-            HTTPRequest::METHOD_PATCH,
-            sprintf('shipments/%s', $this->getCart()['shipments'][0]['id']),
-        );
-        $request->setContent(['shippingMethod' => $this->iriConverter->getIriFromResourceInSection($shippingMethod, 'shop')]);
-
-        return $this->client->executeCustomRequest($request);
-    }
-
     private function addAddress(
         string $addressType,
         string $city,

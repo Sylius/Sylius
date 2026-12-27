@@ -1374,14 +1374,6 @@ final readonly class ProductContext implements Context
         $product->addTranslation($translation);
     }
 
-    private function removeProductTranslation(ProductInterface $product, $locale): void
-    {
-        /** @var ProductTranslationInterface $translation */
-        $translation = $product->getTranslation($locale);
-
-        $product->removeTranslation($translation);
-    }
-
     /**
      * @param string $name
      * @param string $locale
