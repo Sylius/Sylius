@@ -60,7 +60,7 @@ final class OrderPromotionsIntegrityCheckerTest extends TestCase
     public function testReturnsPromotionIfPromotionIsNotValid(): void
     {
         $order = $this->createMock(OrderInterface::class);
-        $oldPromotion = $this->createMock(PromotionInterface::class);
+        $oldPromotion = $this->createStub(PromotionInterface::class);
         $newPromotion = $this->createStub(PromotionInterface::class);
 
         $order

@@ -139,7 +139,7 @@ final class CachedPerRequestChannelContextTest extends TestCase
 
     public function testDoesNotCacheChannelNotFoundExceptionsForNullMasterRequests(): void
     {
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
 
         $this->requestStack->expects(self::exactly(2))
             ->method('getMainRequest')

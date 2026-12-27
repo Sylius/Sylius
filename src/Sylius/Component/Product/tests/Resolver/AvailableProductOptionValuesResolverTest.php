@@ -71,7 +71,7 @@ final class AvailableProductOptionValuesResolverTest extends TestCase
 
     public function testFiltersOutValuesWithoutRelatedEnabledVariants(): void
     {
-        $productOptionValue1 = $this->createMock(ProductOptionValueInterface::class);
+        $productOptionValue1 = $this->createStub(ProductOptionValueInterface::class);
         $productOptionValue2 = $this->createStub(ProductOptionValueInterface::class);
         $productVariant = $this->createMock(ProductVariantInterface::class);
 

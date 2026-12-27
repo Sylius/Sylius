@@ -55,7 +55,7 @@ final class TaxRateResolverTest extends TestCase
     {
         $taxCategory = $this->createMock(TaxCategoryInterface::class);
         $firstTaxRate = $this->createStub(TaxRateInterface::class);
-        $secondTaxRate = $this->createMock(TaxRateInterface::class);
+        $secondTaxRate = $this->createStub(TaxRateInterface::class);
         $thirdTaxRate = $this->createStub(TaxRateInterface::class);
         $expectedCalls = [
             1 => [$firstTaxRate, false],

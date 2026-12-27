@@ -44,7 +44,7 @@ final class LazyOptionTest extends TestCase
     {
         /** @var RepositoryInterface&MockObject $repository */
         $repository = $this->createMock(RepositoryInterface::class);
-        $resource = $this->createMock(ResourceInterface::class);
+        $resource = $this->createStub(ResourceInterface::class);
         $options = $this->createStub(Options::class);
 
         $repository->method('findOneBy')->willReturnMap([
@@ -63,7 +63,7 @@ final class LazyOptionTest extends TestCase
     {
         /** @var RepositoryInterface&MockObject $repository */
         $repository = $this->createMock(RepositoryInterface::class);
-        $resource = $this->createMock(ResourceInterface::class);
+        $resource = $this->createStub(ResourceInterface::class);
         $options = $this->createStub(Options::class);
 
         $repository->expects($this->never())->method('findOneBy');
