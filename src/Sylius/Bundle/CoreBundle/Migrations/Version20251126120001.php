@@ -18,9 +18,9 @@ use Sylius\Bundle\CoreBundle\Doctrine\Migrations\AbstractPostgreSQLMigration;
 
 final class Version20251126120001 extends AbstractPostgreSQLMigration
 {
-    private const INDEX_NAME = 'IDX_TELEMETRY_ORDER_STATS';
+    private const string INDEX_NAME = 'IDX_TELEMETRY_ORDER_STATS';
 
-    private const TABLE_NAME = 'sylius_order';
+    private const string TABLE_NAME = 'sylius_order';
 
     public function getDescription(): string
     {

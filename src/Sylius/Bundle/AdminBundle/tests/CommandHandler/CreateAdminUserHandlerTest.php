@@ -32,23 +32,23 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class CreateAdminUserHandlerTest extends TestCase
 {
-    private const NON_CANONICALIZED_EMAIL = 'SYLius@exaMPLE.com';
+    private const string NON_CANONICALIZED_EMAIL = 'SYLius@exaMPLE.com';
 
-    private const EMAIL = 'sylius@example.com';
+    private const string EMAIL = 'sylius@example.com';
 
-    private const USERNAME = 'username';
+    private const string USERNAME = 'username';
 
-    private const PASSWORD = 'password';
+    private const string PASSWORD = 'password';
 
-    private const FIRST_NAME = 'First name';
+    private const string FIRST_NAME = 'First name';
 
-    private const LAST_NAME = 'Last name';
+    private const string LAST_NAME = 'Last name';
 
-    private const LOCALE_CODE = 'en_US';
+    private const string LOCALE_CODE = 'en_US';
 
-    private const ENABLED = true;
+    private const bool ENABLED = true;
 
-    private const GROUPS = ['sylius', 'sylius_user_create'];
+    private const array GROUPS = ['sylius', 'sylius_user_create'];
 
     private MockObject $adminUserFactory;
 

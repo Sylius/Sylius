@@ -35,9 +35,9 @@ final class CreateAdminUserCommand extends Command
 {
     use HandleTrait;
 
-    private const ADMINISTRATION_ACCESS = 'Administration access';
+    private const string ADMINISTRATION_ACCESS = 'Administration access';
 
-    private const API_ACCESS = 'API access';
+    private const string API_ACCESS = 'API access';
 
     protected SymfonyStyle $io;
 

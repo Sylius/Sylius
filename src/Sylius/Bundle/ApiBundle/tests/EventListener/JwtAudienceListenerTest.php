@@ -31,12 +31,12 @@ use Symfony\Component\Security\Core\User\UserInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class JwtAudienceListenerTest extends TestCase
 {
-    private const ADMIN_AUDIENCE = 'sylius-api-admin';
+    private const string ADMIN_AUDIENCE = 'sylius-api-admin';
 
-    private const SHOP_AUDIENCE = 'sylius-api-shop';
+    private const string SHOP_AUDIENCE = 'sylius-api-shop';
 
     /** @var array<string, array{audience: string, principal: class-string}> */
-    private const FIREWALL_EXPECTATIONS = [
+    private const array FIREWALL_EXPECTATIONS = [
         'api_admin' => ['audience' => self::ADMIN_AUDIENCE, 'principal' => AdminUserInterface::class],
         'api_shop' => ['audience' => self::SHOP_AUDIENCE, 'principal' => ShopUserInterface::class],
     ];

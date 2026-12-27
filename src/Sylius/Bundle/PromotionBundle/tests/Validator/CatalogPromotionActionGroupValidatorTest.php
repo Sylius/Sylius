@@ -30,7 +30,7 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class CatalogPromotionActionGroupValidatorTest extends TestCase
 {
-    private const VALIDATION_GROUPS = [
+    private const array VALIDATION_GROUPS = [
         'test' => ['test_group'],
         'another_test' => ['another_test_group'],
     ];

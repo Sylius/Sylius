@@ -28,7 +28,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class ImpersonationVoterTest extends TestCase
 {
-    private const FIREWALL_NAME = 'test';
+    private const string FIREWALL_NAME = 'test';
 
     private MockObject&RequestStack $requestStack;
 

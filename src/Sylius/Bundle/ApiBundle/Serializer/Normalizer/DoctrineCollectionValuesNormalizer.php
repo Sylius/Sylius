@@ -22,7 +22,7 @@ final class DoctrineCollectionValuesNormalizer implements NormalizerInterface, N
 {
     use NormalizerAwareTrait;
 
-    private const NORMALIZATION_CONTEXT_KEY = 'collection_values';
+    private const string NORMALIZATION_CONTEXT_KEY = 'collection_values';
 
     public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {

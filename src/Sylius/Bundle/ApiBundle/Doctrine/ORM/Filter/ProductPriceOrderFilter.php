@@ -23,7 +23,7 @@ use Webmozart\Assert\Assert;
 
 final class ProductPriceOrderFilter extends AbstractFilter
 {
-    private const ALLOWED_DIRECTIONS = ['asc', 'desc'];
+    private const array ALLOWED_DIRECTIONS = ['asc', 'desc'];
 
     protected function filterProperty(
         string $property,

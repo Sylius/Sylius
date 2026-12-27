@@ -36,7 +36,7 @@ final class ErrorTemplateFinderTest extends TestCase
 
     private ErrorTemplateFinder $errorTemplateFinder;
 
-    private const TEMPLATE_PREFIX = '@SyliusAdmin/errors';
+    private const string TEMPLATE_PREFIX = '@SyliusAdmin/errors';
 
     protected function setUp(): void
     {

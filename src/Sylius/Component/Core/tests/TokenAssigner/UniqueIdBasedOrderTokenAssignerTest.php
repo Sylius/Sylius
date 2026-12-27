@@ -24,7 +24,7 @@ use Sylius\Resource\Generator\RandomnessGeneratorInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class UniqueIdBasedOrderTokenAssignerTest extends TestCase
 {
-    private const TOKEN_LENGTH = 32;
+    private const int TOKEN_LENGTH = 32;
 
     private MockObject&RandomnessGeneratorInterface $generator;
 

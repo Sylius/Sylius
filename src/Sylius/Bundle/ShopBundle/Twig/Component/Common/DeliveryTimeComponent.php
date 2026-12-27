@@ -30,9 +30,9 @@ final class DeliveryTimeComponent
     use HookableLiveComponentTrait;
     use TemplatePropTrait;
 
-    private const TRANS_EXACT = 'sylius.ui.delivery_time.exact';
+    private const string TRANS_EXACT = 'sylius.ui.delivery_time.exact';
 
-    private const TRANS_RANGE = 'sylius.ui.delivery_time.range';
+    private const string TRANS_RANGE = 'sylius.ui.delivery_time.range';
 
     public function __construct(
         private readonly DeliveryTimeProviderInterface $deliveryTimeProvider,

@@ -32,7 +32,7 @@ final class ChannelDenormalizerTest extends TestCase
 
     private ChannelDenormalizer $channelDenormalizer;
 
-    private const ALREADY_CALLED = 'sylius_channel_denormalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_channel_denormalizer_already_called';
 
     protected function setUp(): void
     {

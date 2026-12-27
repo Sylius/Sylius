@@ -32,21 +32,21 @@ use Symfony\Component\Messenger\Stamp\HandledStamp;
 #[AllowMockObjectsWithoutExpectations]
 final class CreateAdminUserCommandTest extends TestCase
 {
-    private const EMAIL = 'sylius@example.com';
+    private const string EMAIL = 'sylius@example.com';
 
-    private const LOCALE_CODE = 'en_US';
+    private const string LOCALE_CODE = 'en_US';
 
-    private const USERNAME = 'Username';
+    private const string USERNAME = 'Username';
 
-    private const PASSWORD = 'Password';
+    private const string PASSWORD = 'Password';
 
-    private const FIRST_NAME = 'First name';
+    private const string FIRST_NAME = 'First name';
 
-    private const LAST_NAME = 'Last name';
+    private const string LAST_NAME = 'Last name';
 
-    private const YES = 'yes';
+    private const string YES = 'yes';
 
-    private const NO = 'no';
+    private const string NO = 'no';
 
     private CommandTester $command;
 

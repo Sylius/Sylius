@@ -20,9 +20,9 @@ use PHPUnit\Framework\Attributes\Test;
 
 final class AdminSectionNotFoundPageTest extends JsonApiTestCase
 {
-    private const ADMIN_404_PAGE_HOOK = 'data-test-back-to-dashboard-link';
+    private const string ADMIN_404_PAGE_HOOK = 'data-test-back-to-dashboard-link';
 
-    private const SHOP_404_PAGE_HOOK = 'The page you are looking for does not exist.';
+    private const string SHOP_404_PAGE_HOOK = 'The page you are looking for does not exist.';
 
     #[Before]
     public function setUpClient(): void

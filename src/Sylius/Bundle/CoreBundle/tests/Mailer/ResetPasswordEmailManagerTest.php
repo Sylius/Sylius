@@ -26,7 +26,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class ResetPasswordEmailManagerTest extends KernelTestCase
 {
-    private const RECIPIENT_EMAIL = 'sylius@example.com';
+    private const string RECIPIENT_EMAIL = 'sylius@example.com';
 
     private ResetPasswordEmailManagerInterface $resetPasswordEmailManager;
 

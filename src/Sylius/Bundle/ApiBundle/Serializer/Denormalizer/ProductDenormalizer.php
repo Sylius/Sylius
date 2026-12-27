@@ -24,7 +24,7 @@ final class ProductDenormalizer implements DenormalizerInterface, DenormalizerAw
 {
     use DenormalizerAwareTrait;
 
-    private const ALREADY_CALLED = 'sylius_product_denormalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_product_denormalizer_already_called';
 
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {

@@ -22,7 +22,7 @@ use ApiPlatform\Metadata\Resource\ResourceMetadataCollection;
 /** @internal */
 final readonly class ForceEagerAwareResourceMetadataCollectionFactory implements ResourceMetadataCollectionFactoryInterface
 {
-    private const SYLIUS_OPERATION_PREFIX = 'sylius_api_';
+    private const string SYLIUS_OPERATION_PREFIX = 'sylius_api_';
 
     public function __construct(
         private ResourceMetadataCollectionFactoryInterface $decorated,

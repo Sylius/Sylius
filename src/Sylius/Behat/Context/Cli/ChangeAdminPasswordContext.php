@@ -30,7 +30,7 @@ final class ChangeAdminPasswordContext implements Context
 {
     use SecurePasswordTrait;
 
-    private const ADMIN_USER_CHANGE_PASSWORD = 'sylius:admin-user:change-password';
+    private const string ADMIN_USER_CHANGE_PASSWORD = 'sylius:admin-user:change-password';
 
     private Application $application;
 

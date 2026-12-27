@@ -54,7 +54,7 @@ final class ProductVariantNormalizerTest extends TestCase
 
     private ChannelInterface&MockObject $channelMock;
 
-    private const ALREADY_CALLED = 'sylius_product_variant_normalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_product_variant_normalizer_already_called';
 
     protected function setUp(): void
     {

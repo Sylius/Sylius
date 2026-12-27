@@ -23,7 +23,7 @@ final class CustomerDenormalizer implements DenormalizerInterface, DenormalizerA
 {
     use DenormalizerAwareTrait;
 
-    private const ALREADY_CALLED = 'sylius_customer_denormalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_customer_denormalizer_already_called';
 
     public function __construct(private readonly ClockInterface $clock)
     {

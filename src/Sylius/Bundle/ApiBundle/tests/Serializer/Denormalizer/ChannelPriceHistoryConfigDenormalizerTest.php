@@ -34,7 +34,7 @@ final class ChannelPriceHistoryConfigDenormalizerTest extends TestCase
 
     private ChannelPriceHistoryConfigDenormalizer $channelPriceHistoryConfigDenormalizer;
 
-    private const ALREADY_CALLED = 'sylius_channel_price_history_config_denormalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_channel_price_history_config_denormalizer_already_called';
 
     protected function setUp(): void
     {

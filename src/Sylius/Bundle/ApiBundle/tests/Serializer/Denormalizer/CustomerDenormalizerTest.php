@@ -28,7 +28,7 @@ final class CustomerDenormalizerTest extends TestCase
 
     private CustomerDenormalizer $customerDenormalizer;
 
-    private const ALREADY_CALLED = 'sylius_customer_denormalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_customer_denormalizer_already_called';
 
     protected function setUp(): void
     {

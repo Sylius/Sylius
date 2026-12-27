@@ -25,9 +25,9 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 )]
 final class ShowPlusInfoCommand extends Command
 {
-    private const SYLIUS_PLUS_URL = 'https://sylius.com/plus/';
+    private const string SYLIUS_PLUS_URL = 'https://sylius.com/plus/';
 
-    private const SYLIUS_STORE_URL = 'https://store.sylius.com/';
+    private const string SYLIUS_STORE_URL = 'https://store.sylius.com/';
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {

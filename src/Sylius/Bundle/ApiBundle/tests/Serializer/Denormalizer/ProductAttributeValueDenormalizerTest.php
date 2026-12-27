@@ -30,7 +30,7 @@ final class ProductAttributeValueDenormalizerTest extends TestCase
 
     private ProductAttributeValueDenormalizer $productAttributeValueDenormalizer;
 
-    private const ALREADY_CALLED = 'sylius_product_attribute_value_denormalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_product_attribute_value_denormalizer_already_called';
 
     protected function setUp(): void
     {

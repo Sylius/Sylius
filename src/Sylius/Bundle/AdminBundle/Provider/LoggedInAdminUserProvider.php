@@ -23,7 +23,7 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 
 final readonly class LoggedInAdminUserProvider implements LoggedInAdminUserProviderInterface
 {
-    private const SECURITY_SESSION_KEY = '_security_admin';
+    private const string SECURITY_SESSION_KEY = '_security_admin';
 
     /** @param UserRepositoryInterface<AdminUserInterface> $adminUserRepository */
     public function __construct(

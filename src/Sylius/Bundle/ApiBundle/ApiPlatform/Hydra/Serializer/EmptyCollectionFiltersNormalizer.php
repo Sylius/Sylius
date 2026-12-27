@@ -30,13 +30,13 @@ final class EmptyCollectionFiltersNormalizer implements NormalizerInterface, Nor
 {
     use HydraPrefixTrait;
 
-    private const SEARCH_SUFFIX = 'search';
+    private const string SEARCH_SUFFIX = 'search';
 
-    private const MAPPING_SUFFIX = 'mapping';
+    private const string MAPPING_SUFFIX = 'mapping';
 
-    private const TEMPLATE_SUFFIX = 'template';
+    private const string TEMPLATE_SUFFIX = 'template';
 
-    private const EMPTY_FILTERS_QUERY = '{?}';
+    private const string EMPTY_FILTERS_QUERY = '{?}';
 
     public function __construct(
         private readonly NormalizerInterface $decorated,

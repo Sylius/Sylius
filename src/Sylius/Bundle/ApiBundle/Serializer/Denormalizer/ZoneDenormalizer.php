@@ -22,7 +22,7 @@ use Webmozart\Assert\Assert;
 
 final readonly class ZoneDenormalizer implements DenormalizerInterface
 {
-    private const ALREADY_CALLED = 'sylius_zone_denormalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_zone_denormalizer_already_called';
 
     public function __construct(
         private DenormalizerInterface $denormalizer,

@@ -36,7 +36,7 @@ final class ShippingMethodNormalizer implements NormalizerInterface, NormalizerA
     use NormalizerAwareTrait;
     use SerializationGroupsSupportTrait;
 
-    private const ALREADY_CALLED = 'sylius_shipping_method_normalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_shipping_method_normalizer_already_called';
 
     public function __construct(
         private readonly SectionProviderInterface $sectionProvider,

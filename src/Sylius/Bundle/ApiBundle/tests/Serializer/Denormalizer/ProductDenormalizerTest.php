@@ -34,7 +34,7 @@ final class ProductDenormalizerTest extends TestCase
         $this->productDenormalizer = new ProductDenormalizer();
     }
 
-    private const ALREADY_CALLED = 'sylius_product_denormalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_product_denormalizer_already_called';
 
     public function testDoesNotSupportDenormalizationWhenTheDenormalizerHasAlreadyBeenCalled(): void
     {

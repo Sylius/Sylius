@@ -29,7 +29,7 @@ final class GeneratedPromotionCouponsNormalizer implements NormalizerInterface, 
     use NormalizerAwareTrait;
     use SerializationGroupsSupportTrait;
 
-    private const ALREADY_CALLED = 'sylius_generated_promotion_coupons_normalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_generated_promotion_coupons_normalizer_already_called';
 
     public function __construct(
         private readonly SectionProviderInterface $sectionProvider,

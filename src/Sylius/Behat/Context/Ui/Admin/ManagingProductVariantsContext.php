@@ -33,7 +33,7 @@ use Webmozart\Assert\Assert;
 
 final class ManagingProductVariantsContext implements Context
 {
-    private const HUGE_NUMBER = '2147483647';
+    private const string HUGE_NUMBER = '2147483647';
 
     use ValidationTrait;
 

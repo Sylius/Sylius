@@ -46,7 +46,7 @@ final class DayBasedOrdersTotalProviderTest extends TestCase
         $this->period = new \DatePeriod($this->start, new \DateInterval('P1D'), $this->end);
     }
 
-    private const GROUP_SELECT = [
+    private const array GROUP_SELECT = [
         'year' => 'YEAR(o.checkoutCompletedAt) AS year',
         'month' => 'MONTH(o.checkoutCompletedAt) AS month',
         'day' => 'DAY(o.checkoutCompletedAt) AS day',

@@ -36,9 +36,9 @@ final class ManagingProductVariantsContext implements Context
 {
     use ValidationTrait;
 
-    private const FIRST_COLLECTION_ITEM = 0;
+    private const int FIRST_COLLECTION_ITEM = 0;
 
-    private const HUGE_NUMBER = 2147483647;
+    private const int HUGE_NUMBER = 2147483647;
 
     public function __construct(
         private ProductVariantResolverInterface $variantResolver,

@@ -26,11 +26,11 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class OrderEmailManagerTest extends KernelTestCase
 {
-    private const RECIPIENT_EMAIL = 'test@example.com';
+    private const string RECIPIENT_EMAIL = 'test@example.com';
 
-    private const LOCALE_CODE = 'en_US';
+    private const string LOCALE_CODE = 'en_US';
 
-    private const ORDER_NUMBER = '#000001';
+    private const string ORDER_NUMBER = '#000001';
 
     #[Test]
     public function it_sends_order_confirmation_email(): void

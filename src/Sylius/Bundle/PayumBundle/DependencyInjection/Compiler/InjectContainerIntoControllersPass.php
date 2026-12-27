@@ -33,7 +33,7 @@ use Symfony\Component\DependencyInjection\Reference;
  */
 final class InjectContainerIntoControllersPass implements CompilerPassInterface
 {
-    private const SERVICES = [
+    private const array SERVICES = [
         AuthorizeController::class,
         CancelController::class,
         CaptureController::class,
