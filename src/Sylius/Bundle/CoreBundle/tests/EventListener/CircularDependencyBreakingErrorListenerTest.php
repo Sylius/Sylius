@@ -54,7 +54,7 @@ final class CircularDependencyBreakingErrorListenerTest extends TestCase
         }
 
         // Assert
-        Assert::assertNotNull($throwable);
+        Assert::assertInstanceOf(\Throwable::class, $throwable);
         Assert::assertSame($firstException, $throwable);
         Assert::assertSame($secondException, $firstException->getPrevious());
         Assert::assertNull($secondException->getPrevious());
@@ -92,7 +92,7 @@ final class CircularDependencyBreakingErrorListenerTest extends TestCase
         }
 
         // Assert
-        Assert::assertNotNull($throwable);
+        Assert::assertInstanceOf(\Throwable::class, $throwable);
         Assert::assertSame($firstException, $throwable);
         Assert::assertSame($secondException, $firstException->getPrevious());
         Assert::assertSame($thirdException, $secondException->getPrevious());
@@ -127,7 +127,7 @@ final class CircularDependencyBreakingErrorListenerTest extends TestCase
         }
 
         // Assert
-        Assert::assertNotNull($throwable);
+        Assert::assertInstanceOf(\Throwable::class, $throwable);
         Assert::assertSame($firstException, $throwable);
         Assert::assertSame($secondException, $firstException->getPrevious());
         Assert::assertNull($secondException->getPrevious());
