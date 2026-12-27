@@ -20,7 +20,7 @@ class VariantsElement extends SyliusElement implements VariantsElementInterface
 {
     public function countVariantsOnPage(): int
     {
-        /** @var NodeElement $variants|array */
+        /** @var NodeElement[] $variants */
         $variants = $this->getDocument()->findAll('css', '[data-test-variant]');
 
         return \count($variants);
@@ -38,7 +38,7 @@ class VariantsElement extends SyliusElement implements VariantsElementInterface
         string $currentStock,
         string $channelCode,
     ): bool {
-        /** @var NodeElement $variantRow */
+        /** @var NodeElement[] $variantRows */
         $variantRows = $this->getDocument()->findAll('css', '[data-test-variant]');
 
         /** @var NodeElement $variant */

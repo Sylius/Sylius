@@ -47,7 +47,7 @@ final class ChannelPricingLogEntryTest extends JsonApiTestCase
 
         /** @var RepositoryInterface $channelPricingLogEntryRepository */
         $channelPricingLogEntryRepository = $this->getContainer()->get('sylius.repository.channel_pricing_log_entry');
-        /** @var ChannelPricingLogEntryInterface $firstLogEntry */
+        /** @var ChannelPricingLogEntryInterface $channelPricingLogEntry */
         $channelPricingLogEntry = $channelPricingLogEntryRepository->findOneBy(['channelPricing' => $channelPricing]);
 
         $this->client->request(
