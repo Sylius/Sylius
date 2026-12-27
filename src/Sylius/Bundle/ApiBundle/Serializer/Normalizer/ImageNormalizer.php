@@ -48,7 +48,7 @@ class ImageNormalizer implements NormalizerInterface, NormalizerAwareInterface
         /** @var array<string, string> $data */
         $data = $this->normalizer->normalize($object, $format, $context);
 
-        if (true === array_key_exists('path', $data)) {
+        if (array_key_exists('path', $data)) {
             $data['path'] = $this->resolvePath($data);
         }
 
