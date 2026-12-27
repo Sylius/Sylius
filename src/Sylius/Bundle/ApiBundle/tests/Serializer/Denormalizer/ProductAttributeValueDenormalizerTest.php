@@ -153,10 +153,10 @@ final class ProductAttributeValueDenormalizerTest extends TestCase
             ->expects($this->once())
             ->method('denormalize')
             ->with(
-                $this->callback(function (array $data) {
+                $this->callback(function (array $data): bool {
                     $keys = array_keys($data);
-
-                    return $keys[0] === 'attribute';
+                    $this->assertSame('attribute', $keys[0]);
+                    return true;
                 }),
                 ProductAttributeValueInterface::class,
             )

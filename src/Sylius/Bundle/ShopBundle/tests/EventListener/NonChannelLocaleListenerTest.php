@@ -172,7 +172,11 @@ final class NonChannelLocaleListenerTest extends TestCase
         $event
             ->expects($this->once())
             ->method('setResponse')
-            ->with($this->callback(fn ($response) => $response instanceof RedirectResponse && $response->getTargetUrl() === '/ga/'))
+            ->with($this->callback(function ($response): bool {
+                $this->assertInstanceOf(RedirectResponse::class, $response);
+                $this->assertSame('/ga/', $response->getTargetUrl());
+                return true;
+            }))
         ;
 
         $this->nonChannelLocaleListener->restrictRequestLocale($event);

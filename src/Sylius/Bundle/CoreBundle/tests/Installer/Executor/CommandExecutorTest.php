@@ -93,11 +93,14 @@ final class CommandExecutorTest extends TestCase
             ->expects($this->once())
             ->method('run')
             ->with(
-                $this->callback(fn (ArrayInput $input) => $input->getFirstArgument() === 'command' &&
-                    $input->getParameterOption('--no-debug') === true &&
-                    $input->getParameterOption('--env') === 'dev' &&
-                    $input->hasParameterOption('--verbose') &&
-                    $input->hasParameterOption('--no-interaction')),
+                $this->callback(function (ArrayInput $input): bool {
+                    $this->assertSame('command', $input->getFirstArgument());
+                    $this->assertSame(true, $input->getParameterOption('--no-debug'));
+                    $this->assertSame('dev', $input->getParameterOption('--env'));
+                    $this->assertTrue($input->hasParameterOption('--verbose'));
+                    $this->assertTrue($input->hasParameterOption('--no-interaction'));
+                    return true;
+                }),
                 $this->isInstanceOf(NullOutput::class),
             )
             ->willReturn(0)

@@ -158,8 +158,9 @@ final class VisitorBasedExtensionTest extends TestCase
         $queryBuilder->expects($this->exactly(3))
             ->method('leftJoin')
             ->with(
-                $this->callback(function ($arg1) use (&$expectedLeftJoins, &$leftJoinCall) {
-                    return $arg1 === $expectedLeftJoins[$leftJoinCall][0];
+                $this->callback(function ($arg1) use (&$expectedLeftJoins, &$leftJoinCall): bool {
+                    $this->assertSame($expectedLeftJoins[$leftJoinCall][0], $arg1);
+                    return true;
                 }),
                 $this->callback(function ($arg2) use (&$expectedLeftJoins, &$leftJoinCall) {
                     $result = $arg2 === $expectedLeftJoins[$leftJoinCall][1];

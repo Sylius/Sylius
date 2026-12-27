@@ -609,7 +609,9 @@ final class PaymentRequestEncrypterTest extends TestCase
             ->expects($this->once())
             ->method('setPayload')
             ->with($this->callback(function (mixed $payload): bool {
-                return $payload instanceof \stdClass && $payload->foo === 'bar';
+                $this->assertInstanceOf(\stdClass::class, $payload);
+                $this->assertSame('bar', $payload->foo);
+                return true;
             }));
         $paymentRequest
             ->expects($this->never())
@@ -677,11 +679,10 @@ final class PaymentRequestEncrypterTest extends TestCase
             ->expects($this->once())
             ->method('setResponseData')
             ->with($this->callback(function (array $data): bool {
-                return
-                    isset($data['key']) &&
-                    $data['key'] instanceof \stdClass &&
-                    $data['key']->foo === 'bar'
-                ;
+                $this->assertArrayHasKey('key', $data);
+                $this->assertInstanceOf(\stdClass::class, $data['key']);
+                $this->assertSame('bar', $data['key']->foo);
+                return true;
             }));
 
         $paymentRequestEncrypter->decrypt($paymentRequest);

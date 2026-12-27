@@ -147,8 +147,9 @@ final class ChannelAndLocaleBasedExtensionTest extends TestCase
         $this->queryBuilder->expects(self::exactly(2))
             ->method('setParameter')
             ->with(
-                $this->callback(function ($name) use (&$expectedParams, &$callIndex) {
-                    return $name === $expectedParams[$callIndex][0];
+                $this->callback(function ($name) use (&$expectedParams, &$callIndex): bool {
+                    $this->assertSame($expectedParams[$callIndex][0], $name);
+                    return true;
                 }),
                 $this->callback(function ($value) use (&$expectedParams, &$callIndex) {
                     $result = $value === $expectedParams[$callIndex][1];
@@ -274,8 +275,9 @@ final class ChannelAndLocaleBasedExtensionTest extends TestCase
         $this->queryBuilder->expects(self::exactly(2))
             ->method('setParameter')
             ->with(
-                $this->callback(function ($name) use (&$expectedParams, &$callIndex) {
-                    return $name === $expectedParams[$callIndex][0];
+                $this->callback(function ($name) use (&$expectedParams, &$callIndex): bool {
+                    $this->assertSame($expectedParams[$callIndex][0], $name);
+                    return true;
                 }),
                 $this->callback(function ($value) use (&$expectedParams, &$callIndex) {
                     $result = $value === $expectedParams[$callIndex][1];
