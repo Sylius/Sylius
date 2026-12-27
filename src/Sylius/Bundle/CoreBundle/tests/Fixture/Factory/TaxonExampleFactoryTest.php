@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Tests\Sylius\Bundle\CoreBundle\Fixture\Factory;
 
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\Fixture\Factory\ExampleFactoryInterface;
 use Sylius\Bundle\CoreBundle\Fixture\Factory\TaxonExampleFactory;
@@ -28,20 +29,20 @@ final class TaxonExampleFactoryTest extends TestCase
 {
     private FactoryInterface&MockObject $taxonFactory;
 
-    private MockObject&TaxonRepositoryInterface $taxonRepository;
+    private Stub&TaxonRepositoryInterface $taxonRepository;
 
     private MockObject&RepositoryInterface $localeRepository;
 
-    private MockObject&TaxonSlugGeneratorInterface $taxonSlugGenerator;
+    private Stub&TaxonSlugGeneratorInterface $taxonSlugGenerator;
 
     private TaxonExampleFactory $factory;
 
     protected function setUp(): void
     {
         $this->taxonFactory = $this->createMock(FactoryInterface::class);
-        $this->taxonRepository = $this->createMock(TaxonRepositoryInterface::class);
+        $this->taxonRepository = $this->createStub(TaxonRepositoryInterface::class);
         $this->localeRepository = $this->createMock(RepositoryInterface::class);
-        $this->taxonSlugGenerator = $this->createMock(TaxonSlugGeneratorInterface::class);
+        $this->taxonSlugGenerator = $this->createStub(TaxonSlugGeneratorInterface::class);
         $this->factory = new TaxonExampleFactory(
             $this->taxonFactory,
             $this->taxonRepository,

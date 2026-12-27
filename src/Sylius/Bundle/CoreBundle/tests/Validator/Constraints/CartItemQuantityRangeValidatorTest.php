@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Tests\Sylius\Bundle\CoreBundle\Validator\Constraints;
 
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\Validator\Constraints\CartItemQuantityRange;
 use Sylius\Bundle\CoreBundle\Validator\Constraints\CartItemQuantityRangeValidator;
@@ -25,7 +26,7 @@ use Symfony\Component\Validator\Violation\ConstraintViolationBuilderInterface;
 
 final class CartItemQuantityRangeValidatorTest extends TestCase
 {
-    private MockObject&PropertyAccessorInterface $propertyAccessor;
+    private Stub&PropertyAccessorInterface $propertyAccessor;
 
     private ExecutionContextInterface&MockObject $executionContext;
 
@@ -33,7 +34,7 @@ final class CartItemQuantityRangeValidatorTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->propertyAccessor = $this->createMock(PropertyAccessorInterface::class);
+        $this->propertyAccessor = $this->createStub(PropertyAccessorInterface::class);
         $this->executionContext = $this->createMock(ExecutionContextInterface::class);
 
         $this->validator = new CartItemQuantityRangeValidator($this->propertyAccessor, 17);

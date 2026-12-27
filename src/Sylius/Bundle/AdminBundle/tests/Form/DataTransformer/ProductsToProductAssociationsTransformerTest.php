@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\AdminBundle\Form\DataTransformer;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\AdminBundle\Form\DataTransformer\ProductsToProductAssociationsTransformer;
 use Sylius\Component\Product\Model\ProductAssociationInterface;
@@ -28,16 +29,16 @@ use Symfony\Component\Form\DataTransformerInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class ProductsToProductAssociationsTransformerTest extends TestCase
 {
-    private FactoryInterface&MockObject $productAssociationFactoryMock;
+    private FactoryInterface&Stub $productAssociationFactoryMock;
 
-    private MockObject&RepositoryInterface $productAssociationTypeRepositoryMock;
+    private Stub&RepositoryInterface $productAssociationTypeRepositoryMock;
 
     private ProductsToProductAssociationsTransformer $productsToProductAssociationsTransformer;
 
     protected function setUp(): void
     {
-        $this->productAssociationFactoryMock = $this->createMock(FactoryInterface::class);
-        $this->productAssociationTypeRepositoryMock = $this->createMock(RepositoryInterface::class);
+        $this->productAssociationFactoryMock = $this->createStub(FactoryInterface::class);
+        $this->productAssociationTypeRepositoryMock = $this->createStub(RepositoryInterface::class);
         $this->productsToProductAssociationsTransformer = new ProductsToProductAssociationsTransformer(
             $this->productAssociationFactoryMock,
             $this->productAssociationTypeRepositoryMock,

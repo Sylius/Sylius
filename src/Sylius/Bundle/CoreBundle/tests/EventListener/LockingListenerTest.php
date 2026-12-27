@@ -18,6 +18,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\EventListener\LockingListener;
 use Sylius\Component\Product\Resolver\ProductVariantResolverInterface;
@@ -29,14 +30,14 @@ final class LockingListenerTest extends TestCase
 {
     private EntityManagerInterface&MockObject $manager;
 
-    private MockObject&ProductVariantResolverInterface $variantResolver;
+    private Stub&ProductVariantResolverInterface $variantResolver;
 
     private LockingListener $lockingListener;
 
     protected function setUp(): void
     {
         $this->manager = $this->createMock(EntityManagerInterface::class);
-        $this->variantResolver = $this->createMock(ProductVariantResolverInterface::class);
+        $this->variantResolver = $this->createStub(ProductVariantResolverInterface::class);
         $this->lockingListener = new LockingListener($this->manager);
     }
 

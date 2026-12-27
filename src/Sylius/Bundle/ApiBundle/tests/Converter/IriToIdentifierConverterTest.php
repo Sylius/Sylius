@@ -22,6 +22,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Catalog\AddProductReview;
 use Sylius\Bundle\ApiBundle\Converter\IriToIdentifierConverter;
@@ -36,7 +37,7 @@ final class IriToIdentifierConverterTest extends TestCase
 {
     private MockObject&RouterInterface $router;
 
-    private MockObject&ResourceMetadataCollectionFactoryInterface $metadataFactory;
+    private Stub&ResourceMetadataCollectionFactoryInterface $metadataFactory;
 
     private MockObject&UriVariablesConverterInterface $uriVariablesConverter;
 
@@ -45,7 +46,7 @@ final class IriToIdentifierConverterTest extends TestCase
     protected function setUp(): void
     {
         $this->router = $this->createMock(RouterInterface::class);
-        $this->metadataFactory = $this->createMock(ResourceMetadataCollectionFactoryInterface::class);
+        $this->metadataFactory = $this->createStub(ResourceMetadataCollectionFactoryInterface::class);
         $this->uriVariablesConverter = $this->createMock(UriVariablesConverterInterface::class);
 
         $this->converter = new IriToIdentifierConverter(

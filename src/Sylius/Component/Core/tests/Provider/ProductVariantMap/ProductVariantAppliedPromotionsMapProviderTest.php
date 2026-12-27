@@ -16,6 +16,7 @@ namespace Tests\Sylius\Component\Core\Provider\ProductVariantMap;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
@@ -30,7 +31,7 @@ final class ProductVariantAppliedPromotionsMapProviderTest extends TestCase
 
     private ChannelInterface&MockObject $channel;
 
-    private MockObject&PromotionInterface $promotion;
+    private Stub&PromotionInterface $promotion;
 
     private ProductVariantAppliedPromotionsMapProvider $provider;
 
@@ -38,7 +39,7 @@ final class ProductVariantAppliedPromotionsMapProviderTest extends TestCase
     {
         $this->variant = $this->createMock(ProductVariantInterface::class);
         $this->channel = $this->createMock(ChannelInterface::class);
-        $this->promotion = $this->createMock(PromotionInterface::class);
+        $this->promotion = $this->createStub(PromotionInterface::class);
         $this->provider = new ProductVariantAppliedPromotionsMapProvider();
     }
 

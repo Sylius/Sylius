@@ -15,6 +15,7 @@ namespace Tests\Sylius\Component\Shipping\Resolver;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Registry\PrioritizedServiceRegistryInterface;
 use Sylius\Component\Shipping\Model\ShippingMethodInterface;
@@ -31,7 +32,7 @@ final class CompositeMethodsResolverTest extends TestCase
 
     private MockObject&ShippingMethodsResolverInterface $secondMethodsResolver;
 
-    private MockObject&ShippingMethodInterface $shippingMethod;
+    private Stub&ShippingMethodInterface $shippingMethod;
 
     private MockObject&ShippingSubjectInterface $shippingSubject;
 
@@ -42,7 +43,7 @@ final class CompositeMethodsResolverTest extends TestCase
         $this->prioritizedServiceRegistry = $this->createMock(PrioritizedServiceRegistryInterface::class);
         $this->firstMethodsResolver = $this->createMock(ShippingMethodsResolverInterface::class);
         $this->secondMethodsResolver = $this->createMock(ShippingMethodsResolverInterface::class);
-        $this->shippingMethod = $this->createMock(ShippingMethodInterface::class);
+        $this->shippingMethod = $this->createStub(ShippingMethodInterface::class);
         $this->shippingSubject = $this->createMock(ShippingSubjectInterface::class);
         $this->resolver = new CompositeMethodsResolver($this->prioritizedServiceRegistry);
     }

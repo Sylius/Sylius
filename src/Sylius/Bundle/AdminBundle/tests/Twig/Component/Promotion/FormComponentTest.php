@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Tests\Sylius\Bundle\AdminBundle\Twig\Component\Promotion;
 
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\AdminBundle\Twig\Component\Promotion\FormComponent;
 use Sylius\Component\Core\Model\PromotionInterface;
@@ -26,9 +27,9 @@ final class FormComponentTest extends TestCase
 {
     private const FORM_NAME = 'sylius_admin_promotion';
 
-    private MockObject&RepositoryInterface $repository;
+    private Stub&RepositoryInterface $repository;
 
-    private FormFactoryInterface&MockObject $formFactory;
+    private FormFactoryInterface&Stub $formFactory;
 
     private PropertyAccessorInterface $propertyAccessor;
 
@@ -36,8 +37,8 @@ final class FormComponentTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->repository = $this->createMock(RepositoryInterface::class);
-        $this->formFactory = $this->createMock(FormFactoryInterface::class);
+        $this->repository = $this->createStub(RepositoryInterface::class);
+        $this->formFactory = $this->createStub(FormFactoryInterface::class);
         $this->propertyAccessor = PropertyAccess::createPropertyAccessor();
 
         $this->formComponent = new FormComponent(

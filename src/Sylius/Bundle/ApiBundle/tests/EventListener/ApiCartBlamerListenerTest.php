@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\EventListener;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Cart\BlameCart;
 use Sylius\Bundle\ApiBundle\EventListener\ApiCartBlamerListener;
@@ -46,15 +47,15 @@ final class ApiCartBlamerListenerTest extends TestCase
 
     private ApiCartBlamerListener $apiCartBlamerListener;
 
-    private MockObject&Request $request;
+    private Stub&Request $request;
 
     private MockObject&TokenInterface $token;
 
     private AdminApiSection&MockObject $section;
 
-    private AuthenticatorInterface&MockObject $authenticator;
+    private AuthenticatorInterface&Stub $authenticator;
 
-    private MockObject&Passport $passport;
+    private Stub&Passport $passport;
 
     protected function setUp(): void
     {
@@ -67,11 +68,11 @@ final class ApiCartBlamerListenerTest extends TestCase
             $this->sectionResolver,
             $this->commandBus,
         );
-        $this->request = $this->createMock(Request::class);
+        $this->request = $this->createStub(Request::class);
         $this->token = $this->createMock(TokenInterface::class);
         $this->section = $this->createMock(AdminApiSection::class);
-        $this->authenticator = $this->createMock(AuthenticatorInterface::class);
-        $this->passport = $this->createMock(Passport::class);
+        $this->authenticator = $this->createStub(AuthenticatorInterface::class);
+        $this->passport = $this->createStub(Passport::class);
     }
 
     public function testThrowsAnExceptionWhenCartDoesNotImplementCoreOrderInterfaceOnInteractiveLogin(): void

@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\UserBundle\Event;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\UserBundle\Event\UserEvent;
 use Sylius\Component\User\Model\UserInterface;
@@ -22,13 +23,13 @@ use Sylius\Component\User\Model\UserInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class UserEventTest extends TestCase
 {
-    private MockObject&UserInterface $user;
+    private Stub&UserInterface $user;
 
     private UserEvent $userEvent;
 
     protected function setUp(): void
     {
-        $this->user = $this->createMock(UserInterface::class);
+        $this->user = $this->createStub(UserInterface::class);
 
         $this->userEvent = new UserEvent($this->user);
     }

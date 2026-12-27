@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\PromotionBundle\Provider;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\PromotionBundle\Criteria\CriteriaInterface;
 use Sylius\Bundle\PromotionBundle\Provider\EligibleCatalogPromotionsProvider;
@@ -27,9 +28,9 @@ final class EligibleCatalogPromotionsProviderTest extends TestCase
 {
     private CatalogPromotionRepositoryInterface&MockObject $catalogPromotionRepository;
 
-    private CriteriaInterface&MockObject $firstCriterion;
+    private CriteriaInterface&Stub $firstCriterion;
 
-    private CriteriaInterface&MockObject $secondCriterion;
+    private CriteriaInterface&Stub $secondCriterion;
 
     private EligibleCatalogPromotionsProvider $eligibleCatalogPromotionsProvider;
 
@@ -37,8 +38,8 @@ final class EligibleCatalogPromotionsProviderTest extends TestCase
     {
         parent::setUp();
         $this->catalogPromotionRepository = $this->createMock(CatalogPromotionRepositoryInterface::class);
-        $this->firstCriterion = $this->createMock(CriteriaInterface::class);
-        $this->secondCriterion = $this->createMock(CriteriaInterface::class);
+        $this->firstCriterion = $this->createStub(CriteriaInterface::class);
+        $this->secondCriterion = $this->createStub(CriteriaInterface::class);
         $this->eligibleCatalogPromotionsProvider = new EligibleCatalogPromotionsProvider(
             $this->catalogPromotionRepository,
             [$this->firstCriterion, $this->secondCriterion],

@@ -16,6 +16,7 @@ namespace Tests\Sylius\Component\Core\Checker;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Checker\OrderShippingMethodSelectionRequirementChecker;
 use Sylius\Component\Core\Checker\OrderShippingMethodSelectionRequirementCheckerInterface;
@@ -36,7 +37,7 @@ final class OrderShippingMethodSelectionRequirementCheckerTest extends TestCase
 
     private MockObject&ShipmentInterface $shipment;
 
-    private MockObject&ShippingMethodInterface $shippingMethod;
+    private Stub&ShippingMethodInterface $shippingMethod;
 
     private OrderShippingMethodSelectionRequirementChecker $checker;
 
@@ -46,7 +47,7 @@ final class OrderShippingMethodSelectionRequirementCheckerTest extends TestCase
         $this->order = $this->createMock(OrderInterface::class);
         $this->channel = $this->createMock(ChannelInterface::class);
         $this->shipment = $this->createMock(ShipmentInterface::class);
-        $this->shippingMethod = $this->createMock(ShippingMethodInterface::class);
+        $this->shippingMethod = $this->createStub(ShippingMethodInterface::class);
         $this->checker = new OrderShippingMethodSelectionRequirementChecker($this->shippingMethodsResolver);
     }
 

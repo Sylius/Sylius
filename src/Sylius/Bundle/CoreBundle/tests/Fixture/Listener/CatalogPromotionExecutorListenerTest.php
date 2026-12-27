@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Tests\Sylius\Bundle\CoreBundle\Fixture\Listener;
 
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Command\UpdateCatalogPromotionState;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Processor\AllProductVariantsCatalogPromotionsProcessorInterface;
@@ -38,9 +39,9 @@ final class CatalogPromotionExecutorListenerTest extends TestCase
 
     private MessageBusInterface&MockObject $messageBus;
 
-    private CriteriaInterface&MockObject $firstCriterion;
+    private CriteriaInterface&Stub $firstCriterion;
 
-    private CriteriaInterface&MockObject $secondCriterion;
+    private CriteriaInterface&Stub $secondCriterion;
 
     private CatalogPromotionExecutorListener $listener;
 
@@ -49,8 +50,8 @@ final class CatalogPromotionExecutorListenerTest extends TestCase
         $this->allCatalogPromotionsProcessor = $this->createMock(AllProductVariantsCatalogPromotionsProcessorInterface::class);
         $this->catalogPromotionRepository = $this->createMock(CatalogPromotionRepositoryInterface::class);
         $this->messageBus = $this->createMock(MessageBusInterface::class);
-        $this->firstCriterion = $this->createMock(CriteriaInterface::class);
-        $this->secondCriterion = $this->createMock(CriteriaInterface::class);
+        $this->firstCriterion = $this->createStub(CriteriaInterface::class);
+        $this->secondCriterion = $this->createStub(CriteriaInterface::class);
         $this->listener = new CatalogPromotionExecutorListener(
             $this->allCatalogPromotionsProcessor,
             $this->catalogPromotionRepository,

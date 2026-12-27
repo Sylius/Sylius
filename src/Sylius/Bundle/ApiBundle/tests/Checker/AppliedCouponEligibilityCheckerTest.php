@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Checker;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Checker\AppliedCouponEligibilityChecker;
 use Sylius\Bundle\ApiBundle\Checker\AppliedCouponEligibilityCheckerInterface;
@@ -43,7 +44,7 @@ final class AppliedCouponEligibilityCheckerTest extends TestCase
 
     private ChannelInterface&MockObject $firstChannel;
 
-    private ChannelInterface&MockObject $secondChannel;
+    private ChannelInterface&Stub $secondChannel;
 
     protected function setUp(): void
     {
@@ -58,7 +59,7 @@ final class AppliedCouponEligibilityCheckerTest extends TestCase
         $this->promotion = $this->createMock(PromotionInterface::class);
         $this->cart = $this->createMock(OrderInterface::class);
         $this->firstChannel = $this->createMock(ChannelInterface::class);
-        $this->secondChannel = $this->createMock(ChannelInterface::class);
+        $this->secondChannel = $this->createStub(ChannelInterface::class);
     }
 
     public function testImplementsPromotionCouponEligibilityCheckerInterface(): void

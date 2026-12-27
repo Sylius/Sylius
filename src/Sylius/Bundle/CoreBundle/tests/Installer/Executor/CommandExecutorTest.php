@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Tests\Sylius\Bundle\CoreBundle\Installer\Executor;
 
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\Installer\Executor\CommandExecutor;
 use Symfony\Component\Console\Application;
@@ -26,7 +27,7 @@ final class CommandExecutorTest extends TestCase
 {
     private InputInterface&MockObject $input;
 
-    private MockObject&OutputInterface $output;
+    private Stub&OutputInterface $output;
 
     private Application&MockObject $application;
 
@@ -35,7 +36,7 @@ final class CommandExecutorTest extends TestCase
     protected function setUp(): void
     {
         $this->input = $this->createMock(InputInterface::class);
-        $this->output = $this->createMock(OutputInterface::class);
+        $this->output = $this->createStub(OutputInterface::class);
         $this->application = $this->createMock(Application::class);
 
         $this->executor = new CommandExecutor($this->input, $this->output, $this->application);

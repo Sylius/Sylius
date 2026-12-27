@@ -15,6 +15,7 @@ namespace Tests\Sylius\Component\Core\Customer\Statistics;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Customer\Statistics\CustomerStatistics;
 use Sylius\Component\Core\Customer\Statistics\PerChannelCustomerStatistics;
@@ -23,7 +24,7 @@ use Sylius\Component\Core\Model\ChannelInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class CustomerStatisticsTest extends TestCase
 {
-    private ChannelInterface&MockObject $channel;
+    private ChannelInterface&Stub $channel;
 
     private PerChannelCustomerStatistics $firstStatistics;
 
@@ -33,7 +34,7 @@ final class CustomerStatisticsTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->channel = $this->createMock(ChannelInterface::class);
+        $this->channel = $this->createStub(ChannelInterface::class);
         $this->firstStatistics = new PerChannelCustomerStatistics(110, 120, $this->channel);
         $this->secondStatistics = new PerChannelCustomerStatistics(13, 120, $this->channel);
         $this->statistics = new CustomerStatistics([]);

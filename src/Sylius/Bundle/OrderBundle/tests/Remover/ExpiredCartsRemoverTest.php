@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\OrderBundle\Remover;
 use Doctrine\Persistence\ObjectManager;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\OrderBundle\Remover\ExpiredCartsRemover;
 use Sylius\Bundle\OrderBundle\SyliusExpiredCartsEvents;
@@ -35,7 +36,7 @@ final class ExpiredCartsRemoverTest extends TestCase
 
     private ExpiredCartsRemover $expiredCartsRemover;
 
-    private MockObject&OrderInterface $cart;
+    private Stub&OrderInterface $cart;
 
     protected function setUp(): void
     {
@@ -49,7 +50,7 @@ final class ExpiredCartsRemoverTest extends TestCase
             $this->eventDispatcher,
             '2 months',
         );
-        $this->cart = $this->createMock(OrderInterface::class);
+        $this->cart = $this->createStub(OrderInterface::class);
     }
 
     public function testImplementsAnExpiredCartsRemoverInterface(): void

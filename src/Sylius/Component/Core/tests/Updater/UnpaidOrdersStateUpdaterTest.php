@@ -16,6 +16,7 @@ namespace Tests\Sylius\Component\Core\Updater;
 use Doctrine\Persistence\ObjectManager;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Sylius\Abstraction\StateMachine\Exception\StateMachineExecutionException;
@@ -39,7 +40,7 @@ final class UnpaidOrdersStateUpdaterTest extends TestCase
 
     private MockObject&OrderInterface $firstOrder;
 
-    private MockObject&OrderInterface $secondOrder;
+    private Stub&OrderInterface $secondOrder;
 
     private UnpaidOrdersStateUpdater $updater;
 
@@ -50,7 +51,7 @@ final class UnpaidOrdersStateUpdaterTest extends TestCase
         $this->logger = $this->createMock(LoggerInterface::class);
         $this->objectManager = $this->createMock(ObjectManager::class);
         $this->firstOrder = $this->createMock(OrderInterface::class);
-        $this->secondOrder = $this->createMock(OrderInterface::class);
+        $this->secondOrder = $this->createStub(OrderInterface::class);
         $this->updater = new UnpaidOrdersStateUpdater(
             $this->orderRepository,
             $this->stateMachine,

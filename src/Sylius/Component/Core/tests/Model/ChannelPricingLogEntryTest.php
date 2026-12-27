@@ -15,6 +15,7 @@ namespace Tests\Sylius\Component\Core\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ChannelPricingInterface;
 use Sylius\Component\Core\Model\ChannelPricingLogEntry;
@@ -23,13 +24,13 @@ use Sylius\Component\Core\Model\ChannelPricingLogEntryInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class ChannelPricingLogEntryTest extends TestCase
 {
-    private ChannelPricingInterface&MockObject $channelPricing;
+    private ChannelPricingInterface&Stub $channelPricing;
 
     private ChannelPricingLogEntry $channelPricingLogEntry;
 
     protected function setUp(): void
     {
-        $this->channelPricing = $this->createMock(ChannelPricingInterface::class);
+        $this->channelPricing = $this->createStub(ChannelPricingInterface::class);
         $this->channelPricingLogEntry = new ChannelPricingLogEntry(
             $this->channelPricing,
             new \DateTime(),

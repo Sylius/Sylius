@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ChannelBundle\Context\FakeChannel;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ChannelBundle\Context\FakeChannel\FakeChannelCodeProviderInterface;
 use Sylius\Bundle\ChannelBundle\Context\FakeChannel\FakeChannelPersister;
@@ -31,7 +32,7 @@ final class FakeChannelPersisterTest extends TestCase
 
     private FakeChannelPersister $fakeChannelPersister;
 
-    private HttpKernelInterface&MockObject $kernelMock;
+    private HttpKernelInterface&Stub $kernelMock;
 
     private Request $request;
 
@@ -42,7 +43,7 @@ final class FakeChannelPersisterTest extends TestCase
         parent::setUp();
         $this->fakeChannelCodeProvider = $this->createMock(FakeChannelCodeProviderInterface::class);
         $this->fakeChannelPersister = new FakeChannelPersister($this->fakeChannelCodeProvider);
-        $this->kernelMock = $this->createMock(HttpKernelInterface::class);
+        $this->kernelMock = $this->createStub(HttpKernelInterface::class);
         $this->request = new Request();
         $this->response = new Response();
     }

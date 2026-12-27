@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\AttributeBundle\Validator\Constraints;
 use DateTime;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\AttributeBundle\Validator\Constraints\ValidAttributeValue;
 use Sylius\Bundle\AttributeBundle\Validator\Constraints\ValidAttributeValueValidator;
@@ -32,7 +33,7 @@ final class ValidAttributeValueValidatorTest extends TestCase
 {
     private MockObject&ServiceRegistryInterface $attributeTypesRegistry;
 
-    private ExecutionContextInterface&MockObject $context;
+    private ExecutionContextInterface&Stub $context;
 
     private ValidAttributeValueValidator $validAttributeValueValidator;
 
@@ -40,7 +41,7 @@ final class ValidAttributeValueValidatorTest extends TestCase
     {
         parent::setUp();
         $this->attributeTypesRegistry = $this->createMock(ServiceRegistryInterface::class);
-        $this->context = $this->createMock(ExecutionContextInterface::class);
+        $this->context = $this->createStub(ExecutionContextInterface::class);
         $this->validAttributeValueValidator = new ValidAttributeValueValidator($this->attributeTypesRegistry);
         $this->initialize($this->context);
     }

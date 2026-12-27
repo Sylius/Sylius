@@ -15,6 +15,7 @@ namespace Tests\Sylius\Component\Promotion\Exception;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Promotion\Exception\FailedGenerationException;
 use Sylius\Component\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
@@ -24,7 +25,7 @@ final class FailedGenerationExceptionTest extends TestCase
 {
     private MockObject&ReadablePromotionCouponGeneratorInstructionInterface $instruction;
 
-    private \InvalidArgumentException&MockObject $previousException;
+    private \InvalidArgumentException&Stub $previousException;
 
     private FailedGenerationException $failedGenerationException;
 
@@ -33,7 +34,7 @@ final class FailedGenerationExceptionTest extends TestCase
         $this->instruction = $this->createMock(ReadablePromotionCouponGeneratorInstructionInterface::class);
         $this->instruction->expects($this->once())->method('getAmount')->willReturn(17);
         $this->instruction->expects($this->once())->method('getCodeLength')->willReturn(1);
-        $this->previousException = $this->createMock(\InvalidArgumentException::class);
+        $this->previousException = $this->createStub(\InvalidArgumentException::class);
         $this->failedGenerationException = new FailedGenerationException(
             $this->instruction,
             0,
