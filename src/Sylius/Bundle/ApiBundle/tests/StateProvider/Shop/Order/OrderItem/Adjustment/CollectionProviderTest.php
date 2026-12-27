@@ -116,9 +116,9 @@ final class CollectionProviderTest extends TestCase
 
         $orderItem = $this->createMock(OrderItem::class);
 
-        $firstAdjustment = $this->createMock(AdjustmentInterface::class);
+        $firstAdjustment = $this->createStub(AdjustmentInterface::class);
 
-        $secondAdjustment = $this->createMock(AdjustmentInterface::class);
+        $secondAdjustment = $this->createStub(AdjustmentInterface::class);
 
         $adjustments = new ArrayCollection([$firstAdjustment, $secondAdjustment]);
 

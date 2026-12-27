@@ -62,7 +62,7 @@ final class ChannelBasedExtensionTest extends TestCase
     public function test_does_not_apply_conditions_for_non_shop_api_section(): void
     {
         $adminApiSection = $this->createMock(AdminApiSection::class);
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
 
         $this->sectionProvider->expects($this->once())->method('getSection')->willReturn($adminApiSection);
         $this->queryBuilder->expects($this->never())->method('getRootAliases');
@@ -84,7 +84,7 @@ final class ChannelBasedExtensionTest extends TestCase
     {
         $shopApiSection = $this->createMock(ShopApiSection::class);
         $channel = $this->createMock(ChannelInterface::class);
-        $locale = $this->createMock(LocaleInterface::class);
+        $locale = $this->createStub(LocaleInterface::class);
 
         $this->sectionProvider->expects($this->once())->method('getSection')->willReturn($shopApiSection);
         $this->nameGenerator->expects($this->once())->method('generateParameterName')->with('locales')->willReturn('locales');

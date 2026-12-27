@@ -55,8 +55,8 @@ final class CatalogPromotionApplicatorTest extends TestCase
         $variant = $this->createMock(ProductVariantInterface::class);
         $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
         $catalogPromotionAction = $this->createMock(CatalogPromotionActionInterface::class);
-        $firstChannel = $this->createMock(ChannelInterface::class);
-        $secondChannel = $this->createMock(ChannelInterface::class);
+        $firstChannel = $this->createStub(ChannelInterface::class);
+        $secondChannel = $this->createStub(ChannelInterface::class);
         $firstChannelPricing = $this->createMock(ChannelPricingInterface::class);
         $secondChannelPricing = $this->createMock(ChannelPricingInterface::class);
 

@@ -65,7 +65,7 @@ final class UserLastLoginSubscriberTest extends TestCase
     public function testUpdatesUserLastLoginOnSecurityInteractiveLogin(): void
     {
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var UserInterface&MockObject $user */
@@ -114,7 +114,7 @@ final class UserLastLoginSubscriberTest extends TestCase
     public function testThrowsExceptionIfSubscriberIsUsedForClassOtherThanSyliusUserInterface(): void
     {
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var SymfonyUserInterface&MockObject $user */
@@ -134,7 +134,7 @@ final class UserLastLoginSubscriberTest extends TestCase
     public function testSetsLastLoginWhenThereWasNoneAndIntervalIsPresentOnInteractiveLogin(): void
     {
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var UserInterface&MockObject $user */
@@ -172,7 +172,7 @@ final class UserLastLoginSubscriberTest extends TestCase
     public function testDoesNothingWhenTrackingIntervalIsSetAndUserWasUpdatedWithinItOnInteractiveLogin(): void
     {
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var UserInterface&MockObject $user */
@@ -211,7 +211,7 @@ final class UserLastLoginSubscriberTest extends TestCase
     public function testUpdatesLastLoginWhenThePreviousIsOlderThanTheIntervalOnInteractiveLogin(): void
     {
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var UserInterface&MockObject $user */

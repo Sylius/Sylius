@@ -67,7 +67,7 @@ final class CollectionProviderTest extends TestCase
         /** @var PaymentInterface|MockObject $paymentMock */
         $paymentMock = $this->createMock(PaymentInterface::class);
         /** @var PaymentMethodInterface|MockObject $methodMock */
-        $methodMock = $this->createMock(PaymentMethodInterface::class);
+        $methodMock = $this->createStub(PaymentMethodInterface::class);
 
         $operation = new GetCollection(class: PaymentMethodInterface::class);
 

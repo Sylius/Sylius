@@ -85,9 +85,9 @@ final class ChosenPaymentMethodEligibilityValidatorTest extends TestCase
         /** @var PaymentMethodInterface|MockObject $firstPaymentMethodMock */
         $firstPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
         /** @var PaymentMethodInterface|MockObject $secondPaymentMethodMock */
-        $secondPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
+        $secondPaymentMethodMock = $this->createStub(PaymentMethodInterface::class);
         /** @var PaymentMethodInterface|MockObject $thirdPaymentMethodMock */
-        $thirdPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
+        $thirdPaymentMethodMock = $this->createStub(PaymentMethodInterface::class);
         /** @var PaymentInterface|MockObject $paymentMock */
         $paymentMock = $this->createMock(PaymentInterface::class);
         $command = new ChoosePaymentMethod(
@@ -109,7 +109,7 @@ final class ChosenPaymentMethodEligibilityValidatorTest extends TestCase
         /** @var PaymentMethodInterface|MockObject $outOfChannelPaymentMethodMock */
         $outOfChannelPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
         /** @var PaymentMethodInterface|MockObject $supportedPaymentMethodMock */
-        $supportedPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
+        $supportedPaymentMethodMock = $this->createStub(PaymentMethodInterface::class);
         /** @var PaymentInterface|MockObject $paymentMock */
         $paymentMock = $this->createMock(PaymentInterface::class);
         $command = new ChangePaymentMethod(
@@ -131,7 +131,7 @@ final class ChosenPaymentMethodEligibilityValidatorTest extends TestCase
         /** @var PaymentMethodInterface|MockObject $outOfChannelPaymentMethodMock */
         $outOfChannelPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
         /** @var PaymentMethodInterface|MockObject $supportedPaymentMethodMock */
-        $supportedPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
+        $supportedPaymentMethodMock = $this->createStub(PaymentMethodInterface::class);
         /** @var PaymentInterface|MockObject $paymentMock */
         $paymentMock = $this->createMock(PaymentInterface::class);
         $command = new AddPaymentRequest(

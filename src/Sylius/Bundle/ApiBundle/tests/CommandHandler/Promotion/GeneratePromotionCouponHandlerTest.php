@@ -59,9 +59,9 @@ final class GeneratePromotionCouponHandlerTest extends TestCase
         /** @var PromotionInterface|MockObject $promotion */
         $promotion = $this->createMock(PromotionInterface::class);
         /** @var PromotionCouponInterface|MockObject $promotionCouponOne */
-        $promotionCouponOne = $this->createMock(PromotionCouponInterface::class);
+        $promotionCouponOne = $this->createStub(PromotionCouponInterface::class);
         /** @var PromotionCouponInterface|MockObject $promotionCouponTwo */
-        $promotionCouponTwo = $this->createMock(PromotionCouponInterface::class);
+        $promotionCouponTwo = $this->createStub(PromotionCouponInterface::class);
         $this->promotionRepository->expects(self::once())
             ->method('findOneBy')
             ->with(['code' => 'promotion_code'])

@@ -52,7 +52,7 @@ final class ShopCustomerAccountSubSectionCacheControlSubscriberTest extends Test
     public function testAddsCacheControlDirectivesToCustomerAccountRequests(): void
     {
         /** @var HttpKernelInterface&MockObject $kernel */
-        $kernel = $this->createMock(HttpKernelInterface::class);
+        $kernel = $this->createStub(HttpKernelInterface::class);
         /** @var ShopCustomerAccountSubSection&MockObject $customerAccountSubSection */
         $customerAccountSubSection = $this->createMock(ShopCustomerAccountSubSection::class);
 
@@ -77,7 +77,7 @@ final class ShopCustomerAccountSubSectionCacheControlSubscriberTest extends Test
     public function testDoesNothingIfSectionIsDifferentThanCustomerAccount(): void
     {
         /** @var HttpKernelInterface&MockObject $kernel */
-        $kernel = $this->createMock(HttpKernelInterface::class);
+        $kernel = $this->createStub(HttpKernelInterface::class);
         /** @var SectionInterface&MockObject $section */
         $section = $this->createMock(SectionInterface::class);
 

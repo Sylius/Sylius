@@ -52,7 +52,7 @@ final class AdminAuthenticationSuccessListenerTest extends TestCase
     public function testDoesNotAddAnythingToShopAuthenticationTokenResponse(): void
     {
         /** @var ShopUserInterface&MockObject $shopUser */
-        $shopUser = $this->createMock(ShopUserInterface::class);
+        $shopUser = $this->createStub(ShopUserInterface::class);
 
         $event = new AuthenticationSuccessEvent([], $shopUser, new Response());
 

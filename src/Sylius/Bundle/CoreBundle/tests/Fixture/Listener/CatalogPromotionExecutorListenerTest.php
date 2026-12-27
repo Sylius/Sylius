@@ -72,8 +72,8 @@ final class CatalogPromotionExecutorListenerTest extends TestCase
 
     public function testTriggersCatalogPromotionProcessingAfterCatalogPromotionFixtureExecution(): void
     {
-        $suite = $this->createMock(SuiteInterface::class);
-        $fixture = $this->createMock(CatalogPromotionFixture::class);
+        $suite = $this->createStub(SuiteInterface::class);
+        $fixture = $this->createStub(CatalogPromotionFixture::class);
         $promotion1 = $this->createMock(CatalogPromotionInterface::class);
         $promotion2 = $this->createMock(CatalogPromotionInterface::class);
 
@@ -122,8 +122,8 @@ final class CatalogPromotionExecutorListenerTest extends TestCase
 
     public function testDoesNotTriggerCatalogPromotionProcessingAfterAnyOtherFixtureExecution(): void
     {
-        $suite = $this->createMock(SuiteInterface::class);
-        $someOtherFixture = $this->createMock(FixtureInterface::class);
+        $suite = $this->createStub(SuiteInterface::class);
+        $someOtherFixture = $this->createStub(FixtureInterface::class);
 
         $this->catalogPromotionRepository
             ->expects($this->never())

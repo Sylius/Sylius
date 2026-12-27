@@ -37,7 +37,7 @@ final class BlockSelectPaymentFromPaymentSkippedListenerTest extends TestCase
 
     public function testItDoesNothingWhenMarkingIsNotPaymentSkipped(): void
     {
-        $order = $this->createMock(OrderInterface::class);
+        $order = $this->createStub(OrderInterface::class);
         $event = $this->createGuardEvent($order, ['shipping_selected' => 1]);
 
         $this->availabilityChecker->expects($this->never())->method('isPaymentMethodSelectionAvailable');

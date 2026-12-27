@@ -34,8 +34,8 @@ final class PaymentRequestWorkflowTest extends KernelTestCase
         parent::setUp();
 
         $this->paymentRequest = new PaymentRequest(
-            $this->createMock(PaymentInterface::class),
-            $this->createMock(PaymentMethodInterface::class),
+            $this->createStub(PaymentInterface::class),
+            $this->createStub(PaymentMethodInterface::class),
         );
     }
 

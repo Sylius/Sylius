@@ -73,7 +73,7 @@ final class CustomerStatisticsProviderTest extends TestCase
 
     public function testShouldObtainsCustomerStatisticsFromSingleChannel(): void
     {
-        $channelWithoutOrders = $this->createMock(ChannelInterface::class);
+        $channelWithoutOrders = $this->createStub(ChannelInterface::class);
         $expectedStatistics = new CustomerStatistics([
             new PerChannelCustomerStatistics(2, 33000, $this->channel),
         ]);

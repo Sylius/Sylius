@@ -45,7 +45,7 @@ final class ProductDeletionEventSubscriberTest extends TestCase
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $requestMock->expects(self::once())->method('getMethod')->willReturn(Request::METHOD_POST);
 
@@ -69,7 +69,7 @@ final class ProductDeletionEventSubscriberTest extends TestCase
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $requestMock->expects(self::once())
             ->method('getMethod')
@@ -99,7 +99,7 @@ final class ProductDeletionEventSubscriberTest extends TestCase
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $requestMock->expects(self::once())->method('getMethod')->willReturn(Request::METHOD_DELETE);
 

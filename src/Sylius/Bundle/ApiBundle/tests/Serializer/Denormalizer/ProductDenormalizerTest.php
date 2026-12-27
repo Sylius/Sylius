@@ -60,7 +60,7 @@ final class ProductDenormalizerTest extends TestCase
         /** @var ProductInterface|MockObject $productMock */
         $productMock = $this->createMock(ProductInterface::class);
         /** @var ProductVariantInterface|MockObject $productVariantMock */
-        $productVariantMock = $this->createMock(ProductVariantInterface::class);
+        $productVariantMock = $this->createStub(ProductVariantInterface::class);
 
         $productMock->expects(self::once())
             ->method('getVariants')
@@ -148,7 +148,7 @@ final class ProductDenormalizerTest extends TestCase
         /** @var DenormalizerInterface|MockObject $denormalizerMock */
         $denormalizerMock = $this->createMock(DenormalizerInterface::class);
         /** @var ProductVariantInterface|MockObject $productVariantMock */
-        $productVariantMock = $this->createMock(ProductVariantInterface::class);
+        $productVariantMock = $this->createStub(ProductVariantInterface::class);
 
         $this->productDenormalizer->setDenormalizer($denormalizerMock);
 

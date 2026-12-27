@@ -48,7 +48,7 @@ final class DefaultPaymentMethodResolverTest extends TestCase
     public function testReturnsFirstEnabledPaymentMethodAsDefault(): void
     {
         $firstPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
-        $secondPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
+        $secondPaymentMethodMock = $this->createStub(PaymentMethodInterface::class);
 
         $this->paymentMethodRepository
             ->expects($this->once())

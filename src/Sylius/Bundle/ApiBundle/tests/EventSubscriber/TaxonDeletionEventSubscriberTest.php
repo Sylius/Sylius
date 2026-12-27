@@ -48,7 +48,7 @@ final class TaxonDeletionEventSubscriberTest extends TestCase
         /** @var TaxonInterface|MockObject $taxonMock */
         $taxonMock = $this->createMock(TaxonInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
@@ -72,7 +72,7 @@ final class TaxonDeletionEventSubscriberTest extends TestCase
     public function testDoesNothingAfterWritingOtherEntity(): void
     {
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
@@ -91,7 +91,7 @@ final class TaxonDeletionEventSubscriberTest extends TestCase
         /** @var TaxonInterface|MockObject $taxonMock */
         $taxonMock = $this->createMock(TaxonInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
         /** @var ChannelInterface|MockObject $channelMock */
@@ -123,7 +123,7 @@ final class TaxonDeletionEventSubscriberTest extends TestCase
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         $requestMock->expects(self::once())->method('getMethod')->willReturn(Request::METHOD_POST);
 
         $event = new ViewEvent(
@@ -146,7 +146,7 @@ final class TaxonDeletionEventSubscriberTest extends TestCase
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $requestMock->expects(self::once())
             ->method('getMethod')
@@ -175,7 +175,7 @@ final class TaxonDeletionEventSubscriberTest extends TestCase
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $requestMock->expects(self::once())->method('getMethod')->willReturn(Request::METHOD_DELETE);
 

@@ -57,7 +57,7 @@ final class ProductVariantsMapProviderTest extends TestCase
         $product = $this->createMock(ProductInterface::class);
         $firstVariant = $this->createMock(ProductVariantInterface::class);
         $secondVariant = $this->createMock(ProductVariantInterface::class);
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
         $product->expects($this->once())->method('getEnabledVariants')->willReturn(new ArrayCollection([
             $firstVariant,
             $secondVariant,

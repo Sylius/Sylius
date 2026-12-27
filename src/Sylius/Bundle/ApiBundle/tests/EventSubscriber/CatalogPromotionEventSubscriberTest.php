@@ -42,7 +42,7 @@ final class CatalogPromotionEventSubscriberTest extends TestCase
         /** @var CatalogPromotionInterface|MockObject $catalogPromotionMock */
         $catalogPromotionMock = $this->createMock(CatalogPromotionInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
@@ -65,7 +65,7 @@ final class CatalogPromotionEventSubscriberTest extends TestCase
         /** @var CatalogPromotionInterface|MockObject $catalogPromotionMock */
         $catalogPromotionMock = $this->createMock(CatalogPromotionInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
@@ -86,9 +86,9 @@ final class CatalogPromotionEventSubscriberTest extends TestCase
     public function testDoesNothingAfterWritingOtherEntity(): void
     {
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
-        $requestMock = $this->createMock(Request::class);
+        $requestMock = $this->createStub(Request::class);
 
         $this->catalogPromotionAnnouncerMock->expects(self::never())->method('dispatchCatalogPromotionCreatedEvent');
 
@@ -105,7 +105,7 @@ final class CatalogPromotionEventSubscriberTest extends TestCase
         /** @var CatalogPromotionInterface|MockObject $catalogPromotionMock */
         $catalogPromotionMock = $this->createMock(CatalogPromotionInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 

@@ -34,8 +34,8 @@ final class ResourceDeleteListenerTest extends TestCase
 
     public function testThrowsResourceDeleteExceptionIfAllConditionsAreMet(): void
     {
-        $kernel = $this->createMock(HttpKernelInterface::class);
-        $exception = $this->createMock(ForeignKeyConstraintViolationException::class);
+        $kernel = $this->createStub(HttpKernelInterface::class);
+        $exception = $this->createStub(ForeignKeyConstraintViolationException::class);
 
         $request = new Request([], [], [
             '_route' => 'sylius_admin_product_delete',

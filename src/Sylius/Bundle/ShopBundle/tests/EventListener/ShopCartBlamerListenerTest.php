@@ -75,7 +75,7 @@ final class ShopCartBlamerListenerTest extends TestCase
         /** @var ShopUserInterface&MockObject $user */
         $user = $this->createMock(ShopUserInterface::class);
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var ShopSection&MockObject $shopSection */
@@ -118,7 +118,7 @@ final class ShopCartBlamerListenerTest extends TestCase
         /** @var OrderInterface&MockObject $cart */
         $cart = $this->createMock(OrderInterface::class);
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var ShopUserInterface&MockObject $user */
@@ -143,7 +143,7 @@ final class ShopCartBlamerListenerTest extends TestCase
         /** @var OrderInterface&MockObject $cart */
         $cart = $this->createMock(OrderInterface::class);
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var ShopUserInterface&MockObject $user */
@@ -167,7 +167,7 @@ final class ShopCartBlamerListenerTest extends TestCase
         /** @var OrderInterface&MockObject $cart */
         $cart = $this->createMock(OrderInterface::class);
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var ShopSection&MockObject $shopSection */
@@ -200,7 +200,7 @@ final class ShopCartBlamerListenerTest extends TestCase
     public function testDoesNothingIfThereIsNoExistingCartOnInteractiveLogin(): void
     {
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var ShopUserInterface&MockObject $user */
@@ -232,7 +232,7 @@ final class ShopCartBlamerListenerTest extends TestCase
     public function testDoesNothingIfTheCurrentSectionIsNotShopOnInteractiveLogin(): void
     {
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var SectionInterface&MockObject $section */

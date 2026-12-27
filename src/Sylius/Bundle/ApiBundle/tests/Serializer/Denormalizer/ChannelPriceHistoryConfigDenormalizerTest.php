@@ -143,9 +143,9 @@ final class ChannelPriceHistoryConfigDenormalizerTest extends TestCase
         /** @var DenormalizerInterface|MockObject $denormalizerMock */
         $denormalizerMock = $this->createMock(DenormalizerInterface::class);
         /** @var TaxonInterface|MockObject $firstTaxonMock */
-        $firstTaxonMock = $this->createMock(TaxonInterface::class);
+        $firstTaxonMock = $this->createStub(TaxonInterface::class);
         /** @var TaxonInterface|MockObject $secondTaxonMock */
-        $secondTaxonMock = $this->createMock(TaxonInterface::class);
+        $secondTaxonMock = $this->createStub(TaxonInterface::class);
         /** @var ChannelPriceHistoryConfigInterface|MockObject $configMock */
         $configMock = $this->createMock(ChannelPriceHistoryConfigInterface::class);
         /** @var ChannelPriceHistoryConfigInterface|MockObject $dummyConfigMock */
@@ -181,9 +181,9 @@ final class ChannelPriceHistoryConfigDenormalizerTest extends TestCase
         /** @var DenormalizerInterface|MockObject $denormalizerMock */
         $denormalizerMock = $this->createMock(DenormalizerInterface::class);
         /** @var TaxonInterface|MockObject $firstCurrentTaxonMock */
-        $firstCurrentTaxonMock = $this->createMock(TaxonInterface::class);
+        $firstCurrentTaxonMock = $this->createStub(TaxonInterface::class);
         /** @var TaxonInterface|MockObject $secondCurrentTaxonMock */
-        $secondCurrentTaxonMock = $this->createMock(TaxonInterface::class);
+        $secondCurrentTaxonMock = $this->createStub(TaxonInterface::class);
         /** @var TaxonInterface|MockObject $firstNewTaxonMock */
         $firstNewTaxonMock = $this->createMock(TaxonInterface::class);
         /** @var TaxonInterface|MockObject $secondNewTaxonMock */

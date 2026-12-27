@@ -38,7 +38,7 @@ final class ExclusiveCriteriaTest extends TestCase
     public function testReturnsFalseIfChannelPricingExclusivePromotionIsApplied(): void
     {
         $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
-        $action = $this->createMock(CatalogPromotionActionInterface::class);
+        $action = $this->createStub(CatalogPromotionActionInterface::class);
         $channelPricing = $this->createMock(ChannelPricingInterface::class);
 
         $channelPricing
@@ -56,7 +56,7 @@ final class ExclusiveCriteriaTest extends TestCase
     public function testReturnsTrueIfChannelPricingExclusivePromotionIsNotApplied(): void
     {
         $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
-        $action = $this->createMock(CatalogPromotionActionInterface::class);
+        $action = $this->createStub(CatalogPromotionActionInterface::class);
         $channelPricing = $this->createMock(ChannelPricingInterface::class);
 
         $channelPricing
@@ -74,7 +74,7 @@ final class ExclusiveCriteriaTest extends TestCase
     public function testThrowsExceptionIfChannelPricingIsNotProvided(): void
     {
         $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
-        $action = $this->createMock(CatalogPromotionActionInterface::class);
+        $action = $this->createStub(CatalogPromotionActionInterface::class);
 
         $this->expectException(InvalidArgumentException::class);
 
@@ -84,7 +84,7 @@ final class ExclusiveCriteriaTest extends TestCase
     public function testThrowsExceptionIfChannelPricingIsNotInstanceOfChannelPricing(): void
     {
         $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
-        $action = $this->createMock(CatalogPromotionActionInterface::class);
+        $action = $this->createStub(CatalogPromotionActionInterface::class);
 
         $this->expectException(InvalidArgumentException::class);
 

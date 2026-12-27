@@ -47,7 +47,7 @@ final class ZoneDenormalizerTest extends TestCase
     public function testSupportsOnlyAdminSection(): void
     {
         /** @var ZoneInterface|MockObject $zoneMock */
-        $zoneMock = $this->createMock(ZoneInterface::class);
+        $zoneMock = $this->createStub(ZoneInterface::class);
 
         $this->sectionProvider
             ->expects(self::exactly(2))
@@ -79,9 +79,9 @@ final class ZoneDenormalizerTest extends TestCase
     public function testSupportsOnlyObjectsToPopulateIsZoneInterface(): void
     {
         /** @var ZoneInterface|MockObject $zoneMock */
-        $zoneMock = $this->createMock(ZoneInterface::class);
+        $zoneMock = $this->createStub(ZoneInterface::class);
         /** @var ProductInterface|MockObject $productMock */
-        $productMock = $this->createMock(ProductInterface::class);
+        $productMock = $this->createStub(ProductInterface::class);
 
         $this->sectionProvider->method('getSection')
             ->willReturn(new AdminApiSection());
@@ -128,7 +128,7 @@ final class ZoneDenormalizerTest extends TestCase
     public function testSupportsOnlyZoneInterface(): void
     {
         /** @var ZoneInterface|MockObject $zoneMock */
-        $zoneMock = $this->createMock(ZoneInterface::class);
+        $zoneMock = $this->createStub(ZoneInterface::class);
 
         $this->sectionProvider
             ->expects(self::exactly(2))

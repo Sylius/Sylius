@@ -88,7 +88,7 @@ final class ProductVariantToProductOptionsTransformerTest extends TestCase
         $this->product->method('getVariants')->willReturn(new ArrayCollection());
         $this->product->method('getCode')->willReturn('example');
 
-        $optionValue = $this->createMock(ProductOptionValueInterface::class);
+        $optionValue = $this->createStub(ProductOptionValueInterface::class);
 
         $this->expectException(TransformationFailedException::class);
         $this->transformer->reverseTransform([$optionValue]);
@@ -122,7 +122,7 @@ final class ProductVariantToProductOptionsTransformerTest extends TestCase
 
     public function testThrowsExceptionWhenOptionsAreMissing(): void
     {
-        $variant = $this->createMock(ProductVariantInterface::class);
+        $variant = $this->createStub(ProductVariantInterface::class);
 
         $this->product->method('getVariants')->willReturn(new ArrayCollection([$variant]));
         $this->product->method('getCode')->willReturn('example');

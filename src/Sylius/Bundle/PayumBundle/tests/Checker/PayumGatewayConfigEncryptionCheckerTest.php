@@ -26,7 +26,7 @@ final class PayumGatewayConfigEncryptionCheckerTest extends TestCase
     #[Test]
     public function it_cannot_detect_encrypt_if_gateway_config_does_not_implement_crypted_interface(): void
     {
-        $gatewayConfig = $this->createMock(BaseGatewayConfigInterface::class);
+        $gatewayConfig = $this->createStub(BaseGatewayConfigInterface::class);
 
         $checker = new PayumGatewayConfigEncryptionChecker();
         $this->assertFalse($checker->isPayumEncryptionEnabled($gatewayConfig));

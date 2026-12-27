@@ -61,9 +61,9 @@ final class BuildProductVariantFormSubscriberTest extends TestCase
         /** @var ProductInterface&MockObject $variable */
         $variable = $this->createMock(ProductInterface::class);
         /** @var ProductOptionInterface&MockObject $options */
-        $options = $this->createMock(ProductOptionInterface::class);
+        $options = $this->createStub(ProductOptionInterface::class);
         /** @var ProductOptionValueInterface&MockObject $optionValue */
-        $optionValue = $this->createMock(ProductOptionValueInterface::class);
+        $optionValue = $this->createStub(ProductOptionValueInterface::class);
         /** @var ProductVariantInterface&MockObject $variant */
         $variant = $this->createMock(ProductVariantInterface::class);
 
@@ -100,9 +100,9 @@ final class BuildProductVariantFormSubscriberTest extends TestCase
         /** @var ProductInterface&MockObject $variable */
         $variable = $this->createMock(ProductInterface::class);
         /** @var ProductOptionInterface&MockObject $options */
-        $options = $this->createMock(ProductOptionInterface::class);
+        $options = $this->createStub(ProductOptionInterface::class);
         /** @var ProductOptionValueInterface&MockObject $optionValue */
-        $optionValue = $this->createMock(ProductOptionValueInterface::class);
+        $optionValue = $this->createStub(ProductOptionValueInterface::class);
         /** @var ProductVariantInterface&MockObject $variant */
         $variant = $this->createMock(ProductVariantInterface::class);
 

@@ -101,7 +101,7 @@ final class EligibleDefaultShippingMethodResolverTest extends TestCase
     public function testShouldReturnEnabledAndEligibleShippingMethodFromShipmentOrderChannelAndShippingZoneAsDefault(): void
     {
         $shippingAddress = $this->createMock(AddressInterface::class);
-        $zone = $this->createMock(ZoneInterface::class);
+        $zone = $this->createStub(ZoneInterface::class);
         $this->shipment->expects($this->once())->method('getOrder')->willReturn($this->order);
         $this->order->expects($this->once())->method('getChannel')->willReturn($this->channel);
         $this->order->expects($this->once())->method('getShippingAddress')->willReturn($shippingAddress);

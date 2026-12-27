@@ -55,9 +55,9 @@ final class OrderItemQuantityModifierTest extends TestCase
     public function testRemovesUnitsIfTargetQuantityIsLowerThanCurrent(): void
     {
         $unit1 = $this->createMock(OrderItemUnitInterface::class);
-        $unit2 = $this->createMock(OrderItemUnitInterface::class);
-        $unit3 = $this->createMock(OrderItemUnitInterface::class);
-        $unit4 = $this->createMock(OrderItemUnitInterface::class);
+        $unit2 = $this->createStub(OrderItemUnitInterface::class);
+        $unit3 = $this->createStub(OrderItemUnitInterface::class);
+        $unit4 = $this->createStub(OrderItemUnitInterface::class);
 
         $this->orderItem->expects($this->once())->method('getQuantity')->willReturn(4);
         $this->orderItem

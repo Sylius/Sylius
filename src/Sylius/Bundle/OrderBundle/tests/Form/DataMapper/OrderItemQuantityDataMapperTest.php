@@ -50,7 +50,7 @@ final class OrderItemQuantityDataMapperTest extends TestCase
     public function testUsesAPropertyPathDataMapperWhileMappingDataToForms(): void
     {
         /** @var FormInterface&MockObject $form */
-        $form = $this->createMock(FormInterface::class);
+        $form = $this->createStub(FormInterface::class);
         /** @var OrderItemInterface&MockObject $orderItem */
         $orderItem = $this->createMock(OrderItemInterface::class);
 

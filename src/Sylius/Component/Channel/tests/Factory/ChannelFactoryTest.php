@@ -25,7 +25,7 @@ class ChannelFactoryTest extends TestCase
 {
     public function testShouldImplementChannelFactoryInterface(): void
     {
-        $defaultFactory = $this->createMock(FactoryInterface::class);
+        $defaultFactory = $this->createStub(FactoryInterface::class);
         $factory = new ChannelFactory($defaultFactory);
 
         self::assertInstanceOf(ChannelFactoryInterface::class, $factory);

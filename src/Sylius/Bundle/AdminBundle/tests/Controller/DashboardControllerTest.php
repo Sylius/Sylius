@@ -49,7 +49,7 @@ final class DashboardControllerTest extends TestCase
 
     public function testRendersDashboardForFirstEnabledChannelByDefault(): void
     {
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
         $request = new Request();
 
         $this->channelRepository

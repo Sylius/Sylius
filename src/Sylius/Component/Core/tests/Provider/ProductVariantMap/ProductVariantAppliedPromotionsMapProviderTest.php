@@ -82,7 +82,7 @@ final class ProductVariantAppliedPromotionsMapProviderTest extends TestCase
 
     public function testShouldProvideMapOfVariantAppliedPromotions(): void
     {
-        $secondPromotion = $this->createMock(PromotionInterface::class);
+        $secondPromotion = $this->createStub(PromotionInterface::class);
         $this->variant
             ->expects($this->once())
             ->method('getAppliedPromotionsForChannel')

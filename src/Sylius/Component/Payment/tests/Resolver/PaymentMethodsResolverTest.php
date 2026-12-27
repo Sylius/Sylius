@@ -46,8 +46,8 @@ final class PaymentMethodsResolverTest extends TestCase
 
     public function testReturnsAllMethodsEnabledForGivenPayment(): void
     {
-        $method1Mock = $this->createMock(PaymentMethodInterface::class);
-        $method2Mock = $this->createMock(PaymentMethodInterface::class);
+        $method1Mock = $this->createStub(PaymentMethodInterface::class);
+        $method2Mock = $this->createStub(PaymentMethodInterface::class);
 
         $this->methodRepository
             ->expects($this->once())

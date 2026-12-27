@@ -184,7 +184,7 @@ final class UnitFixedDiscountPromotionActionCommandTest extends TestCase
 
     public function testShouldApplyFixedDiscountOnlyToNonDiscountedUnitsIfPromotionDoesNotApplyToDiscountedOnes(): void
     {
-        $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
+        $catalogPromotion = $this->createStub(CatalogPromotionInterface::class);
         $this->order->expects($this->exactly(5))->method('getChannel')->willReturn($this->channel);
         $this->channel->expects($this->once())->method('getCode')->willReturn('WEB_US');
         $this->order->expects($this->once())->method('getItems')->willReturn(new ArrayCollection([

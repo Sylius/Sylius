@@ -334,8 +334,8 @@ final class ActionBasedDiscountApplicatorTest extends TestCase
 
     public function testItDoesNotSetPriceAsOriginalPriceWhenThereAreNoAppliedPromotionsAndOriginalPriceIsNotSpecified(): void
     {
-        $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
-        $action = $this->createMock(CatalogPromotionActionInterface::class);
+        $catalogPromotion = $this->createStub(CatalogPromotionInterface::class);
+        $action = $this->createStub(CatalogPromotionActionInterface::class);
         $channelPricing = $this->createMock(ChannelPricingInterface::class);
         $appliedPromotions = $this->createMock(Collection::class);
 

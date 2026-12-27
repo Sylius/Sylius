@@ -76,7 +76,7 @@ final class PlacedOrderCartItemsImmutableValidatorTest extends TestCase
     public function testDoesNothingIfCheckoutIsNotCompleted(): void
     {
         /** @var OrderInterface|MockObject $orderMock */
-        $orderMock = $this->createMock(OrderInterface::class);
+        $orderMock = $this->createStub(OrderInterface::class);
         /** @var ExecutionContextInterface|MockObject $executionContextMock */
         $executionContextMock = $this->createMock(ExecutionContextInterface::class);
         $this->placedOrderCartItemsImmutableValidator->initialize($executionContextMock);

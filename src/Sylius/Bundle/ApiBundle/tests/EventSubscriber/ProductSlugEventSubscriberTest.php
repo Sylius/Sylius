@@ -46,7 +46,7 @@ final class ProductSlugEventSubscriberTest extends TestCase
         /** @var ProductTranslationInterface|MockObject $productTranslationMock */
         $productTranslationMock = $this->createMock(ProductTranslationInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
@@ -82,7 +82,7 @@ final class ProductSlugEventSubscriberTest extends TestCase
         /** @var ProductTranslationInterface|MockObject $productTranslationMock */
         $productTranslationMock = $this->createMock(ProductTranslationInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
@@ -115,7 +115,7 @@ final class ProductSlugEventSubscriberTest extends TestCase
         /** @var ProductTranslationInterface|MockObject $productTranslationMock */
         $productTranslationMock = $this->createMock(ProductTranslationInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 

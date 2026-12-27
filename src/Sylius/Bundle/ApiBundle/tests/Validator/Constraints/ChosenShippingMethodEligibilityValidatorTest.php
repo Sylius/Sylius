@@ -86,7 +86,7 @@ final class ChosenShippingMethodEligibilityValidatorTest extends TestCase
         /** @var ShippingMethodInterface|MockObject $shippingMethodMock */
         $shippingMethodMock = $this->createMock(ShippingMethodInterface::class);
         /** @var ShippingMethodInterface|MockObject $differentShippingMethodMock */
-        $differentShippingMethodMock = $this->createMock(ShippingMethodInterface::class);
+        $differentShippingMethodMock = $this->createStub(ShippingMethodInterface::class);
         /** @var ShipmentInterface|MockObject $shipmentMock */
         $shipmentMock = $this->createMock(ShipmentInterface::class);
         /** @var OrderInterface|MockObject $orderMock */
@@ -172,7 +172,7 @@ final class ChosenShippingMethodEligibilityValidatorTest extends TestCase
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
         /** @var AddressInterface|MockObject $shippingAddressMock */
-        $shippingAddressMock = $this->createMock(AddressInterface::class);
+        $shippingAddressMock = $this->createStub(AddressInterface::class);
         $command = new ChooseShippingMethod(
             orderTokenValue: 'ORDER_TOKEN',
             shippingMethodCode: 'SHIPPING_METHOD_CODE',

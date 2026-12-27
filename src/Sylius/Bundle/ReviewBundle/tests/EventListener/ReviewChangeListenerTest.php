@@ -65,7 +65,7 @@ final class ReviewChangeListenerTest extends TestCase
     public function testRemovesAReviewFromAReviewSubjectOnThePreRemoveEvent(): void
     {
         /** @var EntityManagerInterface&MockObject $entityManager */
-        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager = $this->createStub(EntityManagerInterface::class);
 
         $preRemoveEventArgs = new PreRemoveEventArgs($this->review, $entityManager);
 

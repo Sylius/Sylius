@@ -93,7 +93,7 @@ final class OrderNotEmptyValidatorTest extends TestCase
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
         /** @var OrderItemInterface|MockObject $orderItemMock */
-        $orderItemMock = $this->createMock(OrderItemInterface::class);
+        $orderItemMock = $this->createStub(OrderItemInterface::class);
         /** @var ExecutionContextInterface|MockObject $executionContextMock */
         $executionContextMock = $this->createMock(ExecutionContextInterface::class);
         $this->orderNotEmptyValidator->initialize($executionContextMock);

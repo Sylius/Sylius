@@ -30,7 +30,7 @@ final class TagResettableCartContextsPassTest extends AbstractCompilerPassTestCa
     #[Test]
     public function it_tags_resetting_cart_contexts_with_kernel_reset(): void
     {
-        $reset = $this->createMock(ResetInterface::class);
+        $reset = $this->createStub(ResetInterface::class);
 
         $this->container->setDefinition(
             'acme.cart_context_resetting',
@@ -52,7 +52,7 @@ final class TagResettableCartContextsPassTest extends AbstractCompilerPassTestCa
     #[Test]
     public function it_tags_only_if_service_implements_resetting_cart_context(): void
     {
-        $cartContext = $this->createMock(CartContextInterface::class);
+        $cartContext = $this->createStub(CartContextInterface::class);
 
         $this->container->setDefinition(
             'acme.cart_context',
@@ -72,7 +72,7 @@ final class TagResettableCartContextsPassTest extends AbstractCompilerPassTestCa
     #[Test]
     public function it_tags_only_if_service_is_tagged_as_cart_context(): void
     {
-        $reset = $this->createMock(ResetInterface::class);
+        $reset = $this->createStub(ResetInterface::class);
 
         $this->container->setDefinition(
             'acme.cart_context_resetting',
@@ -91,7 +91,7 @@ final class TagResettableCartContextsPassTest extends AbstractCompilerPassTestCa
     #[Test]
     public function it_prevents_from_tagging_cart_context_when_already_tagged_as_kernel_reset(): void
     {
-        $reset = $this->createMock(ResetInterface::class);
+        $reset = $this->createStub(ResetInterface::class);
 
         $this->container->setDefinition(
             'acme.cart_context_resetting',

@@ -69,7 +69,7 @@ final class EnabledExtensionTest extends TestCase
 
         $queryBuilder = $this->createMock(QueryBuilder::class);
         $queryNameGenerator = $this->createMock(QueryNameGeneratorInterface::class);
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
 
         $queryBuilder->method('getRootAliases')->willReturn(['o']);
         $queryNameGenerator->expects($this->once())->method('generateParameterName')->with('enabled')->willReturn('enabled');
@@ -117,7 +117,7 @@ final class EnabledExtensionTest extends TestCase
 
         $queryBuilder = $this->createMock(QueryBuilder::class);
         $queryNameGenerator = $this->createMock(QueryNameGeneratorInterface::class);
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
 
         $queryBuilder->method('getRootAliases')->willReturn(['o']);
         $queryNameGenerator->expects($this->once())->method('generateParameterName')->with('enabled')->willReturn('enabled');

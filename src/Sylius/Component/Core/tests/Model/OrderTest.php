@@ -763,7 +763,7 @@ final class OrderTest extends TestCase
     {
         $firstVariant = $this->createMock(ProductVariantInterface::class);
         $secondVariant = $this->createMock(ProductVariantInterface::class);
-        $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
+        $catalogPromotion = $this->createStub(CatalogPromotionInterface::class);
         $this->firstItem->expects($this->exactly(2))->method('getTotal')->willReturn(500);
         $this->firstItem->expects($this->once())->method('getVariant')->willReturn($firstVariant);
         $this->secondItem->expects($this->once())->method('getTotal')->willReturn(800);

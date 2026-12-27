@@ -60,7 +60,7 @@ final class CollectionProviderTest extends TestCase
         /** @var ShipmentInterface|MockObject $shipmentMock */
         $shipmentMock = $this->createMock(ShipmentInterface::class);
         /** @var ShippingMethodInterface|MockObject $methodMock */
-        $methodMock = $this->createMock(ShippingMethodInterface::class);
+        $methodMock = $this->createStub(ShippingMethodInterface::class);
 
         $operation = new GetCollection(class: ShippingMethod::class);
 

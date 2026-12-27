@@ -116,7 +116,7 @@ final class CorrectOrderAddressValidatorTest extends TestCase
         /** @var AddressInterface|MockObject $shippingAddressMock */
         $shippingAddressMock = $this->createMock(AddressInterface::class);
         /** @var CountryInterface|MockObject $usaMock */
-        $usaMock = $this->createMock(CountryInterface::class);
+        $usaMock = $this->createStub(CountryInterface::class);
 
         $this->correctOrderAddressValidator->initialize($executionContextMock);
 

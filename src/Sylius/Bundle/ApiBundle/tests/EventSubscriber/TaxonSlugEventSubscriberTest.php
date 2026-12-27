@@ -46,7 +46,7 @@ final class TaxonSlugEventSubscriberTest extends TestCase
         /** @var TaxonTranslationInterface|MockObject $taxonTranslationMock */
         $taxonTranslationMock = $this->createMock(TaxonTranslationInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
@@ -84,7 +84,7 @@ final class TaxonSlugEventSubscriberTest extends TestCase
         /** @var TaxonTranslationInterface|MockObject $taxonTranslationMock */
         $taxonTranslationMock = $this->createMock(TaxonTranslationInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
@@ -119,7 +119,7 @@ final class TaxonSlugEventSubscriberTest extends TestCase
         /** @var TaxonTranslationInterface|MockObject $taxonTranslationMock */
         $taxonTranslationMock = $this->createMock(TaxonTranslationInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 

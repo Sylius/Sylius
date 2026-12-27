@@ -89,7 +89,7 @@ final class SharedStorageTest extends TestCase
     public function testChecksIfResourceUnderGivenKeyExist(): void
     {
         /** @var ChannelInterface&MockObject $channel */
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
 
         $this->sharedStorage->setClipboard(['channel' => $channel]);
 

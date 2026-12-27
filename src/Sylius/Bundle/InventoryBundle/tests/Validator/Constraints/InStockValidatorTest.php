@@ -67,7 +67,7 @@ final class InStockValidatorTest extends TestCase
     public function testDoesNotAddViolationIfThereIsNoQuantity(): void
     {
         /** @var StockableInterface&MockObject $stockable */
-        $stockable = $this->createMock(StockableInterface::class);
+        $stockable = $this->createStub(StockableInterface::class);
 
         $inventoryUnit = new class($stockable) {
             public function __construct(private readonly mixed $stockable)

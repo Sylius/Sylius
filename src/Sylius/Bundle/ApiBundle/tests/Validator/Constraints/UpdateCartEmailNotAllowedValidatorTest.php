@@ -111,7 +111,7 @@ final class UpdateCartEmailNotAllowedValidatorTest extends TestCase
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
         /** @var ShopUserInterface|MockObject $shopUserMock */
-        $shopUserMock = $this->createMock(ShopUserInterface::class);
+        $shopUserMock = $this->createStub(ShopUserInterface::class);
 
         $this->updateCartEmailNotAllowedValidator->initialize($executionContextMock);
         $command = new UpdateCart(email: 'shopuser@example.com', orderTokenValue: 'token');

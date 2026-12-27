@@ -55,9 +55,9 @@ final class UserCartRecalculationListenerTest extends TestCase
     public function testRecalculatesCartForLoggedInUserAndInteractiveLoginEvent(): void
     {
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
-        $token = $this->createMock(TokenInterface::class);
+        $token = $this->createStub(TokenInterface::class);
         /** @var OrderInterface&MockObject $order */
         $order = $this->createMock(OrderInterface::class);
         /** @var ShopSection&MockObject $shopSection */
@@ -89,9 +89,9 @@ final class UserCartRecalculationListenerTest extends TestCase
     public function testDoesNothingIfCannotFindCartForInteractiveLoginEvent(): void
     {
         /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
-        $token = $this->createMock(TokenInterface::class);
+        $token = $this->createStub(TokenInterface::class);
         /** @var ShopSection&MockObject $shopSection */
         $shopSection = $this->createMock(ShopSection::class);
 

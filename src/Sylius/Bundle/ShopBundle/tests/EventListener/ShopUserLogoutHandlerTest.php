@@ -44,7 +44,7 @@ final class ShopUserLogoutHandlerTest extends TestCase
         /** @var ChannelInterface&MockObject $channel */
         $channel = $this->createMock(ChannelInterface::class);
         /** @var LogoutEvent&MockObject $logoutEvent */
-        $logoutEvent = $this->createMock(LogoutEvent::class);
+        $logoutEvent = $this->createStub(LogoutEvent::class);
 
         $this->channelContext->expects($this->once())->method('getChannel')->willReturn($channel);
         $this->cartStorage->expects($this->once())->method('removeForChannel')->with($channel);

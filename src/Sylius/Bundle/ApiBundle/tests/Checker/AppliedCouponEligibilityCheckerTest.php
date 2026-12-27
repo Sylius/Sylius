@@ -86,7 +86,7 @@ final class AppliedCouponEligibilityCheckerTest extends TestCase
     public function testReturnsFalseIfCartChannelIsNotOneOfPromotionChannels(): void
     {
         /** @var ChannelInterface&MockObject $thirdChannel */
-        $thirdChannel = $this->createMock(ChannelInterface::class);
+        $thirdChannel = $this->createStub(ChannelInterface::class);
 
         $this->promotionCoupon->expects(self::once())
             ->method('getPromotion')

@@ -69,7 +69,7 @@ final class UnpaidOrdersStateUpdaterTest extends TestCase
 
     public function testShouldCancelUnpaidOrders(): void
     {
-        $thirdOrder = $this->createMock(OrderInterface::class);
+        $thirdOrder = $this->createStub(OrderInterface::class);
         $this->orderRepository
             ->expects($this->exactly(3))
             ->method('findOrdersUnpaidSince')

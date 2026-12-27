@@ -86,11 +86,11 @@ final class ChannelBasedExtensionTest extends TestCase
 
     public function test_applies_conditions_for_shop_api_section(): void
     {
-        $taxonRepository = $this->createMock(TaxonRepositoryInterface::class);
+        $taxonRepository = $this->createStub(TaxonRepositoryInterface::class);
         $shopApiSection = $this->createMock(ShopApiSection::class);
         $menuTaxon = $this->createMock(TaxonInterface::class);
-        $firstTaxon = $this->createMock(TaxonInterface::class);
-        $secondTaxon = $this->createMock(TaxonInterface::class);
+        $firstTaxon = $this->createStub(TaxonInterface::class);
+        $secondTaxon = $this->createStub(TaxonInterface::class);
         $channel = $this->createMock(ChannelInterface::class);
         $this->sectionProvider->method('getSection')->willReturn($shopApiSection);
         $channel->method('getMenuTaxon')->willReturn($menuTaxon);

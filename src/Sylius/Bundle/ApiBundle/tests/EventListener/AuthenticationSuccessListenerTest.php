@@ -57,7 +57,7 @@ final class AuthenticationSuccessListenerTest extends TestCase
     public function testDoesNotAddAnythingToAdminAuthenticationTokenResponse(): void
     {
         /** @var AdminUserInterface|MockObject $adminUserMock */
-        $adminUserMock = $this->createMock(AdminUserInterface::class);
+        $adminUserMock = $this->createStub(AdminUserInterface::class);
         /** @var CustomerInterface|MockObject $customerMock */
         $customerMock = $this->createMock(CustomerInterface::class);
 

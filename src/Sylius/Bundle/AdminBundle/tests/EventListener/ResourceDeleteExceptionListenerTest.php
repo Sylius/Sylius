@@ -49,10 +49,10 @@ final class ResourceDeleteExceptionListenerTest extends TestCase
 
     public function testDoesNothingIfExceptionIsNotResourceDeleteException(): void
     {
-        $kernel = $this->createMock(KernelInterface::class);
+        $kernel = $this->createStub(KernelInterface::class);
         $request = new Request();
 
-        $exception = $this->createMock(ForeignKeyConstraintViolationException::class);
+        $exception = $this->createStub(ForeignKeyConstraintViolationException::class);
 
         $event = new ExceptionEvent(
             $kernel,
@@ -68,7 +68,7 @@ final class ResourceDeleteExceptionListenerTest extends TestCase
 
     public function testDoesNothingIfRequestComesFromApi(): void
     {
-        $kernel = $this->createMock(KernelInterface::class);
+        $kernel = $this->createStub(KernelInterface::class);
         $request = new Request();
         $request->attributes = new ParameterBag(['_api_operation' => 'sylius_api_admin_product_delete']);
         $request->headers = new HeaderBag(['referer' => '/admin/product/index']);
@@ -84,7 +84,7 @@ final class ResourceDeleteExceptionListenerTest extends TestCase
 
     public function testRedirectsToRefererIfPresentAndAddsFlashMessage(): void
     {
-        $kernel = $this->createMock(KernelInterface::class);
+        $kernel = $this->createStub(KernelInterface::class);
         $request = new Request();
         $request->attributes = new ParameterBag(['_route' => 'sylius_admin_product_delete']);
         $request->headers = new HeaderBag(['referer' => '/admin/product/index']);
@@ -118,7 +118,7 @@ final class ResourceDeleteExceptionListenerTest extends TestCase
 
     public function testRedirectsToIndexWhenNoRefererPresentAndAddsFlashMessage(): void
     {
-        $kernel = $this->createMock(KernelInterface::class);
+        $kernel = $this->createStub(KernelInterface::class);
         $request = new Request();
         $request->attributes = new ParameterBag(['_route' => 'sylius_admin_product_delete']);
         $request->headers = new HeaderBag();

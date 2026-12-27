@@ -45,7 +45,7 @@ final class ProductVariantEventSubscriberTest extends TestCase
         /** @var ProductVariantInterface|MockObject $variantMock */
         $variantMock = $this->createMock(ProductVariantInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
@@ -73,7 +73,7 @@ final class ProductVariantEventSubscriberTest extends TestCase
         /** @var ProductVariantInterface|MockObject $variantMock */
         $variantMock = $this->createMock(ProductVariantInterface::class);
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
@@ -99,7 +99,7 @@ final class ProductVariantEventSubscriberTest extends TestCase
     public function testDoesNothingAfterWritingOtherEntity(): void
     {
         /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
 
