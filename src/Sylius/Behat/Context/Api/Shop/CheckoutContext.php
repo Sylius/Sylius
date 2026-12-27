@@ -1093,7 +1093,7 @@ final class CheckoutContext implements Context
     #[Then('/^I should be notified that selected province is invalid for (billing address|shipping address)$/')]
     public function iShouldNotBeAbleToSpecifyProvinceNameManuallyForAddress(string $addressType): void
     {
-        $response = $this->client->getLastResponse();
+        $this->client->getLastResponse();
         $this->assertProvinceMessage(StringInflector::nameToCamelCase($addressType));
     }
 
