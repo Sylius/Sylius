@@ -1,3 +1,13 @@
+# UPGRADE FROM `2.2.15` TO `2.2.16`
+
+### Payment request creation checks the payment state
+
+`POST /api/v2/shop/orders/{tokenValue}/payment-requests` now answers `422 Unprocessable Entity` when the `capture` or
+`authorize` action (also when it is the default action of the payment method) is requested for a payment that is not
+in the `new` state, for example a payment that is already `processing` or `authorized`. Previously such a request was
+accepted, so the same payment could be started again. Capturing an `authorized` payment is no longer possible from the
+Shop API. Other actions, such as `status`, are not affected, and neither is `PUT /api/v2/shop/payment-requests/{hash}`.
+
 # UPGRADE FROM `2.2.12` TO `2.2.13`
 
 ### Eager loading can be disabled on Sylius read operations

@@ -21,8 +21,10 @@ use Sylius\Bundle\ApiBundle\Validator\Constraints\ChosenPaymentRequestActionElig
 use Sylius\Bundle\PaymentBundle\CommandProvider\PaymentRequestCommandProviderInterface;
 use Sylius\Bundle\PaymentBundle\CommandProvider\ServiceProviderAwareCommandProviderInterface;
 use Sylius\Bundle\PaymentBundle\Provider\GatewayFactoryNameProviderInterface;
+use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
+use Sylius\Component\Core\Repository\PaymentRepositoryInterface;
 use Sylius\Component\Payment\Model\GatewayConfigInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidatorInterface;
@@ -36,6 +38,8 @@ final class ChosenPaymentRequestActionEligibilityValidatorTest extends TestCase
 
     private GatewayFactoryNameProviderInterface|MockObject $gatewayFactoryNameProviderMock;
 
+    private MockObject|PaymentRepositoryInterface $paymentRepositoryMock;
+
     private ExecutionContextInterface|MockObject $executionContextMock;
 
     private ChosenPaymentRequestActionEligibilityValidator $chosenPaymentRequestActionEligibilityValidator;
@@ -45,8 +49,9 @@ final class ChosenPaymentRequestActionEligibilityValidatorTest extends TestCase
         $this->paymentMethodRepositoryMock = $this->createMock(PaymentMethodRepositoryInterface::class);
         $this->gatewayFactoryCommandProviderMock = $this->createMock(ServiceProviderAwareCommandProviderInterface::class);
         $this->gatewayFactoryNameProviderMock = $this->createMock(GatewayFactoryNameProviderInterface::class);
+        $this->paymentRepositoryMock = $this->createMock(PaymentRepositoryInterface::class);
         $this->executionContextMock = $this->createMock(ExecutionContextInterface::class);
-        $this->chosenPaymentRequestActionEligibilityValidator = new ChosenPaymentRequestActionEligibilityValidator($this->paymentMethodRepositoryMock, $this->gatewayFactoryCommandProviderMock, $this->gatewayFactoryNameProviderMock, ['capture', 'authorize', 'status', 'notify']);
+        $this->chosenPaymentRequestActionEligibilityValidator = new ChosenPaymentRequestActionEligibilityValidator($this->paymentMethodRepositoryMock, $this->gatewayFactoryCommandProviderMock, $this->gatewayFactoryNameProviderMock, ['capture', 'authorize', 'status', 'notify'], $this->paymentRepositoryMock);
         $this->chosenPaymentRequestActionEligibilityValidator->initialize($this->executionContextMock);
     }
 
@@ -93,6 +98,72 @@ final class ChosenPaymentRequestActionEligibilityValidatorTest extends TestCase
         $this->paymentMethodRepositoryMock->expects($this->never())->method('findOneBy');
         $this->gatewayFactoryNameProviderMock->expects($this->never())->method('provide');
         $this->executionContextMock->expects($this->once())->method('addViolation')->with('sylius.payment_request.action_not_allowed', ['%action%' => 'refund'])
+        ;
+        $this->chosenPaymentRequestActionEligibilityValidator->validate($command, new ChosenPaymentRequestActionEligibility());
+    }
+
+    public function test_it_adds_violation_if_a_starting_action_is_requested_for_a_payment_that_is_not_new(): void
+    {
+        /** @var PaymentInterface|MockObject $paymentMock */
+        $paymentMock = $this->createMock(PaymentInterface::class);
+        $command = new AddPaymentRequest(
+            orderTokenValue: 'ORDER_TOKEN',
+            paymentId: 123,
+            paymentMethodCode: 'PAYMENT_METHOD_CODE',
+            action: 'capture',
+        );
+        $this->paymentRepositoryMock->expects($this->once())->method('findOneByOrderToken')->with(123, 'ORDER_TOKEN')->willReturn($paymentMock);
+        $paymentMock->expects($this->once())->method('getState')->willReturn(PaymentInterface::STATE_PROCESSING);
+        $this->paymentMethodRepositoryMock->expects($this->never())->method('findOneBy');
+        $this->executionContextMock->expects($this->once())->method('addViolation')->with('sylius.payment_request.invalid_payment_state', ['%action%' => 'capture'])
+        ;
+        $this->chosenPaymentRequestActionEligibilityValidator->validate($command, new ChosenPaymentRequestActionEligibility());
+    }
+
+    public function test_it_does_not_check_the_payment_state_for_a_status_action(): void
+    {
+        $command = new AddPaymentRequest(
+            orderTokenValue: 'ORDER_TOKEN',
+            paymentId: 123,
+            paymentMethodCode: 'PAYMENT_METHOD_CODE',
+            action: 'status',
+        );
+        $this->paymentRepositoryMock->expects($this->never())->method('findOneByOrderToken');
+        $this->paymentMethodRepositoryMock->expects($this->once())->method('findOneBy')->with(['code' => 'PAYMENT_METHOD_CODE'])->willReturn(null);
+        $this->executionContextMock->expects($this->once())->method('addViolation')->with('sylius.payment_method.not_exist', ['%code%' => 'PAYMENT_METHOD_CODE'])
+        ;
+        $this->chosenPaymentRequestActionEligibilityValidator->validate($command, new ChosenPaymentRequestActionEligibility());
+    }
+
+    public function test_it_continues_validation_if_a_starting_action_is_requested_for_a_new_payment(): void
+    {
+        /** @var PaymentInterface|MockObject $paymentMock */
+        $paymentMock = $this->createMock(PaymentInterface::class);
+        $command = new AddPaymentRequest(
+            orderTokenValue: 'ORDER_TOKEN',
+            paymentId: 123,
+            paymentMethodCode: 'PAYMENT_METHOD_CODE',
+            action: 'authorize',
+        );
+        $this->paymentRepositoryMock->expects($this->once())->method('findOneByOrderToken')->with(123, 'ORDER_TOKEN')->willReturn($paymentMock);
+        $paymentMock->expects($this->once())->method('getState')->willReturn(PaymentInterface::STATE_NEW);
+        $this->paymentMethodRepositoryMock->expects($this->once())->method('findOneBy')->with(['code' => 'PAYMENT_METHOD_CODE'])->willReturn(null);
+        $this->executionContextMock->expects($this->once())->method('addViolation')->with('sylius.payment_method.not_exist', ['%code%' => 'PAYMENT_METHOD_CODE'])
+        ;
+        $this->chosenPaymentRequestActionEligibilityValidator->validate($command, new ChosenPaymentRequestActionEligibility());
+    }
+
+    public function test_it_does_not_add_a_payment_state_violation_if_the_payment_does_not_exist(): void
+    {
+        $command = new AddPaymentRequest(
+            orderTokenValue: 'ORDER_TOKEN',
+            paymentId: 123,
+            paymentMethodCode: 'PAYMENT_METHOD_CODE',
+            action: 'capture',
+        );
+        $this->paymentRepositoryMock->expects($this->once())->method('findOneByOrderToken')->with(123, 'ORDER_TOKEN')->willReturn(null);
+        $this->paymentMethodRepositoryMock->expects($this->once())->method('findOneBy')->with(['code' => 'PAYMENT_METHOD_CODE'])->willReturn(null);
+        $this->executionContextMock->expects($this->once())->method('addViolation')->with('sylius.payment_method.not_exist', ['%code%' => 'PAYMENT_METHOD_CODE'])
         ;
         $this->chosenPaymentRequestActionEligibilityValidator->validate($command, new ChosenPaymentRequestActionEligibility());
     }
