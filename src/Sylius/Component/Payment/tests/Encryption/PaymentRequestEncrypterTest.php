@@ -643,9 +643,7 @@ final class PaymentRequestEncrypterTest extends TestCase
         $paymentRequest
             ->expects($this->once())
             ->method('setPayload')
-            ->with($this->callback(function (mixed $payload): bool {
-                return $payload instanceof \__PHP_Incomplete_Class;
-            }));
+            ->with($this->isInstanceOf(\__PHP_Incomplete_Class::class));
         $paymentRequest
             ->expects($this->never())
             ->method('setResponseData');
