@@ -33,7 +33,7 @@ final class TaxonInPromotionRuleChecker implements TaxonInPromotionRuleCheckerIn
         foreach ($promotionRules as $promotionRule) {
             $configuration = $promotionRule->getConfiguration();
 
-            foreach ($configuration as $key => $value) {
+            foreach ($configuration as $value) {
                 if (isset($value['taxon']) && $taxon->getCode() === $value['taxon']) {
                     return true;
                 }
