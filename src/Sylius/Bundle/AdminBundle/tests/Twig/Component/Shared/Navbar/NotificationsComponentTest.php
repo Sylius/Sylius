@@ -46,9 +46,9 @@ final class NotificationsComponentTest extends TestCase
         $notifications = $this->notificationsComponent->getNotifications();
 
         $this->assertNotEmpty($notifications);
-        $this->assertSame($notifications['version'], [
+        $this->assertSame([
             'message' => 'sylius.ui.notifications.new_version_of_sylius_available',
-        ]);
+        ], $notifications['version']);
     }
 
     #[Test]

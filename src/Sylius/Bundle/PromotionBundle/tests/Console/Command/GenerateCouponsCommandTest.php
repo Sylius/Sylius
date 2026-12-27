@@ -72,7 +72,7 @@ final class GenerateCouponsCommandTest extends KernelTestCase
 
         // the output of the command in the console
         $output = $this->commandTester->getDisplay();
-        $this->assertNotEquals($this->commandTester->getStatusCode(), 0);
+        $this->assertNotEquals(0, $this->commandTester->getStatusCode());
         $this->assertStringContainsString('No promotion found with this code', $output);
     }
 
@@ -95,7 +95,7 @@ final class GenerateCouponsCommandTest extends KernelTestCase
 
         // the output of the command in the console
         $output = $this->commandTester->getDisplay();
-        $this->assertNotEquals($this->commandTester->getStatusCode(), 0);
+        $this->assertNotEquals(0, $this->commandTester->getStatusCode());
         $this->assertStringContainsString('This promotion is not coupon based', $output);
     }
 
@@ -133,7 +133,7 @@ final class GenerateCouponsCommandTest extends KernelTestCase
 
         // the output of the command in the console
         $output = $this->commandTester->getDisplay();
-        $this->assertEquals($this->commandTester->getStatusCode(), 1);
+        $this->assertEquals(1, $this->commandTester->getStatusCode());
         $this->assertStringContainsString('Could not generate', $output);
     }
 
@@ -171,7 +171,7 @@ final class GenerateCouponsCommandTest extends KernelTestCase
 
         // the output of the command in the console
         $output = $this->commandTester->getDisplay();
-        $this->assertEquals($this->commandTester->getStatusCode(), 0);
+        $this->assertEquals(0, $this->commandTester->getStatusCode());
         $this->assertStringContainsString('Coupons have been generated', $output);
     }
 
@@ -212,7 +212,7 @@ final class GenerateCouponsCommandTest extends KernelTestCase
 
         // the output of the command in the console
         $output = $this->commandTester->getDisplay();
-        $this->assertEquals($this->commandTester->getStatusCode(), 0);
+        $this->assertEquals(0, $this->commandTester->getStatusCode());
         $this->assertStringContainsString('Coupons have been generated', $output);
     }
 }
