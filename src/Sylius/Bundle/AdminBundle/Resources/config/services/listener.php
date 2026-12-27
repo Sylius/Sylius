@@ -15,6 +15,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Sylius\Bundle\AdminBundle\EventListener\AdminFilterSubscriber;
 use Sylius\Bundle\AdminBundle\EventListener\AdminSectionCacheControlSubscriber;
+use Sylius\Bundle\AdminBundle\EventListener\AdminUserRolesChangeSubscriber;
 use Sylius\Bundle\AdminBundle\EventListener\LocaleListener;
 use Sylius\Bundle\AdminBundle\EventListener\ResourceDeleteExceptionListener;
 use Sylius\Bundle\AdminBundle\EventListener\ResourceDeleteListener;
@@ -61,5 +62,14 @@ return static function (ContainerConfigurator $container) {
         ->set('sylius_admin.event_subscriber.admin_filter', AdminFilterSubscriber::class)
         ->args([service('sylius.grid.filter_storage')])
         ->tag('kernel.event_subscriber', ['event' => 'kernel.request'])
+    ;
+
+    $services
+        ->set('sylius_admin.event_subscriber.admin_user_roles_change', AdminUserRolesChangeSubscriber::class)
+        ->args([
+            service('security.helper'),
+            service('sylius.section_resolver.uri_based'),
+        ])
+        ->tag('kernel.event_subscriber')
     ;
 };
