@@ -24,6 +24,7 @@ sylius:
         not_found: 'De betaling bestaat niet.'
     payment_method:
         cannot_change_payment_method_for_cancelled_order: 'Je kunt de betaalmethode niet wijzigen voor een geannuleerde bestelling.'
+        cannot_change_payment_method_for_non_new_payment: 'De betaalmethode kan alleen worden gewijzigd voor een betaling die nog niet is gestart.'
         not_available: 'De betaalmethode %name% is niet beschikbaar voor deze bestelling. Kies alstublieft een andere.'
         not_exist: 'De betaalmethode met code %code% bestaat niet.'
     payment_request:

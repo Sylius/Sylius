@@ -24,6 +24,7 @@ sylius:
         not_found: 'Betalningen finns inte.'
     payment_method:
         cannot_change_payment_method_for_cancelled_order: 'Du kan inte ändra betalningsmetod för en annullerad beställning.'
+        cannot_change_payment_method_for_non_new_payment: 'Betalningsmetoden kan bara ändras för en betalning som ännu inte har påbörjats.'
         not_available: 'Betalningsmetoden %name% är inte tillgänglig för denna beställning. Vänligen välj en annan.'
         not_exist: 'Betalningsmetoden med kod %code% finns inte.'
     payment_request:

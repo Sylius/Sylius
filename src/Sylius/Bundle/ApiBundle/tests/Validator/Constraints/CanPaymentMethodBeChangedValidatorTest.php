@@ -13,12 +13,15 @@ declare(strict_types=1);
 
 namespace Tests\Sylius\Bundle\ApiBundle\Validator\Constraints;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Account\ChangePaymentMethod;
+use Sylius\Bundle\ApiBundle\Command\Checkout\ChoosePaymentMethod;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\CanPaymentMethodBeChanged;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\CanPaymentMethodBeChangedValidator;
 use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\Repository\OrderRepositoryInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidatorInterface;
@@ -74,8 +77,8 @@ final class CanPaymentMethodBeChangedValidatorTest extends TestCase
             paymentId: 123,
         );
         $this->orderRepository->expects(self::once())
-            ->method('findOneByTokenValue')
-            ->with('ORDER_TOKEN')
+            ->method('findOneBy')
+            ->with(['tokenValue' => 'ORDER_TOKEN'])
             ->willReturn(null);
         self::expectException(\InvalidArgumentException::class);
         $this->canPaymentMethodBeChangedValidator->validate($command, new CanPaymentMethodBeChanged());
@@ -89,10 +92,11 @@ final class CanPaymentMethodBeChangedValidatorTest extends TestCase
             paymentId: 123,
         );
         $this->orderRepository->expects(self::once())
-            ->method('findOneByTokenValue')
-            ->with('ORDER_TOKEN')
+            ->method('findOneBy')
+            ->with(['tokenValue' => 'ORDER_TOKEN'])
             ->willReturn($this->order);
         $this->order->expects(self::once())->method('getState')->willReturn(OrderInterface::STATE_CANCELLED);
+        $this->order->expects(self::never())->method('getPayments');
         $this->executionContext->expects(self::once())
             ->method('addViolation')
             ->with('sylius.payment_method.cannot_change_payment_method_for_cancelled_order');
@@ -107,13 +111,119 @@ final class CanPaymentMethodBeChangedValidatorTest extends TestCase
             paymentId: 123,
         );
         $this->orderRepository->expects(self::once())
-            ->method('findOneByTokenValue')
-            ->with('ORDER_TOKEN')
+            ->method('findOneBy')
+            ->with(['tokenValue' => 'ORDER_TOKEN'])
             ->willReturn($this->order);
-        $this->order->expects(self::once())->method('getState')->willReturn(OrderInterface::STATE_NEW);
-        $this->executionContext->expects(self::never())
-            ->method('addViolation')
-            ->with('sylius.payment_method.cannot_change_payment_method_for_cancelled_order');
+        $this->order->method('getState')->willReturn(OrderInterface::STATE_NEW);
+        $this->order->expects(self::once())->method('getPayments')->willReturn(new ArrayCollection([
+            $this->createPayment(456, PaymentInterface::STATE_PROCESSING),
+            $this->createPayment(123, PaymentInterface::STATE_NEW),
+        ]));
+        $this->executionContext->expects(self::never())->method('addViolation');
         $this->canPaymentMethodBeChangedValidator->validate($command, new CanPaymentMethodBeChanged());
+    }
+
+    public function testDoesNothingIfOrderIsCart(): void
+    {
+        $command = new ChoosePaymentMethod(
+            orderTokenValue: 'ORDER_TOKEN',
+            paymentId: 123,
+            paymentMethodCode: 'PAYMENT_METHOD_CODE',
+        );
+        $this->orderRepository->expects(self::once())
+            ->method('findOneBy')
+            ->with(['tokenValue' => 'ORDER_TOKEN'])
+            ->willReturn($this->order);
+        $this->order->method('getState')->willReturn(OrderInterface::STATE_CART);
+        $this->order->expects(self::never())->method('getPayments');
+        $this->executionContext->expects(self::never())->method('addViolation');
+        $this->canPaymentMethodBeChangedValidator->validate($command, new CanPaymentMethodBeChanged());
+    }
+
+    public function testDoesNothingIfOrderIsFulfilled(): void
+    {
+        $command = new ChoosePaymentMethod(
+            orderTokenValue: 'ORDER_TOKEN',
+            paymentId: 123,
+            paymentMethodCode: 'PAYMENT_METHOD_CODE',
+        );
+        $this->orderRepository->expects(self::once())
+            ->method('findOneBy')
+            ->with(['tokenValue' => 'ORDER_TOKEN'])
+            ->willReturn($this->order);
+        $this->order->method('getState')->willReturn(OrderInterface::STATE_FULFILLED);
+        $this->order->expects(self::never())->method('getPayments');
+        $this->executionContext->expects(self::never())->method('addViolation');
+        $this->canPaymentMethodBeChangedValidator->validate($command, new CanPaymentMethodBeChanged());
+    }
+
+    public function testAddsViolationIfPaymentIsNotNew(): void
+    {
+        $command = new ChangePaymentMethod(
+            orderTokenValue: 'ORDER_TOKEN',
+            paymentId: 123,
+            paymentMethodCode: 'PAYMENT_METHOD_CODE',
+        );
+        $this->orderRepository->expects(self::once())
+            ->method('findOneBy')
+            ->with(['tokenValue' => 'ORDER_TOKEN'])
+            ->willReturn($this->order);
+        $this->order->method('getState')->willReturn(OrderInterface::STATE_NEW);
+        $this->order->expects(self::once())->method('getPayments')->willReturn(new ArrayCollection([
+            $this->createPayment(123, PaymentInterface::STATE_PROCESSING),
+        ]));
+        $this->executionContext->expects(self::once())
+            ->method('addViolation')
+            ->with('sylius.payment_method.cannot_change_payment_method_for_non_new_payment');
+        $this->canPaymentMethodBeChangedValidator->validate($command, new CanPaymentMethodBeChanged());
+    }
+
+    public function testAddsViolationIfPaymentIsNotNewWhenChoosingPaymentMethodWithStringPaymentId(): void
+    {
+        $command = new ChoosePaymentMethod(
+            orderTokenValue: 'ORDER_TOKEN',
+            paymentId: '123',
+            paymentMethodCode: 'PAYMENT_METHOD_CODE',
+        );
+        $this->orderRepository->expects(self::once())
+            ->method('findOneBy')
+            ->with(['tokenValue' => 'ORDER_TOKEN'])
+            ->willReturn($this->order);
+        $this->order->method('getState')->willReturn(OrderInterface::STATE_NEW);
+        $this->order->expects(self::once())->method('getPayments')->willReturn(new ArrayCollection([
+            $this->createPayment(123, PaymentInterface::STATE_PROCESSING),
+        ]));
+        $this->executionContext->expects(self::once())
+            ->method('addViolation')
+            ->with('sylius.payment_method.cannot_change_payment_method_for_non_new_payment');
+        $this->canPaymentMethodBeChangedValidator->validate($command, new CanPaymentMethodBeChanged());
+    }
+
+    public function testDoesNothingIfPaymentDoesNotBelongToOrder(): void
+    {
+        $command = new ChoosePaymentMethod(
+            orderTokenValue: 'ORDER_TOKEN',
+            paymentId: 123,
+            paymentMethodCode: 'PAYMENT_METHOD_CODE',
+        );
+        $this->orderRepository->expects(self::once())
+            ->method('findOneBy')
+            ->with(['tokenValue' => 'ORDER_TOKEN'])
+            ->willReturn($this->order);
+        $this->order->method('getState')->willReturn(OrderInterface::STATE_NEW);
+        $this->order->expects(self::once())->method('getPayments')->willReturn(new ArrayCollection([
+            $this->createPayment(456, PaymentInterface::STATE_PROCESSING),
+        ]));
+        $this->executionContext->expects(self::never())->method('addViolation');
+        $this->canPaymentMethodBeChangedValidator->validate($command, new CanPaymentMethodBeChanged());
+    }
+
+    private function createPayment(int $id, string $state): MockObject&PaymentInterface
+    {
+        $payment = $this->createMock(PaymentInterface::class);
+        $payment->method('getId')->willReturn($id);
+        $payment->method('getState')->willReturn($state);
+
+        return $payment;
     }
 }

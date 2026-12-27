@@ -27,6 +27,7 @@ sylius:
         not_found: 'भुगतान मौजूद नहीं है।'
     payment_method:
         cannot_change_payment_method_for_cancelled_order: 'रद्द किए गए ऑर्डर के लिए भुगतान विधि नहीं बदल सकते।'
+        cannot_change_payment_method_for_non_new_payment: 'भुगतान विधि केवल उस भुगतान के लिए बदली जा सकती है जो अभी शुरू नहीं हुआ है।'
         not_available: 'भुगतान विधि %name% इस ऑर्डर के लिए उपलब्ध नहीं है। कृपया अन्य चुनें।'
         not_exist: 'कोड %code% वाली भुगतान विधि मौजूद नहीं है।'
     payment_request:
