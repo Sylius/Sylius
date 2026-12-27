@@ -69,7 +69,7 @@ final class CurrencyConverterTest extends TestCase
 
         $result = $this->currencyConverter->convert(666, 'GBP', 'USD');
 
-        self::assertEquals(866, $result);
+        self::assertSame(866, $result);
     }
 
     public function testItConvertsDividingRatioBasedOnReversedCurrencyPairExchangeRate(): void
@@ -100,7 +100,7 @@ final class CurrencyConverterTest extends TestCase
 
         $result = $this->currencyConverter->convert(666, 'GBP', 'USD');
 
-        self::assertEquals(512, $result);
+        self::assertSame(512, $result);
     }
 
     public function testItReturnsGivenValueIfExchangeRateForGivenCurrencyPairHasNotBeenFound(): void
@@ -113,7 +113,7 @@ final class CurrencyConverterTest extends TestCase
 
         $result = $this->currencyConverter->convert(666, 'GBP', 'USD');
 
-        self::assertEquals(666, $result);
+        self::assertSame(666, $result);
     }
 
     public function testItReturnsGivenValueIfBothCurrenciesInCurrencyPairAreTheSame(): void
@@ -124,6 +124,6 @@ final class CurrencyConverterTest extends TestCase
 
         $result = $this->currencyConverter->convert(666, 'GBP', 'GBP');
 
-        self::assertEquals(666, $result);
+        self::assertSame(666, $result);
     }
 }

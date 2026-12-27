@@ -56,7 +56,7 @@ final class TaxonTest extends TestCase
 
         $result = $this->taxon->getCode();
 
-        $this->assertEquals('TX2', $result);
+        $this->assertSame('TX2', $result);
     }
 
     public function testShouldHaveNoParentByDefault(): void

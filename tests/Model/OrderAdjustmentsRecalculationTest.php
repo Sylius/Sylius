@@ -52,18 +52,18 @@ final class OrderAdjustmentsRecalculationTest extends TestCase
         $adjustmentNumberOne = $this->createAdjustment(AdjustmentInterface::ORDER_ITEM_PROMOTION_ADJUSTMENT, -300, false);
         $this->item->addAdjustment($adjustmentNumberOne);
 
-        $this->assertEquals(1700, $this->order->getTotal());
+        $this->assertSame(1700, $this->order->getTotal());
         $this->assertEquals(-300, $this->item->getAdjustmentsTotal());
 
         $adjustmentNumberTwo = $this->createAdjustment(AdjustmentInterface::ORDER_ITEM_PROMOTION_ADJUSTMENT, -155, false);
         $this->item->addAdjustment($adjustmentNumberTwo);
 
-        $this->assertEquals(1545, $this->order->getTotal());
+        $this->assertSame(1545, $this->order->getTotal());
         $this->assertEquals(-455, $this->item->getAdjustmentsTotal());
 
         $this->item->removeAdjustment($adjustmentNumberOne);
 
-        $this->assertEquals(1845, $this->order->getTotal());
+        $this->assertSame(1845, $this->order->getTotal());
         $this->assertEquals(-155, $this->item->getAdjustmentsTotal());
     }
 
@@ -73,19 +73,19 @@ final class OrderAdjustmentsRecalculationTest extends TestCase
         $adjustmentNumberOne = $this->createAdjustment(AdjustmentInterface::ORDER_PROMOTION_ADJUSTMENT, -100, false);
         $this->order->addAdjustment($adjustmentNumberOne);
 
-        $this->assertEquals(1900, $this->order->getTotal());
-        $this->assertEquals(-100, $this->order->getAdjustmentsTotal());
+        $this->assertSame(1900, $this->order->getTotal());
+        $this->assertSame(-100, $this->order->getAdjustmentsTotal());
 
         $adjustmentNumberTwo = $this->createAdjustment(AdjustmentInterface::ORDER_PROMOTION_ADJUSTMENT, -155, false);
         $this->order->addAdjustment($adjustmentNumberTwo);
 
-        $this->assertEquals(1745, $this->order->getTotal());
-        $this->assertEquals(-255, $this->order->getAdjustmentsTotal());
+        $this->assertSame(1745, $this->order->getTotal());
+        $this->assertSame(-255, $this->order->getAdjustmentsTotal());
 
         $this->order->removeAdjustment($adjustmentNumberOne);
 
-        $this->assertEquals(1845, $this->order->getTotal());
-        $this->assertEquals(-155, $this->order->getAdjustmentsTotal());
+        $this->assertSame(1845, $this->order->getTotal());
+        $this->assertSame(-155, $this->order->getAdjustmentsTotal());
     }
 
     #[Test]
@@ -95,23 +95,23 @@ final class OrderAdjustmentsRecalculationTest extends TestCase
         $this->unitNumberOne->addAdjustment($adjustmentNumberOne);
         $this->unitNumberTwo->addAdjustment($adjustmentNumberOne);
 
-        $this->assertEquals(1600, $this->order->getTotal());
-        $this->assertEquals(-200, $this->unitNumberOne->getAdjustmentsTotal());
-        $this->assertEquals(-200, $this->unitNumberTwo->getAdjustmentsTotal());
+        $this->assertSame(1600, $this->order->getTotal());
+        $this->assertSame(-200, $this->unitNumberOne->getAdjustmentsTotal());
+        $this->assertSame(-200, $this->unitNumberTwo->getAdjustmentsTotal());
 
         $adjustmentNumberTwo = $this->createAdjustment(AdjustmentInterface::ORDER_UNIT_PROMOTION_ADJUSTMENT, -125, false);
         $this->unitNumberOne->addAdjustment($adjustmentNumberTwo);
         $this->unitNumberTwo->addAdjustment($adjustmentNumberTwo);
 
-        $this->assertEquals(1350, $this->order->getTotal());
-        $this->assertEquals(-325, $this->unitNumberOne->getAdjustmentsTotal());
-        $this->assertEquals(-325, $this->unitNumberTwo->getAdjustmentsTotal());
+        $this->assertSame(1350, $this->order->getTotal());
+        $this->assertSame(-325, $this->unitNumberOne->getAdjustmentsTotal());
+        $this->assertSame(-325, $this->unitNumberTwo->getAdjustmentsTotal());
 
         $this->unitNumberOne->removeAdjustment($adjustmentNumberOne);
 
-        $this->assertEquals(1550, $this->order->getTotal());
-        $this->assertEquals(-125, $this->unitNumberOne->getAdjustmentsTotal());
-        $this->assertEquals(-325, $this->unitNumberTwo->getAdjustmentsTotal());
+        $this->assertSame(1550, $this->order->getTotal());
+        $this->assertSame(-125, $this->unitNumberOne->getAdjustmentsTotal());
+        $this->assertSame(-325, $this->unitNumberTwo->getAdjustmentsTotal());
     }
 
     private function createAdjustment(string $type, int $amount, bool $isNeutral): AdjustmentInterface

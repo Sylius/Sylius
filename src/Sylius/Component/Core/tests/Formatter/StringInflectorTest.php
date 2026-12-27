@@ -20,51 +20,51 @@ final class StringInflectorTest extends TestCase
 {
     public function testShouldConvertNameToCode(): void
     {
-        self::assertEquals('Test_value', StringInflector::nameToCode('Test value'));
+        self::assertSame('Test_value', StringInflector::nameToCode('Test value'));
     }
 
     public function testShouldConvertNameWithSpecialCharactersToCode(): void
     {
-        self::assertEquals('Test?_value!', StringInflector::nameToCode('Test? value!'));
+        self::assertSame('Test?_value!', StringInflector::nameToCode('Test? value!'));
     }
 
     public function testShouldConvertNameToSlug(): void
     {
-        self::assertEquals('test-value', StringInflector::nameToSlug('Test value'));
+        self::assertSame('test-value', StringInflector::nameToSlug('Test value'));
     }
 
     public function testShouldConvertNameWithSpecialCharactersToSlug(): void
     {
-        self::assertEquals('test-value', StringInflector::nameToSlug('Test!%-value!'));
+        self::assertSame('test-value', StringInflector::nameToSlug('Test!%-value!'));
     }
 
     public function testShouldConvertNameToLowercaseCode(): void
     {
-        self::assertEquals('test_value', StringInflector::nameToLowercaseCode('Test value'));
+        self::assertSame('test_value', StringInflector::nameToLowercaseCode('Test value'));
     }
 
     public function testShouldConvertNameWithSpecialCharactersToLowercaseCode(): void
     {
-        self::assertEquals('test?_value!', StringInflector::nameToLowercaseCode('Test? value!'));
+        self::assertSame('test?_value!', StringInflector::nameToLowercaseCode('Test? value!'));
     }
 
     public function testShouldConvertNameToUppercaseCode(): void
     {
-        self::assertEquals('TEST_VALUE', StringInflector::nameToUppercaseCode('Test value'));
+        self::assertSame('TEST_VALUE', StringInflector::nameToUppercaseCode('Test value'));
     }
 
     public function testShouldConvertNameWithSpecialCharactersToUpperCaseCode(): void
     {
-        self::assertEquals('TEST?_VALUE!', StringInflector::nameToUppercaseCode('Test? value!'));
+        self::assertSame('TEST?_VALUE!', StringInflector::nameToUppercaseCode('Test? value!'));
     }
 
     public function testShouldConvertNameToCamelCase(): void
     {
-        self::assertEquals('testValue', StringInflector::nameToCamelCase('Test value'));
+        self::assertSame('testValue', StringInflector::nameToCamelCase('Test value'));
     }
 
     public function testShouldConvertNameWithSpecialCharactersToCamelCase(): void
     {
-        self::assertEquals('testValue', StringInflector::nameToCamelCase('Test? value!'));
+        self::assertSame('testValue', StringInflector::nameToCamelCase('Test? value!'));
     }
 }

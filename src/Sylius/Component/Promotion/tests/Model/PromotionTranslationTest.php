@@ -45,6 +45,6 @@ final class PromotionTranslationTest extends TestCase
     {
         $this->promotionTranslation->setLabel('Mugs discount');
 
-        $this->assertEquals('Mugs discount', $this->promotionTranslation->getLabel());
+        $this->assertSame('Mugs discount', $this->promotionTranslation->getLabel());
     }
 }
