@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\EventSubscriber;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\EventSubscriber\CatalogPromotionEventSubscriber;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Announcer\CatalogPromotionAnnouncerInterface;
@@ -41,7 +42,7 @@ final class CatalogPromotionEventSubscriberTest extends TestCase
     {
         /** @var CatalogPromotionInterface|MockObject $catalogPromotionMock */
         $catalogPromotionMock = $this->createMock(CatalogPromotionInterface::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
@@ -64,7 +65,7 @@ final class CatalogPromotionEventSubscriberTest extends TestCase
     {
         /** @var CatalogPromotionInterface|MockObject $catalogPromotionMock */
         $catalogPromotionMock = $this->createMock(CatalogPromotionInterface::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
@@ -85,9 +86,9 @@ final class CatalogPromotionEventSubscriberTest extends TestCase
 
     public function testDoesNothingAfterWritingOtherEntity(): void
     {
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
-        /** @var Request|MockObject $requestMock */
+        /** @var Request|Stub $requestMock */
         $requestMock = $this->createStub(Request::class);
 
         $this->catalogPromotionAnnouncerMock->expects(self::never())->method('dispatchCatalogPromotionCreatedEvent');
@@ -104,7 +105,7 @@ final class CatalogPromotionEventSubscriberTest extends TestCase
     {
         /** @var CatalogPromotionInterface|MockObject $catalogPromotionMock */
         $catalogPromotionMock = $this->createMock(CatalogPromotionInterface::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);

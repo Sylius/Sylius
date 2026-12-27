@@ -15,6 +15,7 @@ namespace Tests\Sylius\Behat\Service;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Behat\Service\SharedStorage;
 use Sylius\Behat\Service\SharedStorageInterface;
@@ -78,7 +79,7 @@ final class SharedStorageTest extends TestCase
 
     public function testItsClipboardCanBeSet(): void
     {
-        /** @var ChannelInterface&MockObject $channel */
+        /** @var ChannelInterface&Stub $channel */
         $channel = $this->createStub(ChannelInterface::class);
 
         $this->sharedStorage->setClipboard(['channel' => $channel]);
@@ -88,7 +89,7 @@ final class SharedStorageTest extends TestCase
 
     public function testChecksIfResourceUnderGivenKeyExist(): void
     {
-        /** @var ChannelInterface&MockObject $channel */
+        /** @var ChannelInterface&Stub $channel */
         $channel = $this->createStub(ChannelInterface::class);
 
         $this->sharedStorage->setClipboard(['channel' => $channel]);

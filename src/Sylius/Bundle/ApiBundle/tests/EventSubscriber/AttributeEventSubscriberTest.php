@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\EventSubscriber;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\EventSubscriber\AttributeEventSubscriber;
 use Sylius\Component\Attribute\AttributeType\AttributeTypeInterface;
@@ -46,7 +47,7 @@ final class AttributeEventSubscriberTest extends TestCase
 
     public function testDoesNothingWhenControllerResultIsNotAnAttribute(): void
     {
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
@@ -65,7 +66,7 @@ final class AttributeEventSubscriberTest extends TestCase
 
     public function testDoesNothingWhenAttributeHasNoType(): void
     {
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
@@ -88,7 +89,7 @@ final class AttributeEventSubscriberTest extends TestCase
 
     public function testDoesNothingWhenAttributeHasAStorageType(): void
     {
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
@@ -113,7 +114,7 @@ final class AttributeEventSubscriberTest extends TestCase
 
     public function testDoesNothingWhenAttributeTypeIsNotRegistered(): void
     {
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
@@ -138,7 +139,7 @@ final class AttributeEventSubscriberTest extends TestCase
 
     public function testSetsStorageTypeBasedOnSetAttributeType(): void
     {
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);

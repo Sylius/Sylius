@@ -56,9 +56,9 @@ final class EligibleCatalogPromotionsProviderTest extends TestCase
 
     public function testProvidesCatalogPromotionsBasedOnCriteria(): void
     {
-        /** @var CatalogPromotionInterface&MockObject $catalogPromotion */
+        /** @var CatalogPromotionInterface&Stub $catalogPromotion */
         $catalogPromotion = $this->createStub(CatalogPromotionInterface::class);
-        /** @var CatalogPromotionInterface&MockObject $secondCatalogPromotion */
+        /** @var CatalogPromotionInterface&Stub $secondCatalogPromotion */
         $secondCatalogPromotion = $this->createStub(CatalogPromotionInterface::class);
 
         $this->catalogPromotionRepository->expects(self::once())

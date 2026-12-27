@@ -17,6 +17,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
@@ -59,7 +60,7 @@ final class CollectionProviderTest extends TestCase
         $channelMock = $this->createMock(ChannelInterface::class);
         /** @var ShipmentInterface|MockObject $shipmentMock */
         $shipmentMock = $this->createMock(ShipmentInterface::class);
-        /** @var ShippingMethodInterface|MockObject $methodMock */
+        /** @var ShippingMethodInterface|Stub $methodMock */
         $methodMock = $this->createStub(ShippingMethodInterface::class);
 
         $operation = new GetCollection(class: ShippingMethod::class);

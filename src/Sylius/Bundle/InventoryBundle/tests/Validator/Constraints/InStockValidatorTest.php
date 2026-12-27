@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\InventoryBundle\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\InventoryBundle\Validator\Constraints\InStock;
 use Sylius\Bundle\InventoryBundle\Validator\Constraints\InStockValidator;
@@ -66,7 +67,7 @@ final class InStockValidatorTest extends TestCase
 
     public function testDoesNotAddViolationIfThereIsNoQuantity(): void
     {
-        /** @var StockableInterface&MockObject $stockable */
+        /** @var StockableInterface&Stub $stockable */
         $stockable = $this->createStub(StockableInterface::class);
 
         $inventoryUnit = new class($stockable) {

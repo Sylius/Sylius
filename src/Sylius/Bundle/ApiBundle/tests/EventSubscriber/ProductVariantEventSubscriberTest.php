@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\EventSubscriber;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\EventSubscriber\ProductVariantEventSubscriber;
 use Sylius\Component\Core\Event\ProductVariantCreated;
@@ -44,7 +45,7 @@ final class ProductVariantEventSubscriberTest extends TestCase
     {
         /** @var ProductVariantInterface|MockObject $variantMock */
         $variantMock = $this->createMock(ProductVariantInterface::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
@@ -72,7 +73,7 @@ final class ProductVariantEventSubscriberTest extends TestCase
     {
         /** @var ProductVariantInterface|MockObject $variantMock */
         $variantMock = $this->createMock(ProductVariantInterface::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
@@ -98,7 +99,7 @@ final class ProductVariantEventSubscriberTest extends TestCase
 
     public function testDoesNothingAfterWritingOtherEntity(): void
     {
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);

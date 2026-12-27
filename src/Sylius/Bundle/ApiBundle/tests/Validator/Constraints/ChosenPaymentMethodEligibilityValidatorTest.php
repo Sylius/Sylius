@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Account\ChangePaymentMethod;
 use Sylius\Bundle\ApiBundle\Command\Checkout\ChoosePaymentMethod;
@@ -84,9 +85,9 @@ final class ChosenPaymentMethodEligibilityValidatorTest extends TestCase
     {
         /** @var PaymentMethodInterface|MockObject $firstPaymentMethodMock */
         $firstPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
-        /** @var PaymentMethodInterface|MockObject $secondPaymentMethodMock */
+        /** @var PaymentMethodInterface|Stub $secondPaymentMethodMock */
         $secondPaymentMethodMock = $this->createStub(PaymentMethodInterface::class);
-        /** @var PaymentMethodInterface|MockObject $thirdPaymentMethodMock */
+        /** @var PaymentMethodInterface|Stub $thirdPaymentMethodMock */
         $thirdPaymentMethodMock = $this->createStub(PaymentMethodInterface::class);
         /** @var PaymentInterface|MockObject $paymentMock */
         $paymentMock = $this->createMock(PaymentInterface::class);
@@ -108,7 +109,7 @@ final class ChosenPaymentMethodEligibilityValidatorTest extends TestCase
     {
         /** @var PaymentMethodInterface|MockObject $outOfChannelPaymentMethodMock */
         $outOfChannelPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
-        /** @var PaymentMethodInterface|MockObject $supportedPaymentMethodMock */
+        /** @var PaymentMethodInterface|Stub $supportedPaymentMethodMock */
         $supportedPaymentMethodMock = $this->createStub(PaymentMethodInterface::class);
         /** @var PaymentInterface|MockObject $paymentMock */
         $paymentMock = $this->createMock(PaymentInterface::class);
@@ -130,7 +131,7 @@ final class ChosenPaymentMethodEligibilityValidatorTest extends TestCase
     {
         /** @var PaymentMethodInterface|MockObject $outOfChannelPaymentMethodMock */
         $outOfChannelPaymentMethodMock = $this->createMock(PaymentMethodInterface::class);
-        /** @var PaymentMethodInterface|MockObject $supportedPaymentMethodMock */
+        /** @var PaymentMethodInterface|Stub $supportedPaymentMethodMock */
         $supportedPaymentMethodMock = $this->createStub(PaymentMethodInterface::class);
         /** @var PaymentInterface|MockObject $paymentMock */
         $paymentMock = $this->createMock(PaymentInterface::class);

@@ -17,6 +17,7 @@ use ApiPlatform\Metadata\IriConverterInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Event\AuthenticationSuccessEvent;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\EventListener\AuthenticationSuccessListener;
 use Sylius\Component\Core\Model\AdminUserInterface;
@@ -56,7 +57,7 @@ final class AuthenticationSuccessListenerTest extends TestCase
 
     public function testDoesNotAddAnythingToAdminAuthenticationTokenResponse(): void
     {
-        /** @var AdminUserInterface|MockObject $adminUserMock */
+        /** @var AdminUserInterface|Stub $adminUserMock */
         $adminUserMock = $this->createStub(AdminUserInterface::class);
         /** @var CustomerInterface|MockObject $customerMock */
         $customerMock = $this->createMock(CustomerInterface::class);

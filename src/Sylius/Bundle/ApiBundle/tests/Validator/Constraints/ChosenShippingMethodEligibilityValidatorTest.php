@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Checkout\ChooseShippingMethod;
 use Sylius\Bundle\ApiBundle\Command\Checkout\CompleteOrder;
@@ -85,7 +86,7 @@ final class ChosenShippingMethodEligibilityValidatorTest extends TestCase
     {
         /** @var ShippingMethodInterface|MockObject $shippingMethodMock */
         $shippingMethodMock = $this->createMock(ShippingMethodInterface::class);
-        /** @var ShippingMethodInterface|MockObject $differentShippingMethodMock */
+        /** @var ShippingMethodInterface|Stub $differentShippingMethodMock */
         $differentShippingMethodMock = $this->createStub(ShippingMethodInterface::class);
         /** @var ShipmentInterface|MockObject $shipmentMock */
         $shipmentMock = $this->createMock(ShipmentInterface::class);
@@ -171,7 +172,7 @@ final class ChosenShippingMethodEligibilityValidatorTest extends TestCase
         $shipmentMock = $this->createMock(ShipmentInterface::class);
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
-        /** @var AddressInterface|MockObject $shippingAddressMock */
+        /** @var AddressInterface|Stub $shippingAddressMock */
         $shippingAddressMock = $this->createStub(AddressInterface::class);
         $command = new ChooseShippingMethod(
             orderTokenValue: 'ORDER_TOKEN',

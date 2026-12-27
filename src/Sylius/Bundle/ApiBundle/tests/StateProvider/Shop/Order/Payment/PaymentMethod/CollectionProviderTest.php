@@ -17,6 +17,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
@@ -66,7 +67,7 @@ final class CollectionProviderTest extends TestCase
         $cartMock = $this->createMock(OrderInterface::class);
         /** @var PaymentInterface|MockObject $paymentMock */
         $paymentMock = $this->createMock(PaymentInterface::class);
-        /** @var PaymentMethodInterface|MockObject $methodMock */
+        /** @var PaymentMethodInterface|Stub $methodMock */
         $methodMock = $this->createStub(PaymentMethodInterface::class);
 
         $operation = new GetCollection(class: PaymentMethodInterface::class);

@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\ProductBundle\Form\EventSubscriber;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ProductBundle\Form\EventSubscriber\BuildProductVariantFormSubscriber;
 use Sylius\Bundle\ProductBundle\Form\Type\ProductOptionValueCollectionType;
@@ -60,9 +61,9 @@ final class BuildProductVariantFormSubscriberTest extends TestCase
         $optionsForm = $this->createMock(FormInterface::class);
         /** @var ProductInterface&MockObject $variable */
         $variable = $this->createMock(ProductInterface::class);
-        /** @var ProductOptionInterface&MockObject $options */
+        /** @var ProductOptionInterface&Stub $options */
         $options = $this->createStub(ProductOptionInterface::class);
-        /** @var ProductOptionValueInterface&MockObject $optionValue */
+        /** @var ProductOptionValueInterface&Stub $optionValue */
         $optionValue = $this->createStub(ProductOptionValueInterface::class);
         /** @var ProductVariantInterface&MockObject $variant */
         $variant = $this->createMock(ProductVariantInterface::class);
@@ -99,9 +100,9 @@ final class BuildProductVariantFormSubscriberTest extends TestCase
         $optionsForm = $this->createMock(FormInterface::class);
         /** @var ProductInterface&MockObject $variable */
         $variable = $this->createMock(ProductInterface::class);
-        /** @var ProductOptionInterface&MockObject $options */
+        /** @var ProductOptionInterface&Stub $options */
         $options = $this->createStub(ProductOptionInterface::class);
-        /** @var ProductOptionValueInterface&MockObject $optionValue */
+        /** @var ProductOptionValueInterface&Stub $optionValue */
         $optionValue = $this->createStub(ProductOptionValueInterface::class);
         /** @var ProductVariantInterface&MockObject $variant */
         $variant = $this->createMock(ProductVariantInterface::class);

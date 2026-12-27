@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Checkout\UpdateCart;
 use Sylius\Bundle\ApiBundle\Exception\ChannelNotFoundException;
@@ -67,9 +68,9 @@ final class OrderAddressRequirementValidatorTest extends TestCase
 
     public function testDoesNothingIfBillingAndShippingAddressesAreNotProvided(): void
     {
-        /** @var OrderInterface|MockObject $orderMock */
+        /** @var OrderInterface|Stub $orderMock */
         $orderMock = $this->createStub(OrderInterface::class);
-        /** @var ChannelInterface|MockObject $channelMock */
+        /** @var ChannelInterface|Stub $channelMock */
         $channelMock = $this->createStub(ChannelInterface::class);
         $updateCart = new UpdateCart('token');
         $this->orderAddressRequirementValidator->validate($updateCart, new OrderAddressRequirement());
@@ -79,7 +80,7 @@ final class OrderAddressRequirementValidatorTest extends TestCase
 
     public function testThrowsAnExceptionIfOrderIsNotFound(): void
     {
-        /** @var AddressInterface|MockObject $billingAddressMock */
+        /** @var AddressInterface|Stub $billingAddressMock */
         $billingAddressMock = $this->createStub(AddressInterface::class);
         $this->orderRepository->expects(self::once())->method('findCartByTokenValue')->with('TOKEN')->willReturn(null);
         $updateCart = new UpdateCart(billingAddress: $billingAddressMock, orderTokenValue: 'TOKEN');
@@ -91,7 +92,7 @@ final class OrderAddressRequirementValidatorTest extends TestCase
     {
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
-        /** @var AddressInterface|MockObject $billingAddressMock */
+        /** @var AddressInterface|Stub $billingAddressMock */
         $billingAddressMock = $this->createStub(AddressInterface::class);
         $this->orderRepository->expects(self::once())->method('findCartByTokenValue')->with('TOKEN')->willReturn($orderMock);
         $orderMock->expects(self::once())->method('getChannel')->willReturn(null);
@@ -106,7 +107,7 @@ final class OrderAddressRequirementValidatorTest extends TestCase
         $orderMock = $this->createMock(OrderInterface::class);
         /** @var ChannelInterface|MockObject $channelMock */
         $channelMock = $this->createMock(ChannelInterface::class);
-        /** @var AddressInterface|MockObject $shippingAddressMock */
+        /** @var AddressInterface|Stub $shippingAddressMock */
         $shippingAddressMock = $this->createStub(AddressInterface::class);
         $this->orderRepository->expects(self::once())->method('findCartByTokenValue')->with('TOKEN')->willReturn($orderMock);
         $orderMock->expects(self::once())->method('getChannel')->willReturn($channelMock);
@@ -122,7 +123,7 @@ final class OrderAddressRequirementValidatorTest extends TestCase
         $orderMock = $this->createMock(OrderInterface::class);
         /** @var ChannelInterface|MockObject $channelMock */
         $channelMock = $this->createMock(ChannelInterface::class);
-        /** @var AddressInterface|MockObject $billingAddressMock */
+        /** @var AddressInterface|Stub $billingAddressMock */
         $billingAddressMock = $this->createStub(AddressInterface::class);
         $this->orderRepository->expects(self::once())->method('findCartByTokenValue')->with('TOKEN')->willReturn($orderMock);
         $orderMock->expects(self::once())->method('getChannel')->willReturn($channelMock);
@@ -136,7 +137,7 @@ final class OrderAddressRequirementValidatorTest extends TestCase
     {
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
-        /** @var AddressInterface|MockObject $billingAddressMock */
+        /** @var AddressInterface|Stub $billingAddressMock */
         $billingAddressMock = $this->createStub(AddressInterface::class);
         /** @var ChannelInterface|MockObject $channelMock */
         $channelMock = $this->createMock(ChannelInterface::class);
@@ -152,7 +153,7 @@ final class OrderAddressRequirementValidatorTest extends TestCase
     {
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
-        /** @var AddressInterface|MockObject $shippingAddressMock */
+        /** @var AddressInterface|Stub $shippingAddressMock */
         $shippingAddressMock = $this->createStub(AddressInterface::class);
         /** @var ChannelInterface|MockObject $channelMock */
         $channelMock = $this->createMock(ChannelInterface::class);

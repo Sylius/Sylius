@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ShopBundle\EventListener;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Bundle\ShopBundle\EventListener\UserCartRecalculationListener;
@@ -54,9 +55,9 @@ final class UserCartRecalculationListenerTest extends TestCase
 
     public function testRecalculatesCartForLoggedInUserAndInteractiveLoginEvent(): void
     {
-        /** @var Request&MockObject $request */
+        /** @var Request&Stub $request */
         $request = $this->createStub(Request::class);
-        /** @var TokenInterface&MockObject $token */
+        /** @var TokenInterface&Stub $token */
         $token = $this->createStub(TokenInterface::class);
         /** @var OrderInterface&MockObject $order */
         $order = $this->createMock(OrderInterface::class);
@@ -88,9 +89,9 @@ final class UserCartRecalculationListenerTest extends TestCase
 
     public function testDoesNothingIfCannotFindCartForInteractiveLoginEvent(): void
     {
-        /** @var Request&MockObject $request */
+        /** @var Request&Stub $request */
         $request = $this->createStub(Request::class);
-        /** @var TokenInterface&MockObject $token */
+        /** @var TokenInterface&Stub $token */
         $token = $this->createStub(TokenInterface::class);
         /** @var ShopSection&MockObject $shopSection */
         $shopSection = $this->createMock(ShopSection::class);

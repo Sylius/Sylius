@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Serializer\Denormalizer;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Serializer\Denormalizer\ProductDenormalizer;
 use Sylius\Component\Core\Model\ProductInterface;
@@ -59,7 +60,7 @@ final class ProductDenormalizerTest extends TestCase
         $denormalizerMock = $this->createMock(DenormalizerInterface::class);
         /** @var ProductInterface|MockObject $productMock */
         $productMock = $this->createMock(ProductInterface::class);
-        /** @var ProductVariantInterface|MockObject $productVariantMock */
+        /** @var ProductVariantInterface|Stub $productVariantMock */
         $productVariantMock = $this->createStub(ProductVariantInterface::class);
 
         $productMock->expects(self::once())
@@ -147,7 +148,7 @@ final class ProductDenormalizerTest extends TestCase
     {
         /** @var DenormalizerInterface|MockObject $denormalizerMock */
         $denormalizerMock = $this->createMock(DenormalizerInterface::class);
-        /** @var ProductVariantInterface|MockObject $productVariantMock */
+        /** @var ProductVariantInterface|Stub $productVariantMock */
         $productVariantMock = $this->createStub(ProductVariantInterface::class);
 
         $this->productDenormalizer->setDenormalizer($denormalizerMock);

@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ShopBundle\EventListener;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionInterface;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
@@ -51,7 +52,7 @@ final class ShopCustomerAccountSubSectionCacheControlSubscriberTest extends Test
 
     public function testAddsCacheControlDirectivesToCustomerAccountRequests(): void
     {
-        /** @var HttpKernelInterface&MockObject $kernel */
+        /** @var HttpKernelInterface&Stub $kernel */
         $kernel = $this->createStub(HttpKernelInterface::class);
         /** @var ShopCustomerAccountSubSection&MockObject $customerAccountSubSection */
         $customerAccountSubSection = $this->createMock(ShopCustomerAccountSubSection::class);
@@ -76,7 +77,7 @@ final class ShopCustomerAccountSubSectionCacheControlSubscriberTest extends Test
 
     public function testDoesNothingIfSectionIsDifferentThanCustomerAccount(): void
     {
-        /** @var HttpKernelInterface&MockObject $kernel */
+        /** @var HttpKernelInterface&Stub $kernel */
         $kernel = $this->createStub(HttpKernelInterface::class);
         /** @var SectionInterface&MockObject $section */
         $section = $this->createMock(SectionInterface::class);

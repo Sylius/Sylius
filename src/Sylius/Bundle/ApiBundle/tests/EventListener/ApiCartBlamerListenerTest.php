@@ -81,15 +81,15 @@ final class ApiCartBlamerListenerTest extends TestCase
         $orderMock = $this->createMock(\Sylius\Component\Order\Model\OrderInterface::class);
         /** @var ShopUserInterface|MockObject $userMock */
         $userMock = $this->createMock(ShopUserInterface::class);
-        /** @var Request|MockObject $requestMock */
+        /** @var Request|Stub $requestMock */
         $requestMock = $this->createStub(Request::class);
         /** @var TokenInterface|MockObject $tokenMock */
         $tokenMock = $this->createMock(TokenInterface::class);
         /** @var ShopApiOrdersSubSection|MockObject $shopApiOrdersSubSectionSectionMock */
         $shopApiOrdersSubSectionSectionMock = $this->createMock(ShopApiOrdersSubSection::class);
-        /** @var AuthenticatorInterface|MockObject $authenticatorMock */
+        /** @var AuthenticatorInterface|Stub $authenticatorMock */
         $authenticatorMock = $this->createStub(AuthenticatorInterface::class);
-        /** @var Passport|MockObject $passportMock */
+        /** @var Passport|Stub $passportMock */
         $passportMock = $this->createStub(Passport::class);
 
         $this->sectionResolver->expects(self::once())
@@ -116,7 +116,7 @@ final class ApiCartBlamerListenerTest extends TestCase
     {
         /** @var OrderInterface|MockObject $cartMock */
         $cartMock = $this->createMock(OrderInterface::class);
-        /** @var Request|MockObject $requestMock */
+        /** @var Request|Stub $requestMock */
         $requestMock = $this->createStub(Request::class);
         /** @var TokenInterface|MockObject $tokenMock */
         $tokenMock = $this->createMock(TokenInterface::class);
@@ -126,9 +126,9 @@ final class ApiCartBlamerListenerTest extends TestCase
         $customerMock = $this->createMock(CustomerInterface::class);
         /** @var ShopApiOrdersSubSection|MockObject $shopApiOrdersSubSectionSectionMock */
         $shopApiOrdersSubSectionSectionMock = $this->createMock(ShopApiOrdersSubSection::class);
-        /** @var AuthenticatorInterface|MockObject $authenticatorMock */
+        /** @var AuthenticatorInterface|Stub $authenticatorMock */
         $authenticatorMock = $this->createStub(AuthenticatorInterface::class);
-        /** @var Passport|MockObject $passportMock */
+        /** @var Passport|Stub $passportMock */
         $passportMock = $this->createStub(Passport::class);
 
         $this->sectionResolver->expects(self::once())
@@ -170,17 +170,17 @@ final class ApiCartBlamerListenerTest extends TestCase
     {
         /** @var OrderInterface|MockObject $cartMock */
         $cartMock = $this->createMock(OrderInterface::class);
-        /** @var Request|MockObject $requestMock */
+        /** @var Request|Stub $requestMock */
         $requestMock = $this->createStub(Request::class);
-        /** @var TokenInterface|MockObject $tokenMock */
+        /** @var TokenInterface|Stub $tokenMock */
         $tokenMock = $this->createStub(TokenInterface::class);
-        /** @var CustomerInterface|MockObject $customerMock */
+        /** @var CustomerInterface|Stub $customerMock */
         $customerMock = $this->createStub(CustomerInterface::class);
         /** @var ShopApiOrdersSubSection|MockObject $shopApiOrdersSubSectionSectionMock */
         $shopApiOrdersSubSectionSectionMock = $this->createMock(ShopApiOrdersSubSection::class);
-        /** @var AuthenticatorInterface|MockObject $authenticatorMock */
+        /** @var AuthenticatorInterface|Stub $authenticatorMock */
         $authenticatorMock = $this->createStub(AuthenticatorInterface::class);
-        /** @var Passport|MockObject $passportMock */
+        /** @var Passport|Stub $passportMock */
         $passportMock = $this->createStub(Passport::class);
 
         $this->sectionResolver->expects(self::once())
@@ -209,15 +209,15 @@ final class ApiCartBlamerListenerTest extends TestCase
     {
         /** @var OrderInterface|MockObject $cartMock */
         $cartMock = $this->createMock(OrderInterface::class);
-        /** @var Request|MockObject $requestMock */
+        /** @var Request|Stub $requestMock */
         $requestMock = $this->createStub(Request::class);
         /** @var TokenInterface|MockObject $tokenMock */
         $tokenMock = $this->createMock(TokenInterface::class);
         /** @var ShopApiOrdersSubSection|MockObject $shopApiOrdersSubSectionSectionMock */
         $shopApiOrdersSubSectionSectionMock = $this->createMock(ShopApiOrdersSubSection::class);
-        /** @var AuthenticatorInterface|MockObject $authenticatorMock */
+        /** @var AuthenticatorInterface|Stub $authenticatorMock */
         $authenticatorMock = $this->createStub(AuthenticatorInterface::class);
-        /** @var Passport|MockObject $passportMock */
+        /** @var Passport|Stub $passportMock */
         $passportMock = $this->createStub(Passport::class);
 
         $this->sectionResolver->expects(self::once())

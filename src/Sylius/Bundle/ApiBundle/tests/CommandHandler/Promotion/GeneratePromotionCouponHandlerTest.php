@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\CommandHandler\Promotion;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Promotion\GeneratePromotionCoupon;
 use Sylius\Bundle\ApiBundle\CommandHandler\Promotion\GeneratePromotionCouponHandler;
@@ -58,9 +59,9 @@ final class GeneratePromotionCouponHandlerTest extends TestCase
     {
         /** @var PromotionInterface|MockObject $promotion */
         $promotion = $this->createMock(PromotionInterface::class);
-        /** @var PromotionCouponInterface|MockObject $promotionCouponOne */
+        /** @var PromotionCouponInterface|Stub $promotionCouponOne */
         $promotionCouponOne = $this->createStub(PromotionCouponInterface::class);
-        /** @var PromotionCouponInterface|MockObject $promotionCouponTwo */
+        /** @var PromotionCouponInterface|Stub $promotionCouponTwo */
         $promotionCouponTwo = $this->createStub(PromotionCouponInterface::class);
         $this->promotionRepository->expects(self::once())
             ->method('findOneBy')

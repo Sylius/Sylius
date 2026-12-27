@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\EventSubscriber;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\EventSubscriber\ProductSlugEventSubscriber;
 use Sylius\Component\Core\Model\ProductInterface;
@@ -45,7 +46,7 @@ final class ProductSlugEventSubscriberTest extends TestCase
         $productMock = $this->createMock(ProductInterface::class);
         /** @var ProductTranslationInterface|MockObject $productTranslationMock */
         $productTranslationMock = $this->createMock(ProductTranslationInterface::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
@@ -81,7 +82,7 @@ final class ProductSlugEventSubscriberTest extends TestCase
         $productMock = $this->createMock(ProductInterface::class);
         /** @var ProductTranslationInterface|MockObject $productTranslationMock */
         $productTranslationMock = $this->createMock(ProductTranslationInterface::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
@@ -114,7 +115,7 @@ final class ProductSlugEventSubscriberTest extends TestCase
         $productMock = $this->createMock(ProductInterface::class);
         /** @var ProductTranslationInterface|MockObject $productTranslationMock */
         $productTranslationMock = $this->createMock(ProductTranslationInterface::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
+        /** @var HttpKernelInterface|Stub $kernelMock */
         $kernelMock = $this->createStub(HttpKernelInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);

@@ -18,6 +18,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Serializer\Denormalizer\ChannelPriceHistoryConfigDenormalizer;
 use Sylius\Component\Core\Model\ChannelPriceHistoryConfigInterface;
@@ -142,9 +143,9 @@ final class ChannelPriceHistoryConfigDenormalizerTest extends TestCase
     {
         /** @var DenormalizerInterface|MockObject $denormalizerMock */
         $denormalizerMock = $this->createMock(DenormalizerInterface::class);
-        /** @var TaxonInterface|MockObject $firstTaxonMock */
+        /** @var TaxonInterface|Stub $firstTaxonMock */
         $firstTaxonMock = $this->createStub(TaxonInterface::class);
-        /** @var TaxonInterface|MockObject $secondTaxonMock */
+        /** @var TaxonInterface|Stub $secondTaxonMock */
         $secondTaxonMock = $this->createStub(TaxonInterface::class);
         /** @var ChannelPriceHistoryConfigInterface|MockObject $configMock */
         $configMock = $this->createMock(ChannelPriceHistoryConfigInterface::class);
@@ -180,9 +181,9 @@ final class ChannelPriceHistoryConfigDenormalizerTest extends TestCase
     {
         /** @var DenormalizerInterface|MockObject $denormalizerMock */
         $denormalizerMock = $this->createMock(DenormalizerInterface::class);
-        /** @var TaxonInterface|MockObject $firstCurrentTaxonMock */
+        /** @var TaxonInterface|Stub $firstCurrentTaxonMock */
         $firstCurrentTaxonMock = $this->createStub(TaxonInterface::class);
-        /** @var TaxonInterface|MockObject $secondCurrentTaxonMock */
+        /** @var TaxonInterface|Stub $secondCurrentTaxonMock */
         $secondCurrentTaxonMock = $this->createStub(TaxonInterface::class);
         /** @var TaxonInterface|MockObject $firstNewTaxonMock */
         $firstNewTaxonMock = $this->createMock(TaxonInterface::class);
