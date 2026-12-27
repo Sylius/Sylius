@@ -106,8 +106,8 @@ final readonly class ZoneContext implements Context
         $this->saveZone($this->createZone($zoneName, $code, $scope), $scope . '_zone');
     }
 
-    #[Given('/^(it)(?:| also) has the ("([^"]+)" country) member$/')]
-    #[Given('/^(this zone)(?:| also) has the ("([^"]+)" country) member$/')]
+    #[Given('/^(it)(?:| also) has the ("(?:[^"]+)" country) member$/')]
+    #[Given('/^(this zone)(?:| also) has the ("(?:[^"]+)" country) member$/')]
     public function itHasTheCountryMemberAndTheCountryMember(
         ZoneInterface $zone,
         CountryInterface $country,

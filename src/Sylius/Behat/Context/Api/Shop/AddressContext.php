@@ -36,7 +36,7 @@ final readonly class AddressContext implements Context
     ) {
     }
 
-    #[Given('/^I am editing the (address of "([^"]+)")$/')]
+    #[Given('/^I am editing the (address of "(?:[^"]+)")$/')]
     public function iAmEditingTheAddressOf(AddressInterface $address): void
     {
         $this->client->buildUpdateRequest(Resources::ADDRESSES, (string) $address->getId());
@@ -48,7 +48,7 @@ final readonly class AddressContext implements Context
         $this->client->buildCreateRequest(Resources::ADDRESSES);
     }
 
-    #[When('/^I specify the (address as "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)", "([^"]+)")$/')]
+    #[When('/^I specify the (address as "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)", "(?:[^"]+)")$/')]
     public function iSpecifyTheAddressAs(AddressInterface $address): void
     {
         $this->client->setRequestData([
@@ -113,7 +113,7 @@ final readonly class AddressContext implements Context
         $this->client->delete(Resources::ADDRESSES, $id);
     }
 
-    #[When('/^I try to delete (address belongs to "([^"]+)")$/')]
+    #[When('/^I try to delete (address belongs to "(?:[^"]+)")$/')]
     public function iDeleteTheAddressBelongsTo(AddressInterface $address): void
     {
         $this->client->delete(Resources::ADDRESSES, (string) $address->getId());
@@ -129,7 +129,7 @@ final readonly class AddressContext implements Context
         $this->client->update();
     }
 
-    #[When('/^I try to edit the (address of "([^"]+)")$/')]
+    #[When('/^I try to edit the (address of "(?:[^"]+)")$/')]
     public function iTryToEditTheAddressOf(AddressInterface $address): void
     {
         $this->client->buildUpdateRequest(Resources::ADDRESSES, (string) $address->getId());
@@ -212,7 +212,7 @@ final readonly class AddressContext implements Context
         Assert::false($this->responseChecker->isUpdateSuccessful($this->client->update()));
     }
 
-    #[When('/^I try to view details of (address belongs to "([^"]+)")$/')]
+    #[When('/^I try to view details of (address belongs to "(?:[^"]+)")$/')]
     public function iTryToViewDetailsOfAddressBelongingTo(AddressInterface $address): void
     {
         $this->client->showByIri($this->iriConverter->getIriFromResourceInSection($address, 'shop'));
