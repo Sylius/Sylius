@@ -206,7 +206,7 @@ final class ManagingAdministratorsContext implements Context
     #[Then('/^there should be (\d+) administrators in the list$/')]
     public function iShouldSeeAdministratorsInTheList(int $number = 1): void
     {
-        Assert::same($this->indexPage->countItems(), (int) $number);
+        Assert::same($this->indexPage->countItems(), $number);
     }
 
     #[When('I remove the avatar')]
