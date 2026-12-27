@@ -138,16 +138,7 @@ final class InForTaxonsScopeVariantCheckerTest extends TestCase
         ;
 
         $taxonTreeRepository->method('children')
-            ->willReturnCallback(function ($taxon) use ($firstTaxon, $secondTaxon) {
-                if ($taxon === $firstTaxon) {
-                    return [];
-                }
-                if ($taxon === $secondTaxon) {
-                    return [];
-                }
-
-                return [];
-            })
+            ->willReturn([])
         ;
 
         $scope->method('getConfiguration')->willReturn(['taxons' => ['FIRST_TAXON', 'SECOND_TAXON']]);
