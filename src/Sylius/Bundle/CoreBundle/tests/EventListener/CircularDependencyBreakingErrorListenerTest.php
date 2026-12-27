@@ -57,7 +57,7 @@ final class CircularDependencyBreakingErrorListenerTest extends TestCase
         Assert::assertNotNull($throwable);
         Assert::assertSame($firstException, $throwable);
         Assert::assertSame($secondException, $firstException->getPrevious());
-        Assert::assertSame(null, $secondException->getPrevious());
+        Assert::assertNull($secondException->getPrevious());
     }
 
     #[Test]
@@ -97,7 +97,7 @@ final class CircularDependencyBreakingErrorListenerTest extends TestCase
         Assert::assertSame($secondException, $firstException->getPrevious());
         Assert::assertSame($thirdException, $secondException->getPrevious());
         Assert::assertSame($fourthException, $thirdException->getPrevious());
-        Assert::assertSame(null, $fourthException->getPrevious());
+        Assert::assertNull($fourthException->getPrevious());
     }
 
     #[Test]
@@ -116,7 +116,7 @@ final class CircularDependencyBreakingErrorListenerTest extends TestCase
 
         // Pre-assert
         Assert::assertSame($secondException, $firstException->getPrevious());
-        Assert::assertSame(null, $secondException->getPrevious());
+        Assert::assertNull($secondException->getPrevious());
 
         // Act
         $throwable = null;
@@ -130,7 +130,7 @@ final class CircularDependencyBreakingErrorListenerTest extends TestCase
         Assert::assertNotNull($throwable);
         Assert::assertSame($firstException, $throwable);
         Assert::assertSame($secondException, $firstException->getPrevious());
-        Assert::assertSame(null, $secondException->getPrevious());
+        Assert::assertNull($secondException->getPrevious());
     }
 
     private function setPreviousForException(\Exception $exception, ?\Exception $previous): void

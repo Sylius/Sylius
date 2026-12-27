@@ -95,7 +95,7 @@ final class CommandExecutorTest extends TestCase
             ->with(
                 $this->callback(function (ArrayInput $input): bool {
                     $this->assertSame('command', $input->getFirstArgument());
-                    $this->assertSame(true, $input->getParameterOption('--no-debug'));
+                    $this->assertTrue($input->getParameterOption('--no-debug'));
                     $this->assertSame('dev', $input->getParameterOption('--env'));
                     $this->assertTrue($input->hasParameterOption('--verbose'));
                     $this->assertTrue($input->hasParameterOption('--no-interaction'));

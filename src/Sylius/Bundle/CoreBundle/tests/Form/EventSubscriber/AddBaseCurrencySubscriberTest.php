@@ -62,7 +62,7 @@ final class AddBaseCurrencySubscriberTest extends TestCase
                 'baseCurrency',
                 $this->anything(),
                 $this->callback(function (array $options): bool {
-                    $this->assertSame(true, $options['disabled']);
+                    $this->assertTrue($options['disabled']);
                     return true;
                 }),
             )->willReturn($form)
@@ -90,7 +90,7 @@ final class AddBaseCurrencySubscriberTest extends TestCase
                 'baseCurrency',
                 $this->anything(),
                 $this->callback(function (array $options): bool {
-                    $this->assertSame(false, $options['disabled']);
+                    $this->assertFalse($options['disabled']);
                     return true;
                 }),
             )->willReturn($form)
@@ -117,7 +117,7 @@ final class AddBaseCurrencySubscriberTest extends TestCase
                 'baseCurrency',
                 $this->anything(),
                 $this->callback(function (array $options): bool {
-                    $this->assertSame(false, $options['disabled']);
+                    $this->assertFalse($options['disabled']);
                     return true;
                 }),
             )->willReturn($form)
@@ -144,7 +144,7 @@ final class AddBaseCurrencySubscriberTest extends TestCase
                 'baseCurrency',
                 $this->anything(),
                 $this->callback(function (array $options): bool {
-                    $this->assertSame(false, $options['disabled']);
+                    $this->assertFalse($options['disabled']);
                     return true;
                 }),
             )->willReturn($form)

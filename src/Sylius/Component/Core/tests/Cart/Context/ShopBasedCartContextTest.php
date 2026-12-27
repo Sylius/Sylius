@@ -111,7 +111,7 @@ final class ShopBasedCartContextTest extends TestCase
         $this->cart->expects($this->once())
             ->method('setBillingAddress')
             ->with($this->callback(static function (AddressInterface $address): bool {
-                self::assertSame(null, $address->getCustomer());
+                self::assertNull($address->getCustomer());
                 return true;
             }));
 
