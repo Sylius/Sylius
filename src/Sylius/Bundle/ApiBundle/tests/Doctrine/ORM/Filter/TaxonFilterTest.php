@@ -68,7 +68,7 @@ final class TaxonFilterTest extends TestCase
             ->expects($this->once())
             ->method('addOrderBy')
             ->with(
-                $this->equalTo('productTaxon.position'),
+                'productTaxon.position',
                 $this->isNull(),
             )
             ->willReturnSelf();

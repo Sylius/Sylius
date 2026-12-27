@@ -158,7 +158,7 @@ final class ProductAttributeValueDenormalizerTest extends TestCase
 
                     return $keys[0] === 'attribute';
                 }),
-                $this->equalTo(ProductAttributeValueInterface::class),
+                ProductAttributeValueInterface::class,
             )
             ->willReturn($productAttributeValueMock);
 

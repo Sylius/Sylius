@@ -60,7 +60,7 @@ final class GenerateCouponsCommandTest extends KernelTestCase
     {
         $this->promotionRepository
             ->method('findOneBy')
-            ->with($this->equalTo(['code' => 'UNKNOWN_PROMOTION']))
+            ->with(['code' => 'UNKNOWN_PROMOTION'])
             ->willReturn(null)
         ;
 
@@ -83,7 +83,7 @@ final class GenerateCouponsCommandTest extends KernelTestCase
         $promotion->method('isCouponBased')->willReturn(false);
 
         $this->promotionRepository->method('findOneBy')
-            ->with($this->equalTo(['code' => 'INVALID_PROMOTION']))
+            ->with(['code' => 'INVALID_PROMOTION'])
             ->willReturn($promotion)
         ;
 
@@ -107,7 +107,7 @@ final class GenerateCouponsCommandTest extends KernelTestCase
 
         $this->promotionRepository
             ->method('findOneBy')
-            ->with($this->equalTo(['code' => 'VALID_PROMOTION']))
+            ->with(['code' => 'VALID_PROMOTION'])
             ->willReturn($promotion)
         ;
 
@@ -119,8 +119,8 @@ final class GenerateCouponsCommandTest extends KernelTestCase
         $this->couponGenerator
             ->method('generate')
             ->with(
-                $this->equalTo($promotion),
-                $this->equalTo($expectedInstructions),
+                $promotion,
+                $expectedInstructions,
             )
             ->willThrowException(new InvalidArgumentException('Could not generate'))
         ;
@@ -145,7 +145,7 @@ final class GenerateCouponsCommandTest extends KernelTestCase
 
         $this->promotionRepository
             ->method('findOneBy')
-            ->with($this->equalTo(['code' => 'VALID_PROMOTION']))
+            ->with(['code' => 'VALID_PROMOTION'])
             ->willReturn($promotion)
         ;
 
@@ -158,8 +158,8 @@ final class GenerateCouponsCommandTest extends KernelTestCase
             ->expects($this->once())
             ->method('generate')
             ->with(
-                $this->equalTo($promotion),
-                $this->equalTo($expectedInstructions),
+                $promotion,
+                $expectedInstructions,
             )
         ;
 
@@ -183,7 +183,7 @@ final class GenerateCouponsCommandTest extends KernelTestCase
 
         $this->promotionRepository
             ->method('findOneBy')
-            ->with($this->equalTo(['code' => 'VALID_PROMOTION']))
+            ->with(['code' => 'VALID_PROMOTION'])
             ->willReturn($promotion)
         ;
 
@@ -196,8 +196,8 @@ final class GenerateCouponsCommandTest extends KernelTestCase
             ->expects($this->once())
             ->method('generate')
             ->with(
-                $this->equalTo($promotion),
-                $this->equalTo($expectedInstructions),
+                $promotion,
+                $expectedInstructions,
             )
         ;
 
