@@ -49,6 +49,7 @@
             <argument type="service" id="request_stack" />
             <argument type="service" id="sylius.provider.locale" />
             <tag name="sylius.context.locale" priority="32" />
+            <tag name="kernel.reset" method="reset" />
         </service>
 
         <service id="sylius.provider.locale_collection" class="Sylius\Component\Locale\Provider\LocaleCollectionProvider">

@@ -44,6 +44,7 @@
             <argument type="service" id="liip_imagine.filter.manager" />
             <tag name="doctrine.event_listener" event="onFlush" lazy="true" />
             <tag name="doctrine.event_listener" event="postFlush" lazy="true" />
+            <tag name="kernel.reset" method="reset" />
         </service>
 
         <service id="sylius.listener.avatar_upload" class="Sylius\Bundle\CoreBundle\EventListener\ImageUploadListener">
