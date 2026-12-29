@@ -314,6 +314,7 @@
         <service id="sylius.form.type.channels_collection" class="Sylius\Bundle\CoreBundle\Form\Type\ChannelCollectionType">
             <argument type="service" id="sylius.repository.channel" />
             <tag name="form.type" />
+            <tag name="kernel.reset" method="reset" />
         </service>
 
         <service id="sylius.form.type.shipping.calculator.channel_based_flat_rate_configuration" class="Sylius\Bundle\CoreBundle\Form\Type\Shipping\Calculator\ChannelBasedFlatRateConfigurationType">

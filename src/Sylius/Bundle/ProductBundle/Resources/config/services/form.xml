@@ -116,6 +116,7 @@
         <service id="sylius.form.type.product_attribute_choice" class="Sylius\Bundle\ProductBundle\Form\Type\ProductAttributeChoiceType">
             <argument type="service" id="sylius.repository.product_attribute" />
             <tag name="form.type" />
+            <tag name="kernel.reset" method="reset" />
         </service>
 
         <service id="sylius.form.type.product_attribute_value" class="Sylius\Bundle\ProductBundle\Form\Type\ProductAttributeValueType">
