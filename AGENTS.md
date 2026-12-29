@@ -10,13 +10,18 @@ inside `vendor/`, you are in a project built on Sylius and none of this applies.
   and one for PostgreSQL (extends `AbstractPostgreSQLMigration`), both from
   `Sylius\Bundle\CoreBundle\Doctrine\Migrations`. When reviewing a change that touches
   migrations, check that both exist.
-- **Backward compatibility**: follow the Sylius BC policy. Do not change a method
-  signature in an interface without a deprecation layer.
+- **Backward compatibility**: follow the
+  [Sylius BC promise](https://docs.sylius.com/public/open-source/release-cycle/backwards-compatibility-promise).
+  Do not change a method signature in an interface without a deprecation layer.
 - **Doctrine mapping**: new entity properties need XML mapping in the bundle's
   `Resources/config/doctrine/`.
 - **API**: resources live in `src/Sylius/Bundle/ApiBundle/Resources/config/api_platform/resources/`
-  (`admin/` and `shop/`), serialization groups in `properties/` next to it.
-- **Components vs bundles**: components must not depend on Symfony; bundles can.
+  (`admin/` and `shop/`), property metadata in `properties/` next to it, serialization groups in
+  `src/Sylius/Bundle/ApiBundle/Resources/config/serialization/`.
+- **Components vs bundles**:
+  - A component never depends on a bundle.
+  - Only `AdminBundle`, `ApiBundle`, `CoreBundle`, `PayumBundle` and `ShopBundle` may depend on
+    `Sylius\Component\Core` or `CoreBundle`. Every other component and bundle stays stand-alone.
 - **Templates**: no hardcoded text, always translation keys. The directory structure
   under `templates/` mirrors the Twig hook names.
 - Stay compatible with every PHP, Symfony and API Platform version allowed in `composer.json`.
