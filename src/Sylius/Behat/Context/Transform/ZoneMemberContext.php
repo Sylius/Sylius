@@ -45,7 +45,7 @@ final class ZoneMemberContext implements Context
     public function getCountryTypeZoneMembersByNames(string ...$names): array
     {
         $codes = $names;
-        array_walk($codes, fn (&$item) => $item = $this->countryNameConverter->convertToCode($item));
+        array_walk($codes, fn (&$item): string => $item = $this->countryNameConverter->convertToCode($item));
 
         return $this->getZoneMembersByCodes($codes);
     }

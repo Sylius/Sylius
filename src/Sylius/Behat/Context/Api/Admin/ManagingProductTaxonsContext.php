@@ -113,7 +113,7 @@ final class ManagingProductTaxonsContext implements Context
         TaxonInterface $taxon,
     ): void {
         $productTaxon = $product->getProductTaxons()->filter(
-            fn (ProductTaxonInterface $productTaxon) => $taxon === $productTaxon->getTaxon(),
+            fn (ProductTaxonInterface $productTaxon): bool => $taxon === $productTaxon->getTaxon(),
         )->first();
 
         $this->client->delete(Resources::PRODUCT_TAXONS, (string) $productTaxon->getId());

@@ -114,7 +114,7 @@ final class ShopUserBasedExtensionTest extends TestCase
 
         $nameGenerator->expects($this->exactly(2))
             ->method('generateJoinAlias')
-            ->willReturnCallback(fn (string $alias) => $alias);
+            ->willReturnCallback(fn (string $alias): string => $alias);
         $nameGenerator->expects($this->once())
             ->method('generateParameterName')
             ->with('customer')
@@ -213,7 +213,7 @@ final class ShopUserBasedExtensionTest extends TestCase
 
         $nameGenerator->expects($this->exactly(2))
             ->method('generateJoinAlias')
-            ->willReturnCallback(fn (string $alias) => $alias);
+            ->willReturnCallback(fn (string $alias): string => $alias);
         $nameGenerator->expects($this->once())
             ->method('generateParameterName')
             ->with('customer')

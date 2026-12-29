@@ -59,7 +59,7 @@ class OrderItemsTaxesApplicator implements OrderTaxesApplicatorInterface
             $itemTaxRates[$index] = $taxRate;
         }
 
-        $itemTaxWholeAmounts = array_map(fn (float $amount) => (int) round($amount), $itemTaxFloatAmounts);
+        $itemTaxWholeAmounts = array_map(fn (float $amount): int => (int) round($amount), $itemTaxFloatAmounts);
         $itemTotalTaxWholeAmount = (int) round(array_sum($itemTaxFloatAmounts));
         $itemSplitTaxes = $this->proportionalIntegerDistributor->distribute($itemTaxWholeAmounts, $itemTotalTaxWholeAmount);
 

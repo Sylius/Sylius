@@ -24,7 +24,7 @@ final class ChannelBasedShippingCountryConfigurationType extends AbstractType
     {
         $resolver->setDefaults([
             'entry_type' => ShippingCountryConfigurationType::class,
-            'entry_options' => fn (ChannelInterface $channel) => [
+            'entry_options' => fn (ChannelInterface $channel): array => [
                 'label' => $channel->getName(),
             ],
         ]);

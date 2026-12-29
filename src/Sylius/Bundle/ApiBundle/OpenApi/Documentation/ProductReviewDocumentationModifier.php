@@ -37,7 +37,7 @@ final class ProductReviewDocumentationModifier implements DocumentationModifierI
         $parameters = $operation->getParameters();
         $parameters = array_filter(
             $parameters,
-            fn (Parameter $parameter) => $parameter->getName() !== 'status' && $parameter->getName() !== 'status[]',
+            fn (Parameter $parameter): bool => $parameter->getName() !== 'status' && $parameter->getName() !== 'status[]',
         );
         $parameters[] = new Parameter(
             name: 'status',

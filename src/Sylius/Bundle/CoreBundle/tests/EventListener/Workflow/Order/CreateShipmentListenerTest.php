@@ -77,7 +77,7 @@ final class CreateShipmentListenerTest extends TestCase
         $this->stateMachine
             ->method('can')
             ->willReturnCallback(
-                fn ($subject, $graph, $transition) => in_array($subject, [$shipment1, $shipment2], true),
+                fn ($subject, $graph, $transition): bool => in_array($subject, [$shipment1, $shipment2], true),
             )
         ;
 

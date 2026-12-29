@@ -75,7 +75,7 @@ final class CancelPaymentListenerTest extends TestCase
 
         $this->stateMachine
             ->method('can')
-            ->willReturnCallback(fn ($payment) => in_array($payment, [$payment1, $payment2], true))
+            ->willReturnCallback(fn ($payment): bool => in_array($payment, [$payment1, $payment2], true))
         ;
 
         $this->stateMachine

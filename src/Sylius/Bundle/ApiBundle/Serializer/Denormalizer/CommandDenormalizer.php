@@ -77,7 +77,7 @@ final class CommandDenormalizer implements DenormalizerInterface
         return new MissingConstructorArgumentsException(sprintf(
             'Request does not have the following required fields specified: %s.',
             implode(', ', array_map(
-                fn (string $field) => $this->normalizeFieldName($field, $class),
+                fn (string $field): string => $this->normalizeFieldName($field, $class),
                 $exception->getMissingConstructorArguments(),
             )),
         ));

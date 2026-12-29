@@ -136,7 +136,7 @@ final class ChannelCodeCollectionValidator extends ConstraintValidator
     {
         $channelCodes = $channelsAware
             ->getChannels()
-            ->map(fn (BaseChannelInterface $channel) => (string) $channel->getCode())
+            ->map(fn (BaseChannelInterface $channel): string => (string) $channel->getCode())
             ->toArray()
         ;
 

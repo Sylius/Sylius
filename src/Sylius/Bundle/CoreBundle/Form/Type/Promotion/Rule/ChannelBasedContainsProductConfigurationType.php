@@ -24,7 +24,7 @@ final class ChannelBasedContainsProductConfigurationType extends AbstractType
     {
         $resolver->setDefaults([
             'entry_type' => ContainsProductConfigurationType::class,
-            'entry_options' => fn (ChannelInterface $channel) => [
+            'entry_options' => fn (ChannelInterface $channel): array => [
                 'label' => $channel->getName(),
             ],
         ]);

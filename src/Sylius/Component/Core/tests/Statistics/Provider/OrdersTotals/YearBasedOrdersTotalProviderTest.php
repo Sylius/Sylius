@@ -70,7 +70,7 @@ final class YearBasedOrdersTotalProviderTest extends TestCase
                 ['period' => '2001', 'total' => 0],
             ],
             array_map(
-                static fn ($item) => ['period' => $item['period']->format('Y'), 'total' => $item['total']],
+                static fn ($item): array => ['period' => $item['period']->format('Y'), 'total' => $item['total']],
                 $this->provider->provideForPeriodInChannel($this->period, $this->channel),
             ),
         );
@@ -95,7 +95,7 @@ final class YearBasedOrdersTotalProviderTest extends TestCase
                 ['period' => '2001', 'total' => 3000],
             ],
             array_map(
-                static fn ($item) => ['period' => $item['period']->format('Y'), 'total' => $item['total']],
+                static fn ($item): array => ['period' => $item['period']->format('Y'), 'total' => $item['total']],
                 $this->provider->provideForPeriodInChannel($this->period, $this->channel),
             ),
         );
@@ -119,7 +119,7 @@ final class YearBasedOrdersTotalProviderTest extends TestCase
                 ['period' => '2001', 'total' => 3000],
             ],
             array_map(
-                static fn ($item) => ['period' => $item['period']->format('Y'), 'total' => $item['total']],
+                static fn ($item): array => ['period' => $item['period']->format('Y'), 'total' => $item['total']],
                 $this->provider->provideForPeriodInChannel($this->period, $this->channel),
             ),
         );

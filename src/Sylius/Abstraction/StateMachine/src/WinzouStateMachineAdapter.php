@@ -47,7 +47,7 @@ final class WinzouStateMachineAdapter implements StateMachineInterface
 
         return array_filter(
             $this->getAllTransitions($stateMachine),
-            fn (TransitionInterface $transition) => $this->can($subject, $graphName, $transition->getName()),
+            fn (TransitionInterface $transition): bool => $this->can($subject, $graphName, $transition->getName()),
         );
     }
 

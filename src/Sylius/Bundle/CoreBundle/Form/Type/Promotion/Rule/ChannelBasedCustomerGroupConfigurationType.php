@@ -24,7 +24,7 @@ final class ChannelBasedCustomerGroupConfigurationType extends AbstractType
     {
         $resolver->setDefaults([
             'entry_type' => CustomerGroupConfigurationType::class,
-            'entry_options' => fn (ChannelInterface $channel) => [
+            'entry_options' => fn (ChannelInterface $channel): array => [
                 'label' => $channel->getName(),
             ],
         ]);

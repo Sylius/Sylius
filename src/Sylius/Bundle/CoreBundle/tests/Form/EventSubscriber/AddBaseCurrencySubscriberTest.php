@@ -61,7 +61,7 @@ final class AddBaseCurrencySubscriberTest extends TestCase
             ->with(
                 'baseCurrency',
                 $this->anything(),
-                $this->callback(fn (array $options) => $options['disabled'] === true),
+                $this->callback(fn (array $options): bool => $options['disabled'] === true),
             )->willReturn($form)
         ;
 
@@ -86,7 +86,7 @@ final class AddBaseCurrencySubscriberTest extends TestCase
             ->with(
                 'baseCurrency',
                 $this->anything(),
-                $this->callback(fn (array $options) => $options['disabled'] === false),
+                $this->callback(fn (array $options): bool => $options['disabled'] === false),
             )->willReturn($form)
         ;
 
@@ -110,7 +110,7 @@ final class AddBaseCurrencySubscriberTest extends TestCase
             ->with(
                 'baseCurrency',
                 $this->anything(),
-                $this->callback(fn (array $options) => $options['disabled'] === false),
+                $this->callback(fn (array $options): bool => $options['disabled'] === false),
             )->willReturn($form)
         ;
 
@@ -134,7 +134,7 @@ final class AddBaseCurrencySubscriberTest extends TestCase
             ->with(
                 'baseCurrency',
                 $this->anything(),
-                $this->callback(fn (array $options) => $options['disabled'] === false),
+                $this->callback(fn (array $options): bool => $options['disabled'] === false),
             )->willReturn($form)
         ;
 

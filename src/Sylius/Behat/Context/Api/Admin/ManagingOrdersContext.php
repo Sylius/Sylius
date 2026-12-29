@@ -642,7 +642,7 @@ final readonly class ManagingOrdersContext implements Context
 
         $this->sharedSecurityService->performActionAsAdminUser(
             $adminUser,
-            fn () => $this->client->index(Resources::ORDERS),
+            fn (): Response => $this->client->index(Resources::ORDERS),
         );
 
         $itemsWithCurrency = $this->responseChecker->getCollectionItemsWithValue(

@@ -24,7 +24,7 @@ final class ChannelBasedHasTaxonConfigurationType extends AbstractType
     {
         $resolver->setDefaults([
             'entry_type' => HasTaxonConfigurationType::class,
-            'entry_options' => fn (ChannelInterface $channel) => [
+            'entry_options' => fn (ChannelInterface $channel): array => [
                 'label' => $channel->getName(),
             ],
         ]);

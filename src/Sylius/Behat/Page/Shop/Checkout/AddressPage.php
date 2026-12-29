@@ -387,7 +387,7 @@ class AddressPage extends ShopPage implements AddressPageInterface
 
     protected function waitForLoginAction(): bool
     {
-        return $this->getDocument()->waitFor(5, fn () => !$this->hasElement('login_password'));
+        return $this->getDocument()->waitFor(5, fn (): bool => !$this->hasElement('login_password'));
     }
 
     protected function assertAddressType(string $type): void

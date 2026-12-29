@@ -54,7 +54,7 @@ final class BuildAttributesFormSubscriber implements EventSubscriberInterface
         $defaultLocaleCode = $this->localeProvider->getDefaultLocaleCode();
 
         $attributes = $product->getAttributes()->filter(
-            fn (AttributeValueInterface $attribute) => $attribute->getLocaleCode() === $defaultLocaleCode,
+            fn (AttributeValueInterface $attribute): bool => $attribute->getLocaleCode() === $defaultLocaleCode,
         );
 
         /** @var ProductAttributeValueInterface $attribute */

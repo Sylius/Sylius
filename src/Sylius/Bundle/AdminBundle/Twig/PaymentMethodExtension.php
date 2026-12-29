@@ -42,7 +42,7 @@ final class PaymentMethodExtension extends AbstractExtension
     {
         return array_filter(
             $this->gatewayFactories,
-            fn (string $gatewayFactory) => !in_array($gatewayFactory, $this->excludedGatewayFactories, true),
+            fn (string $gatewayFactory): bool => !in_array($gatewayFactory, $this->excludedGatewayFactories, true),
             \ARRAY_FILTER_USE_KEY,
         );
     }

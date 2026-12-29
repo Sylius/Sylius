@@ -72,7 +72,7 @@ final class DayBasedOrdersTotalProviderTest extends TestCase
                 ['period' => '1999-01-03', 'total' => 0],
             ],
             array_map(
-                static fn ($item) => ['period' => $item['period']->format('Y-m-d'), 'total' => $item['total']],
+                static fn ($item): array => ['period' => $item['period']->format('Y-m-d'), 'total' => $item['total']],
                 $this->provider->provideForPeriodInChannel($this->period, $this->channel),
             ),
         );
@@ -97,7 +97,7 @@ final class DayBasedOrdersTotalProviderTest extends TestCase
                 ['period' => '1999-01-03', 'total' => 3000],
             ],
             array_map(
-                static fn ($item) => ['period' => $item['period']->format('Y-m-d'), 'total' => $item['total']],
+                static fn ($item): array => ['period' => $item['period']->format('Y-m-d'), 'total' => $item['total']],
                 $this->provider->provideForPeriodInChannel($this->period, $this->channel),
             ),
         );
@@ -121,7 +121,7 @@ final class DayBasedOrdersTotalProviderTest extends TestCase
                 ['period' => '1999-01-03', 'total' => 3000],
             ],
             array_map(
-                static fn ($item) => ['period' => $item['period']->format('Y-m-d'), 'total' => $item['total']],
+                static fn ($item): array => ['period' => $item['period']->format('Y-m-d'), 'total' => $item['total']],
                 $this->provider->provideForPeriodInChannel($this->period, $this->channel),
             ),
         );
