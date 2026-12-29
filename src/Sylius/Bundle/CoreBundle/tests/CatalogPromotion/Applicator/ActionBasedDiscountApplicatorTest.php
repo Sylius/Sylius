@@ -264,7 +264,7 @@ final class ActionBasedDiscountApplicatorTest extends TestCase
 
         $channelPricing->expects($this->exactly(2))
             ->method('setPrice')
-            ->willReturnCallback(function ($price) use (&$expectedPrices, &$callCount) {
+            ->willReturnCallback(function ($price) use (&$expectedPrices, &$callCount): void {
                 $this->assertSame($expectedPrices[$callCount], $price);
                 ++$callCount;
             })
@@ -318,7 +318,7 @@ final class ActionBasedDiscountApplicatorTest extends TestCase
 
         $channelPricing->expects($this->once())
             ->method('setPrice')
-            ->willReturnCallback(function ($price) use (&$expectedPrices, &$callCount) {
+            ->willReturnCallback(function ($price) use (&$expectedPrices, &$callCount): void {
                 $this->assertSame($expectedPrices[$callCount], $price);
                 ++$callCount;
             })

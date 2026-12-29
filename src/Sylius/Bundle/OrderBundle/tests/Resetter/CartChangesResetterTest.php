@@ -98,7 +98,7 @@ final class CartChangesResetterTest extends TestCase
         $this->manager
             ->expects(self::exactly(2))
             ->method('refresh')
-            ->willReturnCallback(function ($object) use ($item) {
+            ->willReturnCallback(function ($object) use ($item): void {
                 self::assertTrue($object === $item || $object === $this->cart);
             });
 

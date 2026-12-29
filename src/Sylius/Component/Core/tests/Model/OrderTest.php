@@ -256,7 +256,7 @@ final class OrderTest extends TestCase
         $this->shippingAdjustment
             ->expects($setAdjustableInvokeCount)
             ->method('setAdjustable')
-            ->willReturnCallback(function ($adjustable) use ($setAdjustableInvokeCount) {
+            ->willReturnCallback(function ($adjustable) use ($setAdjustableInvokeCount): void {
                 if ($setAdjustableInvokeCount->numberOfInvocations() === 1) {
                     $this->assertSame($this->order, $adjustable);
                 }
@@ -306,7 +306,7 @@ final class OrderTest extends TestCase
         $this->taxAdjustment
             ->expects($setAdjustableInvokeCount)
             ->method('setAdjustable')
-            ->willReturnCallback(function ($adjustable) use ($setAdjustableInvokeCount) {
+            ->willReturnCallback(function ($adjustable) use ($setAdjustableInvokeCount): void {
                 if ($setAdjustableInvokeCount->numberOfInvocations() === 1) {
                     $this->assertSame($this->order, $adjustable);
                 }

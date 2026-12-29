@@ -62,7 +62,7 @@ final class ApplyLowestPriceOnChannelPricingsHandlerTest extends TestCase
         $this->processor
             ->expects($this->exactly(3))
             ->method('process')
-            ->willReturnCallback(function ($channelPricing) use (&$calls) {
+            ->willReturnCallback(function ($channelPricing) use (&$calls): void {
                 $calls[] = $channelPricing;
             })
         ;

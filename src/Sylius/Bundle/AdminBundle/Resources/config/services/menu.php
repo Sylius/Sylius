@@ -25,7 +25,7 @@ use Sylius\Bundle\AdminBundle\Menu\Provider\Main\MarketingMenuProvider;
 use Sylius\Bundle\AdminBundle\Menu\Provider\Main\OfficialSupportMenuProvider;
 use Sylius\Bundle\AdminBundle\Menu\Provider\Main\SalesMenuProvider;
 
-return static function (ContainerConfigurator $container) {
+return static function (ContainerConfigurator $container): void {
     $services = $container->services();
 
     $services

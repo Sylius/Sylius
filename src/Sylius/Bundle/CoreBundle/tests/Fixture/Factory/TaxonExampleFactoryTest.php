@@ -90,7 +90,7 @@ final class TaxonExampleFactoryTest extends TestCase
         $calledCurrentLocales = [];
         $taxon->expects($this->any())
             ->method('setCurrentLocale')
-            ->willReturnCallback(function ($locale) use (&$calledCurrentLocales) {
+            ->willReturnCallback(function ($locale) use (&$calledCurrentLocales): void {
                 $calledCurrentLocales[] = $locale;
             })
         ;
@@ -98,7 +98,7 @@ final class TaxonExampleFactoryTest extends TestCase
         $calledFallbackLocales = [];
         $taxon->expects($this->any())
             ->method('setFallbackLocale')
-            ->willReturnCallback(function ($locale) use (&$calledFallbackLocales) {
+            ->willReturnCallback(function ($locale) use (&$calledFallbackLocales): void {
                 $calledFallbackLocales[] = $locale;
             })
         ;
@@ -108,7 +108,7 @@ final class TaxonExampleFactoryTest extends TestCase
         $calledNames = [];
         $taxon->expects($this->any())
             ->method('setName')
-            ->willReturnCallback(function ($name) use (&$calledNames) {
+            ->willReturnCallback(function ($name) use (&$calledNames): void {
                 $calledNames[] = $name;
             })
         ;
@@ -116,7 +116,7 @@ final class TaxonExampleFactoryTest extends TestCase
         $calledSlugs = [];
         $taxon->expects($this->any())
             ->method('setSlug')
-            ->willReturnCallback(function ($slug) use (&$calledSlugs) {
+            ->willReturnCallback(function ($slug) use (&$calledSlugs): void {
                 $calledSlugs[] = $slug;
             })
         ;
@@ -158,7 +158,7 @@ final class TaxonExampleFactoryTest extends TestCase
         $calledCurrentLocales = [];
         $taxon->expects($this->any())
             ->method('setCurrentLocale')
-            ->willReturnCallback(function ($locale) use (&$calledCurrentLocales) {
+            ->willReturnCallback(function ($locale) use (&$calledCurrentLocales): void {
                 $calledCurrentLocales[] = $locale;
             })
         ;
@@ -166,7 +166,7 @@ final class TaxonExampleFactoryTest extends TestCase
         $calledFallbackLocales = [];
         $taxon->expects($this->any())
             ->method('setFallbackLocale')
-            ->willReturnCallback(function ($locale) use (&$calledFallbackLocales) {
+            ->willReturnCallback(function ($locale) use (&$calledFallbackLocales): void {
                 $calledFallbackLocales[] = $locale;
             })
         ;
@@ -176,7 +176,7 @@ final class TaxonExampleFactoryTest extends TestCase
         $calledNames = [];
         $taxon->expects($this->any())
             ->method('setName')
-            ->willReturnCallback(function ($name) use (&$calledNames) {
+            ->willReturnCallback(function ($name) use (&$calledNames): void {
                 $calledNames[] = $name;
             })
         ;
@@ -184,7 +184,7 @@ final class TaxonExampleFactoryTest extends TestCase
         $calledSlugs = [];
         $taxon->expects($this->any())
             ->method('setSlug')
-            ->willReturnCallback(function ($slug) use (&$calledSlugs) {
+            ->willReturnCallback(function ($slug) use (&$calledSlugs): void {
                 $calledSlugs[] = $slug;
             })
         ;

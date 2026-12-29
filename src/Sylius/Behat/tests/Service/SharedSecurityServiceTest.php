@@ -60,7 +60,7 @@ final class SharedSecurityServiceTest extends TestCase
 
         $this->sharedSecurityService->performActionAsAdminUser(
             $adminUser,
-            function () use ($order) {
+            function () use ($order): void {
                 $order->completeCheckout();
             },
         );
@@ -81,7 +81,7 @@ final class SharedSecurityServiceTest extends TestCase
 
         $this->sharedSecurityService->performActionAsAdminUser(
             $adminUser,
-            function () use ($order) {
+            function () use ($order): void {
                 $order->completeCheckout();
             },
         );

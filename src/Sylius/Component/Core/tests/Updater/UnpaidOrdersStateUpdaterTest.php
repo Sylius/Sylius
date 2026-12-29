@@ -88,7 +88,7 @@ final class UnpaidOrdersStateUpdaterTest extends TestCase
         $this->stateMachine
             ->expects($this->exactly(3))
             ->method('apply')
-            ->willReturnCallback(function (...$args) use (&$expectedCalls) {
+            ->willReturnCallback(function (...$args) use (&$expectedCalls): void {
                 $expected = array_shift($expectedCalls);
                 $this->assertSame($expected[0], $args[0]);
                 $this->assertSame($expected[1], $args[1]);
@@ -114,7 +114,7 @@ final class UnpaidOrdersStateUpdaterTest extends TestCase
         $this->stateMachine
             ->expects($this->exactly(2))
             ->method('apply')
-            ->willReturnCallback(function ($order, $graph, $transition) {
+            ->willReturnCallback(function ($order, $graph, $transition): void {
                 if ($order === $this->firstOrder) {
                     throw new StateMachineExecutionException('Simulated failure');
                 }

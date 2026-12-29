@@ -83,7 +83,7 @@ use Sylius\Bundle\AdminBundle\Grid\ZoneGrid;
 use Sylius\Bundle\AdminBundle\Grid\ZoneGridInterface;
 use Sylius\Component\Grid\Filter\EntityFilter;
 
-return static function (ContainerConfigurator $container) {
+return static function (ContainerConfigurator $container): void {
     $services = $container->services();
 
     $services

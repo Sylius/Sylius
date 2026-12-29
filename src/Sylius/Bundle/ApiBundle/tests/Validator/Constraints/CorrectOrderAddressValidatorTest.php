@@ -182,7 +182,7 @@ final class CorrectOrderAddressValidatorTest extends TestCase
         $executionContextMock
             ->expects($this->exactly(2))
             ->method('addViolation')
-            ->willReturnCallback(function ($message, $params) use (&$violations) {
+            ->willReturnCallback(function ($message, $params) use (&$violations): void {
                 $violations[] = ['message' => $message, 'params' => $params];
             });
 

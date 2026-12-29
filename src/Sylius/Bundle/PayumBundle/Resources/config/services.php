@@ -17,7 +17,7 @@ use Psr\Http\Client\ClientInterface;
 use Sylius\Bundle\PayumBundle\Client\PaypalHeaderInjectingClient;
 use Sylius\Bundle\PayumBundle\HttpClient\HttpClient;
 
-return static function (ContainerConfigurator $container) {
+return static function (ContainerConfigurator $container): void {
     $container->import('services/**.php');
     $container->import('services/payment_request/**/*.php');
 

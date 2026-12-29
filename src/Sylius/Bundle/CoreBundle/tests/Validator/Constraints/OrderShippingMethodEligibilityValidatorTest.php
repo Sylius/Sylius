@@ -115,7 +115,7 @@ final class OrderShippingMethodEligibilityValidatorTest extends TestCase
 
         $this->context->expects($this->exactly(2))
             ->method('addViolation')
-            ->willReturnCallback(static function (string $message, array $params) {
+            ->willReturnCallback(static function (string $message, array $params): void {
                 static $calls = 0;
                 ++$calls;
                 if ($calls === 1) {

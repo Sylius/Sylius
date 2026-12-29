@@ -30,7 +30,7 @@ use Sylius\Bundle\CoreBundle\Installer\Setup\LocaleSetupInterface;
 use Sylius\Bundle\CoreBundle\Installer\Setup\ZoneSetup;
 use Sylius\Bundle\CoreBundle\Installer\Setup\ZoneSetupInterface;
 
-return static function (ContainerConfigurator $container) {
+return static function (ContainerConfigurator $container): void {
     $services = $container->services();
     $parameters = $container->parameters();
 

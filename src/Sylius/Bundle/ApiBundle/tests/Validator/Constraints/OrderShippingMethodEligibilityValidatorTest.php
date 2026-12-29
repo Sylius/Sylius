@@ -157,7 +157,7 @@ final class OrderShippingMethodEligibilityValidatorTest extends TestCase
         $contextMock
             ->expects($this->exactly(2))
             ->method('addViolation')
-            ->willReturnCallback(function (string $message, array $params) {
+            ->willReturnCallback(function (string $message, array $params): void {
                 static $calls = 0;
                 ++$calls;
 

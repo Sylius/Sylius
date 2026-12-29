@@ -31,7 +31,7 @@ use Sylius\Bundle\ApiBundle\OpenApi\Documentation\StatisticsDocumentationModifie
 use Sylius\Bundle\ApiBundle\OpenApi\Documentation\TaxonDocumentationModifier;
 use Sylius\Bundle\ApiBundle\OpenApi\Factory\OpenApiFactory;
 
-return static function (ContainerConfigurator $container) {
+return static function (ContainerConfigurator $container): void {
     $services = $container->services();
 
     $services->defaults()
