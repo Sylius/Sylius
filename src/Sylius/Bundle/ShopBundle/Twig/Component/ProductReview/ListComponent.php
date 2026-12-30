@@ -16,7 +16,7 @@ namespace Sylius\Bundle\ShopBundle\Twig\Component\ProductReview;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductReview;
 use Sylius\Component\Core\Repository\ProductReviewRepositoryInterface;
-use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Review\Model\ReviewInterface;
 use Sylius\TwigHooks\Twig\Component\HookableComponentTrait;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;

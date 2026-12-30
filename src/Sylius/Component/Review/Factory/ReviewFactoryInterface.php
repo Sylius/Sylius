@@ -13,19 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Review\Factory;
 
-use Sylius\Component\Review\Model\ReviewableInterface;
-use Sylius\Component\Review\Model\ReviewerInterface;
-use Sylius\Component\Review\Model\ReviewInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Review\Factory\ReviewFactoryInterface::class);
 
-/**
- * @template T of ReviewInterface
- *
- * @extends FactoryInterface<T>
- */
-interface ReviewFactoryInterface extends FactoryInterface
-{
-    public function createForSubject(ReviewableInterface $subject): ReviewInterface;
-
-    public function createForSubjectWithReviewer(ReviewableInterface $subject, ?ReviewerInterface $reviewer): ReviewInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Review\Factory\ReviewFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Review\Model\ReviewInterface
+     *
+     * @extends \Sylius\Review\Factory\ReviewFactoryInterface<T>
+     */
+    interface ReviewFactoryInterface extends \Sylius\Review\Factory\ReviewFactoryInterface
+    {
+    }
 }

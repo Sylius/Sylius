@@ -13,43 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Review\Factory;
 
-use Sylius\Component\Review\Model\ReviewableInterface;
-use Sylius\Component\Review\Model\ReviewerInterface;
-use Sylius\Component\Review\Model\ReviewInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+class_exists(\Sylius\Review\Factory\ReviewFactory::class);
 
-/**
- * @template T of ReviewInterface
- *
- * @implements ReviewFactoryInterface<T>
- */
-final class ReviewFactory implements ReviewFactoryInterface
-{
-    /** @param FactoryInterface<T> $factory */
-    public function __construct(private FactoryInterface $factory)
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Review\Factory\ReviewFactory" instead.
+     *
+     * @template T of \Sylius\Review\Model\ReviewInterface
+     *
+     * @extends \Sylius\Review\Factory\ReviewFactory<T>
+     */
+    final class ReviewFactory extends \Sylius\Review\Factory\ReviewFactory
     {
-    }
-
-    public function createNew(): ReviewInterface
-    {
-        return $this->factory->createNew();
-    }
-
-    public function createForSubject(ReviewableInterface $subject): ReviewInterface
-    {
-        /** @var ReviewInterface $review */
-        $review = $this->factory->createNew();
-        $review->setReviewSubject($subject);
-
-        return $review;
-    }
-
-    public function createForSubjectWithReviewer(ReviewableInterface $subject, ?ReviewerInterface $reviewer): ReviewInterface
-    {
-        /** @var ReviewInterface $review */
-        $review = $this->createForSubject($subject);
-        $review->setAuthor($reviewer);
-
-        return $review;
     }
 }

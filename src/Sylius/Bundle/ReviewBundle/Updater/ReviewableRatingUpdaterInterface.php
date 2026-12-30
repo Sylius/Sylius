@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ReviewBundle\Updater;
 
-use Sylius\Component\Review\Model\ReviewableInterface;
-use Sylius\Component\Review\Model\ReviewInterface;
+interface_exists(\Sylius\Review\Updater\ReviewableRatingUpdaterInterface::class);
 
-interface ReviewableRatingUpdaterInterface
-{
-    public function update(ReviewableInterface $reviewSubject): void;
-
-    /**
-     * @deprecated since Sylius 2.2, will be removed in Sylius 3.0. Use state machine mechanism implemented by Symfony Workflow instead.
-     */
-    public function updateFromReview(ReviewInterface $review): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Review\Updater\ReviewableRatingUpdaterInterface" instead. */
+    interface ReviewableRatingUpdaterInterface extends \Sylius\Review\Updater\ReviewableRatingUpdaterInterface
+    {
+    }
 }

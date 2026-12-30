@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ReviewBundle;
 
-use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
-use Sylius\Bundle\ReviewBundle\DependencyInjection\Compiler\RegisterReviewFactoryPass;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+class_exists(\Sylius\Review\Symfony\SyliusReviewBundle::class);
 
-final class SyliusReviewBundle extends AbstractResourceBundle
-{
-    /** @return string[] */
-    public function getSupportedDrivers(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Review\Symfony\SyliusReviewBundle" instead. */
+    final class SyliusReviewBundle extends \Sylius\Review\Symfony\SyliusReviewBundle
     {
-        return [
-            SyliusResourceBundle::DRIVER_DOCTRINE_ORM,
-        ];
-    }
-
-    public function build(ContainerBuilder $container): void
-    {
-        parent::build($container);
-
-        $container->addCompilerPass(new RegisterReviewFactoryPass());
-    }
-
-    protected function getModelNamespace(): string
-    {
-        return 'Sylius\Component\Review\Model';
     }
 }

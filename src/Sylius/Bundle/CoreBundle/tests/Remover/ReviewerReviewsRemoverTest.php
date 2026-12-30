@@ -19,11 +19,11 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\Remover\ReviewerReviewsRemover;
 use Sylius\Bundle\CoreBundle\Remover\ReviewerReviewsRemoverInterface;
-use Sylius\Bundle\ReviewBundle\Updater\ReviewableRatingUpdaterInterface;
 use Sylius\Component\Resource\Repository\RepositoryInterface;
-use Sylius\Component\Review\Model\ReviewableInterface;
-use Sylius\Component\Review\Model\ReviewerInterface;
-use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Review\Model\ReviewableInterface;
+use Sylius\Review\Model\ReviewerInterface;
+use Sylius\Review\Model\ReviewInterface;
+use Sylius\Review\Updater\ReviewableRatingUpdaterInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ReviewerReviewsRemoverTest extends TestCase

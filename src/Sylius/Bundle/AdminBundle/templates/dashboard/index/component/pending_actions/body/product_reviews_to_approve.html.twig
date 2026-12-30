@@ -1,5 +1,5 @@
 <a
-    href="{{ path('sylius_admin_product_review_index', { criteria: { 'status': constant('Sylius\\Component\\Review\\Model\\ReviewInterface::STATUS_NEW') } }) }}"
+    href="{{ path('sylius_admin_product_review_index', { criteria: { 'status': constant('Sylius\\Review\\Model\\ReviewInterface::STATUS_NEW') } }) }}"
     class="d-flex align-items-center justify-content-between list-group-item list-group-item-action border-bottom"
     {{ attributes }}
     {{ sylius_test_html_attribute('product-reviews-to-approve') }}

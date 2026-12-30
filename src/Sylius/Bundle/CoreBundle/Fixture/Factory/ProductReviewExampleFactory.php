@@ -23,8 +23,8 @@ use Sylius\Component\Core\Model\ProductReviewInterface;
 use Sylius\Component\Core\ProductReviewTransitions;
 use Sylius\Component\Core\Repository\CustomerRepositoryInterface;
 use Sylius\Component\Core\Repository\ProductRepositoryInterface;
-use Sylius\Component\Review\Factory\ReviewFactoryInterface;
-use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Review\Factory\ReviewFactoryInterface;
+use Sylius\Review\Model\ReviewInterface;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 

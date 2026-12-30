@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Review\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
+interface_exists(\Sylius\Review\Model\ReviewInterface::class);
 
-interface ReviewInterface extends TimestampableInterface, ResourceInterface
-{
-    public const STATUS_NEW = 'new';
-
-    public const STATUS_ACCEPTED = 'accepted';
-
-    public const STATUS_REJECTED = 'rejected';
-
-    public function getTitle(): ?string;
-
-    public function setTitle(?string $title): void;
-
-    public function getRating(): ?int;
-
-    public function setRating(?int $rating): void;
-
-    public function getComment(): ?string;
-
-    public function setComment(?string $comment): void;
-
-    public function getAuthor(): ?ReviewerInterface;
-
-    public function setAuthor(?ReviewerInterface $author): void;
-
-    public function getStatus(): ?string;
-
-    public function setStatus(?string $status): void;
-
-    public function getReviewSubject(): ?ReviewableInterface;
-
-    public function setReviewSubject(?ReviewableInterface $reviewSubject): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Review\Model\ReviewInterface" instead. */
+    interface ReviewInterface extends \Sylius\Review\Model\ReviewInterface
+    {
+    }
 }

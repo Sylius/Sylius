@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Remover;
 
-use Sylius\Component\Review\Model\ReviewerInterface;
+use Sylius\Review\Model\ReviewerInterface;
 
 interface ReviewerReviewsRemoverInterface
 {

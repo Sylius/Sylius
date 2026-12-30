@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\Form\Type\Product;
 
 use Sylius\Bundle\CoreBundle\Form\Type\Customer\CustomerGuestType;
-use Sylius\Bundle\ReviewBundle\Form\Type\ReviewType;
-use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Review\Model\ReviewInterface;
+use Sylius\Review\Symfony\Form\Type\ReviewType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;

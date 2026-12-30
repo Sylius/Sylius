@@ -21,7 +21,7 @@ use Sylius\Behat\NotificationType;
 use Sylius\Behat\Page\Admin\ProductReview\IndexPageInterface;
 use Sylius\Behat\Page\Admin\ProductReview\UpdatePageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
-use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Review\Model\ReviewInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingProductReviewsContext implements Context

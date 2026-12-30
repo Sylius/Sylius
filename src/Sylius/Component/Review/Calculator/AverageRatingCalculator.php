@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Review\Calculator;
 
-use Sylius\Component\Review\Model\ReviewableInterface;
-use Sylius\Component\Review\Model\ReviewInterface;
+class_exists(\Sylius\Review\Calculator\AverageRatingCalculator::class);
 
-class AverageRatingCalculator implements ReviewableRatingCalculatorInterface
-{
-    public function calculate(ReviewableInterface $reviewable): float
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Review\Calculator\AverageRatingCalculator" instead. */
+    class AverageRatingCalculator extends \Sylius\Review\Calculator\AverageRatingCalculator
     {
-        $sum = 0;
-        $reviewsNumber = 0;
-        $reviews = $reviewable->getReviews();
-
-        /** @var ReviewInterface $review */
-        foreach ($reviews as $review) {
-            if (ReviewInterface::STATUS_ACCEPTED === $review->getStatus()) {
-                ++$reviewsNumber;
-
-                $sum += $review->getRating();
-            }
-        }
-
-        return 0 !== $reviewsNumber ? $sum / $reviewsNumber : 0;
     }
 }

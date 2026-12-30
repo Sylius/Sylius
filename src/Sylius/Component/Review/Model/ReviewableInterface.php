@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Review\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Review\Model\ReviewableInterface::class);
 
-interface ReviewableInterface
-{
-    public function getName(): ?string;
-
-    /**
-     * @return Collection<array-key, ReviewInterface>
-     */
-    public function getReviews(): Collection;
-
-    public function addReview(ReviewInterface $review): void;
-
-    public function removeReview(ReviewInterface $review): void;
-
-    public function getAverageRating(): ?float;
-
-    public function setAverageRating(float $averageRating): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Review\Model\ReviewableInterface" instead. */
+    interface ReviewableInterface extends \Sylius\Review\Model\ReviewableInterface
+    {
+    }
 }

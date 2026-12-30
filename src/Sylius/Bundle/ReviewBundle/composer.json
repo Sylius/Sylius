@@ -39,21 +39,13 @@
     ],
     "require": {
         "php": "^8.3",
-        "stof/doctrine-extensions-bundle": "^1.15",
-        "sylius/mailer-bundle": "^2.2",
-        "sylius/resource-bundle": "^1.14.2",
-        "sylius/review": "^2.0",
-        "sylius/user-bundle": "^2.0",
-        "symfony/framework-bundle": "^6.4.1 || ^7.4 || ^8.0"
+        "sylius/review": "^2.4"
     },
     "require-dev": {
-        "doctrine/doctrine-bundle": "^2.18 || ^3.2",
         "doctrine/orm": "^2.20 || ^3.6",
         "phpunit/phpunit": "^12.5",
-        "symfony/browser-kit": "^6.4 || ^7.4 || ^8.0",
         "symfony/dependency-injection": "^6.4.1 || ^7.4 || ^8.0",
         "symfony/form": "^6.4.1 || ^7.4 || ^8.0",
-        "symfony/security-bundle": "^6.4 || ^7.4 || ^8.0",
         "symfony/validator": "^6.4 || ^7.4 || ^8.0"
     },
     "config": {
@@ -77,10 +69,7 @@
     "autoload-dev": {
         "psr-4": {
             "Tests\\Sylius\\Bundle\\ReviewBundle\\": "tests/"
-        },
-        "classmap": [
-            "test/app/AppKernel.php"
-        ]
+        }
     },
     "repositories": [
         {

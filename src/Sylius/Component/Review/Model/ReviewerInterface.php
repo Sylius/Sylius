@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Review\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Review\Model\ReviewerInterface::class);
 
-interface ReviewerInterface extends ResourceInterface
-{
-    public function getEmail(): ?string;
-
-    public function setEmail(?string $email): void;
-
-    public function getFirstName(): ?string;
-
-    public function setFirstName(?string $firstName): void;
-
-    public function getLastName(): ?string;
-
-    public function setLastName(?string $lastName): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Review\Model\ReviewerInterface" instead. */
+    interface ReviewerInterface extends \Sylius\Review\Model\ReviewerInterface
+    {
+    }
 }

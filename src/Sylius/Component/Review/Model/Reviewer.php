@@ -13,55 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Review\Model;
 
-class Reviewer implements ReviewerInterface
-{
-    /** @var mixed */
-    protected $id;
+class_exists(\Sylius\Review\Model\Reviewer::class);
 
-    /** @var string|null */
-    protected $email;
-
-    /** @var string|null */
-    protected $firstName;
-
-    /** @var string|null */
-    protected $lastName;
-
-    /**
-     * @return mixed
-     */
-    public function getId()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Review\Model\Reviewer" instead. */
+    class Reviewer extends \Sylius\Review\Model\Reviewer
     {
-        return $this->id;
-    }
-
-    public function getEmail(): ?string
-    {
-        return $this->email;
-    }
-
-    public function setEmail(?string $email): void
-    {
-        $this->email = $email;
-    }
-
-    public function getFirstName(): ?string
-    {
-        return $this->firstName;
-    }
-
-    public function setFirstName(?string $firstName): void
-    {
-        $this->firstName = $firstName;
-    }
-
-    public function getLastName(): ?string
-    {
-        return $this->lastName;
-    }
-
-    public function setLastName(?string $lastName): void
-    {
-        $this->lastName = $lastName;
     }
 }
