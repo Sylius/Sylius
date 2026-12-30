@@ -16,8 +16,8 @@ namespace Sylius\Bundle\ApiBundle\StateProcessor\Admin\Country;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Sylius\Component\Addressing\Checker\CountryProvincesDeletionCheckerInterface;
-use Sylius\Component\Addressing\Model\CountryInterface;
+use Sylius\Addressing\Checker\CountryProvincesDeletionCheckerInterface;
+use Sylius\Addressing\Model\CountryInterface;
 use Sylius\Component\Core\Exception\ResourceDeleteException;
 use Webmozart\Assert\Assert;
 

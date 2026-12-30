@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle;
 
-use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
+class_exists(\Sylius\Addressing\Symfony\SyliusAddressingBundle::class);
 
-final class SyliusAddressingBundle extends AbstractResourceBundle
-{
-    /** @return string[] */
-    public function getSupportedDrivers(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Symfony\SyliusAddressingBundle" instead. */
+    final class SyliusAddressingBundle extends \Sylius\Addressing\Symfony\SyliusAddressingBundle
     {
-        return [
-            SyliusResourceBundle::DRIVER_DOCTRINE_ORM,
-        ];
-    }
-
-    protected function getModelNamespace(): string
-    {
-        return 'Sylius\Component\Addressing\Model';
     }
 }

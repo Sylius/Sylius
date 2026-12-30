@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Converter;
 
-use Symfony\Component\Intl\Countries;
+class_exists(\Sylius\Addressing\Converter\CountryNameConverter::class);
 
-final class CountryNameConverter implements CountryNameConverterInterface
-{
-    public function convertToCode(string $name, string $locale = 'en'): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Converter\CountryNameConverter" instead. */
+    final class CountryNameConverter extends \Sylius\Addressing\Converter\CountryNameConverter
     {
-        $names = Countries::getNames($locale);
-        $countryCode = array_search($name, $names, true);
-
-        if (false === $countryCode) {
-            throw new \InvalidArgumentException(sprintf(
-                'Country "%s" not found! Available names: %s.',
-                $name,
-                implode(', ', $names),
-            ));
-        }
-
-        return $countryCode;
     }
 }

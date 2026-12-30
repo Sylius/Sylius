@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Comparator;
 
-use Sylius\Component\Addressing\Model\AddressInterface;
+class_exists(\Sylius\Addressing\Comparator\AddressComparator::class);
 
-final class AddressComparator implements AddressComparatorInterface
-{
-    public function equal(AddressInterface $firstAddress, AddressInterface $secondAddress): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Comparator\AddressComparator" instead. */
+    final class AddressComparator extends \Sylius\Addressing\Comparator\AddressComparator
     {
-        return $this->normalizeAddress($firstAddress) === $this->normalizeAddress($secondAddress);
-    }
-
-    /** @return array<string|int> */
-    private function normalizeAddress(AddressInterface $address): array
-    {
-        return array_map(function ($value) {
-            return mb_strtolower(trim((string) $value));
-        }, [
-            $address->getCity(),
-            $address->getCompany(),
-            $address->getCountryCode(),
-            $address->getFirstName(),
-            $address->getLastName(),
-            $address->getPhoneNumber(),
-            $address->getPostcode(),
-            $address->getProvinceCode(),
-            $address->getProvinceName(),
-            $address->getStreet(),
-        ]);
     }
 }

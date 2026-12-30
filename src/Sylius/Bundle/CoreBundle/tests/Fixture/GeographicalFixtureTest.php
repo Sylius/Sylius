@@ -17,8 +17,8 @@ use Doctrine\Persistence\ObjectManager;
 use Matthias\SymfonyConfigTest\PhpUnit\ConfigurationTestCaseTrait;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Sylius\Addressing\Factory\ZoneFactoryInterface;
 use Sylius\Bundle\CoreBundle\Fixture\GeographicalFixture;
-use Sylius\Component\Addressing\Factory\ZoneFactoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\Intl\Countries;
 

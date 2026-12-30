@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Model;
 
-interface Scope
-{
-    public const ALL = 'all';
+interface_exists(\Sylius\Addressing\Model\Scope::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Model\Scope" instead. */
+    interface Scope extends \Sylius\Addressing\Model\Scope
+    {
+    }
 }

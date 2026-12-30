@@ -17,7 +17,7 @@
             <index name="created_at_index" columns="created_at" />
         </indexes>
 
-        <one-to-one field="defaultAddress" target-entity="Sylius\Component\Addressing\Model\AddressInterface">
+        <one-to-one field="defaultAddress" target-entity="Sylius\Addressing\Model\AddressInterface">
             <join-column name="default_address_id" on-delete="SET NULL" />
             <cascade>
                 <cascade-persist />
@@ -39,7 +39,7 @@
                 <cascade-all />
             </cascade>
         </one-to-many>
-        <one-to-many field="addresses" target-entity="Sylius\Component\Addressing\Model\AddressInterface" mapped-by="customer">
+        <one-to-many field="addresses" target-entity="Sylius\Addressing\Model\AddressInterface" mapped-by="customer">
             <order-by>
                 <order-by-field name="id" />
             </order-by>

@@ -13,48 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\Form\Type;
 
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Addressing\Model\ProvinceInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\OptionsResolver\Options;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Addressing\Symfony\Form\Type\ProvinceChoiceType::class);
 
-final class ProvinceChoiceType extends AbstractType
-{
-    /** @param RepositoryInterface<ProvinceInterface> $provinceRepository */
-    public function __construct(private RepositoryInterface $provinceRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Symfony\Form\Type\ProvinceChoiceType" instead. */
+    final class ProvinceChoiceType extends \Sylius\Addressing\Symfony\Form\Type\ProvinceChoiceType
     {
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'choices' => function (Options $options): iterable {
-                if (null === $options['country']) {
-                    return $this->provinceRepository->findAll();
-                }
-
-                return $options['country']->getProvinces();
-            },
-            'choice_value' => 'code',
-            'choice_label' => 'name',
-            'choice_translation_domain' => false,
-            'country' => null,
-            'label' => 'sylius.form.address.province',
-            'placeholder' => 'sylius.form.province.select',
-        ]);
-        $resolver->addAllowedTypes('country', ['null', CountryInterface::class]);
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_province_choice';
     }
 }

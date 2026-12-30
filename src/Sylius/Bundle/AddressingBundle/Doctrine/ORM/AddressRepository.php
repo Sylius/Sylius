@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Addressing\Model\AddressInterface;
-use Sylius\Component\Addressing\Repository\AddressRepositoryInterface;
+class_exists(\Sylius\Addressing\Doctrine\ORM\AddressRepository::class);
 
-/**
- * @implements AddressRepositoryInterface<AddressInterface>
- */
-class AddressRepository extends EntityRepository implements AddressRepositoryInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Doctrine\ORM\AddressRepository" instead. */
+    class AddressRepository extends \Sylius\Addressing\Doctrine\ORM\AddressRepository
+    {
+    }
 }

@@ -13,14 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Repository;
 
-use Sylius\Component\Addressing\Model\ProvinceInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Addressing\Repository\ProvinceRepositoryInterface::class);
 
-/**
- * @template T of ProvinceInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ProvinceRepositoryInterface extends RepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Addressing\Repository\ProvinceRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Addressing\Model\ProvinceInterface
+     *
+     * @extends \Sylius\Addressing\Repository\ProvinceRepositoryInterface<T>
+     */
+    interface ProvinceRepositoryInterface extends \Sylius\Addressing\Repository\ProvinceRepositoryInterface
+    {
+    }
 }

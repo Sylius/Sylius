@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Shipping\Checker\Eligibility;
 
-use Sylius\Component\Addressing\Matcher\ZoneMatcherInterface;
+use Sylius\Addressing\Matcher\ZoneMatcherInterface;
 use Sylius\Component\Core\Model\Scope;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\Model\ShippingMethodInterface as CoreShippingMethodInterface;

@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Converter;
 
-interface CountryNameConverterInterface
-{
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function convertToCode(string $name, string $locale = 'en'): string;
+interface_exists(\Sylius\Addressing\Converter\CountryNameConverterInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Converter\CountryNameConverterInterface" instead. */
+    interface CountryNameConverterInterface extends \Sylius\Addressing\Converter\CountryNameConverterInterface
+    {
+    }
 }

@@ -13,14 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Repository;
 
-use Sylius\Component\Addressing\Model\AddressInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Addressing\Repository\AddressRepositoryInterface::class);
 
-/**
- * @template T of AddressInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface AddressRepositoryInterface extends RepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Addressing\Repository\AddressRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Addressing\Model\AddressInterface
+     *
+     * @extends \Sylius\Addressing\Repository\AddressRepositoryInterface<T>
+     */
+    interface AddressRepositoryInterface extends \Sylius\Addressing\Repository\AddressRepositoryInterface
+    {
+    }
 }

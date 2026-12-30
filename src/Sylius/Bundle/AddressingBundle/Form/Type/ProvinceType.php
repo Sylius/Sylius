@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Addressing\Symfony\Form\Type\ProvinceType::class);
 
-final class ProvinceType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Symfony\Form\Type\ProvinceType" instead. */
+    final class ProvinceType extends \Sylius\Addressing\Symfony\Form\Type\ProvinceType
     {
-        $builder
-            ->addEventSubscriber(new AddCodeFormSubscriber())
-            ->add('name', TextType::class, [
-                'label' => 'sylius.form.province.name',
-            ])
-            ->add('abbreviation', TextType::class, [
-                'label' => 'sylius.form.province.abbreviation',
-                'required' => false,
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_province';
     }
 }

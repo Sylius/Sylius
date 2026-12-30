@@ -15,8 +15,8 @@ namespace Sylius\Bundle\CoreBundle\Fixture\Factory;
 
 use Faker\Factory;
 use Faker\Generator;
+use Sylius\Addressing\Model\ZoneInterface;
 use Sylius\Bundle\CoreBundle\Fixture\OptionsResolver\LazyOption;
-use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
 use Sylius\Component\Core\Formatter\StringInflector;
 use Sylius\Component\Core\Model\ChannelInterface;

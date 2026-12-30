@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Taxation\Strategy;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
+use Sylius\Addressing\Model\ZoneInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 
 interface TaxCalculationStrategyInterface

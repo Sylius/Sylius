@@ -13,14 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Repository;
 
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Addressing\Repository\CountryRepositoryInterface::class);
 
-/**
- * @template T of CountryInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface CountryRepositoryInterface extends RepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Addressing\Repository\CountryRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Addressing\Model\CountryInterface
+     *
+     * @extends \Sylius\Addressing\Repository\CountryRepositoryInterface<T>
+     */
+    interface CountryRepositoryInterface extends \Sylius\Addressing\Repository\CountryRepositoryInterface
+    {
+    }
 }

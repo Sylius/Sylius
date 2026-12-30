@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\Twig;
 
-use Sylius\Component\Addressing\Provider\ProvinceNamingProviderInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFilter;
+class_exists(\Sylius\Addressing\Twig\ProvinceNamingExtension::class);
 
-class ProvinceNamingExtension extends AbstractExtension
-{
-    public function __construct(private ProvinceNamingProviderInterface $provinceNamingProvider)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Twig\ProvinceNamingExtension" instead. */
+    class ProvinceNamingExtension extends \Sylius\Addressing\Twig\ProvinceNamingExtension
     {
-    }
-
-    public function getFilters(): array
-    {
-        return [
-            new TwigFilter('sylius_province_name', [$this->provinceNamingProvider, 'getName']),
-            new TwigFilter('sylius_province_abbreviation', [$this->provinceNamingProvider, 'getAbbreviation']),
-        ];
     }
 }

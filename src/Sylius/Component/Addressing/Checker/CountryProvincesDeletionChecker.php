@@ -13,43 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Checker;
 
-use Doctrine\Common\Collections\ArrayCollection;
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Addressing\Model\ProvinceInterface;
-use Sylius\Component\Addressing\Model\ZoneMemberInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+class_exists(\Sylius\Addressing\Checker\CountryProvincesDeletionChecker::class);
 
-final class CountryProvincesDeletionChecker implements CountryProvincesDeletionCheckerInterface
-{
-    /**
-     * @param RepositoryInterface<ZoneMemberInterface> $zoneMemberRepository
-     * @param RepositoryInterface<ProvinceInterface> $provinceRepository
-     */
-    public function __construct(
-        private RepositoryInterface $zoneMemberRepository,
-        private RepositoryInterface $provinceRepository,
-    ) {
-    }
-
-    public function isDeletable(CountryInterface $country): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Checker\CountryProvincesDeletionChecker" instead. */
+    final class CountryProvincesDeletionChecker extends \Sylius\Addressing\Checker\CountryProvincesDeletionChecker
     {
-        /** @var ProvinceInterface[] $provinces */
-        $provinces = $this->provinceRepository->findBy(['country' => $country]);
-
-        $countryProvincesCodes = $country->getProvinces()
-            ->map(fn ($province): string => $province->getCode())
-            ->getValues()
-        ;
-
-        $provincesCodes = (new ArrayCollection($provinces))
-            ->map(fn ($province): string => $province->getCode())
-            ->getValues()
-        ;
-
-        $provincesCodesToDelete = array_diff($provincesCodes, $countryProvincesCodes);
-
-        $zoneMember = $this->zoneMemberRepository->findOneBy(['code' => $provincesCodesToDelete]);
-
-        return null === $zoneMember;
     }
 }

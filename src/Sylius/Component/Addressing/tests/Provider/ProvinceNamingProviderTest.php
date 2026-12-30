@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Addressing\Provider;
+namespace Tests\Sylius\Addressing\Provider;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Addressing\Model\AddressInterface;
-use Sylius\Component\Addressing\Model\ProvinceInterface;
-use Sylius\Component\Addressing\Provider\ProvinceNamingProvider;
+use Sylius\Addressing\Model\AddressInterface;
+use Sylius\Addressing\Model\ProvinceInterface;
+use Sylius\Addressing\Provider\ProvinceNamingProvider;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

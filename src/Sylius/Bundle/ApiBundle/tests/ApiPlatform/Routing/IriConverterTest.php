@@ -20,11 +20,11 @@ use ApiPlatform\Metadata\UrlGeneratorInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Sylius\Addressing\Model\Country;
+use Sylius\Addressing\Model\CountryInterface;
 use Sylius\Bundle\ApiBundle\ApiPlatform\Routing\IriConverter;
 use Sylius\Bundle\ApiBundle\Provider\PathPrefixProviderInterface;
 use Sylius\Bundle\ApiBundle\Resolver\OperationResolverInterface;
-use Sylius\Component\Addressing\Model\Country;
-use Sylius\Component\Addressing\Model\CountryInterface;
 use Symfony\Component\Routing\RouterInterface;
 
 #[AllowMockObjectsWithoutExpectations]

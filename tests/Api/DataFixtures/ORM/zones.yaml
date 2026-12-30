@@ -1,12 +1,12 @@
-Sylius\Component\Addressing\Model\Country:
+Sylius\Addressing\Model\Country:
     country_{DE, FR, PL, NL, BE}:
         code: <current()>
 
-Sylius\Component\Addressing\Model\ZoneMember:
+Sylius\Addressing\Model\ZoneMember:
     member_{DE, FR, PL, NL, BE}:
         code: <current()>
 
-Sylius\Component\Addressing\Model\Zone:
+Sylius\Addressing\Model\Zone:
     zone_weimar:
         code: weimar
         name: Weimar Triangle

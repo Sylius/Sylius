@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Modifier;
 
-use Sylius\Component\Addressing\Model\AddressInterface;
+use Sylius\Addressing\Model\AddressInterface;
 
 interface AddressFormValuesModifierInterface
 {

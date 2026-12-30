@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Addressing\Model\Scope as BaseScope;
+use Sylius\Addressing\Model\Scope as BaseScope;
 
 interface Scope extends BaseScope
 {

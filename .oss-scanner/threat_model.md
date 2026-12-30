@@ -197,7 +197,7 @@ the database first, then run the tests of the application at the root:
   `LocaleSetupTest::it_does_not_update_locale_if_file_is_not_writable` in CoreBundle fails for that reason.
 - So that `git status` only shows the changes of a patch, Git ignores the `config/reference.php` files that Symfony
   writes in the test applications of the packages, the empty Encore manifests in `public/build` and the SQLite
-  database that the tests of UserBundle create, and `src/Sylius/Bundle/AddressingBundle/test/var/db.sql`, which its
+  database that the tests of UserBundle create, and `src/Sylius/Component/Addressing/test/var/db.sql`, which its
   tests rewrite, is marked `--skip-worktree`. Leave them in place when preparing a patch.
 
 ## How we rate severity

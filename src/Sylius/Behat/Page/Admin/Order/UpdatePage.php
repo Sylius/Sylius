@@ -15,8 +15,8 @@ namespace Sylius\Behat\Page\Admin\Order;
 
 use Behat\Mink\Element\NodeElement;
 use Behat\Mink\Exception\ElementNotFoundException;
+use Sylius\Addressing\Model\AddressInterface;
 use Sylius\Behat\Page\Admin\Crud\UpdatePage as BaseUpdatePage;
-use Sylius\Component\Addressing\Model\AddressInterface;
 
 class UpdatePage extends BaseUpdatePage implements UpdatePageInterface
 {

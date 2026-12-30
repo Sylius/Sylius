@@ -33,3 +33,26 @@ Class names compared as strings are not covered: check your code if it compares 
 
 - the API Platform files have to use the new name of the class in `<resource class="...">` and `<property resource="...">`;
 - the unit tests that extend `TypeTestCase` and preload a form type have to use its new name.
+
+### Addressing
+
+| Before                                                  | After                                              |
+|---------------------------------------------------------|----------------------------------------------------|
+| `Sylius\Component\Addressing\*`                         | `Sylius\Addressing\*`                              |
+| `Sylius\Bundle\AddressingBundle\DependencyInjection\*`  | `Sylius\Addressing\Symfony\DependencyInjection\*`  |
+| `Sylius\Bundle\AddressingBundle\Doctrine\*`             | `Sylius\Addressing\Doctrine\*`                     |
+| `Sylius\Bundle\AddressingBundle\EventListener\*`        | `Sylius\Addressing\Symfony\EventListener\*`        |
+| `Sylius\Bundle\AddressingBundle\Form\*`                 | `Sylius\Addressing\Symfony\Form\*`                 |
+| `Sylius\Bundle\AddressingBundle\Repository\*`           | `Sylius\Addressing\D\Repository\*`                 |
+| `Sylius\Bundle\AddressingBundle\SyliusAddressingBundle` | `Sylius\Addressing\Symfony\SyliusAddressingBundle` |
+| `Sylius\Bundle\AddressingBundle\Twig\*`                 | `Sylius\Addressing\Twig\*`                         |
+| `Sylius\Bundle\AddressingBundle\Validator\*`            | `Sylius\Addressing\Symfony\Validator\*`            |
+
+If your application uses the Addressing bundle without Sylius Core and has not extended the `Address` model, update the class name
+stored in the history of the addresses:
+
+```sql
+UPDATE sylius_address_log_entries SET object_class = 'Sylius\\Addressing\\Model\\Address' WHERE object_class = 'Sylius\\Component\\Addressing\\Model\\Address';
+```
+
+With PostgreSQL, write single backslashes.

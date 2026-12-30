@@ -18,13 +18,13 @@ use Behat\Mink\Exception\ElementNotFoundException;
 use Behat\Step\Given;
 use Behat\Step\Then;
 use Behat\Step\When;
+use Sylius\Addressing\Model\ZoneInterface;
 use Sylius\Behat\Element\Admin\Zone\FormElementInterface;
 use Sylius\Behat\NotificationType;
 use Sylius\Behat\Page\Admin\Crud\CreatePageInterface;
 use Sylius\Behat\Page\Admin\Crud\IndexPageInterface;
 use Sylius\Behat\Page\Admin\Crud\UpdatePageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
-use Sylius\Component\Addressing\Model\ZoneInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingZonesContext implements Context

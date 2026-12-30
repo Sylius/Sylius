@@ -16,8 +16,8 @@ namespace Sylius\Bundle\ApiBundle\StateProcessor\Admin\Zone;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Sylius\Component\Addressing\Checker\ZoneDeletionCheckerInterface;
-use Sylius\Component\Addressing\Model\ZoneInterface;
+use Sylius\Addressing\Checker\ZoneDeletionCheckerInterface;
+use Sylius\Addressing\Model\ZoneInterface;
 use Sylius\Component\Core\Exception\ResourceDeleteException;
 use Webmozart\Assert\Assert;
 

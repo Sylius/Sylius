@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\DataTransformer\ResourceToIdentifierTransformer;
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\ReversedTransformer;
+class_exists(\Sylius\Addressing\Symfony\Form\Type\CountryCodeChoiceType::class);
 
-final class CountryCodeChoiceType extends AbstractType
-{
-    /** @param RepositoryInterface<CountryInterface> $countryRepository */
-    public function __construct(private RepositoryInterface $countryRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Symfony\Form\Type\CountryCodeChoiceType" instead. */
+    final class CountryCodeChoiceType extends \Sylius\Addressing\Symfony\Form\Type\CountryCodeChoiceType
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        $builder->addModelTransformer(new ReversedTransformer(new ResourceToIdentifierTransformer($this->countryRepository, 'code')));
-    }
-
-    public function getParent(): string
-    {
-        return CountryChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_country_code_choice';
     }
 }

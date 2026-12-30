@@ -1,4 +1,4 @@
-Sylius\Component\Addressing\Model\Zone:
+Sylius\Addressing\Model\Zone:
     zone_us:
         code: US
         name: United States

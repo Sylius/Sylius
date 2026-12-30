@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\AddressingBundle\Form\Type\ZoneMemberType;
-use Sylius\Bundle\AddressingBundle\Form\Type\ZoneType as BaseZoneType;
+use Sylius\Addressing\Symfony\Form\Type\ZoneMemberType;
+use Sylius\Addressing\Symfony\Form\Type\ZoneType as BaseZoneType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;

@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Addressing\Model\ZoneMemberInterface;
-use Sylius\Component\Addressing\Repository\ZoneMemberRepositoryInterface;
+class_exists(\Sylius\Addressing\Doctrine\ORM\ZoneMemberRepository::class);
 
-/**
- * @implements ZoneMemberRepositoryInterface<ZoneMemberInterface>
- */
-class ZoneMemberRepository extends EntityRepository implements ZoneMemberRepositoryInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Doctrine\ORM\ZoneMemberRepository" instead. */
+    class ZoneMemberRepository extends \Sylius\Addressing\Doctrine\ORM\ZoneMemberRepository
+    {
+    }
 }

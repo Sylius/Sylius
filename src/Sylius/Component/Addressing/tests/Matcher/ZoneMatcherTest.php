@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Addressing\Matcher;
+namespace Tests\Sylius\Addressing\Matcher;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Addressing\Matcher\ZoneMatcher;
-use Sylius\Component\Addressing\Model\AddressInterface;
-use Sylius\Component\Addressing\Model\Scope;
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Addressing\Repository\ZoneRepositoryInterface;
+use Sylius\Addressing\Matcher\ZoneMatcher;
+use Sylius\Addressing\Model\AddressInterface;
+use Sylius\Addressing\Model\Scope;
+use Sylius\Addressing\Model\ZoneInterface;
+use Sylius\Addressing\Repository\ZoneRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ZoneMatcherTest extends TestCase

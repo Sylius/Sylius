@@ -16,8 +16,8 @@ namespace Sylius\Behat\Context\Ui\Admin;
 use Behat\Behat\Context\Context;
 use Behat\Step\Then;
 use Behat\Step\When;
+use Sylius\Addressing\Model\CountryInterface;
 use Sylius\Behat\Element\Admin\Channel\ShopBillingDataElementInterface;
-use Sylius\Component\Addressing\Model\CountryInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingChannelsBillingDataContext implements Context

@@ -13,7 +13,7 @@ sylius_addressing:
                 repository: Sylius\Bundle\CoreBundle\Doctrine\ORM\AddressRepository
         address_log_entry:
             classes:
-                model: Sylius\Component\Addressing\Model\AddressLogEntry
+                model: Sylius\Addressing\Model\AddressLogEntry
                 repository: Sylius\Bundle\ResourceBundle\Doctrine\ORM\ResourceLogEntryRepository
 
     zone_member:

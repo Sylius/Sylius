@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\Validator\Constraints;
 
-use Symfony\Component\Validator\Constraint;
+class_exists(\Sylius\Addressing\Symfony\Validator\Constraints\ZoneMemberGroup::class);
 
-#[\Attribute]
-final class ZoneMemberGroup extends Constraint
-{
-    public function validatedBy(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Symfony\Validator\Constraints\ZoneMemberGroup" instead. */
+    final class ZoneMemberGroup extends \Sylius\Addressing\Symfony\Validator\Constraints\ZoneMemberGroup
     {
-        return 'sylius_zone_member_group';
-    }
-
-    public function getTargets(): string
-    {
-        return self::CLASS_CONSTRAINT;
     }
 }

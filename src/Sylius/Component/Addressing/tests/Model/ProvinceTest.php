@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Addressing\Model;
+namespace Tests\Sylius\Addressing\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Addressing\Model\Province;
-use Sylius\Component\Addressing\Model\ProvinceInterface;
+use Sylius\Addressing\Model\CountryInterface;
+use Sylius\Addressing\Model\Province;
+use Sylius\Addressing\Model\ProvinceInterface;
 use Sylius\Resource\Model\CodeAwareInterface;
 
 #[AllowMockObjectsWithoutExpectations]

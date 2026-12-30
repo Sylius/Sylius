@@ -13,14 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Repository;
 
-use Sylius\Component\Addressing\Model\ZoneMemberInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Addressing\Repository\ZoneMemberRepositoryInterface::class);
 
-/**
- * @template T of ZoneMemberInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ZoneMemberRepositoryInterface extends RepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Addressing\Repository\ZoneMemberRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Addressing\Model\ZoneMemberInterface
+     *
+     * @extends \Sylius\Addressing\Repository\ZoneMemberRepositoryInterface<T>
+     */
+    interface ZoneMemberRepositoryInterface extends \Sylius\Addressing\Repository\ZoneMemberRepositoryInterface
+    {
+    }
 }

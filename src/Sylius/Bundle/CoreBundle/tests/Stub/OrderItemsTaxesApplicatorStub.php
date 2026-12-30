@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Tests\Sylius\Bundle\CoreBundle\Stub;
 
+use Sylius\Addressing\Model\ZoneInterface;
 use Sylius\Bundle\CoreBundle\Attribute\AsOrderItemsTaxesApplicator;
-use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Taxation\Applicator\OrderTaxesApplicatorInterface;
 

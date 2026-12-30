@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Type;
 
-use Sylius\Bundle\AddressingBundle\Form\Type\AddressType as BaseAddressType;
-use Sylius\Bundle\AddressingBundle\Form\Type\ProvinceCodeChoiceType;
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Addressing\Repository\CountryRepositoryInterface;
+use Sylius\Addressing\Model\CountryInterface;
+use Sylius\Addressing\Repository\CountryRepositoryInterface;
+use Sylius\Addressing\Symfony\Form\Type\AddressType as BaseAddressType;
+use Sylius\Addressing\Symfony\Form\Type\ProvinceCodeChoiceType;
 use Sylius\Component\Core\Model\AddressInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;

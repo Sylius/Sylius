@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Sylius\Component\Addressing\Model\AddressInterface as BaseAddressInterface;
-use Sylius\Component\Addressing\Repository\AddressRepositoryInterface as BaseAddressRepositoryInterface;
+use Sylius\Addressing\Model\AddressInterface as BaseAddressInterface;
+use Sylius\Addressing\Repository\AddressRepositoryInterface as BaseAddressRepositoryInterface;
 use Sylius\Component\Core\Model\AddressInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
 

@@ -148,7 +148,7 @@ Sylius\Component\Locale\Model\Locale:
     locale:
         code: "en_US"
 
-Sylius\Component\Addressing\Model\Zone:
+Sylius\Addressing\Model\Zone:
     zone_eu:
         code: "EU"
         name: "European Union"
@@ -156,7 +156,7 @@ Sylius\Component\Addressing\Model\Zone:
         scope: "all"
         members: ["@member_NL", "@member_BE"]
 
-Sylius\Component\Addressing\Model\ZoneMember:
+Sylius\Addressing\Model\ZoneMember:
     member_{NL, BE}:
         code: <current()>
 
