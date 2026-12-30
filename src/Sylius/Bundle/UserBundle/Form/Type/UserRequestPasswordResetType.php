@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\EmailType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\User\Symfony\Form\Type\UserRequestPasswordResetType::class);
 
-final class UserRequestPasswordResetType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\Form\Type\UserRequestPasswordResetType" instead. */
+    final class UserRequestPasswordResetType extends \Sylius\User\Symfony\Form\Type\UserRequestPasswordResetType
     {
-        $builder
-            ->add('email', EmailType::class, [
-                'label' => 'sylius.form.user.email',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_user_request_password_reset';
     }
 }

@@ -16,7 +16,7 @@ namespace Sylius\Component\Core\Model;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Customer\Model\Customer as BaseCustomer;
-use Sylius\Component\User\Model\UserInterface as BaseUserInterface;
+use Sylius\User\Model\UserInterface as BaseUserInterface;
 use Webmozart\Assert\Assert;
 
 class Customer extends BaseCustomer implements CustomerInterface

@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Service;
 
 use Sylius\Behat\Service\Setter\CookieSetterInterface;
-use Sylius\Component\User\Model\UserInterface;
+use Sylius\User\Model\UserInterface;
 use Symfony\Component\HttpFoundation\Exception\SessionNotFoundException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;

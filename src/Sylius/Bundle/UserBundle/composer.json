@@ -38,26 +38,13 @@
     ],
     "require": {
         "php": "^8.3",
-        "doctrine/orm": "^2.20 || ^3.6",
-        "egulias/email-validator": "^4.0",
-        "sylius/mailer-bundle": "^2.2",
-        "sylius/resource-bundle": "^1.14.2",
-        "sylius/user": "^2.0",
-        "symfony/framework-bundle": "^6.4.1 || ^7.4 || ^8.0",
-        "symfony/password-hasher": "^6.4 || ^7.4 || ^8.0",
-        "webmozart/assert": "^1.11"
+        "sylius/user": "^2.4"
     },
     "require-dev": {
-        "doctrine/doctrine-bundle": "^2.18 || ^3.2",
         "hwi/oauth-bundle": "^2.5",
-        "matthiasnoback/symfony-dependency-injection-test": "^6.3",
         "phpunit/phpunit": "^12.5",
         "symfony/dependency-injection": "^6.4.1 || ^7.4 || ^8.0",
-        "symfony/mailer": "^6.4 || ^7.4 || ^8.0",
-        "symfony/security-bundle": "^6.4 || ^7.4 || ^8.0"
-    },
-    "suggest": {
-        "hwi/oauth-bundle": "For OAuth integration"
+        "symfony/mailer": "^6.4 || ^7.4 || ^8.0"
     },
     "config": {
         "allow-plugins": {
@@ -83,10 +70,7 @@
     "autoload-dev": {
         "psr-4": {
             "Tests\\Sylius\\Bundle\\UserBundle\\": "tests/"
-        },
-        "files": [
-            "tests/Functional/app/AppKernel.php"
-        ]
+        }
     },
     "repositories": [
         {

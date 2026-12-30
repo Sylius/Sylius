@@ -13,73 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Controller;
 
-use Sylius\Bundle\UserBundle\Form\Type\UserLoginType;
-use Symfony\Component\Form\FormFactoryInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
-use Twig\Environment;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\User\Symfony\Controller\SecurityController::class);
 
-readonly class SecurityController
-{
-    public function __construct(
-        private AuthenticationUtils $authenticationUtils,
-        private FormFactoryInterface $formFactory,
-        private Environment $twig,
-    ) {
-    }
-
-    /**
-     * Login form action.
-     */
-    public function loginAction(Request $request): Response
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\Controller\SecurityController" instead. */
+    readonly class SecurityController extends \Sylius\User\Symfony\Controller\SecurityController
     {
-        $error = $this->authenticationUtils->getLastAuthenticationError();
-        $lastUsername = $this->authenticationUtils->getLastUsername();
-
-        $options = $request->attributes->get('_sylius', []);
-
-        $template = $options['template'] ?? null;
-        Assert::notNull($template, 'Template is not configured.');
-
-        $formType = $options['form'] ?? UserLoginType::class;
-
-        $form = $this->formFactory->createNamed('', $formType);
-
-        return new Response(
-            $this->twig->render(
-                $template,
-                [
-                    'form' => $form->createView(),
-                    'last_username' => $lastUsername,
-                    'error' => $error,
-                ],
-            ),
-        );
-    }
-
-    /**
-     * Login check action. This action should never be called.
-     */
-    public function checkAction(Request $request): Response
-    {
-        throw new \RuntimeException('You must configure the check path to be handled by the firewall.');
-    }
-
-    /**
-     * Login check action. This action should never be called.
-     */
-    public function jsonLoginCheck(): Response
-    {
-        throw new \RuntimeException('You must configure the check path to be handled by the firewall.');
-    }
-
-    /**
-     * Logout action. This action should never be called.
-     */
-    public function logoutAction(Request $request): Response
-    {
-        throw new \RuntimeException('You must configure the logout path to be handled by the firewall.');
     }
 }

@@ -1,6 +1,8 @@
 User Component
 ================
 
+This package also provides its Symfony bundle, `Sylius\User\Symfony\SyliusUserBundle`.
+
 Managing users in PHP applications.
 
 Sylius

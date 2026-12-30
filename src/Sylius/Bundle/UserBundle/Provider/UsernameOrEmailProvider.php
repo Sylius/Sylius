@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Provider;
 
-use Symfony\Component\Security\Core\User\UserInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\User\Symfony\Provider\UsernameOrEmailProvider::class);
 
-class UsernameOrEmailProvider extends AbstractUserProvider
-{
-    protected function findUser(string $uniqueIdentifier): ?UserInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\Provider\UsernameOrEmailProvider" instead. */
+    class UsernameOrEmailProvider extends \Sylius\User\Symfony\Provider\UsernameOrEmailProvider
     {
-        if (filter_var($uniqueIdentifier, \FILTER_VALIDATE_EMAIL)) {
-            return $this->userRepository->findOneByEmail($uniqueIdentifier);
-        }
-
-        $user = $this->userRepository->findOneBy(['usernameCanonical' => $uniqueIdentifier]);
-        Assert::nullOrIsInstanceOf($user, UserInterface::class);
-
-        return $user;
     }
 }

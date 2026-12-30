@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\User\Canonicalizer;
+namespace Tests\Sylius\User\Canonicalizer;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\User\Canonicalizer\Canonicalizer;
-use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;
+use Sylius\User\Canonicalizer\Canonicalizer;
+use Sylius\User\Canonicalizer\CanonicalizerInterface;
 
 final class CanonicalizerTest extends TestCase
 {

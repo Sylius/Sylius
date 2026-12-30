@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\User\Model\UserInterface as BaseUserInterface;
+use Sylius\User\Model\UserInterface as BaseUserInterface;
 
 interface AdminUserInterface extends BaseUserInterface, ImageAwareInterface
 {

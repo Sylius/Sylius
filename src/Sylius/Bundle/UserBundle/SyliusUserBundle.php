@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle;
 
-use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
+class_exists(\Sylius\User\Symfony\SyliusUserBundle::class);
 
-final class SyliusUserBundle extends AbstractResourceBundle
-{
-    /** @return string[] */
-    public function getSupportedDrivers(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\SyliusUserBundle" instead. */
+    final class SyliusUserBundle extends \Sylius\User\Symfony\SyliusUserBundle
     {
-        return [
-            SyliusResourceBundle::DRIVER_DOCTRINE_ORM,
-        ];
-    }
-
-    protected function getModelNamespace(): string
-    {
-        return 'Sylius\Component\User\Model';
     }
 }

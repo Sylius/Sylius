@@ -20,7 +20,7 @@ use Sylius\Bundle\AdminBundle\Context\AdminBasedLocaleContext;
 use Sylius\Component\Core\Model\AdminUserInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
 use Sylius\Component\Locale\Context\LocaleNotFoundException;
-use Sylius\Component\User\Model\UserInterface;
+use Sylius\User\Model\UserInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 

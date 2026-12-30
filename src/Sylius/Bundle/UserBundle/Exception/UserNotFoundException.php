@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Exception;
 
-use Webmozart\Assert\InvalidArgumentException;
+class_exists(\Sylius\User\Exception\UserNotFoundException::class);
 
-class UserNotFoundException extends InvalidArgumentException
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Exception\UserNotFoundException" instead. */
+    class UserNotFoundException extends \Sylius\User\Exception\UserNotFoundException
+    {
+    }
 }

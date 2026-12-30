@@ -15,7 +15,7 @@ namespace Sylius\Behat\Service;
 
 use Lexik\Bundle\JWTAuthenticationBundle\Security\Authenticator\Token\JWTPostAuthenticationToken;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
-use Sylius\Component\User\Model\UserInterface;
+use Sylius\User\Model\UserInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 
 final class ApiSecurityService implements SecurityServiceInterface

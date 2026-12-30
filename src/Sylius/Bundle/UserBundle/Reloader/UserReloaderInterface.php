@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Reloader;
 
-use Sylius\Component\User\Model\UserInterface;
+interface_exists(\Sylius\User\Reloader\UserReloaderInterface::class);
 
-interface UserReloaderInterface
-{
-    public function reloadUser(UserInterface $user): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Reloader\UserReloaderInterface" instead. */
+    interface UserReloaderInterface extends \Sylius\User\Reloader\UserReloaderInterface
+    {
+    }
 }

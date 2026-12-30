@@ -20,13 +20,13 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\Command\Account\ResendVerificationEmail;
 use Sylius\Bundle\CoreBundle\CommandHandler\Account\ResendVerificationEmailHandler;
 use Sylius\Bundle\CoreBundle\Mailer\Emails as CoreEmails;
-use Sylius\Bundle\UserBundle\Mailer\Emails as UserEmails;
 use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ShopUserInterface;
 use Sylius\Component\Mailer\Sender\SenderInterface;
-use Sylius\Component\User\Repository\UserRepositoryInterface;
-use Sylius\Component\User\Security\Generator\GeneratorInterface;
+use Sylius\User\Mailer\Emails as UserEmails;
+use Sylius\User\Repository\UserRepositoryInterface;
+use Sylius\User\Security\Generator\GeneratorInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[CoversClass(ResendVerificationEmailHandler::class)]

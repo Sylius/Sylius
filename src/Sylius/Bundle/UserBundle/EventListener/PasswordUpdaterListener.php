@@ -13,48 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\EventListener;
 
-use Doctrine\Persistence\Event\LifecycleEventArgs;
-use Sylius\Component\User\Model\UserInterface;
-use Sylius\Component\User\Security\PasswordUpdaterInterface;
-use Symfony\Component\EventDispatcher\GenericEvent;
+class_exists(\Sylius\User\Symfony\EventListener\PasswordUpdaterListener::class);
 
-class PasswordUpdaterListener
-{
-    public function __construct(private PasswordUpdaterInterface $passwordUpdater)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\EventListener\PasswordUpdaterListener" instead. */
+    class PasswordUpdaterListener extends \Sylius\User\Symfony\EventListener\PasswordUpdaterListener
     {
-    }
-
-    public function genericEventUpdater(GenericEvent $event): void
-    {
-        $this->updatePassword($event->getSubject());
-    }
-
-    public function prePersist(LifecycleEventArgs $event): void
-    {
-        $user = $event->getObject();
-
-        if (!$user instanceof UserInterface) {
-            return;
-        }
-
-        $this->updatePassword($user);
-    }
-
-    public function preUpdate(LifecycleEventArgs $event): void
-    {
-        $user = $event->getObject();
-
-        if (!$user instanceof UserInterface) {
-            return;
-        }
-
-        $this->updatePassword($user);
-    }
-
-    protected function updatePassword(UserInterface $user): void
-    {
-        if (null !== $user->getPlainPassword()) {
-            $this->passwordUpdater->updatePassword($user);
-        }
     }
 }

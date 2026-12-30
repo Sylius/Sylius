@@ -25,7 +25,7 @@ use Sylius\Component\Order\Model\Order as BaseOrder;
 use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
 use Sylius\Component\Promotion\Model\PromotionCouponInterface as BaseCouponInterface;
 use Sylius\Component\Promotion\Model\PromotionInterface as BasePromotionInterface;
-use Sylius\Component\User\Model\UserInterface as BaseUserInterface;
+use Sylius\User\Model\UserInterface as BaseUserInterface;
 use Webmozart\Assert\Assert;
 
 class Order extends BaseOrder implements OrderInterface

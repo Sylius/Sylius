@@ -20,7 +20,7 @@ use Sylius\Bundle\ApiBundle\Validator\Constraints\AdminResetPasswordTokenNonExpi
 use Sylius\Bundle\ApiBundle\Validator\Constraints\AdminResetPasswordTokenNonExpiredValidator;
 use Sylius\Bundle\CoreBundle\Command\Admin\Account\ResetPassword;
 use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\User\Repository\UserRepositoryInterface;
+use Sylius\User\Repository\UserRepositoryInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidatorInterface;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;

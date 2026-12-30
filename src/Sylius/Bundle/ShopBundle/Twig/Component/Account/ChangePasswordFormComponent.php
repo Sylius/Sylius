@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ShopBundle\Twig\Component\Account;
 
 use Sylius\Bundle\UiBundle\Twig\Component\TemplatePropTrait;
-use Sylius\Bundle\UserBundle\Form\Model\ChangePassword;
 use Sylius\TwigHooks\LiveComponent\HookableLiveComponentTrait;
+use Sylius\User\Symfony\Form\Model\ChangePassword;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;

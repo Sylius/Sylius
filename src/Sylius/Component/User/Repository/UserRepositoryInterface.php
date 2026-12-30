@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\User\Repository;
 
-use Sylius\Component\User\Model\UserInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\User\Repository\UserRepositoryInterface::class);
 
-/**
- * @template T of UserInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface UserRepositoryInterface extends RepositoryInterface
-{
-    public function findOneByEmail(string $email): ?UserInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\User\Repository\UserRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\User\Model\UserInterface
+     *
+     * @extends \Sylius\User\Repository\UserRepositoryInterface<T>
+     */
+    interface UserRepositoryInterface extends \Sylius\User\Repository\UserRepositoryInterface
+    {
+    }
 }

@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\User\Security\Generator;
 
-use Sylius\Component\User\Security\Checker\UniquenessCheckerInterface;
-use Sylius\Resource\Generator\RandomnessGeneratorInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\User\Security\Generator\UniqueTokenGenerator::class);
 
-final class UniqueTokenGenerator implements GeneratorInterface
-{
-    private int $tokenLength;
-
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function __construct(
-        private RandomnessGeneratorInterface $generator,
-        private UniquenessCheckerInterface $uniquenessChecker,
-        int $tokenLength,
-    ) {
-        Assert::greaterThanEq($tokenLength, 1, 'The value of token length has to be at least 1.');
-        $this->tokenLength = $tokenLength;
-    }
-
-    public function generate(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Security\Generator\UniqueTokenGenerator" instead. */
+    final class UniqueTokenGenerator extends \Sylius\User\Security\Generator\UniqueTokenGenerator
     {
-        do {
-            $token = $this->generator->generateUriSafeString($this->tokenLength);
-        } while (!$this->uniquenessChecker->isUnique($token));
-
-        return $token;
     }
 }

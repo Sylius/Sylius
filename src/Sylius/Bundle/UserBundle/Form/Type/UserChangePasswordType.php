@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\PasswordType;
-use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\User\Symfony\Form\Type\UserChangePasswordType::class);
 
-final class UserChangePasswordType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\Form\Type\UserChangePasswordType" instead. */
+    final class UserChangePasswordType extends \Sylius\User\Symfony\Form\Type\UserChangePasswordType
     {
-        $builder
-            ->add('currentPassword', PasswordType::class, [
-                'label' => 'sylius.form.user_change_password.current',
-            ])
-            ->add('newPassword', RepeatedType::class, [
-                'type' => PasswordType::class,
-                'first_options' => ['label' => 'sylius.form.user_change_password.new'],
-                'second_options' => ['label' => 'sylius.form.user_change_password.confirmation'],
-                'invalid_message' => 'sylius.user.plainPassword.mismatch',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_user_change_password';
     }
 }

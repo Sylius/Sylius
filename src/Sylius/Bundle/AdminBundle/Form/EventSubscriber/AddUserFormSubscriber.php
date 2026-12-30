@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Form\EventSubscriber;
 
 use Sylius\Bundle\CoreBundle\Form\Type\User\ShopUserType;
-use Sylius\Component\User\Model\UserAwareInterface;
+use Sylius\User\Model\UserAwareInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;

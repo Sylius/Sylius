@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\User\Model;
 
-interface UserAwareInterface
-{
-    public function getUser(): ?UserInterface;
+interface_exists(\Sylius\User\Model\UserAwareInterface::class);
 
-    public function setUser(?UserInterface $user): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Model\UserAwareInterface" instead. */
+    interface UserAwareInterface extends \Sylius\User\Model\UserAwareInterface
+    {
+    }
 }

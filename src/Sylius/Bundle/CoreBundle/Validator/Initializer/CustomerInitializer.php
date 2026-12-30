@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\Validator\Initializer;
 
 use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;
+use Sylius\User\Canonicalizer\CanonicalizerInterface;
 use Symfony\Component\Validator\ObjectInitializerInterface;
 
 final class CustomerInitializer implements ObjectInitializerInterface

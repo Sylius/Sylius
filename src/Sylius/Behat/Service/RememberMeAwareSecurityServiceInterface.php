@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Behat\Service;
 
-use Sylius\Component\User\Model\UserInterface;
+use Sylius\User\Model\UserInterface;
 
 interface RememberMeAwareSecurityServiceInterface extends SecurityServiceInterface
 {

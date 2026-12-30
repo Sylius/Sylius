@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\User\Security;
 
-use Sylius\Component\User\Model\CredentialsHolderInterface;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+class_exists(\Sylius\User\Security\PasswordUpdater::class);
 
-final readonly class PasswordUpdater implements PasswordUpdaterInterface
-{
-    public function __construct(private UserPasswordHasherInterface $userPasswordHasher)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Security\PasswordUpdater" instead. */
+    final readonly class PasswordUpdater extends \Sylius\User\Security\PasswordUpdater
     {
-    }
-
-    public function updatePassword(CredentialsHolderInterface $user): void
-    {
-        if (in_array($user->getPlainPassword(), ['', null], true)) {
-            return;
-        }
-
-        $user->setPassword($this->userPasswordHasher->hashPassword($user, $user->getPlainPassword()));
-        $user->eraseCredentials();
     }
 }

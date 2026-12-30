@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Reloader;
 
-use Doctrine\Persistence\ObjectManager;
-use Sylius\Component\User\Model\UserInterface;
+class_exists(\Sylius\User\Reloader\UserReloader::class);
 
-final class UserReloader implements UserReloaderInterface
-{
-    public function __construct(private ObjectManager $objectManager)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Reloader\UserReloader" instead. */
+    final class UserReloader extends \Sylius\User\Reloader\UserReloader
     {
-    }
-
-    public function reloadUser(UserInterface $user): void
-    {
-        $this->objectManager->refresh($user);
     }
 }

@@ -13,24 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\User\Model\UserInterface;
-use Sylius\Component\User\Repository\UserRepositoryInterface;
+class_exists(\Sylius\User\Doctrine\ORM\UserRepository::class);
 
-/**
- * @template T of UserInterface
- *
- * @implements UserRepositoryInterface<T>
- */
-class UserRepository extends EntityRepository implements UserRepositoryInterface
-{
-    public function findOneByEmail(string $email): ?UserInterface
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\User\Doctrine\ORM\UserRepository" instead.
+     *
+     * @template T of \Sylius\User\Model\UserInterface
+     *
+     * @extends \Sylius\User\Doctrine\ORM\UserRepository<T>
+     */
+    class UserRepository extends \Sylius\User\Doctrine\ORM\UserRepository
     {
-        return $this->createQueryBuilder('o')
-            ->andWhere('o.emailCanonical = :email')
-            ->setParameter('email', $email)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
     }
 }
