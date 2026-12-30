@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Cart\PickupCart;
 use Sylius\Bundle\ApiBundle\CommandHandler\Cart\PickupCartHandler;
 use Sylius\Bundle\CoreBundle\Factory\OrderFactoryInterface;
-use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
+use Sylius\Channel\Repository\ChannelRepositoryInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderInterface;

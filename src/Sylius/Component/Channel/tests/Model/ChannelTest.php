@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Channel\Model;
+namespace Tests\Sylius\Channel\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Channel\Model\Channel;
-use Sylius\Component\Channel\Model\ChannelInterface;
+use Sylius\Channel\Model\Channel;
+use Sylius\Channel\Model\ChannelInterface;
 
 class ChannelTest extends TestCase
 {

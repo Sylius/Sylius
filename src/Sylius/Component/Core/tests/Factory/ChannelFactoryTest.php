@@ -16,7 +16,7 @@ namespace Tests\Sylius\Component\Core\Factory;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Channel\Factory\ChannelFactoryInterface;
+use Sylius\Channel\Factory\ChannelFactoryInterface;
 use Sylius\Component\Core\Factory\ChannelFactory;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ChannelPriceHistoryConfigInterface;

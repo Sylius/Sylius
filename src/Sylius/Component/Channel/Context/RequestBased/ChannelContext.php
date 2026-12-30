@@ -13,50 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Context\RequestBased;
 
-use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Channel\Context\ChannelNotFoundException;
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
+class_exists(\Sylius\Channel\Context\RequestBased\ChannelContext::class);
 
-final class ChannelContext implements ChannelContextInterface
-{
-    public function __construct(private RequestResolverInterface $requestResolver, private RequestStack $requestStack)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Context\RequestBased\ChannelContext" instead. */
+    final class ChannelContext extends \Sylius\Channel\Context\RequestBased\ChannelContext
     {
-    }
-
-    public function getChannel(): ChannelInterface
-    {
-        try {
-            return $this->getChannelForRequest($this->getMainRequest());
-        } catch (\UnexpectedValueException $exception) {
-            throw new ChannelNotFoundException(null, $exception);
-        }
-    }
-
-    private function getChannelForRequest(Request $request): ChannelInterface
-    {
-        $channel = $this->requestResolver->findChannel($request);
-
-        $this->assertChannelWasFound($channel);
-
-        return $channel;
-    }
-
-    private function getMainRequest(): Request
-    {
-        $mainRequest = $this->requestStack->getMainRequest();
-        if (null === $mainRequest) {
-            throw new \UnexpectedValueException('There are not any requests on request stack');
-        }
-
-        return $mainRequest;
-    }
-
-    private function assertChannelWasFound(?ChannelInterface $channel): void
-    {
-        if (null === $channel) {
-            throw new \UnexpectedValueException('Channel was not found for given request');
-        }
     }
 }

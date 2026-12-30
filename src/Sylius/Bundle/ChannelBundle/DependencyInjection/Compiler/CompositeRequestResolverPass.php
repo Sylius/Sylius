@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ChannelBundle\DependencyInjection\Compiler;
 
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler\PrioritizedCompositeServicePass;
+class_exists(\Sylius\Channel\Symfony\DependencyInjection\Compiler\CompositeRequestResolverPass::class);
 
-final class CompositeRequestResolverPass extends PrioritizedCompositeServicePass
-{
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Symfony\DependencyInjection\Compiler\CompositeRequestResolverPass" instead. */
+    final class CompositeRequestResolverPass extends \Sylius\Channel\Symfony\DependencyInjection\Compiler\CompositeRequestResolverPass
     {
-        parent::__construct(
-            'sylius.context.channel.request_based.resolver',
-            'sylius.context.channel.request_based.resolver.composite',
-            'sylius.context.channel.request_based.resolver',
-            'addResolver',
-        );
     }
 }

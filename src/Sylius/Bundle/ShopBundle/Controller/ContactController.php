@@ -15,7 +15,7 @@ namespace Sylius\Bundle\ShopBundle\Controller;
 
 use Sylius\Bundle\CoreBundle\Form\Type\ContactType;
 use Sylius\Bundle\CoreBundle\Mailer\ContactEmailManagerInterface;
-use Sylius\Component\Channel\Context\ChannelContextInterface;
+use Sylius\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Customer\Context\CustomerContextInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;

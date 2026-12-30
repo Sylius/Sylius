@@ -15,7 +15,7 @@ namespace Sylius\Bundle\AdminBundle\Twig\Component\Dashboard;
 
 use Sylius\Bundle\AdminBundle\PendingAction\Provider\PendingActionCountProviderInterface;
 use Sylius\Bundle\UiBundle\Twig\Component\TemplatePropTrait;
-use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
+use Sylius\Channel\Repository\ChannelRepositoryInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\TwigHooks\LiveComponent\HookableLiveComponentTrait;
 use Symfony\UX\LiveComponent\Attribute\LiveArg;

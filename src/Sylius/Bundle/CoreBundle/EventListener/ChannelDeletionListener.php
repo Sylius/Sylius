@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Sylius\Component\Channel\Checker\ChannelDeletionCheckerInterface;
-use Sylius\Component\Channel\Model\ChannelInterface;
+use Sylius\Channel\Checker\ChannelDeletionCheckerInterface;
+use Sylius\Channel\Model\ChannelInterface;
 use Sylius\Component\Core\ShippingMethod\Updater\ChannelAwareShippingMethodUpdaterInterface;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 use Sylius\Resource\Symfony\EventDispatcher\GenericEvent;

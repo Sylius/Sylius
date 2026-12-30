@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ChannelBundle;
 
-use Sylius\Bundle\ChannelBundle\DependencyInjection\Compiler\CompositeChannelContextPass;
-use Sylius\Bundle\ChannelBundle\DependencyInjection\Compiler\CompositeRequestResolverPass;
-use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+class_exists(\Sylius\Channel\Symfony\SyliusChannelBundle::class);
 
-final class SyliusChannelBundle extends AbstractResourceBundle
-{
-    /** @return string[] */
-    public function getSupportedDrivers(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Symfony\SyliusChannelBundle" instead. */
+    final class SyliusChannelBundle extends \Sylius\Channel\Symfony\SyliusChannelBundle
     {
-        return [
-            SyliusResourceBundle::DRIVER_DOCTRINE_ORM,
-        ];
-    }
-
-    public function build(ContainerBuilder $container): void
-    {
-        parent::build($container);
-
-        $container->addCompilerPass(new CompositeChannelContextPass());
-        $container->addCompilerPass(new CompositeRequestResolverPass());
-    }
-
-    protected function getModelNamespace(): string
-    {
-        return 'Sylius\Component\Channel\Model';
     }
 }

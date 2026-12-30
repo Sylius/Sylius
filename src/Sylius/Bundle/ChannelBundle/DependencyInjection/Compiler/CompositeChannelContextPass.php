@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ChannelBundle\DependencyInjection\Compiler;
 
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler\PrioritizedCompositeServicePass;
+class_exists(\Sylius\Channel\Symfony\DependencyInjection\Compiler\CompositeChannelContextPass::class);
 
-final class CompositeChannelContextPass extends PrioritizedCompositeServicePass
-{
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Symfony\DependencyInjection\Compiler\CompositeChannelContextPass" instead. */
+    final class CompositeChannelContextPass extends \Sylius\Channel\Symfony\DependencyInjection\Compiler\CompositeChannelContextPass
     {
-        parent::__construct(
-            'sylius.context.channel',
-            'sylius.context.channel.composite',
-            'sylius.context.channel',
-            'addContext',
-        );
     }
 }

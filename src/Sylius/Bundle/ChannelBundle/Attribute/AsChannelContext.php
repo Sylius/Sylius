@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ChannelBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsChannelContext
-{
-    public const SERVICE_TAG = 'sylius.context.channel';
+class_exists(\Sylius\Channel\Attribute\AsChannelContext::class);
 
-    public function __construct(private int $priority = 0)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Attribute\AsChannelContext" instead. */
+    final class AsChannelContext extends \Sylius\Channel\Attribute\AsChannelContext
     {
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

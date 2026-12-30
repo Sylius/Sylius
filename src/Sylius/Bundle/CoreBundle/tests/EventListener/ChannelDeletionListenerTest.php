@@ -18,8 +18,8 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\EventListener\ChannelDeletionListener;
-use Sylius\Component\Channel\Checker\ChannelDeletionCheckerInterface;
-use Sylius\Component\Channel\Model\ChannelInterface;
+use Sylius\Channel\Checker\ChannelDeletionCheckerInterface;
+use Sylius\Channel\Model\ChannelInterface;
 use Sylius\Component\Core\ShippingMethod\Updater\ChannelAwareShippingMethodUpdaterInterface;
 use Sylius\Resource\Symfony\EventDispatcher\GenericEvent;
 

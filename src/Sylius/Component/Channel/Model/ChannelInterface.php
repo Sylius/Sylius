@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Model;
 
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
-use Sylius\Resource\Model\ToggleableInterface;
+interface_exists(\Sylius\Channel\Model\ChannelInterface::class);
 
-interface ChannelInterface extends
-    CodeAwareInterface,
-    TimestampableInterface,
-    ToggleableInterface,
-    ResourceInterface
-{
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
-    public function getDescription(): ?string;
-
-    public function setDescription(?string $description): void;
-
-    public function getHostname(): ?string;
-
-    public function setHostname(?string $hostname): void;
-
-    public function getColor(): ?string;
-
-    public function setColor(?string $color): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Model\ChannelInterface" instead. */
+    interface ChannelInterface extends \Sylius\Channel\Model\ChannelInterface
+    {
+    }
 }

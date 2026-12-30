@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Context;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
+interface_exists(\Sylius\Channel\Context\ChannelContextInterface::class);
 
-interface ChannelContextInterface
-{
-    /**
-     * @throws ChannelNotFoundException
-     */
-    public function getChannel(): ChannelInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Context\ChannelContextInterface" instead. */
+    interface ChannelContextInterface extends \Sylius\Channel\Context\ChannelContextInterface
+    {
+    }
 }

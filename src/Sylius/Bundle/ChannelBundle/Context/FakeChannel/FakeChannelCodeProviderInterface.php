@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ChannelBundle\Context\FakeChannel;
 
-use Symfony\Component\HttpFoundation\Request;
+interface_exists(\Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelCodeProviderInterface::class);
 
-interface FakeChannelCodeProviderInterface
-{
-    public function getCode(Request $request): ?string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelCodeProviderInterface" instead. */
+    interface FakeChannelCodeProviderInterface extends \Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelCodeProviderInterface
+    {
+    }
 }

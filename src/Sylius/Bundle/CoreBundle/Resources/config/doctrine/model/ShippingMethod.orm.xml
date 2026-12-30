@@ -25,7 +25,7 @@
             <join-column name="tax_category_id" referenced-column-name="id" nullable="true" on-delete="SET NULL" />
         </many-to-one>
 
-        <many-to-many field="channels" target-entity="Sylius\Component\Channel\Model\ChannelInterface">
+        <many-to-many field="channels" target-entity="Sylius\Channel\Model\ChannelInterface">
             <order-by>
                 <order-by-field name="id" />
             </order-by>

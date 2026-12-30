@@ -1,0 +1,4 @@
+Legacy\Model\Thing:
+    properties:
+        code:
+            - NotBlank: ~

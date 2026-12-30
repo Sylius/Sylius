@@ -17,7 +17,7 @@ use Doctrine\Persistence\ObjectManager;
 use Sylius\Bundle\CoreBundle\Command\Account\ResendVerificationEmail;
 use Sylius\Bundle\CoreBundle\Mailer\Emails as CoreEmails;
 use Sylius\Bundle\UserBundle\Mailer\Emails as UserEmails;
-use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
+use Sylius\Channel\Repository\ChannelRepositoryInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ShopUserInterface;
 use Sylius\Component\Mailer\Sender\SenderInterface;

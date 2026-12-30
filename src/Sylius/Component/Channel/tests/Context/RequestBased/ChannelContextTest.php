@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Channel\Context\RequestBased;
+namespace Tests\Sylius\Channel\Context\RequestBased;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Channel\Context\ChannelNotFoundException;
-use Sylius\Component\Channel\Context\RequestBased\ChannelContext;
-use Sylius\Component\Channel\Context\RequestBased\RequestResolverInterface;
-use Sylius\Component\Channel\Model\ChannelInterface;
+use Sylius\Channel\Context\ChannelContextInterface;
+use Sylius\Channel\Context\ChannelNotFoundException;
+use Sylius\Channel\Context\RequestBased\ChannelContext;
+use Sylius\Channel\Context\RequestBased\RequestResolverInterface;
+use Sylius\Channel\Model\ChannelInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 

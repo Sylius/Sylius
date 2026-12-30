@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ChannelBundle\Context\FakeChannel;
 
-use Symfony\Component\HttpFoundation\Request;
+class_exists(\Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelCodeProvider::class);
 
-final class FakeChannelCodeProvider implements FakeChannelCodeProviderInterface
-{
-    public function getCode(Request $request): ?string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelCodeProvider" instead. */
+    final class FakeChannelCodeProvider extends \Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelCodeProvider
     {
-        $queryChannelCode = $request->query->get('_channel_code');
-        if (is_string($queryChannelCode) && $queryChannelCode !== '') {
-            return $queryChannelCode;
-        }
-
-        $cookiesChannelCode = $request->cookies->get('_channel_code');
-        if (is_string($cookiesChannelCode) && $cookiesChannelCode !== '') {
-            return $cookiesChannelCode;
-        }
-
-        return null;
     }
 }

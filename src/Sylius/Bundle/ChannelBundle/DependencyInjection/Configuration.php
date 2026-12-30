@@ -13,62 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ChannelBundle\DependencyInjection;
 
-use Sylius\Bundle\ChannelBundle\Form\Type\ChannelType;
-use Sylius\Bundle\ResourceBundle\Controller\ResourceController;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
-use Sylius\Component\Channel\Model\Channel;
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Resource\Factory\Factory;
-use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
-use Symfony\Component\Config\Definition\Builder\TreeBuilder;
-use Symfony\Component\Config\Definition\ConfigurationInterface;
+class_exists(\Sylius\Channel\Symfony\DependencyInjection\Configuration::class);
 
-final class Configuration implements ConfigurationInterface
-{
-    public function getConfigTreeBuilder(): TreeBuilder
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Symfony\DependencyInjection\Configuration" instead. */
+    final class Configuration extends \Sylius\Channel\Symfony\DependencyInjection\Configuration
     {
-        $treeBuilder = new TreeBuilder('sylius_channel');
-        /** @var ArrayNodeDefinition $rootNode */
-        $rootNode = $treeBuilder->getRootNode();
-
-        $rootNode
-            ->children()
-                ->scalarNode('driver')->defaultValue(SyliusResourceBundle::DRIVER_DOCTRINE_ORM)->end()
-                ->booleanNode('debug')->defaultNull()->end()
-            ->end()
-        ;
-
-        $this->addResourcesSection($rootNode);
-
-        return $treeBuilder;
-    }
-
-    private function addResourcesSection(ArrayNodeDefinition $node): void
-    {
-        $node
-            ->children()
-                ->arrayNode('resources')
-                    ->addDefaultsIfNotSet()
-                    ->children()
-                        ->arrayNode('channel')
-                            ->addDefaultsIfNotSet()
-                            ->children()
-                                ->arrayNode('classes')
-                                    ->addDefaultsIfNotSet()
-                                    ->children()
-                                        ->scalarNode('model')->defaultValue(Channel::class)->cannotBeEmpty()->end()
-                                        ->scalarNode('interface')->defaultValue(ChannelInterface::class)->cannotBeEmpty()->end()
-                                        ->scalarNode('controller')->defaultValue(ResourceController::class)->cannotBeEmpty()->end()
-                                        ->scalarNode('repository')->cannotBeEmpty()->end()
-                                        ->scalarNode('factory')->defaultValue(Factory::class)->end()
-                                        ->scalarNode('form')->defaultValue(ChannelType::class)->cannotBeEmpty()->end()
-                                    ->end()
-                                ->end()
-                            ->end()
-                        ->end()
-                    ->end()
-                ->end()
-            ->end()
-        ;
     }
 }

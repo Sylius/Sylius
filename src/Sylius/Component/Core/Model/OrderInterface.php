@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Model;
 
 use Doctrine\Common\Collections\Collection;
-use Sylius\Component\Channel\Model\ChannelAwareInterface;
-use Sylius\Component\Channel\Model\ChannelInterface as BaseChannelInterface;
+use Sylius\Channel\Model\ChannelAwareInterface;
+use Sylius\Channel\Model\ChannelInterface as BaseChannelInterface;
 use Sylius\Component\Customer\Model\CustomerAwareInterface;
 use Sylius\Component\Customer\Model\CustomerInterface as BaseCustomerInterface;
 use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;

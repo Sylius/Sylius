@@ -13,49 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ChannelBundle\Context\FakeChannel;
 
-use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Channel\Context\ChannelNotFoundException;
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\RequestStack;
+class_exists(\Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelContext::class);
 
-final class FakeChannelContext implements ChannelContextInterface
-{
-    public function __construct(
-        private FakeChannelCodeProviderInterface $fakeChannelCodeProvider,
-        private ChannelRepositoryInterface $channelRepository,
-        private RequestStack $requestStack,
-    ) {
-    }
-
-    public function getChannel(): ChannelInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelContext" instead. */
+    final class FakeChannelContext extends \Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelContext
     {
-        $fakeChannelCode = $this->fakeChannelCodeProvider->getCode($this->getMainRequest());
-
-        if (null === $fakeChannelCode) {
-            throw new ChannelNotFoundException();
-        }
-
-        $channel = $this->channelRepository->findOneByCode($fakeChannelCode);
-
-        if (null === $channel) {
-            throw new ChannelNotFoundException();
-        }
-
-        return $channel;
-    }
-
-    /**
-     * @throws ChannelNotFoundException
-     */
-    private function getMainRequest(): Request
-    {
-        $mainRequest = $this->requestStack->getMainRequest();
-        if (null === $mainRequest) {
-            throw new ChannelNotFoundException();
-        }
-
-        return $mainRequest;
     }
 }

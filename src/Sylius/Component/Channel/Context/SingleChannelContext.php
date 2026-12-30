@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Context;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
+class_exists(\Sylius\Channel\Context\SingleChannelContext::class);
 
-final class SingleChannelContext implements ChannelContextInterface
-{
-    public function __construct(private ChannelRepositoryInterface $channelRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Context\SingleChannelContext" instead. */
+    final class SingleChannelContext extends \Sylius\Channel\Context\SingleChannelContext
     {
-    }
-
-    public function getChannel(): ChannelInterface
-    {
-        $channelsCount = $this->channelRepository->countAll();
-
-        if (1 !== $channelsCount) {
-            throw new ChannelNotFoundException();
-        }
-
-        /** @var ChannelInterface $channel */
-        $channel = $this->channelRepository->findOneBy([]);
-
-        return $channel;
     }
 }

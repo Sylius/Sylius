@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Channel\Context;
+namespace Tests\Sylius\Channel\Context;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Channel\Context\ChannelNotFoundException;
-use Sylius\Component\Channel\Context\SingleChannelContext;
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
+use Sylius\Channel\Context\ChannelContextInterface;
+use Sylius\Channel\Context\ChannelNotFoundException;
+use Sylius\Channel\Context\SingleChannelContext;
+use Sylius\Channel\Model\ChannelInterface;
+use Sylius\Channel\Repository\ChannelRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class SingleChannelContextTest extends TestCase
