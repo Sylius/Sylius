@@ -15,7 +15,7 @@ namespace Sylius\Behat\Context\Transform;
 
 use Behat\Behat\Context\Context;
 use Behat\Transformation\Transform;
-use Sylius\Component\Shipping\Repository\ShippingMethodRepositoryInterface;
+use Sylius\Shipping\Repository\ShippingMethodRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final class ShippingMethodContext implements Context

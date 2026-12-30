@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Shipping\Model\ShippingMethodRuleInterface::class);
 
-interface ShippingMethodRuleInterface extends ResourceInterface, ConfigurableShippingMethodElementInterface
-{
-    public function setType(?string $type): void;
-
-    /** @param array<string, mixed> $configuration */
-    public function setConfiguration(array $configuration): void;
-
-    public function setShippingMethod(?ShippingMethodInterface $shippingMethod): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Model\ShippingMethodRuleInterface" instead. */
+    interface ShippingMethodRuleInterface extends \Sylius\Shipping\Model\ShippingMethodRuleInterface
+    {
+    }
 }

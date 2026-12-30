@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsShippingMethodResolver
-{
-    public const SERVICE_TAG = 'sylius.shipping_method_resolver';
+class_exists(\Sylius\Shipping\Attribute\AsShippingMethodResolver::class);
 
-    public function __construct(
-        private string $type,
-        private string $label,
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getType(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Attribute\AsShippingMethodResolver" instead. */
+    final class AsShippingMethodResolver extends \Sylius\Shipping\Attribute\AsShippingMethodResolver
     {
-        return $this->type;
-    }
-
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

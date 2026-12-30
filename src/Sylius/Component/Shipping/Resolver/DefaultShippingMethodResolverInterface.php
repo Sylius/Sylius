@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Resolver;
 
-use Sylius\Component\Shipping\Exception\UnresolvedDefaultShippingMethodException;
-use Sylius\Component\Shipping\Model\ShipmentInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
+interface_exists(\Sylius\Shipping\Resolver\DefaultShippingMethodResolverInterface::class);
 
-interface DefaultShippingMethodResolverInterface
-{
-    /**
-     * @throws UnresolvedDefaultShippingMethodException
-     */
-    public function getDefaultShippingMethod(ShipmentInterface $shipment): ShippingMethodInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Resolver\DefaultShippingMethodResolverInterface" instead. */
+    interface DefaultShippingMethodResolverInterface extends \Sylius\Shipping\Resolver\DefaultShippingMethodResolverInterface
+    {
+    }
 }

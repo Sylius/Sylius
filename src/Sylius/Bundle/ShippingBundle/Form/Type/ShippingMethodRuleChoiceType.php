@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Form\Type;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Shipping\Symfony\Form\Type\ShippingMethodRuleChoiceType::class);
 
-final class ShippingMethodRuleChoiceType extends AbstractType
-{
-    /** @param array<string, string> $rules */
-    public function __construct(private array $rules)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\Form\Type\ShippingMethodRuleChoiceType" instead. */
+    final class ShippingMethodRuleChoiceType extends \Sylius\Shipping\Symfony\Form\Type\ShippingMethodRuleChoiceType
     {
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'choices' => array_flip($this->rules),
-            'placeholder' => 'sylius.form.shipping_method_rule.select',
-        ]);
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_shipping_method_rule_choice';
     }
 }

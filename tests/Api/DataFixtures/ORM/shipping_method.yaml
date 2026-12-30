@@ -1,4 +1,4 @@
-Sylius\Component\Shipping\Model\ShippingMethodTranslation:
+Sylius\Shipping\Model\ShippingMethodTranslation:
     shipping_method_translation_ups:
         name: 'UPS'
         locale: 'en_US'

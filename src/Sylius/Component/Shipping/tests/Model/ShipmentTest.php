@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Shipping\Model;
+namespace Tests\Sylius\Shipping\Model;
 
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Shipping\Model\Shipment;
-use Sylius\Component\Shipping\Model\ShipmentInterface;
-use Sylius\Component\Shipping\Model\ShipmentUnitInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
+use Sylius\Shipping\Model\Shipment;
+use Sylius\Shipping\Model\ShipmentInterface;
+use Sylius\Shipping\Model\ShipmentUnitInterface;
+use Sylius\Shipping\Model\ShippingMethodInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ShipmentTest extends TestCase

@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Checker\Rule;
 
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
+interface_exists(\Sylius\Shipping\Checker\Rule\RuleCheckerInterface::class);
 
-interface RuleCheckerInterface
-{
-    /** @param array<string, mixed> $configuration */
-    public function isEligible(ShippingSubjectInterface $subject, array $configuration): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Checker\Rule\RuleCheckerInterface" instead. */
+    interface RuleCheckerInterface extends \Sylius\Shipping\Checker\Rule\RuleCheckerInterface
+    {
+    }
 }

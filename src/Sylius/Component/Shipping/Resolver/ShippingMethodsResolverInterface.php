@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Resolver;
 
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
+interface_exists(\Sylius\Shipping\Resolver\ShippingMethodsResolverInterface::class);
 
-interface ShippingMethodsResolverInterface
-{
-    /**
-     * @return ShippingMethodInterface[]
-     */
-    public function getSupportedMethods(ShippingSubjectInterface $subject): array;
-
-    public function supports(ShippingSubjectInterface $subject): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Resolver\ShippingMethodsResolverInterface" instead. */
+    interface ShippingMethodsResolverInterface extends \Sylius\Shipping\Resolver\ShippingMethodsResolverInterface
+    {
+    }
 }

@@ -13,6 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Calculator;
 
-class UndefinedShippingMethodException extends \InvalidArgumentException
-{
+class_exists(\Sylius\Shipping\Calculator\UndefinedShippingMethodException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Calculator\UndefinedShippingMethodException" instead. */
+    class UndefinedShippingMethodException extends \Sylius\Shipping\Calculator\UndefinedShippingMethodException
+    {
+    }
 }

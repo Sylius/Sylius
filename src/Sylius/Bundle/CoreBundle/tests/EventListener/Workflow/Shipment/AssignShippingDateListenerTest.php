@@ -18,8 +18,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use Sylius\Bundle\CoreBundle\EventListener\Workflow\Shipment\AssignShippingDateListener;
-use Sylius\Bundle\ShippingBundle\Assigner\ShippingDateAssignerInterface;
 use Sylius\Component\Core\Model\Shipment;
+use Sylius\Shipping\Assigner\ShippingDateAssignerInterface;
 use Symfony\Component\Workflow\Event\TransitionEvent;
 use Symfony\Component\Workflow\Marking;
 

@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Checker\Eligibility;
 
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Shipping\Checker\Eligibility\CompositeShippingMethodEligibilityChecker::class);
 
-final class CompositeShippingMethodEligibilityChecker implements ShippingMethodEligibilityCheckerInterface
-{
-    /** @var ShippingMethodEligibilityCheckerInterface[] */
-    private array $eligibilityCheckers;
-
-    /**
-     * @param ShippingMethodEligibilityCheckerInterface[] $eligibilityCheckers
-     */
-    public function __construct(array $eligibilityCheckers)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Checker\Eligibility\CompositeShippingMethodEligibilityChecker" instead. */
+    final class CompositeShippingMethodEligibilityChecker extends \Sylius\Shipping\Checker\Eligibility\CompositeShippingMethodEligibilityChecker
     {
-        Assert::allIsInstanceOf($eligibilityCheckers, ShippingMethodEligibilityCheckerInterface::class);
-
-        $this->eligibilityCheckers = $eligibilityCheckers;
-    }
-
-    public function isEligible(ShippingSubjectInterface $shippingSubject, ShippingMethodInterface $shippingMethod): bool
-    {
-        foreach ($this->eligibilityCheckers as $eligibilityChecker) {
-            if (!$eligibilityChecker->isEligible($shippingSubject, $shippingMethod)) {
-                return false;
-            }
-        }
-
-        return true;
     }
 }

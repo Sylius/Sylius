@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Shipping\Symfony\Form\Type\ShipmentShipType::class);
 
-final class ShipmentShipType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\Form\Type\ShipmentShipType" instead. */
+    final class ShipmentShipType extends \Sylius\Shipping\Symfony\Form\Type\ShipmentShipType
     {
-        $builder
-            ->add('tracking', TextType::class, [
-                'required' => false,
-                'label' => 'sylius.form.shipment.tracking_code',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_shipment_ship';
     }
 }

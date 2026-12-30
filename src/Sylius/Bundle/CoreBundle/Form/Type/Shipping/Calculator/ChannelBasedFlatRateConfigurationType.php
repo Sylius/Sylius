@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\Form\Type\Shipping\Calculator;
 
 use Sylius\Bundle\CoreBundle\Form\Type\ChannelCollectionType;
-use Sylius\Bundle\ShippingBundle\Form\Type\Calculator\FlatRateConfigurationType;
 use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Shipping\Symfony\Form\Type\Calculator\FlatRateConfigurationType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 

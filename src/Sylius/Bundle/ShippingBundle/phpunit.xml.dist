@@ -5,12 +5,11 @@
          colors="true"
 >
     <php>
-        <server name="KERNEL_CLASS" value="AppKernel" />
+        <ini name="error_reporting" value="-1"/>
     </php>
 
     <testsuites>
         <testsuite name="sylius-shipping-bundle">
-            <directory>./test/</directory>
             <directory>./tests/</directory>
         </testsuite>
     </testsuites>

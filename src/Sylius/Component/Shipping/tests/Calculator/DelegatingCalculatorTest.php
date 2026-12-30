@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Shipping\Calculator;
+namespace Tests\Sylius\Shipping\Calculator;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Registry\ServiceRegistryInterface;
-use Sylius\Component\Shipping\Calculator\CalculatorInterface;
-use Sylius\Component\Shipping\Calculator\DelegatingCalculator;
-use Sylius\Component\Shipping\Calculator\DelegatingCalculatorInterface;
-use Sylius\Component\Shipping\Calculator\UndefinedShippingMethodException;
-use Sylius\Component\Shipping\Model\ShipmentInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
+use Sylius\Shipping\Calculator\CalculatorInterface;
+use Sylius\Shipping\Calculator\DelegatingCalculator;
+use Sylius\Shipping\Calculator\DelegatingCalculatorInterface;
+use Sylius\Shipping\Calculator\UndefinedShippingMethodException;
+use Sylius\Shipping\Model\ShipmentInterface;
+use Sylius\Shipping\Model\ShippingMethodInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class DelegatingCalculatorTest extends TestCase

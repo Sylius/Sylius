@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Calculator;
 
-use Sylius\Component\Registry\ServiceRegistryInterface;
-use Sylius\Component\Shipping\Model\ShipmentInterface;
+class_exists(\Sylius\Shipping\Calculator\DelegatingCalculator::class);
 
-final class DelegatingCalculator implements DelegatingCalculatorInterface
-{
-    public function __construct(private ServiceRegistryInterface $registry)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Calculator\DelegatingCalculator" instead. */
+    final class DelegatingCalculator extends \Sylius\Shipping\Calculator\DelegatingCalculator
     {
-    }
-
-    public function calculate(ShipmentInterface $subject): int
-    {
-        if (null === $method = $subject->getMethod()) {
-            throw new UndefinedShippingMethodException('Cannot calculate charge for shipment without a defined shipping method.');
-        }
-
-        /** @var CalculatorInterface $calculator */
-        $calculator = $this->registry->get($method->getCalculator());
-
-        return $calculator->calculate($subject, $method->getConfiguration());
     }
 }

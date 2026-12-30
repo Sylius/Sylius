@@ -13,16 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TranslationInterface;
+interface_exists(\Sylius\Shipping\Model\ShippingMethodTranslationInterface::class);
 
-interface ShippingMethodTranslationInterface extends ResourceInterface, TranslationInterface
-{
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
-    public function getDescription(): ?string;
-
-    public function setDescription(?string $description): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Model\ShippingMethodTranslationInterface" instead. */
+    interface ShippingMethodTranslationInterface extends \Sylius\Shipping\Model\ShippingMethodTranslationInterface
+    {
+    }
 }

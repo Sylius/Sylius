@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Shipping\Model;
+namespace Tests\Sylius\Shipping\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Shipping\Model\ShippingCategory;
-use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
+use Sylius\Shipping\Model\ShippingCategory;
+use Sylius\Shipping\Model\ShippingCategoryInterface;
 
 final class ShippingCategoryTest extends TestCase
 {

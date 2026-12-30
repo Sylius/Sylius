@@ -1,6 +1,9 @@
 SyliusShippingBundle
 ====================
 
+The classes of this bundle have moved to the `sylius/shipping` package, in the `Sylius\Shipping\Symfony` and `Sylius\Shipping` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Shipping component integration for [**Symfony**](https://symfony.com) eCommerce applications.
 It provides architecture for shipment management system.
 

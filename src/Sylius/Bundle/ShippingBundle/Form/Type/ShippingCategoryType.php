@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Shipping\Symfony\Form\Type\ShippingCategoryType::class);
 
-final class ShippingCategoryType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\Form\Type\ShippingCategoryType" instead. */
+    final class ShippingCategoryType extends \Sylius\Shipping\Symfony\Form\Type\ShippingCategoryType
     {
-        $builder
-            ->addEventSubscriber(new AddCodeFormSubscriber())
-            ->add('name', TextType::class, [
-                'label' => 'sylius.form.shipping_category.name',
-            ])
-            ->add('description', TextareaType::class, [
-                'required' => false,
-                'label' => 'sylius.form.shipping_category.description',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_shipping_category';
     }
 }

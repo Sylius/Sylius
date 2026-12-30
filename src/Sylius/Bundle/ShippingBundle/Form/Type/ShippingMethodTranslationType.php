@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Shipping\Symfony\Form\Type\ShippingMethodTranslationType::class);
 
-final class ShippingMethodTranslationType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\Form\Type\ShippingMethodTranslationType" instead. */
+    final class ShippingMethodTranslationType extends \Sylius\Shipping\Symfony\Form\Type\ShippingMethodTranslationType
     {
-        $builder
-            ->add('name', TextType::class, [
-                'label' => 'sylius.form.shipping_method.name',
-            ])
-            ->add('description', TextareaType::class, [
-                'label' => 'sylius.form.shipping_method.description',
-                'required' => false,
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_shipping_method_translation';
     }
 }

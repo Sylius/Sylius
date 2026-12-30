@@ -25,10 +25,10 @@ use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\Model\ShippingMethodInterface;
 use Sylius\Component\Core\Repository\ShippingMethodRepositoryInterface;
 use Sylius\Component\Core\Resolver\EligibleDefaultShippingMethodResolver;
-use Sylius\Component\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface;
-use Sylius\Component\Shipping\Exception\UnresolvedDefaultShippingMethodException;
-use Sylius\Component\Shipping\Model\ShipmentInterface as BaseShipmentInterface;
-use Sylius\Component\Shipping\Resolver\DefaultShippingMethodResolverInterface;
+use Sylius\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface;
+use Sylius\Shipping\Exception\UnresolvedDefaultShippingMethodException;
+use Sylius\Shipping\Model\ShipmentInterface as BaseShipmentInterface;
+use Sylius\Shipping\Resolver\DefaultShippingMethodResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class EligibleDefaultShippingMethodResolverTest extends TestCase

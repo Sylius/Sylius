@@ -29,7 +29,7 @@ use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Product\Model\ProductOptionInterface;
 use Sylius\Component\Product\Model\ProductOptionValueInterface;
 use Sylius\Component\Product\Resolver\ProductVariantResolverInterface;
-use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
+use Sylius\Shipping\Model\ShippingCategoryInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingProductVariantsContext implements Context

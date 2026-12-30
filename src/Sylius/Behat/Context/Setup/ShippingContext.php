@@ -26,15 +26,15 @@ use Sylius\Component\Core\Model\ShippingMethodInterface;
 use Sylius\Component\Core\Repository\ShippingMethodRepositoryInterface;
 use Sylius\Component\Core\Shipping\Checker\Rule\OrderTotalGreaterThanOrEqualRuleChecker;
 use Sylius\Component\Core\Shipping\Checker\Rule\OrderTotalLessThanOrEqualRuleChecker;
-use Sylius\Component\Shipping\Calculator\DefaultCalculators;
-use Sylius\Component\Shipping\Checker\Rule\TotalWeightGreaterThanOrEqualRuleChecker;
-use Sylius\Component\Shipping\Checker\Rule\TotalWeightLessThanOrEqualRuleChecker;
-use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodRuleInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodTranslationInterface;
 use Sylius\Component\Taxation\Model\TaxCategoryInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
+use Sylius\Shipping\Calculator\DefaultCalculators;
+use Sylius\Shipping\Checker\Rule\TotalWeightGreaterThanOrEqualRuleChecker;
+use Sylius\Shipping\Checker\Rule\TotalWeightLessThanOrEqualRuleChecker;
+use Sylius\Shipping\Model\ShippingCategoryInterface;
+use Sylius\Shipping\Model\ShippingMethodRuleInterface;
+use Sylius\Shipping\Model\ShippingMethodTranslationInterface;
 
 final readonly class ShippingContext implements Context
 {

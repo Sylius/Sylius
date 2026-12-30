@@ -17,9 +17,9 @@ use Behat\Behat\Context\Context;
 use Behat\Step\Given;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
+use Sylius\Shipping\Model\ShippingCategoryInterface;
 
 final readonly class ShippingCategoryContext implements Context
 {

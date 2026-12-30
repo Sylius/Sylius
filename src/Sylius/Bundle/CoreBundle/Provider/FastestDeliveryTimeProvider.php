@@ -16,7 +16,7 @@ namespace Sylius\Bundle\CoreBundle\Provider;
 use Sylius\Component\Channel\Model\ChannelInterface as BaseChannelInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Repository\ShippingMethodRepositoryInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
+use Sylius\Shipping\Model\ShippingMethodInterface;
 
 final class FastestDeliveryTimeProvider implements DeliveryTimeProviderInterface
 {

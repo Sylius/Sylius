@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Calculator;
 
-use Sylius\Component\Shipping\Model\ShipmentInterface;
+class_exists(\Sylius\Shipping\Calculator\FlatRateCalculator::class);
 
-final class FlatRateCalculator implements CalculatorInterface
-{
-    /** @param array<string, mixed> $configuration */
-    public function calculate(ShipmentInterface $subject, array $configuration): int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Calculator\FlatRateCalculator" instead. */
+    final class FlatRateCalculator extends \Sylius\Shipping\Calculator\FlatRateCalculator
     {
-        return (int) $configuration['amount'];
-    }
-
-    public function getType(): string
-    {
-        return 'flat_rate';
     }
 }

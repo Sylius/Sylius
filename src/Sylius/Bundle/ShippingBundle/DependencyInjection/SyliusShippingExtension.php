@@ -13,68 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\DependencyInjection;
 
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Extension\AbstractResourceExtension;
-use Sylius\Bundle\ShippingBundle\Attribute\AsShippingCalculator;
-use Sylius\Bundle\ShippingBundle\Attribute\AsShippingMethodResolver;
-use Sylius\Bundle\ShippingBundle\Attribute\AsShippingMethodRuleChecker;
-use Symfony\Component\Config\FileLocator;
-use Symfony\Component\DependencyInjection\ChildDefinition;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
+class_exists(\Sylius\Shipping\Symfony\DependencyInjection\SyliusShippingExtension::class);
 
-final class SyliusShippingExtension extends AbstractResourceExtension
-{
-    public function load(array $configs, ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\DependencyInjection\SyliusShippingExtension" instead. */
+    final class SyliusShippingExtension extends \Sylius\Shipping\Symfony\DependencyInjection\SyliusShippingExtension
     {
-        $config = $this->processConfiguration($this->getConfiguration([], $container), $configs);
-        $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
-
-        $loader->load(sprintf('services/integrations/%s.php', $config['driver']));
-
-        $this->registerResources('sylius', $config['driver'], $config['resources'], $container);
-
-        $container->setParameter('sylius.shipping.shipping_method_rule.validation_groups', $config['shipping_method_rule']['validation_groups']);
-        $container->setParameter('sylius.shipping.shipping_method_calculator.validation_groups', $config['shipping_method_calculator']['validation_groups']);
-
-        $loader->load('services.php');
-        $this->registerAutoconfiguration($container);
-    }
-
-    private function registerAutoconfiguration(ContainerBuilder $container): void
-    {
-        $container->registerAttributeForAutoconfiguration(
-            AsShippingCalculator::class,
-            static function (ChildDefinition $definition, AsShippingCalculator $attribute): void {
-                $definition->addTag(AsShippingCalculator::SERVICE_TAG, [
-                    'calculator' => $attribute->getCalculator(),
-                    'label' => $attribute->getLabel(),
-                    'form_type' => $attribute->getFormType(),
-                    'priority' => $attribute->getPriority(),
-                ]);
-            },
-        );
-
-        $container->registerAttributeForAutoconfiguration(
-            AsShippingMethodResolver::class,
-            static function (ChildDefinition $definition, AsShippingMethodResolver $attribute): void {
-                $definition->addTag(AsShippingMethodResolver::SERVICE_TAG, [
-                    'type' => $attribute->getType(),
-                    'label' => $attribute->getLabel(),
-                    'priority' => $attribute->getPriority(),
-                ]);
-            },
-        );
-
-        $container->registerAttributeForAutoconfiguration(
-            AsShippingMethodRuleChecker::class,
-            static function (ChildDefinition $definition, AsShippingMethodRuleChecker $attribute): void {
-                $definition->addTag(AsShippingMethodRuleChecker::SERVICE_TAG, [
-                    'type' => $attribute->getType(),
-                    'label' => $attribute->getLabel(),
-                    'form_type' => $attribute->getFormType(),
-                    'priority' => $attribute->getPriority(),
-                ]);
-            },
-        );
     }
 }

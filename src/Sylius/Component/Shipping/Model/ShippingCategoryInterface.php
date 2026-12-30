@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Model;
 
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
+interface_exists(\Sylius\Shipping\Model\ShippingCategoryInterface::class);
 
-interface ShippingCategoryInterface extends CodeAwareInterface, TimestampableInterface, ResourceInterface
-{
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
-    public function getDescription(): ?string;
-
-    public function setDescription(?string $description): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Model\ShippingCategoryInterface" instead. */
+    interface ShippingCategoryInterface extends \Sylius\Shipping\Model\ShippingCategoryInterface
+    {
+    }
 }

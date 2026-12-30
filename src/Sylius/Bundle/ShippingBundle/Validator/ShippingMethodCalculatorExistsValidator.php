@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Validator;
 
-use Sylius\Bundle\ShippingBundle\Validator\Constraint\ShippingMethodCalculatorExists;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Shipping\Symfony\Validator\ShippingMethodCalculatorExistsValidator::class);
 
-final class ShippingMethodCalculatorExistsValidator extends ConstraintValidator
-{
-    /** @param array<string, string> $calculators */
-    public function __construct(private array $calculators)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\Validator\ShippingMethodCalculatorExistsValidator" instead. */
+    final class ShippingMethodCalculatorExistsValidator extends \Sylius\Shipping\Symfony\Validator\ShippingMethodCalculatorExistsValidator
     {
-    }
-
-    /** @param string|null $value */
-    public function validate($value, Constraint $constraint): void
-    {
-        if (!$constraint instanceof ShippingMethodCalculatorExists) {
-            throw new UnexpectedTypeException($constraint, ShippingMethodCalculatorExists::class);
-        }
-
-        if ($value === null || $value === '') {
-            return;
-        }
-
-        if (!in_array($value, array_keys($this->calculators), true)) {
-            $this->context->buildViolation($constraint->invalidShippingCalculatorMessage)
-                ->setParameter('{{ available_calculators }}', implode(', ', array_keys($this->calculators)))
-                ->addViolation()
-            ;
-        }
     }
 }

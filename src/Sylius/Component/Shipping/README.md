@@ -1,6 +1,8 @@
 Shipping Component
 ==================
 
+This package also provides its Symfony bundle, `Sylius\Shipping\Symfony\SyliusShippingBundle`.
+
 Sylius e-commerce Shipping component is a complete solution to manage
 shipments & shipping methods and shipping cost calculation for modern PHP
 applications.

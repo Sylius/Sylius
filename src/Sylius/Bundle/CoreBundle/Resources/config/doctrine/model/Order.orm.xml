@@ -55,7 +55,7 @@
             </cascade>
         </one-to-many>
 
-        <one-to-many field="shipments" target-entity="Sylius\Component\Shipping\Model\ShipmentInterface" mapped-by="order" orphan-removal="true">
+        <one-to-many field="shipments" target-entity="Sylius\Shipping\Model\ShipmentInterface" mapped-by="order" orphan-removal="true">
             <order-by>
                 <order-by-field name="id" />
             </order-by>

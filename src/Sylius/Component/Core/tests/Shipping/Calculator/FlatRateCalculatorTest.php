@@ -22,7 +22,7 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\Model\ShippingMethodInterface;
 use Sylius\Component\Core\Shipping\Calculator\FlatRateCalculator;
-use Sylius\Component\Shipping\Calculator\CalculatorInterface;
+use Sylius\Shipping\Calculator\CalculatorInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class FlatRateCalculatorTest extends TestCase

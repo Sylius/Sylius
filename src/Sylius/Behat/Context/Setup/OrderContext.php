@@ -45,11 +45,11 @@ use Sylius\Component\Payment\Model\PaymentMethodInterface;
 use Sylius\Component\Payment\PaymentTransitions;
 use Sylius\Component\Payment\Repository\PaymentMethodRepositoryInterface;
 use Sylius\Component\Product\Resolver\ProductVariantResolverInterface;
-use Sylius\Component\Shipping\Repository\ShippingMethodRepositoryInterface;
-use Sylius\Component\Shipping\ShipmentTransitions;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Sylius\Resource\Generator\RandomnessGeneratorInterface;
+use Sylius\Shipping\Repository\ShippingMethodRepositoryInterface;
+use Sylius\Shipping\ShipmentTransitions;
 use Symfony\Component\Clock\ClockInterface;
 use Webmozart\Assert\Assert;
 

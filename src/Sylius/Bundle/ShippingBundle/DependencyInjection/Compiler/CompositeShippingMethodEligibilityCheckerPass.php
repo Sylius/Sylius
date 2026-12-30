@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
+class_exists(\Sylius\Shipping\Symfony\DependencyInjection\Compiler\CompositeShippingMethodEligibilityCheckerPass::class);
 
-final class CompositeShippingMethodEligibilityCheckerPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\DependencyInjection\Compiler\CompositeShippingMethodEligibilityCheckerPass" instead. */
+    final class CompositeShippingMethodEligibilityCheckerPass extends \Sylius\Shipping\Symfony\DependencyInjection\Compiler\CompositeShippingMethodEligibilityCheckerPass
     {
-        if (!$container->has('sylius.checker.shipping_method_eligibility')) {
-            return;
-        }
-
-        $container->getDefinition('sylius.checker.shipping_method_eligibility')->setArguments([
-            array_map(
-                static fn ($id): Reference => new Reference($id),
-                array_keys($container->findTaggedServiceIds('sylius.shipping_method_eligibility_checker')),
-            ),
-        ]);
     }
 }

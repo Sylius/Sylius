@@ -21,8 +21,8 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\OrderItemUnitInterface;
 use Sylius\Component\Core\Model\Shipment;
 use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Shipping\Model\Shipment as BaseShipment;
-use Sylius\Component\Shipping\Model\ShipmentUnitInterface;
+use Sylius\Shipping\Model\Shipment as BaseShipment;
+use Sylius\Shipping\Model\ShipmentUnitInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ShipmentTest extends TestCase

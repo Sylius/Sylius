@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Calculator;
 
-use Sylius\Component\Shipping\Model\ShipmentInterface;
+interface_exists(\Sylius\Shipping\Calculator\DelegatingCalculatorInterface::class);
 
-interface DelegatingCalculatorInterface
-{
-    public function calculate(ShipmentInterface $subject): int;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Calculator\DelegatingCalculatorInterface" instead. */
+    interface DelegatingCalculatorInterface extends \Sylius\Shipping\Calculator\DelegatingCalculatorInterface
+    {
+    }
 }

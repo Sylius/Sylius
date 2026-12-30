@@ -69,7 +69,7 @@ Sylius\Component\Core\Model\ChannelPricing:
         channelCode: "CHANNEL"
         price: 2000
 
-Sylius\Component\Shipping\Model\ShippingMethodTranslation:
+Sylius\Shipping\Model\ShippingMethodTranslation:
     ups_translation:
         name: "UPS"
         locale: "en_US"

@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Shipping\Model\ShippingSubjectInterface::class);
 
-interface ShippingSubjectInterface
-{
-    public function getShippingWeight(): float;
-
-    public function getShippingVolume(): float;
-
-    public function getShippingUnitCount(): int;
-
-    public function getShippingUnitTotal(): int;
-
-    /**
-     * @return Collection<array-key, ShippableInterface>
-     */
-    public function getShippables(): Collection;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Model\ShippingSubjectInterface" instead. */
+    interface ShippingSubjectInterface extends \Sylius\Shipping\Model\ShippingSubjectInterface
+    {
+    }
 }

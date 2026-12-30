@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Calculator;
 
-use Sylius\Component\Shipping\Model\ShipmentInterface;
+class_exists(\Sylius\Shipping\Calculator\PerUnitRateCalculator::class);
 
-final class PerUnitRateCalculator implements CalculatorInterface
-{
-    /** @param array<string, mixed> $configuration */
-    public function calculate(ShipmentInterface $subject, array $configuration): int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Calculator\PerUnitRateCalculator" instead. */
+    final class PerUnitRateCalculator extends \Sylius\Shipping\Calculator\PerUnitRateCalculator
     {
-        return (int) ($configuration['amount'] * $subject->getShippingUnitCount());
-    }
-
-    public function getType(): string
-    {
-        return 'per_unit_rate';
     }
 }

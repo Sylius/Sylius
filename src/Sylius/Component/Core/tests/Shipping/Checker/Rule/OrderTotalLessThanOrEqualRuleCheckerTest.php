@@ -20,8 +20,8 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\Shipping\Checker\Rule\OrderTotalLessThanOrEqualRuleChecker;
-use Sylius\Component\Shipping\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Shipping\Model\ShipmentInterface as BaseShipmentInterface;
+use Sylius\Shipping\Checker\Rule\RuleCheckerInterface;
+use Sylius\Shipping\Model\ShipmentInterface as BaseShipmentInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderTotalLessThanOrEqualRuleCheckerTest extends TestCase
