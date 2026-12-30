@@ -13,51 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Generator;
 
-final class PromotionCouponGeneratorInstruction implements ReadablePromotionCouponGeneratorInstructionInterface
-{
-    public function __construct(
-        private ?int $amount = 5,
-        private ?string $prefix = null,
-        private ?int $codeLength = 6,
-        private ?string $suffix = null,
-        private ?\DateTimeInterface $expiresAt = null,
-        private ?int $usageLimit = null,
-        private bool $trackUsage = true,
-    ) {
-    }
+class_exists(\Sylius\Promotion\Generator\PromotionCouponGeneratorInstruction::class);
 
-    public function getAmount(): ?int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Generator\PromotionCouponGeneratorInstruction" instead. */
+    final class PromotionCouponGeneratorInstruction extends \Sylius\Promotion\Generator\PromotionCouponGeneratorInstruction
     {
-        return $this->amount;
-    }
-
-    public function getPrefix(): ?string
-    {
-        return $this->prefix;
-    }
-
-    public function getCodeLength(): ?int
-    {
-        return $this->codeLength;
-    }
-
-    public function getSuffix(): ?string
-    {
-        return $this->suffix;
-    }
-
-    public function getExpiresAt(): ?\DateTimeInterface
-    {
-        return $this->expiresAt;
-    }
-
-    public function getUsageLimit(): ?int
-    {
-        return $this->usageLimit;
-    }
-
-    public function isTrackUsage(): bool
-    {
-        return $this->trackUsage;
     }
 }

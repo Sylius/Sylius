@@ -13,40 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Form\Extension\Core\Type\DateType;
-use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Promotion\Symfony\Form\Type\PromotionCouponType::class);
 
-final class PromotionCouponType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Form\Type\PromotionCouponType" instead. */
+    final class PromotionCouponType extends \Sylius\Promotion\Symfony\Form\Type\PromotionCouponType
     {
-        $builder
-            ->add('usageLimit', IntegerType::class, [
-                'label' => 'sylius.form.promotion_coupon.usage_limit',
-                'required' => false,
-                'attr' => ['min' => 1],
-            ])
-            ->add('expiresAt', DateType::class, [
-                'label' => 'sylius.form.promotion_coupon.expires_at',
-                'widget' => 'single_text',
-                'placeholder' => ['year' => '-', 'month' => '-', 'day' => '-'],
-                'required' => false,
-            ])
-            ->add('trackUsage', CheckboxType::class, [
-                'label' => 'sylius.form.promotion_coupon.track_usage',
-                'help' => 'sylius.form.promotion_coupon.track_usage_details',
-                'required' => false,
-            ])
-            ->addEventSubscriber(new AddCodeFormSubscriber())
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_coupon';
     }
 }

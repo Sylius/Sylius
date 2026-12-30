@@ -23,7 +23,7 @@ use Sylius\Bundle\ApiBundle\Validator\Constraints\PromotionCouponEligibilityVali
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PromotionCouponInterface;
 use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Promotion\Repository\PromotionCouponRepositoryInterface;
+use Sylius\Promotion\Repository\PromotionCouponRepositoryInterface;
 use Symfony\Component\Validator\Constraints\NotNull;
 use Symfony\Component\Validator\ConstraintValidatorInterface;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;

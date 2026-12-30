@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Generator;
+namespace Tests\Sylius\Promotion\Generator;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Generator\PromotionCouponGeneratorInstruction;
-use Sylius\Component\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
+use Sylius\Promotion\Generator\PromotionCouponGeneratorInstruction;
+use Sylius\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
 
 final class PromotionCouponGeneratorInstructionTest extends TestCase
 {

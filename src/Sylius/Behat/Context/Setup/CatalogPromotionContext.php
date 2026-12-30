@@ -32,12 +32,12 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Promotion\Event\CatalogPromotionCreated;
-use Sylius\Component\Promotion\Event\CatalogPromotionUpdated;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionScopeInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionStates;
-use Sylius\Component\Promotion\Model\CatalogPromotionTransitions;
+use Sylius\Promotion\Event\CatalogPromotionCreated;
+use Sylius\Promotion\Event\CatalogPromotionUpdated;
+use Sylius\Promotion\Model\CatalogPromotionActionInterface;
+use Sylius\Promotion\Model\CatalogPromotionScopeInterface;
+use Sylius\Promotion\Model\CatalogPromotionStates;
+use Sylius\Promotion\Model\CatalogPromotionTransitions;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 

@@ -15,9 +15,9 @@ namespace Sylius\Component\Core\Promotion\Checker\Rule;
 
 use Sylius\Component\Addressing\Model\CountryInterface;
 use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Promotion\Exception\UnsupportedTypeException;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Checker\Rule\RuleCheckerInterface;
+use Sylius\Promotion\Exception\UnsupportedTypeException;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 
 final class ShippingCountryRuleChecker implements RuleCheckerInterface

@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Provider;
 
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Sylius\Component\Promotion\Repository\PromotionRepositoryInterface;
+class_exists(\Sylius\Promotion\Provider\ActivePromotionsProvider::class);
 
-final class ActivePromotionsProvider implements PreQualifiedPromotionsProviderInterface
-{
-    public function __construct(private PromotionRepositoryInterface $promotionRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Provider\ActivePromotionsProvider" instead. */
+    final class ActivePromotionsProvider extends \Sylius\Promotion\Provider\ActivePromotionsProvider
     {
-    }
-
-    public function getPromotions(PromotionSubjectInterface $subject): array
-    {
-        return $this->promotionRepository->findActive();
     }
 }

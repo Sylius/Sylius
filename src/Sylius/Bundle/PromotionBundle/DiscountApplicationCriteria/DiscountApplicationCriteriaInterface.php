@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\DiscountApplicationCriteria;
 
-use Sylius\Component\Promotion\Model\CatalogPromotionInterface;
+interface_exists(\Sylius\Promotion\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface::class);
 
-interface DiscountApplicationCriteriaInterface
-{
-    /** @param array<string, mixed> $context */
-    public function isApplicable(CatalogPromotionInterface $catalogPromotion, array $context): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface" instead. */
+    interface DiscountApplicationCriteriaInterface extends \Sylius\Promotion\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface
+    {
+    }
 }

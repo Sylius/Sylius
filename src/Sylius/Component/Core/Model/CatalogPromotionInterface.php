@@ -16,7 +16,7 @@ namespace Sylius\Component\Core\Model;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Channel\Model\ChannelsAwareInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionInterface as BaseCatalogPromotionInterface;
+use Sylius\Promotion\Model\CatalogPromotionInterface as BaseCatalogPromotionInterface;
 
 interface CatalogPromotionInterface extends BaseCatalogPromotionInterface, ChannelsAwareInterface
 {

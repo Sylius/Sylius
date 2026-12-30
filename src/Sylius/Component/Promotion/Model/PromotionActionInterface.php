@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Promotion\Model\PromotionActionInterface::class);
 
-interface PromotionActionInterface extends ResourceInterface, ConfigurablePromotionElementInterface
-{
-    public function setType(?string $type): void;
-
-    /** @param array<string, mixed> $configuration */
-    public function setConfiguration(array $configuration): void;
-
-    public function setPromotion(?PromotionInterface $promotion): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\PromotionActionInterface" instead. */
+    interface PromotionActionInterface extends \Sylius\Promotion\Model\PromotionActionInterface
+    {
+    }
 }

@@ -20,7 +20,7 @@ use Sylius\Bundle\ApiBundle\Assigner\OrderPromotionCodeAssigner;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PromotionCouponInterface;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
-use Sylius\Component\Promotion\Repository\PromotionCouponRepositoryInterface;
+use Sylius\Promotion\Repository\PromotionCouponRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPromotionCodeAssignerTest extends TestCase

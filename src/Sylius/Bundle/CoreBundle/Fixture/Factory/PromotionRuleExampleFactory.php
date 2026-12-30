@@ -17,7 +17,7 @@ use Faker\Factory;
 use Faker\Generator;
 use Sylius\Component\Core\Factory\PromotionRuleFactoryInterface;
 use Sylius\Component\Core\Promotion\Checker\Rule\CartQuantityRuleChecker;
-use Sylius\Component\Promotion\Model\PromotionRuleInterface;
+use Sylius\Promotion\Model\PromotionRuleInterface;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 

@@ -19,8 +19,8 @@ use Sylius\Bundle\ApiBundle\Command\Promotion\GeneratePromotionCoupon;
 use Sylius\Bundle\ApiBundle\Exception\PromotionNotFoundException;
 use Sylius\Component\Core\Model\PromotionInterface;
 use Sylius\Component\Core\Repository\PromotionRepositoryInterface;
-use Sylius\Component\Promotion\Generator\PromotionCouponGeneratorInterface;
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
+use Sylius\Promotion\Generator\PromotionCouponGeneratorInterface;
+use Sylius\Promotion\Model\PromotionCouponInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]

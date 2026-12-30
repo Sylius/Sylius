@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsCatalogPromotionVariantChecker
-{
-    public const SERVICE_TAG = 'sylius.catalog_promotion.variant_checker';
+class_exists(\Sylius\Promotion\Attribute\AsCatalogPromotionVariantChecker::class);
 
-    public function __construct(
-        private string $type,
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getType(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Attribute\AsCatalogPromotionVariantChecker" instead. */
+    final class AsCatalogPromotionVariantChecker extends \Sylius\Promotion\Attribute\AsCatalogPromotionVariantChecker
     {
-        return $this->type;
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

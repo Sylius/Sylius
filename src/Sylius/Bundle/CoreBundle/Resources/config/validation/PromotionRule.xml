@@ -12,7 +12,7 @@
 -->
 
 <constraint-mapping xmlns="http://symfony.com/schema/dic/constraint-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://symfony.com/schema/dic/constraint-mapping http://symfony.com/schema/dic/services/constraint-mapping-1.0.xsd">
-    <class name="Sylius\Component\Promotion\Model\PromotionRule">
+    <class name="Sylius\Promotion\Model\PromotionRule">
         <property name="configuration">
             <constraint name="Collection">
                 <option name="allowExtraFields">true</option>
@@ -29,7 +29,7 @@
                     </value>
                     <value key="comparison_operator">
                         <constraint name="Optional">
-                            <constraint name="Sylius\Bundle\PromotionBundle\Validator\Constraints\ComparisonOperatorExists">
+                            <constraint name="Sylius\Promotion\Symfony\Validator\Constraints\ComparisonOperatorExists">
                                 <option name="groups">sylius_promotion_rule_cart_quantity</option>
                             </constraint>
                         </constraint>
@@ -183,7 +183,7 @@
                             </value>
                             <value key="comparison_operator">
                                 <constraint name="Optional">
-                                    <constraint name="Sylius\Bundle\PromotionBundle\Validator\Constraints\ComparisonOperatorExists">
+                                    <constraint name="Sylius\Promotion\Symfony\Validator\Constraints\ComparisonOperatorExists">
                                         <option name="groups">sylius_promotion_rule_item_total</option>
                                     </constraint>
                                 </constraint>

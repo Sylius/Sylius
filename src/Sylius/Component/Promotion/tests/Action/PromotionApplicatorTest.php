@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Action;
+namespace Tests\Sylius\Promotion\Action;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Action\PromotionActionCommandInterface;
-use Sylius\Component\Promotion\Action\PromotionApplicator;
-use Sylius\Component\Promotion\Action\PromotionApplicatorInterface;
-use Sylius\Component\Promotion\Model\PromotionActionInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
 use Sylius\Component\Registry\ServiceRegistryInterface;
+use Sylius\Promotion\Action\PromotionActionCommandInterface;
+use Sylius\Promotion\Action\PromotionApplicator;
+use Sylius\Promotion\Action\PromotionApplicatorInterface;
+use Sylius\Promotion\Model\PromotionActionInterface;
+use Sylius\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PromotionApplicatorTest extends TestCase

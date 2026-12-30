@@ -15,9 +15,9 @@ namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Announcer;
 
 use Sylius\Bundle\CoreBundle\Calculator\DelayStampCalculatorInterface;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Promotion\Event\CatalogPromotionCreated;
-use Sylius\Component\Promotion\Event\CatalogPromotionEnded;
-use Sylius\Component\Promotion\Event\CatalogPromotionUpdated;
+use Sylius\Promotion\Event\CatalogPromotionCreated;
+use Sylius\Promotion\Event\CatalogPromotionEnded;
+use Sylius\Promotion\Event\CatalogPromotionUpdated;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Messenger\Stamp\DelayStamp;

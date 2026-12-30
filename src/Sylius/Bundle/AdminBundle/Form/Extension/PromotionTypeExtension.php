@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Form\Extension;
 
 use Sylius\Bundle\AdminBundle\Form\Type\AddButtonType;
-use Sylius\Bundle\PromotionBundle\Form\Type\PromotionActionType;
-use Sylius\Bundle\PromotionBundle\Form\Type\PromotionRuleType;
-use Sylius\Bundle\PromotionBundle\Form\Type\PromotionType;
+use Sylius\Promotion\Symfony\Form\Type\PromotionActionType;
+use Sylius\Promotion\Symfony\Form\Type\PromotionRuleType;
+use Sylius\Promotion\Symfony\Form\Type\PromotionType;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\UX\LiveComponent\Form\Type\LiveCollectionType;

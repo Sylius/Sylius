@@ -19,7 +19,7 @@ sylius_promotion:
         promotion_coupon:
             classes:
                 model: Sylius\Component\Core\Model\PromotionCoupon
-                repository: Sylius\Bundle\PromotionBundle\Doctrine\ORM\PromotionCouponRepository
+                repository: Sylius\Promotion\Doctrine\ORM\PromotionCouponRepository
 
     catalog_promotion_action:
         validation_groups:

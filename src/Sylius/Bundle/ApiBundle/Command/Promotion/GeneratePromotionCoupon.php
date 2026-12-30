@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Command\Promotion;
 
 use Sylius\Bundle\ApiBundle\Attribute\PromotionCodeAware;
-use Sylius\Component\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
+use Sylius\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
 
 #[PromotionCodeAware]
 class GeneratePromotionCoupon implements ReadablePromotionCouponGeneratorInstructionInterface

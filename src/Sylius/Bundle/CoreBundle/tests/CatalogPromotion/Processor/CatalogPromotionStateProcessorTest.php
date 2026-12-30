@@ -20,7 +20,7 @@ use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\CatalogPromotionEligibilit
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Processor\CatalogPromotionStateProcessor;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Processor\CatalogPromotionStateProcessorInterface;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionTransitions;
+use Sylius\Promotion\Model\CatalogPromotionTransitions;
 
 final class CatalogPromotionStateProcessorTest extends TestCase
 {

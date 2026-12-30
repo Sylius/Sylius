@@ -22,8 +22,8 @@ use Sylius\Component\Core\Model\PromotionCouponInterface;
 use Sylius\Component\Core\Model\PromotionInterface;
 use Sylius\Component\Core\Provider\ActivePromotionsByChannelProvider;
 use Sylius\Component\Core\Repository\PromotionRepositoryInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Sylius\Component\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 
 #[AllowMockObjectsWithoutExpectations]

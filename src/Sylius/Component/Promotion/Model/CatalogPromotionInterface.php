@@ -13,69 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-use Doctrine\Common\Collections\Collection;
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\ToggleableInterface;
-use Sylius\Resource\Model\TranslatableInterface;
-use Sylius\Resource\Model\TranslationInterface;
+interface_exists(\Sylius\Promotion\Model\CatalogPromotionInterface::class);
 
-interface CatalogPromotionInterface extends ResourceInterface, CodeAwareInterface, TranslatableInterface, ToggleableInterface
-{
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
-    public function getStartDate(): ?\DateTimeInterface;
-
-    public function setStartDate(?\DateTimeInterface $startDate): void;
-
-    public function getEndDate(): ?\DateTimeInterface;
-
-    public function setEndDate(?\DateTimeInterface $endDate): void;
-
-    public function getPriority(): int;
-
-    public function setPriority(int $priority): void;
-
-    public function isExclusive(): bool;
-
-    public function setExclusive(bool $exclusive): void;
-
-    public function getState(): ?string;
-
-    public function setState(?string $state): void;
-
-    public function getLabel(): ?string;
-
-    public function setLabel(?string $label): void;
-
-    public function getDescription(): ?string;
-
-    public function setDescription(?string $description): void;
-
-    /** @return CatalogPromotionTranslationInterface */
-    public function getTranslation(?string $locale = null): TranslationInterface;
-
-    /**
-     * @return Collection<array-key, CatalogPromotionScopeInterface>
-     */
-    public function getScopes(): Collection;
-
-    public function hasScope(CatalogPromotionScopeInterface $scope): bool;
-
-    public function addScope(CatalogPromotionScopeInterface $scope): void;
-
-    public function removeScope(CatalogPromotionScopeInterface $scope): void;
-
-    /**
-     * @return Collection<array-key, CatalogPromotionActionInterface>
-     */
-    public function getActions(): Collection;
-
-    public function hasAction(CatalogPromotionActionInterface $action): bool;
-
-    public function addAction(CatalogPromotionActionInterface $action): void;
-
-    public function removeAction(CatalogPromotionActionInterface $action): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\CatalogPromotionInterface" instead. */
+    interface CatalogPromotionInterface extends \Sylius\Promotion\Model\CatalogPromotionInterface
+    {
+    }
 }

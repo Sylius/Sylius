@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Action;
 
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+interface_exists(\Sylius\Promotion\Action\PromotionApplicatorInterface::class);
 
-interface PromotionApplicatorInterface
-{
-    public function apply(PromotionSubjectInterface $subject, PromotionInterface $promotion): void;
-
-    public function revert(PromotionSubjectInterface $subject, PromotionInterface $promotion): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Action\PromotionApplicatorInterface" instead. */
+    interface PromotionApplicatorInterface extends \Sylius\Promotion\Action\PromotionApplicatorInterface
+    {
+    }
 }

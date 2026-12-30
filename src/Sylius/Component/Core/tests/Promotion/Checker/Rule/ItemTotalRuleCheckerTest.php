@@ -21,9 +21,9 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Promotion\Checker\Rule\ItemTotalRuleChecker;
-use Sylius\Component\Promotion\Checker\Comparison\ComparisonOperatorMatcher;
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Checker\Comparison\ComparisonOperatorMatcher;
+use Sylius\Promotion\Checker\Rule\RuleCheckerInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 #[CoversClass(ItemTotalRuleChecker::class)]

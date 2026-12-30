@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
+class_exists(\Sylius\Promotion\Symfony\DependencyInjection\Compiler\CompositePromotionCouponEligibilityCheckerPass::class);
 
-final class CompositePromotionCouponEligibilityCheckerPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\DependencyInjection\Compiler\CompositePromotionCouponEligibilityCheckerPass" instead. */
+    final class CompositePromotionCouponEligibilityCheckerPass extends \Sylius\Promotion\Symfony\DependencyInjection\Compiler\CompositePromotionCouponEligibilityCheckerPass
     {
-        if (!$container->has('sylius.checker.promotion_coupon_eligibility')) {
-            return;
-        }
-
-        $container->getDefinition('sylius.checker.promotion_coupon_eligibility')->setArguments([
-            array_map(
-                fn ($id) => new Reference($id),
-                array_keys($container->findTaggedServiceIds('sylius.promotion_coupon_eligibility_checker')),
-            ),
-        ]);
     }
 }

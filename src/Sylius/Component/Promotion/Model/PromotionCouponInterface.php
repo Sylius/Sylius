@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
+interface_exists(\Sylius\Promotion\Model\PromotionCouponInterface::class);
 
-interface PromotionCouponInterface extends CodeAwareInterface, TimestampableInterface, ResourceInterface
-{
-    public function getUsageLimit(): ?int;
-
-    public function setUsageLimit(?int $usageLimit): void;
-
-    public function getUsed(): int;
-
-    public function setUsed(int $used): void;
-
-    public function incrementUsed(): void;
-
-    public function decrementUsed(): void;
-
-    public function getPromotion(): ?PromotionInterface;
-
-    public function setPromotion(?PromotionInterface $promotion): void;
-
-    public function getExpiresAt(): ?\DateTimeInterface;
-
-    public function setExpiresAt(?\DateTimeInterface $expiresAt): void;
-
-    public function isValid(): bool;
-
-    public function isTrackUsage(): bool;
-
-    public function setTrackUsage(bool $trackUsage): void;
-
-    public function getTrackUsageSince(): ?\DateTimeImmutable;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\PromotionCouponInterface" instead. */
+    interface PromotionCouponInterface extends \Sylius\Promotion\Model\PromotionCouponInterface
+    {
+    }
 }

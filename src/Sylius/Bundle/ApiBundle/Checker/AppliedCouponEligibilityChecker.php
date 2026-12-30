@@ -16,8 +16,8 @@ namespace Sylius\Bundle\ApiBundle\Checker;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PromotionCouponInterface;
 use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
-use Sylius\Component\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface;
+use Sylius\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
+use Sylius\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface;
 
 final readonly class AppliedCouponEligibilityChecker implements AppliedCouponEligibilityCheckerInterface
 {

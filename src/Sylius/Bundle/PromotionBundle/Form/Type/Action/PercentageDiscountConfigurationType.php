@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Form\Type\Action;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\PercentType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Promotion\Symfony\Form\Type\Action\PercentageDiscountConfigurationType::class);
 
-final class PercentageDiscountConfigurationType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Form\Type\Action\PercentageDiscountConfigurationType" instead. */
+    final class PercentageDiscountConfigurationType extends \Sylius\Promotion\Symfony\Form\Type\Action\PercentageDiscountConfigurationType
     {
-        $builder
-            ->add('percentage', PercentType::class, [
-                'label' => 'sylius.form.promotion_action.percentage_discount_configuration.percentage',
-                'html5' => true,
-                'scale' => 2,
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_action_percentage_discount_configuration';
     }
 }

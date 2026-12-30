@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-final class CatalogPromotionStates
-{
-    public const STATE_INACTIVE = 'inactive';
+class_exists(\Sylius\Promotion\Model\CatalogPromotionStates::class);
 
-    public const STATE_PROCESSING = 'processing';
-
-    public const STATE_ACTIVE = 'active';
-
-    private function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\CatalogPromotionStates" instead. */
+    final class CatalogPromotionStates extends \Sylius\Promotion\Model\CatalogPromotionStates
     {
     }
 }

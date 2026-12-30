@@ -20,10 +20,10 @@ use Sylius\Component\Customer\Model\CustomerAwareInterface;
 use Sylius\Component\Customer\Model\CustomerInterface as BaseCustomerInterface;
 use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
 use Sylius\Component\Payment\Model\PaymentsSubjectInterface;
-use Sylius\Component\Promotion\Model\CountablePromotionSubjectInterface;
-use Sylius\Component\Promotion\Model\PromotionCouponAwarePromotionSubjectInterface;
-use Sylius\Component\Promotion\Model\PromotionCouponInterface as BaseCouponInterface;
 use Sylius\Component\User\Model\UserInterface;
+use Sylius\Promotion\Model\CountablePromotionSubjectInterface;
+use Sylius\Promotion\Model\PromotionCouponAwarePromotionSubjectInterface;
+use Sylius\Promotion\Model\PromotionCouponInterface as BaseCouponInterface;
 
 interface OrderInterface extends
     BaseOrderInterface,

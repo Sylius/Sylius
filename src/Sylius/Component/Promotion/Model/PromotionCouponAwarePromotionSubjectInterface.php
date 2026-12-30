@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-interface PromotionCouponAwarePromotionSubjectInterface extends PromotionSubjectInterface
-{
-    public function getPromotionCoupon(): ?PromotionCouponInterface;
+interface_exists(\Sylius\Promotion\Model\PromotionCouponAwarePromotionSubjectInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\PromotionCouponAwarePromotionSubjectInterface" instead. */
+    interface PromotionCouponAwarePromotionSubjectInterface extends \Sylius\Promotion\Model\PromotionCouponAwarePromotionSubjectInterface
+    {
+    }
 }

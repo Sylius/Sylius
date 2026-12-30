@@ -17,7 +17,7 @@ use Faker\Factory;
 use Faker\Generator;
 use Sylius\Component\Core\Factory\PromotionActionFactoryInterface;
 use Sylius\Component\Core\Promotion\Action\PercentageDiscountPromotionActionCommand;
-use Sylius\Component\Promotion\Model\PromotionActionInterface;
+use Sylius\Promotion\Model\PromotionActionInterface;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 

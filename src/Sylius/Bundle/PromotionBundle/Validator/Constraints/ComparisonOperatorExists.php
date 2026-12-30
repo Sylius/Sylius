@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Validator\Constraints;
 
-use Symfony\Component\Validator\Attribute\HasNamedArguments;
-use Symfony\Component\Validator\Constraint;
+class_exists(\Sylius\Promotion\Symfony\Validator\Constraints\ComparisonOperatorExists::class);
 
-#[\Attribute]
-final class ComparisonOperatorExists extends Constraint
-{
-    #[HasNamedArguments]
-    public function __construct(
-        public string $message = 'sylius.promotion_rule.comparison_operator.invalid',
-        ?array $groups = null,
-        mixed $payload = null,
-    ) {
-        parent::__construct(groups: $groups, payload: $payload);
-    }
-
-    public function validatedBy(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Validator\Constraints\ComparisonOperatorExists" instead. */
+    final class ComparisonOperatorExists extends \Sylius\Promotion\Symfony\Validator\Constraints\ComparisonOperatorExists
     {
-        return 'sylius_comparison_operator_exists';
-    }
-
-    public function getTargets(): string
-    {
-        return self::PROPERTY_CONSTRAINT;
     }
 }

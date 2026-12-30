@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Checker\Eligibility;
 
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Promotion\Checker\Eligibility\CompositePromotionCouponEligibilityChecker::class);
 
-final class CompositePromotionCouponEligibilityChecker implements PromotionCouponEligibilityCheckerInterface
-{
-    /** @var PromotionCouponEligibilityCheckerInterface[] */
-    private array $promotionCouponEligibilityCheckers;
-
-    /**
-     * @param PromotionCouponEligibilityCheckerInterface[] $promotionCouponEligibilityCheckers
-     */
-    public function __construct(array $promotionCouponEligibilityCheckers)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Checker\Eligibility\CompositePromotionCouponEligibilityChecker" instead. */
+    final class CompositePromotionCouponEligibilityChecker extends \Sylius\Promotion\Checker\Eligibility\CompositePromotionCouponEligibilityChecker
     {
-        Assert::notEmpty($promotionCouponEligibilityCheckers);
-        Assert::allIsInstanceOf($promotionCouponEligibilityCheckers, PromotionCouponEligibilityCheckerInterface::class);
-
-        $this->promotionCouponEligibilityCheckers = $promotionCouponEligibilityCheckers;
-    }
-
-    public function isEligible(PromotionSubjectInterface $promotionSubject, PromotionCouponInterface $promotionCoupon): bool
-    {
-        foreach ($this->promotionCouponEligibilityCheckers as $promotionCouponEligibilityChecker) {
-            if (!$promotionCouponEligibilityChecker->isEligible($promotionSubject, $promotionCoupon)) {
-                return false;
-            }
-        }
-
-        return true;
     }
 }

@@ -19,9 +19,9 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Promotion\Action\PerChannelPromotionActionCommand;
-use Sylius\Component\Promotion\Action\PromotionActionCommandInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Action\PromotionActionCommandInterface;
+use Sylius\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 
 #[CoversClass(PerChannelPromotionActionCommand::class)]

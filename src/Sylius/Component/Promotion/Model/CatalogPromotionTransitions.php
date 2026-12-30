@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-final class CatalogPromotionTransitions
-{
-    public const GRAPH = 'sylius_catalog_promotion';
+class_exists(\Sylius\Promotion\Model\CatalogPromotionTransitions::class);
 
-    public const TRANSITION_PROCESS = 'process';
-
-    public const TRANSITION_ACTIVATE = 'activate';
-
-    public const TRANSITION_DEACTIVATE = 'deactivate';
-
-    private function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\CatalogPromotionTransitions" instead. */
+    final class CatalogPromotionTransitions extends \Sylius\Promotion\Model\CatalogPromotionTransitions
     {
     }
 }

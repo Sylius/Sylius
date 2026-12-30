@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\DiscountApplicationCriteria;
 
-use Sylius\Bundle\PromotionBundle\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface;
 use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionInterface;
+use Sylius\Promotion\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface;
+use Sylius\Promotion\Model\CatalogPromotionInterface;
 use Webmozart\Assert\Assert;
 
 final class ExclusiveCriteria implements DiscountApplicationCriteriaInterface

@@ -20,7 +20,7 @@ use Sylius\Bundle\FixturesBundle\Listener\AbstractListener;
 use Sylius\Bundle\FixturesBundle\Listener\AfterFixtureListenerInterface;
 use Sylius\Bundle\FixturesBundle\Listener\FixtureEvent;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Promotion\Repository\CatalogPromotionRepositoryInterface;
+use Sylius\Promotion\Repository\CatalogPromotionRepositoryInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 final class CatalogPromotionExecutorListener extends AbstractListener implements AfterFixtureListenerInterface

@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Exception;
 
-use Sylius\Resource\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Promotion\Exception\UnsupportedTypeException::class);
 
-final class UnsupportedTypeException extends UnexpectedTypeException
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Exception\UnsupportedTypeException" instead. */
+    final class UnsupportedTypeException extends \Sylius\Promotion\Exception\UnsupportedTypeException
+    {
+    }
 }

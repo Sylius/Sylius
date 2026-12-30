@@ -16,7 +16,7 @@ namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Processor;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\CatalogPromotionEligibilityCheckerInterface;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionTransitions;
+use Sylius\Promotion\Model\CatalogPromotionTransitions;
 
 final class CatalogPromotionStateProcessor implements CatalogPromotionStateProcessorInterface
 {

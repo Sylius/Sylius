@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Generator;
 
-interface GenerationPolicyInterface
-{
-    public function isGenerationPossible(ReadablePromotionCouponGeneratorInstructionInterface $instruction): bool;
+interface_exists(\Sylius\Promotion\Generator\GenerationPolicyInterface::class);
 
-    public function getPossibleGenerationAmount(ReadablePromotionCouponGeneratorInstructionInterface $instruction): int;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Generator\GenerationPolicyInterface" instead. */
+    interface GenerationPolicyInterface extends \Sylius\Promotion\Generator\GenerationPolicyInterface
+    {
+    }
 }

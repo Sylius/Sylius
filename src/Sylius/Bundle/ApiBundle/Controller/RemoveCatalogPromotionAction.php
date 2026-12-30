@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Controller;
 
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Processor\CatalogPromotionRemovalProcessorInterface;
-use Sylius\Component\Promotion\Exception\CatalogPromotionNotFoundException;
-use Sylius\Component\Promotion\Exception\InvalidCatalogPromotionStateException;
+use Sylius\Promotion\Exception\CatalogPromotionNotFoundException;
+use Sylius\Promotion\Exception\InvalidCatalogPromotionStateException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

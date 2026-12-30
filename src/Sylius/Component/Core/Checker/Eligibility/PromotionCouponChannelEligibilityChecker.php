@@ -15,9 +15,9 @@ namespace Sylius\Component\Core\Checker\Eligibility;
 
 use Sylius\Component\Channel\Model\ChannelAwareInterface;
 use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
+use Sylius\Promotion\Model\PromotionCouponInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 use Webmozart\Assert\Assert;
 
 final class PromotionCouponChannelEligibilityChecker implements PromotionCouponEligibilityCheckerInterface

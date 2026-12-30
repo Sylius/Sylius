@@ -20,10 +20,10 @@ use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Core\Checker\Eligibility\PromotionCouponChannelEligibilityChecker;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
-use Sylius\Component\Promotion\Model\Promotion;
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
+use Sylius\Promotion\Model\Promotion;
+use Sylius\Promotion\Model\PromotionCouponInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PromotionCouponChannelEligibilityCheckerTest extends TestCase

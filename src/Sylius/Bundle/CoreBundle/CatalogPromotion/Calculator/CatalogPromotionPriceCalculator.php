@@ -15,7 +15,7 @@ namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator;
 
 use Sylius\Component\Core\Exception\ActionBasedPriceCalculatorNotFoundException;
 use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+use Sylius\Promotion\Model\CatalogPromotionActionInterface;
 
 final class CatalogPromotionPriceCalculator implements CatalogPromotionPriceCalculatorInterface
 {

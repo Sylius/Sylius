@@ -15,10 +15,10 @@ namespace Tests\Sylius\Bundle\CoreBundle\CatalogPromotion\DiscountApplicationCri
 
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\DiscountApplicationCriteria\ExclusiveCriteria;
-use Sylius\Bundle\PromotionBundle\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface;
 use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionInterface;
+use Sylius\Promotion\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface;
+use Sylius\Promotion\Model\CatalogPromotionActionInterface;
+use Sylius\Promotion\Model\CatalogPromotionInterface;
 use Webmozart\Assert\InvalidArgumentException;
 
 final class ExclusiveCriteriaTest extends TestCase

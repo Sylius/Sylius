@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\PromotionBundle\Form\Type\PromotionType as BasePromotionType;
-use Sylius\Component\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Symfony\Form\Type\PromotionType as BasePromotionType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormBuilderInterface;

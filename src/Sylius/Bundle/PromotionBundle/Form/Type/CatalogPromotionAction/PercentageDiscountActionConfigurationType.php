@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Form\Type\CatalogPromotionAction;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\PercentType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Promotion\Symfony\Form\Type\CatalogPromotionAction\PercentageDiscountActionConfigurationType::class);
 
-final class PercentageDiscountActionConfigurationType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Form\Type\CatalogPromotionAction\PercentageDiscountActionConfigurationType" instead. */
+    final class PercentageDiscountActionConfigurationType extends \Sylius\Promotion\Symfony\Form\Type\CatalogPromotionAction\PercentageDiscountActionConfigurationType
     {
-        $builder
-            ->add('amount', PercentType::class, [
-                'label' => 'sylius.ui.amount',
-                'html5' => true,
-                'scale' => 2,
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_catalog_promotion_action_percentage_discount_configuration';
     }
 }

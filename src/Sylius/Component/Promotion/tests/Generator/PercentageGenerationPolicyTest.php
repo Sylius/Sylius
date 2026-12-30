@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Generator;
+namespace Tests\Sylius\Promotion\Generator;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Generator\GenerationPolicyInterface;
-use Sylius\Component\Promotion\Generator\PercentageGenerationPolicy;
-use Sylius\Component\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
-use Sylius\Component\Promotion\Repository\PromotionCouponRepositoryInterface;
+use Sylius\Promotion\Generator\GenerationPolicyInterface;
+use Sylius\Promotion\Generator\PercentageGenerationPolicy;
+use Sylius\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
+use Sylius\Promotion\Repository\PromotionCouponRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PercentageGenerationPolicyTest extends TestCase

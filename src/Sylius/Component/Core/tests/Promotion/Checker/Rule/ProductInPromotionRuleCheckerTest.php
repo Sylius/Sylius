@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Promotion\Checker\ProductInPromotionRuleChecker;
 use Sylius\Component\Core\Promotion\Checker\ProductInPromotionRuleCheckerInterface;
-use Sylius\Component\Promotion\Model\PromotionRuleInterface;
+use Sylius\Promotion\Model\PromotionRuleInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

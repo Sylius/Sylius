@@ -19,8 +19,8 @@ use Behat\Step\When;
 use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
 use Doctrine\Persistence\ObjectManager;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Repository\PromotionRepositoryInterface;
+use Sylius\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Repository\PromotionRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingPromotionsContext implements Context

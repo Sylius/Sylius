@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Validator\Constraints;
 
-use Symfony\Component\Validator\Constraint;
+class_exists(\Sylius\Promotion\Symfony\Validator\Constraints\PromotionActionGroup::class);
 
-#[\Attribute]
-final class PromotionActionGroup extends Constraint
-{
-    public function validatedBy(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Validator\Constraints\PromotionActionGroup" instead. */
+    final class PromotionActionGroup extends \Sylius\Promotion\Symfony\Validator\Constraints\PromotionActionGroup
     {
-        return 'sylius_promotion_action_group';
-    }
-
-    public function getTargets(): string
-    {
-        return self::CLASS_CONSTRAINT;
     }
 }

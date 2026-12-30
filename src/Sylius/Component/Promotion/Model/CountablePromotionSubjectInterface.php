@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-interface CountablePromotionSubjectInterface extends PromotionSubjectInterface
-{
-    public function getPromotionSubjectCount(): int;
+interface_exists(\Sylius\Promotion\Model\CountablePromotionSubjectInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\CountablePromotionSubjectInterface" instead. */
+    interface CountablePromotionSubjectInterface extends \Sylius\Promotion\Model\CountablePromotionSubjectInterface
+    {
+    }
 }

@@ -16,7 +16,7 @@ namespace Tests\Sylius\Bundle\CoreBundle\Stub;
 use Sylius\Bundle\CoreBundle\Attribute\AsCatalogPromotionPriceCalculator;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator\CatalogPromotionPriceCalculatorInterface;
 use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+use Sylius\Promotion\Model\CatalogPromotionActionInterface;
 
 #[AsCatalogPromotionPriceCalculator(type: 'custom', priority: 9)]
 final class CatalogPromotionPriceCalculatorStub implements CatalogPromotionPriceCalculatorInterface

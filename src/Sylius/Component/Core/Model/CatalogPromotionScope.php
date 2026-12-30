@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Promotion\Model\CatalogPromotionScope as BaseCatalogPromotionScope;
+use Sylius\Promotion\Model\CatalogPromotionScope as BaseCatalogPromotionScope;
 
 class CatalogPromotionScope extends BaseCatalogPromotionScope implements CatalogPromotionScopeInterface
 {

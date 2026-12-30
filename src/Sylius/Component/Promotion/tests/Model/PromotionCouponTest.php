@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Model;
+namespace Tests\Sylius\Promotion\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Model\PromotionCoupon;
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Model\PromotionCoupon;
+use Sylius\Promotion\Model\PromotionCouponInterface;
+use Sylius\Promotion\Model\PromotionInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PromotionCouponTest extends TestCase

@@ -13,39 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Factory;
 
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Resource\Factory\FactoryInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Promotion\Factory\PromotionCouponFactory::class);
 
-/**
- * @template T of PromotionCouponInterface
- *
- * @implements PromotionCouponFactoryInterface<T>
- */
-final class PromotionCouponFactory implements PromotionCouponFactoryInterface
-{
-    /** @param FactoryInterface<T> $factory */
-    public function __construct(private FactoryInterface $factory)
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Promotion\Factory\PromotionCouponFactory" instead.
+     *
+     * @template T of \Sylius\Promotion\Model\PromotionCouponInterface
+     *
+     * @extends \Sylius\Promotion\Factory\PromotionCouponFactory<T>
+     */
+    final class PromotionCouponFactory extends \Sylius\Promotion\Factory\PromotionCouponFactory
     {
-    }
-
-    public function createNew(): PromotionCouponInterface
-    {
-        return $this->factory->createNew();
-    }
-
-    public function createForPromotion(PromotionInterface $promotion): PromotionCouponInterface
-    {
-        Assert::true(
-            $promotion->isCouponBased(),
-            sprintf('Promotion with name %s is not coupon based.', $promotion->getName()),
-        );
-
-        /** @var PromotionCouponInterface $coupon */
-        $coupon = $this->factory->createNew();
-        $coupon->setPromotion($promotion);
-
-        return $coupon;
     }
 }

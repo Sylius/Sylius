@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Exception;
 
-use Sylius\Component\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
+class_exists(\Sylius\Promotion\Exception\FailedGenerationException::class);
 
-final class FailedGenerationException extends \InvalidArgumentException
-{
-    public function __construct(
-        ReadablePromotionCouponGeneratorInstructionInterface $instruction,
-        int $exceptionCode = 0,
-        ?\Exception $previousException = null,
-    ) {
-        $message = sprintf(
-            'Invalid coupon code length or coupons amount. It is not possible to generate %d unique coupons with %d code length',
-            $instruction->getAmount(),
-            $instruction->getCodeLength(),
-        );
-
-        parent::__construct($message, $exceptionCode, $previousException);
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Exception\FailedGenerationException" instead. */
+    final class FailedGenerationException extends \Sylius\Promotion\Exception\FailedGenerationException
+    {
     }
 }

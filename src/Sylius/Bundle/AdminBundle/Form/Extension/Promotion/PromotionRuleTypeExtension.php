@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Extension\Promotion;
 
-use Sylius\Bundle\PromotionBundle\Form\Type\PromotionRuleType;
+use Sylius\Promotion\Symfony\Form\Type\PromotionRuleType;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;

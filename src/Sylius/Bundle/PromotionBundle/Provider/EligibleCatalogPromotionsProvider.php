@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Provider;
 
-use Sylius\Bundle\PromotionBundle\Criteria\CriteriaInterface;
-use Sylius\Component\Promotion\Repository\CatalogPromotionRepositoryInterface;
+class_exists(\Sylius\Promotion\Provider\EligibleCatalogPromotionsProvider::class);
 
-final class EligibleCatalogPromotionsProvider implements EligibleCatalogPromotionsProviderInterface
-{
-    /** @param iterable<CriteriaInterface> $defaultCriteria */
-    public function __construct(
-        private CatalogPromotionRepositoryInterface $catalogPromotionRepository,
-        private iterable $defaultCriteria = [],
-    ) {
-    }
-
-    public function provide(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Provider\EligibleCatalogPromotionsProvider" instead. */
+    final class EligibleCatalogPromotionsProvider extends \Sylius\Promotion\Provider\EligibleCatalogPromotionsProvider
     {
-        return $this->catalogPromotionRepository->findByCriteria($this->defaultCriteria);
     }
 }

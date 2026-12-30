@@ -33,3 +33,22 @@ Class names compared as strings are not covered: check your code if it compares 
 
 - the API Platform files have to use the new name of the class in `<resource class="...">` and `<property resource="...">`;
 - the unit tests that extend `TypeTestCase` and preload a form type have to use its new name.
+
+### Promotion
+
+| Before                                                        | After                                            |
+|---------------------------------------------------------------|--------------------------------------------------|
+| `Sylius\Component\Promotion\*`                                | `Sylius\Promotion\*`                             |
+| `Sylius\Bundle\PromotionBundle\Attribute\*`                   | `Sylius\Promotion\Attribute\*`                   |
+| `Sylius\Bundle\PromotionBundle\Console\*`                     | `Sylius\Promotion\Symfony\Console\*`             |
+| `Sylius\Bundle\PromotionBundle\Controller\*`                  | `Sylius\Promotion\Symfony\Controller\*`          |
+| `Sylius\Bundle\PromotionBundle\Criteria\CriteriaInterface`    | `Sylius\Promotion\Criteria\CriteriaInterface`    |
+| `Sylius\Bundle\PromotionBundle\Criteria\DateRange`            | `Sylius\Promotion\Symfony\Criteria\DateRange`    |
+| `Sylius\Bundle\PromotionBundle\Criteria\Enabled`              | `Sylius\Promotion\Criteria\Enabled`              |
+| `Sylius\Bundle\PromotionBundle\DependencyInjection\*`         | `Sylius\Promotion\Symfony\DependencyInjection\*` |
+| `Sylius\Bundle\PromotionBundle\DiscountApplicationCriteria\*` | `Sylius\Promotion\DiscountApplicationCriteria\*` |
+| `Sylius\Bundle\PromotionBundle\Doctrine\*`                    | `Sylius\Promotion\Doctrine\*`                    |
+| `Sylius\Bundle\PromotionBundle\Form\*`                        | `Sylius\Promotion\Symfony\Form\*`                |
+| `Sylius\Bundle\PromotionBundle\Provider\*`                    | `Sylius\Promotion\Provider\*`                    |
+| `Sylius\Bundle\PromotionBundle\SyliusPromotionBundle`         | `Sylius\Promotion\Symfony\SyliusPromotionBundle` |
+| `Sylius\Bundle\PromotionBundle\Validator\*`                   | `Sylius\Promotion\Symfony\Validator\*`           |

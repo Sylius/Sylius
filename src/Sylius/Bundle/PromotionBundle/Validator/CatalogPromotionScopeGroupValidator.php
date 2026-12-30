@@ -13,41 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Validator;
 
-use Sylius\Bundle\PromotionBundle\Validator\Constraints\CatalogPromotionScopeGroup;
-use Sylius\Component\Promotion\Model\CatalogPromotionScopeInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Promotion\Symfony\Validator\CatalogPromotionScopeGroupValidator::class);
 
-final class CatalogPromotionScopeGroupValidator extends ConstraintValidator
-{
-    /** @param array<string, string[]> $validationGroups */
-    public function __construct(private array $validationGroups)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Validator\CatalogPromotionScopeGroupValidator" instead. */
+    final class CatalogPromotionScopeGroupValidator extends \Sylius\Promotion\Symfony\Validator\CatalogPromotionScopeGroupValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (!$constraint instanceof CatalogPromotionScopeGroup) {
-            throw new UnexpectedTypeException($constraint, CatalogPromotionScopeGroup::class);
-        }
-
-        if (!$value instanceof CatalogPromotionScopeInterface) {
-            throw new UnexpectedTypeException($value, CatalogPromotionScopeInterface::class);
-        }
-
-        $type = $value->getType();
-        if (null === $type || '' === $type) {
-            return;
-        }
-
-        $validator = $this->context->getValidator()->inContext($this->context);
-
-        $groups = $this->validationGroups[$type] ?? null;
-        if (null === $groups) {
-            return;
-        }
-
-        $validator->validate(value: $value, groups: $groups);
     }
 }

@@ -15,7 +15,7 @@ namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
 use Sylius\Bundle\CoreBundle\Form\Type\Promotion\Filter\ProductFilterConfigurationType;
 use Sylius\Bundle\CoreBundle\Form\Type\Promotion\Filter\TaxonFilterConfigurationType;
-use Sylius\Bundle\PromotionBundle\Form\Type\PromotionFilterCollectionType;
+use Sylius\Promotion\Symfony\Form\Type\PromotionFilterCollectionType;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 

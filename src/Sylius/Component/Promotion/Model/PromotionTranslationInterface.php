@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TranslationInterface;
+interface_exists(\Sylius\Promotion\Model\PromotionTranslationInterface::class);
 
-interface PromotionTranslationInterface extends ResourceInterface, TranslationInterface
-{
-    public function getLabel(): ?string;
-
-    public function setLabel(?string $label): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\PromotionTranslationInterface" instead. */
+    interface PromotionTranslationInterface extends \Sylius\Promotion\Model\PromotionTranslationInterface
+    {
+    }
 }

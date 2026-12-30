@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Form\DataTransformer;
 
-use Symfony\Component\Form\Extension\Core\DataTransformer\MoneyToLocalizedStringTransformer;
+class_exists(\Sylius\Promotion\Symfony\Form\DataTransformer\MoneyIntToLocalizedStringTransformer::class);
 
-final class MoneyIntToLocalizedStringTransformer extends MoneyToLocalizedStringTransformer
-{
-    public function reverseTransform(mixed $value): ?int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Form\DataTransformer\MoneyIntToLocalizedStringTransformer" instead. */
+    final class MoneyIntToLocalizedStringTransformer extends \Sylius\Promotion\Symfony\Form\DataTransformer\MoneyIntToLocalizedStringTransformer
     {
-        if (!is_numeric($value)) {
-            return null;
-        }
-
-        return (int) parent::reverseTransform($value);
-    }
-
-    public function transform(mixed $value): string
-    {
-        if (!is_numeric($value)) {
-            return '';
-        }
-
-        return parent::transform($value);
     }
 }

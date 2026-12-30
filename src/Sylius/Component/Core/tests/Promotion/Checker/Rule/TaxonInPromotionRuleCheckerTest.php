@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Core\Promotion\Checker\TaxonInPromotionRuleChecker;
 use Sylius\Component\Core\Promotion\Checker\TaxonInPromotionRuleCheckerInterface;
-use Sylius\Component\Promotion\Model\PromotionRuleInterface;
+use Sylius\Promotion\Model\PromotionRuleInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

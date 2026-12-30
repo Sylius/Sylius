@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Generator;
+namespace Tests\Sylius\Promotion\Generator;
 
 use Doctrine\Persistence\ObjectManager;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Exception\FailedGenerationException;
-use Sylius\Component\Promotion\Generator\GenerationPolicyInterface;
-use Sylius\Component\Promotion\Generator\PromotionCouponGenerator;
-use Sylius\Component\Promotion\Generator\PromotionCouponGeneratorInterface;
-use Sylius\Component\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Repository\PromotionCouponRepositoryInterface;
+use Sylius\Promotion\Exception\FailedGenerationException;
+use Sylius\Promotion\Generator\GenerationPolicyInterface;
+use Sylius\Promotion\Generator\PromotionCouponGenerator;
+use Sylius\Promotion\Generator\PromotionCouponGeneratorInterface;
+use Sylius\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
+use Sylius\Promotion\Model\PromotionCouponInterface;
+use Sylius\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Repository\PromotionCouponRepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

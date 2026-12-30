@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Action;
 
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+interface_exists(\Sylius\Promotion\Action\PromotionActionCommandInterface::class);
 
-interface PromotionActionCommandInterface
-{
-    /** @param array<string, mixed> $configuration */
-    public function execute(PromotionSubjectInterface $subject, array $configuration, PromotionInterface $promotion): bool;
-
-    /** @param array<string, mixed> $configuration */
-    public function revert(PromotionSubjectInterface $subject, array $configuration, PromotionInterface $promotion): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Action\PromotionActionCommandInterface" instead. */
+    interface PromotionActionCommandInterface extends \Sylius\Promotion\Action\PromotionActionCommandInterface
+    {
+    }
 }

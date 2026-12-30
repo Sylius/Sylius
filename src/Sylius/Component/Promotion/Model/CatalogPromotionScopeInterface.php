@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Promotion\Model\CatalogPromotionScopeInterface::class);
 
-interface CatalogPromotionScopeInterface extends ResourceInterface
-{
-    public function setType(?string $type): void;
-
-    public function getType(): ?string;
-
-    /** @return array<string, mixed> */
-    public function getConfiguration(): array;
-
-    /** @param array<string, mixed> $configuration */
-    public function setConfiguration(array $configuration): void;
-
-    public function getCatalogPromotion(): ?CatalogPromotionInterface;
-
-    public function setCatalogPromotion(?CatalogPromotionInterface $catalogPromotion): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\CatalogPromotionScopeInterface" instead. */
+    interface CatalogPromotionScopeInterface extends \Sylius\Promotion\Model\CatalogPromotionScopeInterface
+    {
+    }
 }

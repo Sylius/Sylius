@@ -19,9 +19,9 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Promotion\Checker\Rule\PerChannelRuleChecker;
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Promotion\Exception\UnsupportedTypeException;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Checker\Rule\RuleCheckerInterface;
+use Sylius\Promotion\Exception\UnsupportedTypeException;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 
 #[CoversClass(PerChannelRuleChecker::class)]
 final class PerChannelRuleCheckerTest extends TestCase

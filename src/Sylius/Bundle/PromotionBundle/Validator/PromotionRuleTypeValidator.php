@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Validator;
 
-use Sylius\Bundle\PromotionBundle\Validator\Constraints\PromotionRuleType;
-use Sylius\Component\Promotion\Model\PromotionRuleInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
-use Symfony\Component\Validator\Exception\UnexpectedValueException;
+class_exists(\Sylius\Promotion\Symfony\Validator\PromotionRuleTypeValidator::class);
 
-final class PromotionRuleTypeValidator extends ConstraintValidator
-{
-    /** @param array<string, string> $ruleTypes */
-    public function __construct(private array $ruleTypes)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Validator\PromotionRuleTypeValidator" instead. */
+    final class PromotionRuleTypeValidator extends \Sylius\Promotion\Symfony\Validator\PromotionRuleTypeValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (!$constraint instanceof PromotionRuleType) {
-            throw new UnexpectedTypeException($constraint, PromotionRuleType::class);
-        }
-
-        if (!$value instanceof PromotionRuleInterface) {
-            throw new UnexpectedValueException($value, PromotionRuleInterface::class);
-        }
-
-        if (!array_key_exists($value->getType(), $this->ruleTypes)) {
-            $this->context->buildViolation($constraint->invalidTypeMessage)
-                ->setParameter('{{ available_rule_types }}', implode(', ', array_keys($this->ruleTypes)))
-                ->atPath('type')
-                ->addViolation();
-        }
     }
 }

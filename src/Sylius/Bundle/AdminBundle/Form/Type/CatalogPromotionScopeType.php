@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\PromotionBundle\Form\Type\CatalogPromotionScopeType as BaseCatalogPromotionScopeType;
-use Sylius\Component\Promotion\Model\CatalogPromotionScopeInterface;
+use Sylius\Promotion\Model\CatalogPromotionScopeInterface;
+use Sylius\Promotion\Symfony\Form\Type\CatalogPromotionScopeType as BaseCatalogPromotionScopeType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
