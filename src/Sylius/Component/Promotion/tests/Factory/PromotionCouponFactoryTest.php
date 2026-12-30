@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Factory;
+namespace Tests\Sylius\Promotion\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Factory\PromotionCouponFactory;
-use Sylius\Component\Promotion\Factory\PromotionCouponFactoryInterface;
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Factory\PromotionCouponFactory;
+use Sylius\Promotion\Factory\PromotionCouponFactoryInterface;
+use Sylius\Promotion\Model\PromotionCouponInterface;
+use Sylius\Promotion\Model\PromotionInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

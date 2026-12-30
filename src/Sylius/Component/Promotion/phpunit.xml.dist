@@ -6,10 +6,12 @@
 >
     <php>
         <ini name="error_reporting" value="-1"/>
+        <server name="KERNEL_CLASS" value="AppKernel" />
     </php>
 
     <testsuites>
         <testsuite name="sylius-promotion-component">
+            <directory>./test/</directory>
             <directory>./tests/</directory>
         </testsuite>
     </testsuites>

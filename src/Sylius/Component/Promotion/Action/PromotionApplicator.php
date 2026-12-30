@@ -13,40 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Action;
 
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Sylius\Component\Registry\ServiceRegistryInterface;
+class_exists(\Sylius\Promotion\Action\PromotionApplicator::class);
 
-final class PromotionApplicator implements PromotionApplicatorInterface
-{
-    public function __construct(private ServiceRegistryInterface $registry)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Action\PromotionApplicator" instead. */
+    final class PromotionApplicator extends \Sylius\Promotion\Action\PromotionApplicator
     {
-    }
-
-    public function apply(PromotionSubjectInterface $subject, PromotionInterface $promotion): void
-    {
-        $applyPromotion = false;
-        foreach ($promotion->getActions() as $action) {
-            $result = $this->getActionCommandByType($action->getType())->execute($subject, $action->getConfiguration(), $promotion);
-            $applyPromotion = $applyPromotion || $result;
-        }
-
-        if ($applyPromotion) {
-            $subject->addPromotion($promotion);
-        }
-    }
-
-    public function revert(PromotionSubjectInterface $subject, PromotionInterface $promotion): void
-    {
-        foreach ($promotion->getActions() as $action) {
-            $this->getActionCommandByType($action->getType())->revert($subject, $action->getConfiguration(), $promotion);
-        }
-
-        $subject->removePromotion($promotion);
-    }
-
-    private function getActionCommandByType(string $type): PromotionActionCommandInterface
-    {
-        return $this->registry->get($type);
     }
 }

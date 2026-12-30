@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Promotion\Model\ConfigurablePromotionElementInterface::class);
 
-interface ConfigurablePromotionElementInterface extends ResourceInterface
-{
-    public function getType(): ?string;
-
-    /** @return array<string, mixed> */
-    public function getConfiguration(): array;
-
-    public function getPromotion(): ?PromotionInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\ConfigurablePromotionElementInterface" instead. */
+    interface ConfigurablePromotionElementInterface extends \Sylius\Promotion\Model\ConfigurablePromotionElementInterface
+    {
+    }
 }

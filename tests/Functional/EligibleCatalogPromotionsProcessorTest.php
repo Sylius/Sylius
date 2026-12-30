@@ -16,9 +16,9 @@ namespace Sylius\Tests\Functional;
 use Fidry\AliceDataFixtures\LoaderInterface;
 use Fidry\AliceDataFixtures\Persistence\PurgeMode;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Bundle\PromotionBundle\Provider\EligibleCatalogPromotionsProvider;
-use Sylius\Bundle\PromotionBundle\Provider\EligibleCatalogPromotionsProviderInterface;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
+use Sylius\Promotion\Provider\EligibleCatalogPromotionsProvider;
+use Sylius\Promotion\Provider\EligibleCatalogPromotionsProviderInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 

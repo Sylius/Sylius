@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\Fixture\Factory;
 
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\InForVariantsScopeVariantChecker;
-use Sylius\Component\Promotion\Model\CatalogPromotionScopeInterface;
+use Sylius\Promotion\Model\CatalogPromotionScopeInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 

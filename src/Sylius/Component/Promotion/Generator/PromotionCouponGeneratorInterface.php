@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Generator;
 
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
+interface_exists(\Sylius\Promotion\Generator\PromotionCouponGeneratorInterface::class);
 
-interface PromotionCouponGeneratorInterface
-{
-    /**
-     * @return array|PromotionCouponInterface[]
-     */
-    public function generate(PromotionInterface $promotion, ReadablePromotionCouponGeneratorInstructionInterface $instruction): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Generator\PromotionCouponGeneratorInterface" instead. */
+    interface PromotionCouponGeneratorInterface extends \Sylius\Promotion\Generator\PromotionCouponGeneratorInterface
+    {
+    }
 }

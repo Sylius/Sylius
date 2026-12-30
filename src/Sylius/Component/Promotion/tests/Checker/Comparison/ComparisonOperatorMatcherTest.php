@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Checker\Comparison;
+namespace Tests\Sylius\Promotion\Checker\Comparison;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Checker\Comparison\ComparisonOperatorMatcher;
-use Sylius\Component\Promotion\Checker\Comparison\ComparisonOperatorMatcherInterface;
+use Sylius\Promotion\Checker\Comparison\ComparisonOperatorMatcher;
+use Sylius\Promotion\Checker\Comparison\ComparisonOperatorMatcherInterface;
 
 #[CoversClass(ComparisonOperatorMatcher::class)]
 final class ComparisonOperatorMatcherTest extends TestCase

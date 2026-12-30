@@ -1,6 +1,9 @@
 SyliusPromotionBundle
 ===================
 
+The classes of this bundle have moved to the `sylius/promotion` package, in the `Sylius\Promotion\Symfony` and `Sylius\Promotion` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Promotions engine for [**Symfony**](https://symfony.com) eCommerce applications.
 
 Sylius

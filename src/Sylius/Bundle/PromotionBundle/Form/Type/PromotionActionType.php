@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Form\Type;
 
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Promotion\Symfony\Form\Type\PromotionActionType::class);
 
-final class PromotionActionType extends AbstractConfigurablePromotionElementType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options = []): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Form\Type\PromotionActionType" instead. */
+    final class PromotionActionType extends \Sylius\Promotion\Symfony\Form\Type\PromotionActionType
     {
-        parent::buildForm($builder, $options);
-
-        $builder
-            ->add('type', PromotionActionChoiceType::class, [
-                'label' => 'sylius.form.promotion_action.type',
-                'attr' => [
-                    'data-form-collection' => 'update',
-                ],
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_action';
     }
 }

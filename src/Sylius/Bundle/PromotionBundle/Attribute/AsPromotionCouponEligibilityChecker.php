@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsPromotionCouponEligibilityChecker
-{
-    public const SERVICE_TAG = 'sylius.promotion_coupon_eligibility_checker';
+class_exists(\Sylius\Promotion\Attribute\AsPromotionCouponEligibilityChecker::class);
 
-    public function __construct(private int $priority = 0)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Attribute\AsPromotionCouponEligibilityChecker" instead. */
+    final class AsPromotionCouponEligibilityChecker extends \Sylius\Promotion\Attribute\AsPromotionCouponEligibilityChecker
     {
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

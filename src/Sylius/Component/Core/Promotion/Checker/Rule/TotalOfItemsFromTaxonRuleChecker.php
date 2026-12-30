@@ -16,10 +16,10 @@ namespace Sylius\Component\Core\Promotion\Checker\Rule;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Promotion\Exception\UnsupportedTypeException;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
 use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
+use Sylius\Promotion\Checker\Rule\RuleCheckerInterface;
+use Sylius\Promotion\Exception\UnsupportedTypeException;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 
 final class TotalOfItemsFromTaxonRuleChecker implements RuleCheckerInterface
 {

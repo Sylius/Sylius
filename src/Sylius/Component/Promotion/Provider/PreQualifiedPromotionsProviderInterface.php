@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Provider;
 
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+interface_exists(\Sylius\Promotion\Provider\PreQualifiedPromotionsProviderInterface::class);
 
-interface PreQualifiedPromotionsProviderInterface
-{
-    /**
-     * @return PromotionInterface[]
-     */
-    public function getPromotions(PromotionSubjectInterface $subject): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Provider\PreQualifiedPromotionsProviderInterface" instead. */
+    interface PreQualifiedPromotionsProviderInterface extends \Sylius\Promotion\Provider\PreQualifiedPromotionsProviderInterface
+    {
+    }
 }

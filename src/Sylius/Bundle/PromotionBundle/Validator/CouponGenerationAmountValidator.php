@@ -13,40 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Validator;
 
-use Sylius\Bundle\PromotionBundle\Validator\Constraints\CouponPossibleGenerationAmount;
-use Sylius\Component\Promotion\Generator\GenerationPolicyInterface;
-use Sylius\Component\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Promotion\Symfony\Validator\CouponGenerationAmountValidator::class);
 
-final class CouponGenerationAmountValidator extends ConstraintValidator
-{
-    public function __construct(private GenerationPolicyInterface $generationPolicy)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Validator\CouponGenerationAmountValidator" instead. */
+    final class CouponGenerationAmountValidator extends \Sylius\Promotion\Symfony\Validator\CouponGenerationAmountValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (null === $value->getCodeLength() || null === $value->getAmount()) {
-            return;
-        }
-
-        /** @var ReadablePromotionCouponGeneratorInstructionInterface $value */
-        Assert::isInstanceOf($value, ReadablePromotionCouponGeneratorInstructionInterface::class);
-
-        /** @var CouponPossibleGenerationAmount $constraint */
-        Assert::isInstanceOf($constraint, CouponPossibleGenerationAmount::class);
-
-        if (!$this->generationPolicy->isGenerationPossible($value)) {
-            $this->context->addViolation(
-                $constraint->message,
-                [
-                    '%expectedAmount%' => $value->getAmount(),
-                    '%codeLength%' => $value->getCodeLength(),
-                    '%possibleAmount%' => $this->generationPolicy->getPossibleGenerationAmount($value),
-                ],
-            );
-        }
     }
 }

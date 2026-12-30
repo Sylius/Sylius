@@ -21,9 +21,9 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PromotionCouponInterface as CorePromotionCouponInterface;
 use Sylius\Component\Core\Promotion\Checker\Eligibility\PromotionCouponPerCustomerUsageLimitEligibilityChecker;
 use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
+use Sylius\Promotion\Model\PromotionCouponInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PromotionCouponPerCustomerUsageLimitEligibilityCheckerTest extends TestCase

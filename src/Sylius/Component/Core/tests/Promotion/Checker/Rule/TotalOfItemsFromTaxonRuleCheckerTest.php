@@ -23,9 +23,9 @@ use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Core\Promotion\Checker\Rule\TotalOfItemsFromTaxonRuleChecker;
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
 use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
+use Sylius\Promotion\Checker\Rule\RuleCheckerInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class TotalOfItemsFromTaxonRuleCheckerTest extends TestCase

@@ -19,7 +19,7 @@ use Sylius\Bundle\CoreBundle\CatalogPromotion\Command\DisableCatalogPromotion;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\CommandHandler\DisableCatalogPromotionHandler;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Processor\AllProductVariantsCatalogPromotionsProcessorInterface;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Promotion\Repository\CatalogPromotionRepositoryInterface;
+use Sylius\Promotion\Repository\CatalogPromotionRepositoryInterface;
 
 final class DisableCatalogPromotionHandlerTest extends TestCase
 {

@@ -22,7 +22,7 @@ use Sylius\Bundle\ApiBundle\Exception\PromotionNotFoundException;
 use Sylius\Component\Core\Model\PromotionCouponInterface;
 use Sylius\Component\Core\Model\PromotionInterface;
 use Sylius\Component\Core\Repository\PromotionRepositoryInterface;
-use Sylius\Component\Promotion\Generator\PromotionCouponGeneratorInterface;
+use Sylius\Promotion\Generator\PromotionCouponGeneratorInterface;
 use Tests\Sylius\Bundle\ApiBundle\CommandHandler\MessageHandlerAttributeTrait;
 
 #[AllowMockObjectsWithoutExpectations]

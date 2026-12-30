@@ -13,40 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Processor;
 
-use Sylius\Component\Promotion\Action\PromotionApplicatorInterface;
-use Sylius\Component\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Sylius\Component\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
+class_exists(\Sylius\Promotion\Processor\PromotionProcessor::class);
 
-final class PromotionProcessor implements PromotionProcessorInterface
-{
-    public function __construct(
-        private PreQualifiedPromotionsProviderInterface $preQualifiedPromotionsProvider,
-        private PromotionEligibilityCheckerInterface $promotionEligibilityChecker,
-        private PromotionApplicatorInterface $promotionApplicator,
-    ) {
-    }
-
-    public function process(PromotionSubjectInterface $subject): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Processor\PromotionProcessor" instead. */
+    final class PromotionProcessor extends \Sylius\Promotion\Processor\PromotionProcessor
     {
-        foreach ($subject->getPromotions() as $promotion) {
-            $this->promotionApplicator->revert($subject, $promotion);
-        }
-
-        $preQualifiedPromotions = $this->preQualifiedPromotionsProvider->getPromotions($subject);
-
-        foreach ($preQualifiedPromotions as $promotion) {
-            if ($promotion->isExclusive() && $this->promotionEligibilityChecker->isEligible($subject, $promotion)) {
-                $this->promotionApplicator->apply($subject, $promotion);
-
-                return;
-            }
-        }
-
-        foreach ($preQualifiedPromotions as $promotion) {
-            if (!$promotion->isExclusive() && $this->promotionEligibilityChecker->isEligible($subject, $promotion)) {
-                $this->promotionApplicator->apply($subject, $promotion);
-            }
-        }
     }
 }

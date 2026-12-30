@@ -18,7 +18,7 @@ use Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator\ActionBasedPriceCalcula
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator\FixedDiscountPriceCalculator;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator\PercentageDiscountPriceCalculator;
 use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+use Sylius\Promotion\Model\CatalogPromotionActionInterface;
 
 final class FixedDiscountPriceCalculatorTest extends TestCase
 {

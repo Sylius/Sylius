@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Checker\Eligibility;
 
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Promotion\Checker\Eligibility\CompositePromotionEligibilityChecker::class);
 
-final class CompositePromotionEligibilityChecker implements PromotionEligibilityCheckerInterface
-{
-    /** @var PromotionEligibilityCheckerInterface[] */
-    private array $promotionEligibilityCheckers;
-
-    /**
-     * @param PromotionEligibilityCheckerInterface[] $promotionEligibilityCheckers
-     */
-    public function __construct(array $promotionEligibilityCheckers)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Checker\Eligibility\CompositePromotionEligibilityChecker" instead. */
+    final class CompositePromotionEligibilityChecker extends \Sylius\Promotion\Checker\Eligibility\CompositePromotionEligibilityChecker
     {
-        Assert::notEmpty($promotionEligibilityCheckers);
-        Assert::allIsInstanceOf($promotionEligibilityCheckers, PromotionEligibilityCheckerInterface::class);
-
-        $this->promotionEligibilityCheckers = $promotionEligibilityCheckers;
-    }
-
-    public function isEligible(PromotionSubjectInterface $promotionSubject, PromotionInterface $promotion): bool
-    {
-        foreach ($this->promotionEligibilityCheckers as $promotionEligibilityChecker) {
-            if (!$promotionEligibilityChecker->isEligible($promotionSubject, $promotion)) {
-                return false;
-            }
-        }
-
-        return true;
     }
 }

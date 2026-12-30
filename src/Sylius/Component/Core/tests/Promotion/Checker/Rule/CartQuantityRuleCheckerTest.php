@@ -19,10 +19,10 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Promotion\Checker\Rule\CartQuantityRuleChecker;
-use Sylius\Component\Promotion\Checker\Comparison\ComparisonOperatorMatcher;
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Promotion\Model\CountablePromotionSubjectInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Checker\Comparison\ComparisonOperatorMatcher;
+use Sylius\Promotion\Checker\Rule\RuleCheckerInterface;
+use Sylius\Promotion\Model\CountablePromotionSubjectInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 #[CoversClass(CartQuantityRuleChecker::class)]

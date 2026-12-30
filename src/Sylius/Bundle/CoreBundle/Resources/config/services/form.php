@@ -71,7 +71,7 @@ use Sylius\Bundle\CoreBundle\Form\Type\User\AvatarImageType;
 use Sylius\Bundle\CoreBundle\Form\Type\User\ShopUserRegistrationType;
 use Sylius\Bundle\CoreBundle\Form\Type\User\ShopUserType;
 use Sylius\Bundle\OrderBundle\Controller\AddToCartCommand;
-use Sylius\Bundle\PromotionBundle\Form\Type\CatalogPromotionAction\PercentageDiscountActionConfigurationType;
+use Sylius\Promotion\Symfony\Form\Type\CatalogPromotionAction\PercentageDiscountActionConfigurationType;
 use Symfony\Component\Form\Extension\Core\DataMapper\DataMapper;
 
 return static function (ContainerConfigurator $container) {

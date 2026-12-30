@@ -25,7 +25,7 @@ use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Promotion\Model\CatalogPromotionStates;
+use Sylius\Promotion\Model\CatalogPromotionStates;
 
 #[AsGrid(resourceClass: '%sylius.model.catalog_promotion.class%', name: self::NAME)]
 final class CatalogPromotionGrid implements CatalogPromotionGridInterface

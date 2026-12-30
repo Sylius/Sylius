@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Promotion\Model\PromotionSubjectInterface::class);
 
-interface PromotionSubjectInterface
-{
-    public function getPromotionSubjectTotal(): int;
-
-    /**
-     * @return Collection<array-key, PromotionInterface>
-     */
-    public function getPromotions(): Collection;
-
-    public function hasPromotion(PromotionInterface $promotion): bool;
-
-    public function addPromotion(PromotionInterface $promotion): void;
-
-    public function removePromotion(PromotionInterface $promotion): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\PromotionSubjectInterface" instead. */
+    interface PromotionSubjectInterface extends \Sylius\Promotion\Model\PromotionSubjectInterface
+    {
+    }
 }

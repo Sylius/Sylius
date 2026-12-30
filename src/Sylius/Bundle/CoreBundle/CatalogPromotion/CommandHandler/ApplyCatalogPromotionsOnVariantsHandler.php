@@ -16,10 +16,10 @@ namespace Sylius\Bundle\CoreBundle\CatalogPromotion\CommandHandler;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Applicator\CatalogPromotionApplicatorInterface;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Command\ApplyCatalogPromotionsOnVariants;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Processor\CatalogPromotionClearerInterface;
-use Sylius\Bundle\PromotionBundle\Provider\EligibleCatalogPromotionsProviderInterface;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Repository\ProductVariantRepositoryInterface;
+use Sylius\Promotion\Provider\EligibleCatalogPromotionsProviderInterface;
 use Webmozart\Assert\Assert;
 
 final class ApplyCatalogPromotionsOnVariantsHandler

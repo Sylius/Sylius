@@ -20,7 +20,7 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PromotionCouponInterface;
 use Sylius\Component\Core\Promotion\Exception\PromotionUsageLimitReachedException;
 use Sylius\Component\Core\Promotion\Modifier\OrderPromotionsUsageModifierInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Model\PromotionInterface;
 
 final class AtomicOrderPromotionsUsageModifier implements OrderPromotionsUsageModifierInterface
 {

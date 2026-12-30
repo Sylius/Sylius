@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Form\Type\Action;
 
-use Sylius\Bundle\MoneyBundle\Form\Type\MoneyType;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Promotion\Symfony\Form\Type\Action\FixedDiscountConfigurationType::class);
 
-final class FixedDiscountConfigurationType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Form\Type\Action\FixedDiscountConfigurationType" instead. */
+    final class FixedDiscountConfigurationType extends \Sylius\Promotion\Symfony\Form\Type\Action\FixedDiscountConfigurationType
     {
-        $builder
-            ->add('amount', MoneyType::class, [
-                'label' => 'sylius.form.promotion_action.fixed_discount_configuration.amount',
-                'currency' => $options['currency'],
-            ])
-        ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setRequired('currency')
-            ->setAllowedTypes('currency', 'string')
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_action_fixed_discount_configuration';
     }
 }

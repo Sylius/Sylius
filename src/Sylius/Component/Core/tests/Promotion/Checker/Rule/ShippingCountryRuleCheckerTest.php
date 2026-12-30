@@ -20,7 +20,7 @@ use Sylius\Component\Addressing\Model\CountryInterface;
 use Sylius\Component\Core\Model\AddressInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Promotion\Checker\Rule\ShippingCountryRuleChecker;
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
+use Sylius\Promotion\Checker\Rule\RuleCheckerInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

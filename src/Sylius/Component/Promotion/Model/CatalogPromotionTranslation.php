@@ -13,39 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Model;
 
-use Sylius\Resource\Model\AbstractTranslation;
+class_exists(\Sylius\Promotion\Model\CatalogPromotionTranslation::class);
 
-class CatalogPromotionTranslation extends AbstractTranslation implements CatalogPromotionTranslationInterface
-{
-    /** @var mixed */
-    protected $id;
-
-    protected ?string $label = null;
-
-    protected ?string $description = null;
-
-    public function getId()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Model\CatalogPromotionTranslation" instead. */
+    class CatalogPromotionTranslation extends \Sylius\Promotion\Model\CatalogPromotionTranslation
     {
-        return $this->id;
-    }
-
-    public function getLabel(): ?string
-    {
-        return $this->label;
-    }
-
-    public function setLabel(?string $label): void
-    {
-        $this->label = $label;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): void
-    {
-        $this->description = $description;
     }
 }

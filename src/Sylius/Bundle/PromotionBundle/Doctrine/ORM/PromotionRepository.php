@@ -13,38 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Doctrine\ORM;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Repository\PromotionRepositoryInterface;
+class_exists(\Sylius\Promotion\Doctrine\ORM\PromotionRepository::class);
 
-/**
- * @template T of PromotionInterface
- *
- * @implements PromotionRepositoryInterface<T>
- */
-class PromotionRepository extends EntityRepository implements PromotionRepositoryInterface
-{
-    public function findActive(): array
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Promotion\Doctrine\ORM\PromotionRepository" instead.
+     *
+     * @template T of \Sylius\Promotion\Model\PromotionInterface
+     *
+     * @extends \Sylius\Promotion\Doctrine\ORM\PromotionRepository<T>
+     */
+    class PromotionRepository extends \Sylius\Promotion\Doctrine\ORM\PromotionRepository
     {
-        return $this->filterByActive($this->createQueryBuilder('o'))
-            ->addOrderBy('o.priority', 'desc')
-            ->getQuery()
-            ->getResult()
-        ;
-    }
-
-    public function findByName(string $name): array
-    {
-        return $this->findBy(['name' => $name]);
-    }
-
-    protected function filterByActive(QueryBuilder $queryBuilder, ?\DateTimeInterface $date = null): QueryBuilder
-    {
-        return $queryBuilder
-            ->andWhere('o.startsAt IS NULL OR o.startsAt < :date')
-            ->andWhere('o.endsAt IS NULL OR o.endsAt > :date')
-            ->setParameter('date', $date ?: new \DateTime())
-        ;
     }
 }

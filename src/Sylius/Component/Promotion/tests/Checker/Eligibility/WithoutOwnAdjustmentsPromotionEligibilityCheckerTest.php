@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Checker\Eligibility;
+namespace Tests\Sylius\Promotion\Checker\Eligibility;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Action\PromotionApplicatorInterface;
-use Sylius\Component\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface;
-use Sylius\Component\Promotion\Checker\Eligibility\WithoutOwnAdjustmentsPromotionEligibilityChecker;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Action\PromotionApplicatorInterface;
+use Sylius\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface;
+use Sylius\Promotion\Checker\Eligibility\WithoutOwnAdjustmentsPromotionEligibilityChecker;
+use Sylius\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 
 final class WithoutOwnAdjustmentsPromotionEligibilityCheckerTest extends TestCase
 {

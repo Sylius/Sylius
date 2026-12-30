@@ -17,8 +17,8 @@ use Sylius\Bundle\TaxonomyBundle\Repository\TaxonTreeRepositoryInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionScopeInterface;
 use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
+use Sylius\Promotion\Model\CatalogPromotionScopeInterface;
 use Webmozart\Assert\Assert;
 
 final class InForTaxonsScopeVariantChecker implements VariantInScopeCheckerInterface

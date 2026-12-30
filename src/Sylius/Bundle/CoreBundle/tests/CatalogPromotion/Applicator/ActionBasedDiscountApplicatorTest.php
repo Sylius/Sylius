@@ -20,11 +20,11 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Applicator\ActionBasedDiscountApplicator;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Applicator\ActionBasedDiscountApplicatorInterface;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator\CatalogPromotionPriceCalculatorInterface;
-use Sylius\Bundle\PromotionBundle\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface;
 use Sylius\Component\Core\Exception\ActionBasedPriceCalculatorNotFoundException;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
 use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+use Sylius\Promotion\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface;
+use Sylius\Promotion\Model\CatalogPromotionActionInterface;
 
 final class ActionBasedDiscountApplicatorTest extends TestCase
 {

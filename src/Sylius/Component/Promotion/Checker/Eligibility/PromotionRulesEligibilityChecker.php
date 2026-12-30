@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Checker\Eligibility;
 
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionRuleInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Sylius\Component\Registry\ServiceRegistryInterface;
+class_exists(\Sylius\Promotion\Checker\Eligibility\PromotionRulesEligibilityChecker::class);
 
-final class PromotionRulesEligibilityChecker implements PromotionEligibilityCheckerInterface
-{
-    public function __construct(private ServiceRegistryInterface $ruleRegistry)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Checker\Eligibility\PromotionRulesEligibilityChecker" instead. */
+    final class PromotionRulesEligibilityChecker extends \Sylius\Promotion\Checker\Eligibility\PromotionRulesEligibilityChecker
     {
-    }
-
-    public function isEligible(PromotionSubjectInterface $promotionSubject, PromotionInterface $promotion): bool
-    {
-        if (!$promotion->hasRules()) {
-            return true;
-        }
-
-        foreach ($promotion->getRules() as $rule) {
-            if (!$this->isEligibleToRule($promotionSubject, $rule)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    private function isEligibleToRule(PromotionSubjectInterface $subject, PromotionRuleInterface $rule): bool
-    {
-        /** @var RuleCheckerInterface $checker */
-        $checker = $this->ruleRegistry->get($rule->getType());
-
-        return $checker->isEligible($subject, $rule->getConfiguration());
     }
 }

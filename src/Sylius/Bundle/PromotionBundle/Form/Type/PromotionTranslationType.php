@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Promotion\Symfony\Form\Type\PromotionTranslationType::class);
 
-final class PromotionTranslationType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Form\Type\PromotionTranslationType" instead. */
+    final class PromotionTranslationType extends \Sylius\Promotion\Symfony\Form\Type\PromotionTranslationType
     {
-        $builder
-            ->add('label', TextType::class, [
-                'label' => 'sylius.form.promotion.label',
-                'required' => false,
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_translation';
     }
 }

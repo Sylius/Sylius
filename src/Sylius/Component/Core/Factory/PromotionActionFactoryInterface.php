@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Promotion\Model\PromotionActionInterface;
+use Sylius\Promotion\Model\PromotionActionInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 /**

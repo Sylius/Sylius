@@ -16,9 +16,9 @@ namespace Sylius\Bundle\CoreBundle\CatalogPromotion\CommandHandler;
 use Doctrine\ORM\EntityManagerInterface;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Command\RemoveCatalogPromotion;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Promotion\Exception\InvalidCatalogPromotionStateException;
-use Sylius\Component\Promotion\Model\CatalogPromotionStates;
-use Sylius\Component\Promotion\Repository\CatalogPromotionRepositoryInterface;
+use Sylius\Promotion\Exception\InvalidCatalogPromotionStateException;
+use Sylius\Promotion\Model\CatalogPromotionStates;
+use Sylius\Promotion\Repository\CatalogPromotionRepositoryInterface;
 
 final class RemoveCatalogPromotionHandler
 {

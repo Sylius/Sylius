@@ -15,7 +15,7 @@ namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Applicator;
 
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
 use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+use Sylius\Promotion\Model\CatalogPromotionActionInterface;
 
 interface ActionBasedDiscountApplicatorInterface
 {

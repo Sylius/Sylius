@@ -13,6 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Exception;
 
-final class InvalidCatalogPromotionStateException extends \RuntimeException
-{
+class_exists(\Sylius\Promotion\Exception\InvalidCatalogPromotionStateException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Exception\InvalidCatalogPromotionStateException" instead. */
+    final class InvalidCatalogPromotionStateException extends \Sylius\Promotion\Exception\InvalidCatalogPromotionStateException
+    {
+    }
 }

@@ -13,21 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Repository;
 
-use Sylius\Bundle\PromotionBundle\Criteria\CriteriaInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Promotion\Repository\CatalogPromotionRepositoryInterface::class);
 
-/**
- * @template T of CatalogPromotionInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface CatalogPromotionRepositoryInterface extends RepositoryInterface
-{
+if (false) {
     /**
-     * @param iterable|CriteriaInterface[] $criteria
+     * @deprecated since Sylius 2.4, use "\Sylius\Promotion\Repository\CatalogPromotionRepositoryInterface" instead.
      *
-     * @return T[]
+     * @template T of \Sylius\Promotion\Model\CatalogPromotionInterface
+     *
+     * @extends \Sylius\Promotion\Repository\CatalogPromotionRepositoryInterface<T>
      */
-    public function findByCriteria(iterable $criteria): array;
+    interface CatalogPromotionRepositoryInterface extends \Sylius\Promotion\Repository\CatalogPromotionRepositoryInterface
+    {
+    }
 }

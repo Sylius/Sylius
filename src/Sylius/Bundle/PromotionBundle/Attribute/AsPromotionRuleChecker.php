@@ -13,36 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsPromotionRuleChecker
-{
-    public const SERVICE_TAG = 'sylius.promotion_rule_checker';
+class_exists(\Sylius\Promotion\Attribute\AsPromotionRuleChecker::class);
 
-    public function __construct(
-        private string $type,
-        private string $label,
-        private string $formType,
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getType(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Attribute\AsPromotionRuleChecker" instead. */
+    final class AsPromotionRuleChecker extends \Sylius\Promotion\Attribute\AsPromotionRuleChecker
     {
-        return $this->type;
-    }
-
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    public function getFormType(): string
-    {
-        return $this->formType;
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

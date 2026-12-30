@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Checker\Eligibility;
 
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+class_exists(\Sylius\Promotion\Checker\Eligibility\PromotionUsageLimitEligibilityChecker::class);
 
-final class PromotionUsageLimitEligibilityChecker implements PromotionEligibilityCheckerInterface
-{
-    public function isEligible(PromotionSubjectInterface $promotionSubject, PromotionInterface $promotion): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Checker\Eligibility\PromotionUsageLimitEligibilityChecker" instead. */
+    final class PromotionUsageLimitEligibilityChecker extends \Sylius\Promotion\Checker\Eligibility\PromotionUsageLimitEligibilityChecker
     {
-        if ((null === $usageLimit = $promotion->getUsageLimit()) || false === $promotion->isTrackUsage()) {
-            return true;
-        }
-
-        return $promotion->getUsed() < $usageLimit;
     }
 }

@@ -16,9 +16,9 @@ namespace Sylius\Component\Core\Promotion\Action;
 use Sylius\Component\Core\Model\AdjustmentInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\OrderItemUnitInterface;
-use Sylius\Component\Promotion\Action\PromotionActionCommandInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Action\PromotionActionCommandInterface;
+use Sylius\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 use Webmozart\Assert\Assert;
 
 abstract class DiscountPromotionActionCommand implements PromotionActionCommandInterface

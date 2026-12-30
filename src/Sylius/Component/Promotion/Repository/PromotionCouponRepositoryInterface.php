@@ -13,27 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Promotion\Repository\PromotionCouponRepositoryInterface::class);
 
-/**
- * @template T of PromotionCouponInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface PromotionCouponRepositoryInterface extends RepositoryInterface
-{
-    public function createQueryBuilderByPromotionId(mixed $promotionId): QueryBuilder;
-
-    public function countByCodeLength(
-        int $codeLength,
-        ?string $prefix = null,
-        ?string $suffix = null,
-    ): int;
-
-    public function findOneByCodeAndPromotionCode(string $code, string $promotionCode): ?PromotionCouponInterface;
-
-    /** @return iterable<mixed> */
-    public function createPaginatorForPromotion(string $promotionCode): iterable;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Promotion\Repository\PromotionCouponRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Promotion\Model\PromotionCouponInterface
+     *
+     * @extends \Sylius\Promotion\Repository\PromotionCouponRepositoryInterface<T>
+     */
+    interface PromotionCouponRepositoryInterface extends \Sylius\Promotion\Repository\PromotionCouponRepositoryInterface
+    {
+    }
 }

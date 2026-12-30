@@ -13,36 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsPromotionAction
-{
-    public const SERVICE_TAG = 'sylius.promotion_action';
+class_exists(\Sylius\Promotion\Attribute\AsPromotionAction::class);
 
-    public function __construct(
-        private string $type,
-        private string $label,
-        private string $formType,
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getType(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Attribute\AsPromotionAction" instead. */
+    final class AsPromotionAction extends \Sylius\Promotion\Attribute\AsPromotionAction
     {
-        return $this->type;
-    }
-
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    public function getFormType(): string
-    {
-        return $this->formType;
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

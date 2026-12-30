@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Validator;
 
-use Sylius\Bundle\PromotionBundle\Validator\Constraints\ComparisonOperatorExists;
-use Sylius\Component\Promotion\Checker\Comparison\ComparisonOperatorMatcherInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Promotion\Symfony\Validator\ComparisonOperatorExistsValidator::class);
 
-final class ComparisonOperatorExistsValidator extends ConstraintValidator
-{
-    public function __construct(private ComparisonOperatorMatcherInterface $comparisonOperatorMatcher)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Validator\ComparisonOperatorExistsValidator" instead. */
+    final class ComparisonOperatorExistsValidator extends \Sylius\Promotion\Symfony\Validator\ComparisonOperatorExistsValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (!$constraint instanceof ComparisonOperatorExists) {
-            throw new UnexpectedTypeException($constraint, ComparisonOperatorExists::class);
-        }
-
-        if (null === $value || '' === $value) {
-            return;
-        }
-
-        $availableComparisonOperators = $this->comparisonOperatorMatcher->getAvailableComparisonOperators();
-        if (in_array($value, $availableComparisonOperators, true)) {
-            return;
-        }
-
-        $this->context
-            ->buildViolation($constraint->message)
-            ->setParameter('{{ available_comparison_operators }}', implode(', ', $availableComparisonOperators))
-            ->addViolation()
-        ;
     }
 }

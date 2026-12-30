@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Checker;
 
 use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionScopeInterface;
+use Sylius\Promotion\Model\CatalogPromotionScopeInterface;
 use Webmozart\Assert\Assert;
 
 final class InForProductScopeVariantChecker implements VariantInScopeCheckerInterface

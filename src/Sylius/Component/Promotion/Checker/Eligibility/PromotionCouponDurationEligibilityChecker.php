@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Checker\Eligibility;
 
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+class_exists(\Sylius\Promotion\Checker\Eligibility\PromotionCouponDurationEligibilityChecker::class);
 
-final class PromotionCouponDurationEligibilityChecker implements PromotionCouponEligibilityCheckerInterface
-{
-    public function isEligible(PromotionSubjectInterface $promotionSubject, PromotionCouponInterface $promotionCoupon): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Checker\Eligibility\PromotionCouponDurationEligibilityChecker" instead. */
+    final class PromotionCouponDurationEligibilityChecker extends \Sylius\Promotion\Checker\Eligibility\PromotionCouponDurationEligibilityChecker
     {
-        $endsAt = $promotionCoupon->getExpiresAt();
-
-        return $endsAt === null || new \DateTime() < $endsAt;
     }
 }

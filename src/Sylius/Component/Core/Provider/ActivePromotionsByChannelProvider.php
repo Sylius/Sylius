@@ -15,8 +15,8 @@ namespace Sylius\Component\Core\Provider;
 
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Repository\PromotionRepositoryInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Sylius\Component\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 
 final class ActivePromotionsByChannelProvider implements PreQualifiedPromotionsProviderInterface

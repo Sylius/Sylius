@@ -13,19 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Factory;
 
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Promotion\Factory\PromotionCouponFactoryInterface::class);
 
-/**
- * @template T of PromotionCouponInterface
- *
- * @extends FactoryInterface<T>
- */
-interface PromotionCouponFactoryInterface extends FactoryInterface
-{
+if (false) {
     /**
-     * @throws \InvalidArgumentException
+     * @deprecated since Sylius 2.4, use "\Sylius\Promotion\Factory\PromotionCouponFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Promotion\Model\PromotionCouponInterface
+     *
+     * @extends \Sylius\Promotion\Factory\PromotionCouponFactoryInterface<T>
      */
-    public function createForPromotion(PromotionInterface $promotion): PromotionCouponInterface;
+    interface PromotionCouponFactoryInterface extends \Sylius\Promotion\Factory\PromotionCouponFactoryInterface
+    {
+    }
 }

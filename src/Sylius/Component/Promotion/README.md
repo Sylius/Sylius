@@ -1,6 +1,8 @@
 Promotion Component
 ===================
 
+This package also provides its Symfony bundle, `Sylius\Promotion\Symfony\SyliusPromotionBundle`.
+
 Almost every e-commerce project needs strong tools for marketing campaigns.
 
 The system we developed for Sylius has a very rich feature set, including:

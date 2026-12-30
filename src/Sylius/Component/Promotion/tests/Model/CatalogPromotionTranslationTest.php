@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Model;
+namespace Tests\Sylius\Promotion\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Model\CatalogPromotionTranslation;
-use Sylius\Component\Promotion\Model\CatalogPromotionTranslationInterface;
+use Sylius\Promotion\Model\CatalogPromotionTranslation;
+use Sylius\Promotion\Model\CatalogPromotionTranslationInterface;
 
 final class CatalogPromotionTranslationTest extends TestCase
 {

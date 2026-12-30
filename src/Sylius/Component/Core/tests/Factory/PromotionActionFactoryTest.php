@@ -23,7 +23,7 @@ use Sylius\Component\Core\Promotion\Action\PercentageDiscountPromotionActionComm
 use Sylius\Component\Core\Promotion\Action\ShippingPercentageDiscountPromotionActionCommand;
 use Sylius\Component\Core\Promotion\Action\UnitFixedDiscountPromotionActionCommand;
 use Sylius\Component\Core\Promotion\Action\UnitPercentageDiscountPromotionActionCommand;
-use Sylius\Component\Promotion\Model\PromotionActionInterface;
+use Sylius\Promotion\Model\PromotionActionInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+class_exists(\Sylius\Promotion\Symfony\DependencyInjection\Compiler\SetCatalogPromotionScopeTypesPass::class);
 
-final class SetCatalogPromotionScopeTypesPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\DependencyInjection\Compiler\SetCatalogPromotionScopeTypesPass" instead. */
+    final class SetCatalogPromotionScopeTypesPass extends \Sylius\Promotion\Symfony\DependencyInjection\Compiler\SetCatalogPromotionScopeTypesPass
     {
-        $types = [];
-        foreach ($container->findTaggedServiceIds('sylius.catalog_promotion.variant_checker') as $id => $attributes) {
-            foreach ($attributes as $attribute) {
-                if (!isset($attribute['type'])) {
-                    throw new \InvalidArgumentException('Tagged catalog promotion variant checker `' . $id . '` needs to have `type` attribute.');
-                }
-
-                $types[] = $attribute['type'];
-            }
-        }
-
-        $container->setParameter('sylius.catalog_promotion.scopes_types', $types);
     }
 }

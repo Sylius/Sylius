@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Checker\Eligibility;
 
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+interface_exists(\Sylius\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface::class);
 
-interface PromotionEligibilityCheckerInterface
-{
-    public function isEligible(PromotionSubjectInterface $promotionSubject, PromotionInterface $promotion): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface" instead. */
+    interface PromotionEligibilityCheckerInterface extends \Sylius\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface
+    {
+    }
 }

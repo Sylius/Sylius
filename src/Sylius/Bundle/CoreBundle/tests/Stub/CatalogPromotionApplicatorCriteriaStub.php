@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Tests\Sylius\Bundle\CoreBundle\Stub;
 
 use Sylius\Bundle\CoreBundle\Attribute\AsCatalogPromotionApplicatorCriteria;
-use Sylius\Bundle\PromotionBundle\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionInterface;
+use Sylius\Promotion\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface;
+use Sylius\Promotion\Model\CatalogPromotionInterface;
 
 #[AsCatalogPromotionApplicatorCriteria(priority: 20)]
 final class CatalogPromotionApplicatorCriteriaStub implements DiscountApplicationCriteriaInterface

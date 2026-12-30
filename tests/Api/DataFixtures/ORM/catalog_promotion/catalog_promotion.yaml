@@ -6,7 +6,7 @@ Sylius\Component\Core\Model\CatalogPromotion:
         enabled: true
         exclusive: false
 
-Sylius\Component\Promotion\Model\CatalogPromotionTranslation:
+Sylius\Promotion\Model\CatalogPromotionTranslation:
     catalog_promotion_translation:
         label: 'Mugs discount'
         description: '<paragraph(2)>'

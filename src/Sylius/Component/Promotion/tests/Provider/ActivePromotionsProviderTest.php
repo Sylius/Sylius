@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Provider;
+namespace Tests\Sylius\Promotion\Provider;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Sylius\Component\Promotion\Provider\ActivePromotionsProvider;
-use Sylius\Component\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
-use Sylius\Component\Promotion\Repository\PromotionRepositoryInterface;
+use Sylius\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Provider\ActivePromotionsProvider;
+use Sylius\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
+use Sylius\Promotion\Repository\PromotionRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ActivePromotionsProviderTest extends TestCase

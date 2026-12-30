@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Checker\Rule;
 
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+interface_exists(\Sylius\Promotion\Checker\Rule\RuleCheckerInterface::class);
 
-interface RuleCheckerInterface
-{
-    /** @param array<string, mixed> $configuration */
-    public function isEligible(PromotionSubjectInterface $subject, array $configuration): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Checker\Rule\RuleCheckerInterface" instead. */
+    interface RuleCheckerInterface extends \Sylius\Promotion\Checker\Rule\RuleCheckerInterface
+    {
+    }
 }

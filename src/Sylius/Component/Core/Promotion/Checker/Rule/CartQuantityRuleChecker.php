@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Checker\Rule;
 
-use Sylius\Component\Promotion\Checker\Comparison\ComparisonOperatorMatcher;
-use Sylius\Component\Promotion\Checker\Comparison\ComparisonOperatorMatcherInterface;
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Promotion\Model\CountablePromotionSubjectInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Checker\Comparison\ComparisonOperatorMatcher;
+use Sylius\Promotion\Checker\Comparison\ComparisonOperatorMatcherInterface;
+use Sylius\Promotion\Checker\Rule\RuleCheckerInterface;
+use Sylius\Promotion\Model\CountablePromotionSubjectInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
 
 final class CartQuantityRuleChecker implements RuleCheckerInterface
 {

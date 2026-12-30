@@ -15,8 +15,8 @@ namespace Sylius\Behat\Context\Transform;
 
 use Behat\Behat\Context\Context;
 use Behat\Transformation\Transform;
-use Sylius\Component\Promotion\Repository\PromotionCouponRepositoryInterface;
-use Sylius\Component\Promotion\Repository\PromotionRepositoryInterface;
+use Sylius\Promotion\Repository\PromotionCouponRepositoryInterface;
+use Sylius\Promotion\Repository\PromotionRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final class PromotionContext implements Context

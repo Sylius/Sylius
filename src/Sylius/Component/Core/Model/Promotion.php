@@ -16,7 +16,7 @@ namespace Sylius\Component\Core\Model;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Channel\Model\ChannelInterface as BaseChannelInterface;
-use Sylius\Component\Promotion\Model\Promotion as BasePromotion;
+use Sylius\Promotion\Model\Promotion as BasePromotion;
 use Webmozart\Assert\Assert;
 
 class Promotion extends BasePromotion implements PromotionInterface

@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Generator;
 
-interface ReadablePromotionCouponGeneratorInstructionInterface
-{
-    public function getAmount(): ?int;
+interface_exists(\Sylius\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface::class);
 
-    public function getPrefix(): ?string;
-
-    public function getCodeLength(): ?int;
-
-    public function getSuffix(): ?string;
-
-    public function getExpiresAt(): ?\DateTimeInterface;
-
-    public function getUsageLimit(): ?int;
-
-    public function isTrackUsage(): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface" instead. */
+    interface ReadablePromotionCouponGeneratorInstructionInterface extends \Sylius\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface
+    {
+    }
 }

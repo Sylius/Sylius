@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Promotion\Applicator;
 
 use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Model\PromotionInterface;
 
 interface UnitsPromotionAdjustmentsApplicatorInterface
 {

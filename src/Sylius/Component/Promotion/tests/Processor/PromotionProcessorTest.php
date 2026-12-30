@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Promotion\Processor;
+namespace Tests\Sylius\Promotion\Processor;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Promotion\Action\PromotionApplicatorInterface;
-use Sylius\Component\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Sylius\Component\Promotion\Processor\PromotionProcessor;
-use Sylius\Component\Promotion\Processor\PromotionProcessorInterface;
-use Sylius\Component\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
+use Sylius\Promotion\Action\PromotionApplicatorInterface;
+use Sylius\Promotion\Checker\Eligibility\PromotionEligibilityCheckerInterface;
+use Sylius\Promotion\Model\PromotionInterface;
+use Sylius\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Promotion\Processor\PromotionProcessor;
+use Sylius\Promotion\Processor\PromotionProcessorInterface;
+use Sylius\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PromotionProcessorTest extends TestCase

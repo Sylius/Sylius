@@ -1,0 +1,7 @@
+Legacy\Model\Thing:
+    attributes:
+        code:
+            groups: ['legacy']
+        name:
+            groups: ['legacy']
+            serialized_name: legacy_name

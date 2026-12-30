@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Processor;
 
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+interface_exists(\Sylius\Promotion\Processor\PromotionProcessorInterface::class);
 
-interface PromotionProcessorInterface
-{
-    public function process(PromotionSubjectInterface $subject): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Processor\PromotionProcessorInterface" instead. */
+    interface PromotionProcessorInterface extends \Sylius\Promotion\Processor\PromotionProcessorInterface
+    {
+    }
 }

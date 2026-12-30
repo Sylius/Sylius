@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Factory;
 
-use Sylius\Component\Promotion\Generator\PromotionCouponGeneratorInstruction;
-use Sylius\Component\Promotion\Generator\ReadablePromotionCouponGeneratorInstructionInterface;
+class_exists(\Sylius\Promotion\Factory\PromotionCouponGeneratorInstructionFactory::class);
 
-final class PromotionCouponGeneratorInstructionFactory implements PromotionCouponGeneratorInstructionFactoryInterface
-{
-    public function createFromArray(array $data): ReadablePromotionCouponGeneratorInstructionInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Factory\PromotionCouponGeneratorInstructionFactory" instead. */
+    final class PromotionCouponGeneratorInstructionFactory extends \Sylius\Promotion\Factory\PromotionCouponGeneratorInstructionFactory
     {
-        return new PromotionCouponGeneratorInstruction(...$data);
     }
 }

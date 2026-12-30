@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Form\Type;
 
-use Sylius\Bundle\PromotionBundle\Form\Type\Core\AbstractConfigurationCollectionType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Promotion\Symfony\Form\Type\PromotionRuleCollectionType::class);
 
-final class PromotionRuleCollectionType extends AbstractConfigurationCollectionType
-{
-    public function configureOptions(OptionsResolver $resolver): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Form\Type\PromotionRuleCollectionType" instead. */
+    final class PromotionRuleCollectionType extends \Sylius\Promotion\Symfony\Form\Type\PromotionRuleCollectionType
     {
-        parent::configureOptions($resolver);
-
-        $resolver->setDefault('entry_type', PromotionRuleType::class);
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_rule_collection';
     }
 }

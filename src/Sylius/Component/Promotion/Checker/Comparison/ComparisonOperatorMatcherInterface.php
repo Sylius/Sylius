@@ -13,16 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Checker\Comparison;
 
-interface ComparisonOperatorMatcherInterface
-{
-    public const DEFAULT_COMPARISON_OPERATOR = '>=';
+interface_exists(\Sylius\Promotion\Checker\Comparison\ComparisonOperatorMatcherInterface::class);
 
-    /**
-     * @return array<string, string>
-     */
-    public function getAvailableComparisonOperators(): array;
-
-    public function getDefaultComparisonOperator(): string;
-
-    public function match(int $subjectValue, int $configuredValue, string $comparisonOperator): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Checker\Comparison\ComparisonOperatorMatcherInterface" instead. */
+    interface ComparisonOperatorMatcherInterface extends \Sylius\Promotion\Checker\Comparison\ComparisonOperatorMatcherInterface
+    {
+    }
 }

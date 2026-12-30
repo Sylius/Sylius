@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Criteria;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Promotion\Model\CatalogPromotionInterface;
+interface_exists(\Sylius\Promotion\Criteria\CriteriaInterface::class);
 
-interface CriteriaInterface
-{
-    public function filterQueryBuilder(QueryBuilder $queryBuilder): QueryBuilder;
-
-    public function verify(CatalogPromotionInterface $catalogPromotion): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Criteria\CriteriaInterface" instead. */
+    interface CriteriaInterface extends \Sylius\Promotion\Criteria\CriteriaInterface
+    {
+    }
 }

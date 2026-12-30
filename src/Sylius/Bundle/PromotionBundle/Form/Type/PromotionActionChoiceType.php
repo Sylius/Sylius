@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Form\Type;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Promotion\Symfony\Form\Type\PromotionActionChoiceType::class);
 
-final class PromotionActionChoiceType extends AbstractType
-{
-    /** @param array<mixed> $actions */
-    public function __construct(private array $actions)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\Form\Type\PromotionActionChoiceType" instead. */
+    final class PromotionActionChoiceType extends \Sylius\Promotion\Symfony\Form\Type\PromotionActionChoiceType
     {
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'choices' => array_flip($this->actions),
-        ]);
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_action_choice';
     }
 }

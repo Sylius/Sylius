@@ -13,23 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Promotion\Repository;
 
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Promotion\Repository\PromotionRepositoryInterface::class);
 
-/**
- * @template T of PromotionInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface PromotionRepositoryInterface extends RepositoryInterface
-{
+if (false) {
     /**
-     * @return PromotionInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Promotion\Repository\PromotionRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Promotion\Model\PromotionInterface
+     *
+     * @extends \Sylius\Promotion\Repository\PromotionRepositoryInterface<T>
      */
-    public function findActive(): array;
-
-    /**
-     * @return PromotionInterface[]
-     */
-    public function findByName(string $name): array;
+    interface PromotionRepositoryInterface extends \Sylius\Promotion\Repository\PromotionRepositoryInterface
+    {
+    }
 }

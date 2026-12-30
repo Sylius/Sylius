@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
+class_exists(\Sylius\Promotion\Symfony\DependencyInjection\Compiler\RegisterRuleCheckersPass::class);
 
-final class RegisterRuleCheckersPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Symfony\DependencyInjection\Compiler\RegisterRuleCheckersPass" instead. */
+    final class RegisterRuleCheckersPass extends \Sylius\Promotion\Symfony\DependencyInjection\Compiler\RegisterRuleCheckersPass
     {
-        if (!$container->has('sylius.registry.promotion.rule_checker') || !$container->has('sylius.form_registry.promotion_rule_checker')) {
-            return;
-        }
-
-        $promotionRuleCheckerRegistry = $container->getDefinition('sylius.registry.promotion.rule_checker');
-        $promotionRuleCheckerFormTypeRegistry = $container->getDefinition('sylius.form_registry.promotion_rule_checker');
-
-        $promotionRuleCheckerTypeToLabelMap = [];
-        foreach ($container->findTaggedServiceIds('sylius.promotion_rule_checker') as $id => $attributes) {
-            foreach ($attributes as $attribute) {
-                if (!isset($attribute['type'], $attribute['label'], $attribute['form_type'])) {
-                    throw new \InvalidArgumentException('Tagged rule checker `' . $id . '` needs to have `type`, `form_type` and `label` attributes.');
-                }
-
-                $promotionRuleCheckerTypeToLabelMap[$attribute['type']] = $attribute['label'];
-                $promotionRuleCheckerRegistry->addMethodCall('register', [$attribute['type'], new Reference($id)]);
-                $promotionRuleCheckerFormTypeRegistry->addMethodCall('add', [$attribute['type'], 'default', $attribute['form_type']]);
-            }
-        }
-
-        $container->setParameter('sylius.promotion_rules', $promotionRuleCheckerTypeToLabelMap);
     }
 }

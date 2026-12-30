@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PromotionBundle\Criteria;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Promotion\Model\CatalogPromotionInterface;
+class_exists(\Sylius\Promotion\Criteria\Enabled::class);
 
-final class Enabled implements CriteriaInterface
-{
-    public function filterQueryBuilder(QueryBuilder $queryBuilder): QueryBuilder
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Promotion\Criteria\Enabled" instead. */
+    final class Enabled extends \Sylius\Promotion\Criteria\Enabled
     {
-        $root = $queryBuilder->getRootAliases()[0];
-
-        $queryBuilder
-            ->andWhere($root . '.enabled = :enabled')
-            ->setParameter('enabled', true)
-        ;
-
-        return $queryBuilder;
-    }
-
-    public function verify(CatalogPromotionInterface $catalogPromotion): bool
-    {
-        return $catalogPromotion->isEnabled();
     }
 }

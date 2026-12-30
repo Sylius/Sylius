@@ -31,8 +31,6 @@ use Sylius\Bundle\CoreBundle\Form\Type\Promotion\Rule\CustomerGroupConfiguration
 use Sylius\Bundle\CoreBundle\Form\Type\Promotion\Rule\HasTaxonConfigurationType;
 use Sylius\Bundle\CoreBundle\Form\Type\Promotion\Rule\NthOrderConfigurationType;
 use Sylius\Bundle\CoreBundle\Form\Type\Promotion\Rule\ShippingCountryConfigurationType;
-use Sylius\Bundle\PromotionBundle\Form\Type\Action\PercentageDiscountConfigurationType;
-use Sylius\Bundle\PromotionBundle\Form\Type\Rule\CartQuantityConfigurationType;
 use Sylius\Component\Core\Factory\PromotionActionFactory;
 use Sylius\Component\Core\Factory\PromotionActionFactoryInterface;
 use Sylius\Component\Core\Factory\PromotionRuleFactory;
@@ -68,6 +66,8 @@ use Sylius\Component\Core\Promotion\Remover\UnusedPromotionCouponRemover;
 use Sylius\Component\Core\Promotion\Remover\UnusedPromotionCouponRemoverInterface;
 use Sylius\Component\Core\Promotion\Updater\Rule\HasTaxonRuleUpdater;
 use Sylius\Component\Core\Provider\ActivePromotionsByChannelProvider;
+use Sylius\Promotion\Symfony\Form\Type\Action\PercentageDiscountConfigurationType;
+use Sylius\Promotion\Symfony\Form\Type\Rule\CartQuantityConfigurationType;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

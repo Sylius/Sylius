@@ -19,10 +19,10 @@ use Sylius\Bundle\CoreBundle\CatalogPromotion\Announcer\CatalogPromotionRemovalA
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Processor\CatalogPromotionRemovalProcessor;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Processor\CatalogPromotionRemovalProcessorInterface;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Promotion\Exception\CatalogPromotionNotFoundException;
-use Sylius\Component\Promotion\Exception\InvalidCatalogPromotionStateException;
-use Sylius\Component\Promotion\Model\CatalogPromotionStates;
-use Sylius\Component\Promotion\Repository\CatalogPromotionRepositoryInterface;
+use Sylius\Promotion\Exception\CatalogPromotionNotFoundException;
+use Sylius\Promotion\Exception\InvalidCatalogPromotionStateException;
+use Sylius\Promotion\Model\CatalogPromotionStates;
+use Sylius\Promotion\Repository\CatalogPromotionRepositoryInterface;
 
 final class CatalogPromotionRemovalProcessorTest extends TestCase
 {

@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\OrderProcessing\OrderPromotionProcessor;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
-use Sylius\Component\Promotion\Processor\PromotionProcessorInterface;
+use Sylius\Promotion\Processor\PromotionProcessorInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPromotionProcessorTest extends TestCase
