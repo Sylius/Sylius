@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\AdjustableInterface;
-use Sylius\Component\Order\Model\OrderAwareInterface;
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
 use Sylius\Component\Shipping\Model\ShipmentInterface as BaseShipmentInterface;
+use Sylius\Order\Model\AdjustableInterface;
+use Sylius\Order\Model\OrderAwareInterface;
+use Sylius\Order\Model\OrderInterface as BaseOrderInterface;
 
 interface ShipmentInterface extends BaseShipmentInterface, OrderAwareInterface, AdjustableInterface
 {

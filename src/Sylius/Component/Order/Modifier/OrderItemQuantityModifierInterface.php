@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Modifier;
 
-use Sylius\Component\Order\Model\OrderItemInterface;
+interface_exists(\Sylius\Order\Modifier\OrderItemQuantityModifierInterface::class);
 
-interface OrderItemQuantityModifierInterface
-{
-    public function modify(OrderItemInterface $orderItem, int $targetQuantity): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Modifier\OrderItemQuantityModifierInterface" instead. */
+    interface OrderItemQuantityModifierInterface extends \Sylius\Order\Modifier\OrderItemQuantityModifierInterface
+    {
+    }
 }

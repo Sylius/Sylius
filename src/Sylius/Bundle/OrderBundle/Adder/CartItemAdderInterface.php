@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\Adder;
 
-use Sylius\Bundle\OrderBundle\Controller\AddToCartCommandInterface;
+interface_exists(\Sylius\Order\Adder\CartItemAdderInterface::class);
 
-interface CartItemAdderInterface
-{
-    public function add(AddToCartCommandInterface $addToCartCommand): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Adder\CartItemAdderInterface" instead. */
+    interface CartItemAdderInterface extends \Sylius\Order\Adder\CartItemAdderInterface
+    {
+    }
 }

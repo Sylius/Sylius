@@ -24,8 +24,8 @@ use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Order\Context\CartContextInterface;
-use Sylius\Component\Order\Context\CartNotFoundException;
+use Sylius\Order\Context\CartContextInterface;
+use Sylius\Order\Context\CartNotFoundException;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Messenger\Envelope;
@@ -76,8 +76,8 @@ final class ApiCartBlamerListenerTest extends TestCase
 
     public function testThrowsAnExceptionWhenCartDoesNotImplementCoreOrderInterfaceOnInteractiveLogin(): void
     {
-        /** @var \Sylius\Component\Order\Model\OrderInterface|MockObject $orderMock */
-        $orderMock = $this->createMock(\Sylius\Component\Order\Model\OrderInterface::class);
+        /** @var \Sylius\Order\Model\OrderInterface|MockObject $orderMock */
+        $orderMock = $this->createMock(\Sylius\Order\Model\OrderInterface::class);
         /** @var ShopUserInterface|MockObject $userMock */
         $userMock = $this->createMock(ShopUserInterface::class);
         /** @var Request|MockObject $requestMock */

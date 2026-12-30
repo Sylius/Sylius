@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Assigner;
 
 use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
 use Sylius\Component\Promotion\Model\PromotionCouponInterface;
 use Sylius\Component\Promotion\Repository\PromotionCouponRepositoryInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 
 final readonly class OrderPromotionCodeAssigner implements OrderPromotionCodeAssignerInterface
 {

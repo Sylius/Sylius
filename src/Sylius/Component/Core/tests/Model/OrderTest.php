@@ -30,10 +30,10 @@ use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Model\PromotionInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\OrderShippingStates;
-use Sylius\Component\Order\Model\Order as BaseOrder;
-use Sylius\Component\Order\Model\OrderInterface;
 use Sylius\Component\Promotion\Model\PromotionCouponInterface;
 use Sylius\Component\Shipping\Model\ShipmentUnitInterface;
+use Sylius\Order\Model\Order as BaseOrder;
+use Sylius\Order\Model\OrderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderTest extends TestCase

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\OrderSequenceInterface as BaseOrderSequenceInterface;
+use Sylius\Order\Model\OrderSequenceInterface as BaseOrderSequenceInterface;
 use Sylius\Resource\Model\VersionedInterface;
 
 interface OrderSequenceInterface extends BaseOrderSequenceInterface, VersionedInterface

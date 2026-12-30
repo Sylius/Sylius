@@ -16,8 +16,8 @@ namespace Sylius\Bundle\ApiBundle\CommandHandler\Cart;
 use Sylius\Bundle\ApiBundle\Command\Cart\RemoveItemFromCart;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Order\Modifier\OrderModifierInterface;
-use Sylius\Component\Order\Repository\OrderItemRepositoryInterface;
+use Sylius\Order\Modifier\OrderModifierInterface;
+use Sylius\Order\Repository\OrderItemRepositoryInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Webmozart\Assert\Assert;
 

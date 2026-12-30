@@ -22,7 +22,7 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\OrderPaymentTransitions;
 use Sylius\Component\Core\StateResolver\OrderPaymentStateResolver;
-use Sylius\Component\Order\StateResolver\StateResolverInterface;
+use Sylius\Order\StateResolver\StateResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPaymentStateResolverTest extends TestCase

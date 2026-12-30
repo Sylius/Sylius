@@ -40,7 +40,7 @@
         "sylius/customer": "^2.0",
         "sylius/inventory": "^2.0",
         "sylius/locale": "^2.0",
-        "sylius/order": "^2.0",
+        "sylius/order": "^2.4",
         "sylius/payment": "^2.0",
         "sylius/product": "^2.0",
         "sylius/promotion": "^2.0",

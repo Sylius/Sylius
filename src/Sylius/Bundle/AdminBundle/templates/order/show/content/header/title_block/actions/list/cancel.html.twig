@@ -1,6 +1,6 @@
 {% set order = hookable_metadata.context.resource %}
 
-{% if sylius_sm_can(order, constant('Sylius\\Component\\Order\\OrderTransitions::GRAPH'), constant('Sylius\\Component\\Order\\OrderTransitions::TRANSITION_CANCEL')) %}
+{% if sylius_sm_can(order, constant('Sylius\\Order\\OrderTransitions::GRAPH'), constant('Sylius\\Order\\OrderTransitions::TRANSITION_CANCEL')) %}
     <form action="{{ path('sylius_admin_order_cancel', {'id': order.id}) }}" method="POST" novalidate>
         <input type="hidden" name="_method" value="PUT">
         {% if sylius_csrf_protection_enabled() %}

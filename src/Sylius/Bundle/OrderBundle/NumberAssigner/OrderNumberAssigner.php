@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\NumberAssigner;
 
-use Sylius\Bundle\OrderBundle\NumberGenerator\OrderNumberGeneratorInterface;
-use Sylius\Component\Order\Model\OrderInterface;
+class_exists(\Sylius\Order\NumberAssigner\OrderNumberAssigner::class);
 
-final class OrderNumberAssigner implements OrderNumberAssignerInterface
-{
-    public function __construct(private OrderNumberGeneratorInterface $numberGenerator)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\NumberAssigner\OrderNumberAssigner" instead. */
+    final class OrderNumberAssigner extends \Sylius\Order\NumberAssigner\OrderNumberAssigner
     {
-    }
-
-    public function assignNumber(OrderInterface $order): void
-    {
-        if (null !== $order->getNumber()) {
-            return;
-        }
-
-        $order->setNumber($this->numberGenerator->generate($order));
     }
 }

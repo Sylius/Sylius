@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Type;
 
-use Sylius\Bundle\OrderBundle\Form\Type\CartItemType as BaseCartItemType;
+use Sylius\Order\Symfony\Form\Type\CartItemType as BaseCartItemType;
 use Symfony\Component\Form\AbstractType;
 
 final class CartItemType extends AbstractType

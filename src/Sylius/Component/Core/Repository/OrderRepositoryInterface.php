@@ -18,8 +18,8 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PromotionCouponInterface;
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
-use Sylius\Component\Order\Repository\OrderRepositoryInterface as BaseOrderRepositoryInterface;
+use Sylius\Order\Model\OrderInterface as BaseOrderInterface;
+use Sylius\Order\Repository\OrderRepositoryInterface as BaseOrderRepositoryInterface;
 
 /**
  * @template T of OrderInterface

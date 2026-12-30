@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\OrderProcessing;
 
 use Sylius\Component\Core\Repository\OrderItemUnitRepositoryInterface;
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
+use Sylius\Order\Model\OrderInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 
 final class OrderItemUnitAdjustmentsPreloader implements OrderProcessorInterface
 {

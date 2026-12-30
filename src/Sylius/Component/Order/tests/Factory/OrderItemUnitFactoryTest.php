@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Order\Factory;
+namespace Tests\Sylius\Order\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Order\Factory\OrderItemUnitFactory;
-use Sylius\Component\Order\Factory\OrderItemUnitFactoryInterface;
-use Sylius\Component\Order\Model\OrderItemInterface;
-use Sylius\Component\Order\Model\OrderItemUnit;
-use Sylius\Component\Order\Model\OrderItemUnitInterface;
+use Sylius\Order\Factory\OrderItemUnitFactory;
+use Sylius\Order\Factory\OrderItemUnitFactoryInterface;
+use Sylius\Order\Model\OrderItemInterface;
+use Sylius\Order\Model\OrderItemUnit;
+use Sylius\Order\Model\OrderItemUnitInterface;
 use Sylius\Resource\Exception\UnsupportedMethodException;
 
 #[AllowMockObjectsWithoutExpectations]

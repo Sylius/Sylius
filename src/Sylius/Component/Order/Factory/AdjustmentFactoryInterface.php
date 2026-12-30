@@ -13,22 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Factory;
 
-use Sylius\Component\Order\Model\AdjustmentInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Order\Factory\AdjustmentFactoryInterface::class);
 
-/**
- * @template T of AdjustmentInterface
- *
- * @extends FactoryInterface<T>
- */
-interface AdjustmentFactoryInterface extends FactoryInterface
-{
-    /** @param array<mixed> $details */
-    public function createWithData(
-        string $type,
-        string $label,
-        int $amount,
-        bool $neutral = false,
-        array $details = [],
-    ): AdjustmentInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Order\Factory\AdjustmentFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Order\Model\AdjustmentInterface
+     *
+     * @extends \Sylius\Order\Factory\AdjustmentFactoryInterface<T>
+     */
+    interface AdjustmentFactoryInterface extends \Sylius\Order\Factory\AdjustmentFactoryInterface
+    {
+    }
 }

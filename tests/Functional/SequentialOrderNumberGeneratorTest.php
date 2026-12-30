@@ -18,8 +18,8 @@ use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Bundle\OrderBundle\NumberGenerator\OrderNumberGeneratorInterface;
 use Sylius\Component\Core\Model\Order;
+use Sylius\Order\NumberGenerator\OrderNumberGeneratorInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class SequentialOrderNumberGeneratorTest extends KernelTestCase

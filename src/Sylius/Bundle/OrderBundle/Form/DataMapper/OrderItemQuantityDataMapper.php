@@ -13,42 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\Form\DataMapper;
 
-use Doctrine\Common\Collections\ArrayCollection;
-use Sylius\Component\Order\Modifier\OrderItemQuantityModifierInterface;
-use Symfony\Component\Form\DataMapperInterface;
+class_exists(\Sylius\Order\Symfony\Form\DataMapper\OrderItemQuantityDataMapper::class);
 
-/**
- * @internal
- */
-class OrderItemQuantityDataMapper implements DataMapperInterface
-{
-    public function __construct(
-        private OrderItemQuantityModifierInterface $orderItemQuantityModifier,
-        private DataMapperInterface $propertyPathDataMapper,
-    ) {
-    }
-
-    public function mapDataToForms($viewData, $forms): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Symfony\Form\DataMapper\OrderItemQuantityDataMapper" instead. */
+    class OrderItemQuantityDataMapper extends \Sylius\Order\Symfony\Form\DataMapper\OrderItemQuantityDataMapper
     {
-        $this->propertyPathDataMapper->mapDataToForms($viewData, $forms);
-    }
-
-    public function mapFormsToData($forms, &$viewData): void
-    {
-        $formsOtherThanQuantity = [];
-        foreach ($forms as $form) {
-            if ('quantity' === $form->getName()) {
-                $targetQuantity = $form->getData();
-                $this->orderItemQuantityModifier->modify($viewData, (int) $targetQuantity);
-
-                continue;
-            }
-
-            $formsOtherThanQuantity[] = $form;
-        }
-
-        if (!empty($formsOtherThanQuantity)) {
-            $this->propertyPathDataMapper->mapFormsToData(new ArrayCollection($formsOtherThanQuantity), $viewData);
-        }
     }
 }

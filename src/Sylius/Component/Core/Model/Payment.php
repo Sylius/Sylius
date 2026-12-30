@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
 use Sylius\Component\Payment\Model\Payment as BasePayment;
+use Sylius\Order\Model\OrderInterface as BaseOrderInterface;
 use Webmozart\Assert\Assert;
 
 class Payment extends BasePayment implements PaymentInterface

@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Order\Model;
+namespace Tests\Sylius\Order\Model;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Order\Model\AdjustableInterface;
-use Sylius\Component\Order\Model\AdjustmentInterface;
-use Sylius\Component\Order\Model\Order;
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Order\Model\OrderItemInterface;
+use Sylius\Order\Model\AdjustableInterface;
+use Sylius\Order\Model\AdjustmentInterface;
+use Sylius\Order\Model\Order;
+use Sylius\Order\Model\OrderInterface;
+use Sylius\Order\Model\OrderItemInterface;
 use Sylius\Resource\Model\TimestampableInterface;
 
 #[AllowMockObjectsWithoutExpectations]

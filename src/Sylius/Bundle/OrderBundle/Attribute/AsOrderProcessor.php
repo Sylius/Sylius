@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsOrderProcessor
-{
-    public const SERVICE_TAG = 'sylius.order_processor';
+class_exists(\Sylius\Order\Attribute\AsOrderProcessor::class);
 
-    public function __construct(
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getPriority(): int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Attribute\AsOrderProcessor" instead. */
+    final class AsOrderProcessor extends \Sylius\Order\Attribute\AsOrderProcessor
     {
-        return $this->priority;
     }
 }

@@ -13,35 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Order\Repository\OrderRepositoryInterface::class);
 
-/**
- * @template T of OrderInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface OrderRepositoryInterface extends RepositoryInterface
-{
-    public function countPlacedOrders(): int;
-
-    /** @return T[] */
-    public function findLatest(int $count): array;
-
-    public function findLatestCart(): ?OrderInterface;
-
-    public function findOneByNumber(string $number): ?OrderInterface;
-
-    public function findOneByTokenValue(string $tokenValue): ?OrderInterface;
-
-    public function findCartById(mixed $id): ?OrderInterface;
-
-    /** @return T[] */
-    public function findCartsNotModifiedSince(\DateTimeInterface $terminalDate, ?int $limit = null): array;
-
-    public function createCartQueryBuilder(): QueryBuilder;
-
-    /** @return T[] */
-    public function findAllExceptCarts(): array;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Order\Repository\OrderRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Order\Model\OrderInterface
+     *
+     * @extends \Sylius\Order\Repository\OrderRepositoryInterface<T>
+     */
+    interface OrderRepositoryInterface extends \Sylius\Order\Repository\OrderRepositoryInterface
+    {
+    }
 }

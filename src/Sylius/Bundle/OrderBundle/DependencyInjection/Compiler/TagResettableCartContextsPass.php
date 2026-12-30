@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Contracts\Service\ResetInterface;
+class_exists(\Sylius\Order\Symfony\DependencyInjection\Compiler\TagResettableCartContextsPass::class);
 
-final class TagResettableCartContextsPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Symfony\DependencyInjection\Compiler\TagResettableCartContextsPass" instead. */
+    final class TagResettableCartContextsPass extends \Sylius\Order\Symfony\DependencyInjection\Compiler\TagResettableCartContextsPass
     {
-        $taggedServices = $container->findTaggedServiceIds(RegisterCartContextsPass::CART_CONTEXT_SERVICE_TAG);
-
-        foreach ($taggedServices as $id => $tags) {
-            $definition = $container->getDefinition($id);
-
-            if ($definition->hasTag('kernel.reset')) {
-                continue;
-            }
-
-            if (is_subclass_of($definition->getClass(), ResetInterface::class)) {
-                $definition->addTag('kernel.reset', ['method' => 'reset']);
-            }
-        }
     }
 }

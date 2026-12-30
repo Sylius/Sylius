@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Context;
 
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+class_exists(\Sylius\Order\Context\CartContext::class);
 
-final class CartContext implements CartContextInterface
-{
-    /** @param FactoryInterface<OrderInterface> $cartFactory */
-    public function __construct(private FactoryInterface $cartFactory)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Context\CartContext" instead. */
+    final class CartContext extends \Sylius\Order\Context\CartContext
     {
-    }
-
-    public function getCart(): OrderInterface
-    {
-        return $this->cartFactory->createNew();
     }
 }

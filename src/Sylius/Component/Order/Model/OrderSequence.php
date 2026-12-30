@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Model;
 
-class OrderSequence implements OrderSequenceInterface
-{
-    /** @var mixed */
-    protected $id;
+class_exists(\Sylius\Order\Model\OrderSequence::class);
 
-    /** @var int */
-    protected $index = 0;
-
-    public function getId()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Model\OrderSequence" instead. */
+    class OrderSequence extends \Sylius\Order\Model\OrderSequence
     {
-        return $this->id;
-    }
-
-    public function getIndex(): int
-    {
-        return $this->index;
-    }
-
-    public function incrementIndex(): void
-    {
-        ++$this->index;
     }
 }

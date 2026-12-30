@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order;
 
-interface OrderTransitions
-{
-    public const GRAPH = 'sylius_order';
+interface_exists(\Sylius\Order\OrderTransitions::class);
 
-    public const TRANSITION_CREATE = 'create';
-
-    public const TRANSITION_CANCEL = 'cancel';
-
-    public const TRANSITION_FULFILL = 'fulfill';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\OrderTransitions" instead. */
+    interface OrderTransitions extends \Sylius\Order\OrderTransitions
+    {
+    }
 }

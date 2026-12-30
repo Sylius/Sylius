@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Aggregator;
 
-use Sylius\Component\Order\Model\AdjustmentInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Order\Aggregator\AdjustmentsByLabelAggregator::class);
 
-final class AdjustmentsByLabelAggregator implements AdjustmentsAggregatorInterface
-{
-    public function aggregate(iterable $adjustments): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Aggregator\AdjustmentsByLabelAggregator" instead. */
+    final class AdjustmentsByLabelAggregator extends \Sylius\Order\Aggregator\AdjustmentsByLabelAggregator
     {
-        $aggregatedAdjustments = [];
-        foreach ($adjustments as $adjustment) {
-            Assert::isInstanceOf($adjustment, AdjustmentInterface::class);
-
-            if (!isset($aggregatedAdjustments[$adjustment->getLabel()])) {
-                $aggregatedAdjustments[$adjustment->getLabel()] = 0;
-            }
-
-            $aggregatedAdjustments[$adjustment->getLabel()] += $adjustment->getAmount();
-        }
-
-        return $aggregatedAdjustments;
     }
 }

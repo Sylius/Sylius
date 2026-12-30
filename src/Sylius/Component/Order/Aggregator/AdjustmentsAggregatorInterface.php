@@ -13,16 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Aggregator;
 
-use Sylius\Component\Order\Model\AdjustmentInterface;
+interface_exists(\Sylius\Order\Aggregator\AdjustmentsAggregatorInterface::class);
 
-interface AdjustmentsAggregatorInterface
-{
-    /**
-     * @param iterable<AdjustmentInterface> $adjustments
-     *
-     * @return array<string, int>
-     *
-     * @throws \InvalidArgumentException
-     */
-    public function aggregate(iterable $adjustments): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Aggregator\AdjustmentsAggregatorInterface" instead. */
+    interface AdjustmentsAggregatorInterface extends \Sylius\Order\Aggregator\AdjustmentsAggregatorInterface
+    {
+    }
 }

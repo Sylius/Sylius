@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\DataMapperInterface;
-use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Order\Symfony\Form\Type\CartItemType::class);
 
-class CartItemType extends AbstractResourceType
-{
-    public function __construct(
-        string $dataClass,
-        array $validationGroups,
-        private DataMapperInterface $dataMapper,
-    ) {
-        parent::__construct($dataClass, $validationGroups);
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Symfony\Form\Type\CartItemType" instead. */
+    class CartItemType extends \Sylius\Order\Symfony\Form\Type\CartItemType
     {
-        $builder
-            ->add('quantity', IntegerType::class, [
-                'attr' => ['min' => 1],
-                'label' => 'sylius.ui.quantity',
-            ])
-            ->setDataMapper($this->dataMapper)
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_cart_item';
     }
 }

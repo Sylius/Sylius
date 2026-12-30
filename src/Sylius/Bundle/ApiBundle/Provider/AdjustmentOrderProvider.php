@@ -16,7 +16,7 @@ namespace Sylius\Bundle\ApiBundle\Provider;
 use Sylius\Component\Core\Model\AdjustmentInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Core\Model\OrderItemUnitInterface;
-use Sylius\Component\Order\Model\OrderInterface;
+use Sylius\Order\Model\OrderInterface;
 
 /** @experimental */
 final class AdjustmentOrderProvider implements AdjustmentOrderProviderInterface

@@ -22,7 +22,7 @@ use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Core\Model\OrderItemUnitInterface;
 use Sylius\Component\Core\OrderProcessing\OrderItemUnitAdjustmentsPreloader;
 use Sylius\Component\Core\Repository\OrderItemUnitRepositoryInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderItemUnitAdjustmentsPreloaderTest extends TestCase

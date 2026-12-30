@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\OrderItem as BaseOrderItem;
-use Sylius\Component\Order\Model\OrderItemInterface as BaseOrderItemInterface;
-use Sylius\Component\Order\Model\OrderItemUnitInterface as BaseOrderItemUnitInterface;
+use Sylius\Order\Model\OrderItem as BaseOrderItem;
+use Sylius\Order\Model\OrderItemInterface as BaseOrderItemInterface;
+use Sylius\Order\Model\OrderItemUnitInterface as BaseOrderItemUnitInterface;
 use Webmozart\Assert\Assert;
 
 class OrderItem extends BaseOrderItem implements OrderItemInterface

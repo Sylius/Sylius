@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
 use Doctrine\DBAL\Types\Types;
-use Sylius\Bundle\OrderBundle\Doctrine\ORM\OrderItemRepository as BaseOrderItemRepository;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Core\Repository\OrderItemRepositoryInterface;
+use Sylius\Order\Doctrine\ORM\OrderItemRepository as BaseOrderItemRepository;
 
 /**
  * @template T of OrderItemInterface

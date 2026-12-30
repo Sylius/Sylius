@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Order\Factory;
+namespace Tests\Sylius\Order\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Order\Factory\AdjustmentFactory;
-use Sylius\Component\Order\Factory\AdjustmentFactoryInterface;
-use Sylius\Component\Order\Model\AdjustmentInterface;
+use Sylius\Order\Factory\AdjustmentFactory;
+use Sylius\Order\Factory\AdjustmentFactoryInterface;
+use Sylius\Order\Model\AdjustmentInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

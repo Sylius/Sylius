@@ -15,9 +15,9 @@ namespace Sylius\Bundle\CoreBundle\Order\NumberGenerator;
 
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
-use Sylius\Bundle\OrderBundle\NumberGenerator\OrderNumberGeneratorInterface;
 use Sylius\Component\Core\Model\OrderSequenceInterface;
-use Sylius\Component\Order\Model\OrderInterface;
+use Sylius\Order\Model\OrderInterface;
+use Sylius\Order\NumberGenerator\OrderNumberGeneratorInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 

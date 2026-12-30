@@ -17,7 +17,7 @@ use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderItemUnitInterface;
 use Sylius\Component\Core\Repository\OrderItemUnitRepositoryInterface;
-use Sylius\Component\Order\Model\OrderItemUnitInterface as BaseOrderItemUnitInterface;
+use Sylius\Order\Model\OrderItemUnitInterface as BaseOrderItemUnitInterface;
 
 /**
  * @template T of OrderItemUnitInterface

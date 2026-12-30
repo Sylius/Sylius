@@ -15,7 +15,7 @@ namespace Sylius\Bundle\AdminBundle\Twig;
 
 use Sylius\Component\Core\Model\AdjustmentInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Order\Model\AdjustmentInterface as BaseAdjustmentInterface;
+use Sylius\Order\Model\AdjustmentInterface as BaseAdjustmentInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 

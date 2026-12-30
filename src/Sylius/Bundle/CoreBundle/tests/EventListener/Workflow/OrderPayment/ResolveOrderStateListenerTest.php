@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 use stdClass;
 use Sylius\Bundle\CoreBundle\EventListener\Workflow\OrderPayment\ResolveOrderStateListener;
 use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Order\StateResolver\StateResolverInterface;
+use Sylius\Order\StateResolver\StateResolverInterface;
 use Symfony\Component\Workflow\Event\CompletedEvent;
 use Symfony\Component\Workflow\Marking;
 

@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\DependencyInjection\Compiler;
 
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler\PrioritizedCompositeServicePass;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+class_exists(\Sylius\Order\Symfony\DependencyInjection\Compiler\RegisterProcessorsPass::class);
 
-final class RegisterProcessorsPass extends PrioritizedCompositeServicePass
-{
-    public const PROCESSOR_SERVICE_TAG = 'sylius.order_processor';
-
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Symfony\DependencyInjection\Compiler\RegisterProcessorsPass" instead. */
+    final class RegisterProcessorsPass extends \Sylius\Order\Symfony\DependencyInjection\Compiler\RegisterProcessorsPass
     {
-        parent::__construct(
-            'sylius.order_processing.order_processor',
-            'sylius.order_processing.order_processor.composite',
-            self::PROCESSOR_SERVICE_TAG,
-            'addProcessor',
-        );
-    }
-
-    public function process(ContainerBuilder $container): void
-    {
-        parent::process($container);
-
-        $container->setAlias(OrderProcessorInterface::class, 'sylius.order_processing.order_processor');
     }
 }

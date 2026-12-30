@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\Resetter;
 
-use Sylius\Component\Order\Model\OrderInterface;
+interface_exists(\Sylius\Order\Resetter\CartChangesResetterInterface::class);
 
-interface CartChangesResetterInterface
-{
-    public function resetChanges(OrderInterface $cart): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Resetter\CartChangesResetterInterface" instead. */
+    interface CartChangesResetterInterface extends \Sylius\Order\Resetter\CartChangesResetterInterface
+    {
+    }
 }

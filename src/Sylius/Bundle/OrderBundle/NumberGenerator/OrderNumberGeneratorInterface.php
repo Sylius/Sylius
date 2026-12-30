@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\NumberGenerator;
 
-use Sylius\Component\Order\Model\OrderInterface;
+interface_exists(\Sylius\Order\NumberGenerator\OrderNumberGeneratorInterface::class);
 
-interface OrderNumberGeneratorInterface
-{
-    public function generate(OrderInterface $order): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\NumberGenerator\OrderNumberGeneratorInterface" instead. */
+    interface OrderNumberGeneratorInterface extends \Sylius\Order\NumberGenerator\OrderNumberGeneratorInterface
+    {
+    }
 }

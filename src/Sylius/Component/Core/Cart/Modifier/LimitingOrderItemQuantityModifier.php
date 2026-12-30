@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Cart\Modifier;
 
-use Sylius\Component\Order\Model\OrderItemInterface;
-use Sylius\Component\Order\Modifier\OrderItemQuantityModifierInterface;
+use Sylius\Order\Model\OrderItemInterface;
+use Sylius\Order\Modifier\OrderItemQuantityModifierInterface;
 
 final class LimitingOrderItemQuantityModifier implements OrderItemQuantityModifierInterface
 {

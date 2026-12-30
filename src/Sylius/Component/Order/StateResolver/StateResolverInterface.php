@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\StateResolver;
 
-use Sylius\Component\Order\Model\OrderInterface;
+interface_exists(\Sylius\Order\StateResolver\StateResolverInterface::class);
 
-interface StateResolverInterface
-{
-    public function resolve(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\StateResolver\StateResolverInterface" instead. */
+    interface StateResolverInterface extends \Sylius\Order\StateResolver\StateResolverInterface
+    {
+    }
 }

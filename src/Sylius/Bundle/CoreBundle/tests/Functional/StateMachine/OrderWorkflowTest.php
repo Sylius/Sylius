@@ -19,8 +19,8 @@ use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\Customer;
 use Sylius\Component\Core\Model\Order;
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Order\OrderTransitions;
+use Sylius\Order\Model\OrderInterface;
+use Sylius\Order\OrderTransitions;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 

@@ -16,8 +16,8 @@ namespace Tests\Sylius\Bundle\CoreBundle\EventListener\Workflow\Order;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\EventListener\Workflow\Order\AssignOrderNumberListener;
-use Sylius\Bundle\OrderBundle\NumberAssigner\OrderNumberAssignerInterface;
 use Sylius\Component\Core\Model\Order;
+use Sylius\Order\NumberAssigner\OrderNumberAssignerInterface;
 use Symfony\Component\Workflow\Event\TransitionEvent;
 use Symfony\Component\Workflow\Marking;
 

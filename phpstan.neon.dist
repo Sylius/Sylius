@@ -18,12 +18,27 @@ parameters:
         - '**/Bundle/*/test/src/**.php'
         - '**/Bundle/*/tests/**.php'
         - '**/Bundle/*/Tests/**.php'
+        - '**/Component/*/test/**.php'
         - '**/Component/*/tests/**.php'
         - 'src/Sylius/Behat/**.php'
 
         # Vendor files in subpackages
         - '**/Bundle/*/vendor/**.php'
         - '**/Component/*/vendor/**.php'
+
+        # Stubs of the former names, that will be removed in Sylius 3.0 (one block per package that has moved)
+        - 'src/Sylius/Bundle/OrderBundle'
+        - 'src/Sylius/Component/Order/Aggregator'
+        - 'src/Sylius/Component/Order/Context'
+        - 'src/Sylius/Component/Order/Factory'
+        - 'src/Sylius/Component/Order/Model'
+        - 'src/Sylius/Component/Order/Modifier'
+        - 'src/Sylius/Component/Order/OrderTransitions.php'
+        - 'src/Sylius/Component/Order/Processor'
+        - 'src/Sylius/Component/Order/Remover'
+        - 'src/Sylius/Component/Order/Repository'
+        - 'src/Sylius/Component/Order/StateResolver'
+        - 'src/Sylius/Component/Order/SyliusCartEvents.php'
 
         # Temporary exclusion during upgrade to API Platform 3
         - 'src/Sylius/Bundle/ApiBundle/**.php'
@@ -53,9 +68,13 @@ parameters:
             identifier: class.notFound
         - '/(Interface|Class) [a-zA-Z\\]+Repository[a-zA-Z\\]* specifies template type (\w+) of interface [a-zA-Z\\]+ as [a-zA-Z\\]+ (of [a-zA-Z\\]+ )?but it''s already specified as/' # turns off a weird generics check behavior for repositories
         - '/Method Sylius\\Bundle\\(Admin|Shop)Bundle\\Twig\\Component\\[a-zA-Z\\]+\:\:getDataModelValue\(\) is unused./'
-        - '/Method Sylius\\Component\\(\w+)\\Model\\(\w+)\:\:getId\(\) has no return type specified./'
+        - '/Method Sylius\\(Component\\)?(\w+)\\Model\\(\w+)\:\:getId\(\) has no return type specified./'
         - '/Unable to resolve the template type T in call to method Doctrine\\Persistence\\ObjectManager\:\:getRepository\(\)/' # Doctrine's ObjectManager is not generic-aware
         - '/Trait Sylius\\Bundle\\CoreBundle\\Application\\SyliusPluginTrait is used zero times and is not analysed\./' # Exposed for plugins' usage
+        # Guards of the aliases of the former names, that will be removed in Sylius 3.0
+        -
+            message: '#^Call to function (class|interface|trait)_exists\(\) with ''Sylius\\\\(Bundle|Component)\\\\[^'']+'' and false will always evaluate to false\.$#'
+            identifier: function.impossibleType
         # Intentional overrides
         - '/PHPDoc type string of property Sylius\\Bundle\\PayumBundle\\Request\\GetStatus\:\:\$status is not covariant with PHPDoc type int of overridden property Payum\\Core\\Request\\BaseGetStatus\:\:\$status\./'
         - '/Method Sylius\\Bundle\\UserBundle\\Controller\\UserController\:\:getUser\(\) overrides @final method Sylius\\Bundle\\ResourceBundle\\Controller\\ResourceController\:\:getUser\(\)\./'
@@ -65,6 +84,16 @@ parameters:
           identifier: arguments.count
           count: 1
           path: src/Sylius/Bundle/ShopBundle/Router/LocaleStrippingRouter.php
+
+        # Removed in symfony/dependency-injection 8.0
+        - message: '#^Call to an undefined method Symfony\\Component\\DependencyInjection\\ContainerBuilder::getAutoconfiguredAttributes\(\)\.$#'
+          identifier: method.notFound
+          path: src/Sylius/Abstraction/LegacyNames/src/DependencyInjection/Compiler/LegacyAttributesPass.php
+
+        # Added in symfony/dependency-injection 7.3
+        - message: '#^Call to function method_exists\(\) with Symfony\\Component\\DependencyInjection\\ContainerBuilder and ''getAttributeAutocon…'' will always evaluate to true\.$#'
+          identifier: function.alreadyNarrowedType
+          path: src/Sylius/Abstraction/LegacyNames/src/DependencyInjection/Compiler/LegacyAttributesPass.php
 
         # DBAL 3.x/4.x compatibility - getSchemaManager() removed in DBAL 4.x
         -

@@ -30,8 +30,8 @@ use Sylius\Component\Core\Provider\ZoneProviderInterface;
 use Sylius\Component\Core\Resolver\TaxationAddressResolverInterface;
 use Sylius\Component\Core\Taxation\Exception\UnsupportedTaxCalculationStrategyException;
 use Sylius\Component\Core\Taxation\Strategy\TaxCalculationStrategyInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
 use Sylius\Component\Registry\PrioritizedServiceRegistryInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderTaxesProcessorTest extends TestCase

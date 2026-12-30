@@ -21,10 +21,10 @@ use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Currency\Context\CurrencyNotFoundException;
 use Sylius\Component\Locale\Context\LocaleNotFoundException;
-use Sylius\Component\Order\Context\CartContextInterface;
-use Sylius\Component\Order\Context\CartNotFoundException;
-use Sylius\Component\Order\Context\ResettableCartContextInterface;
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
+use Sylius\Order\Context\CartContextInterface;
+use Sylius\Order\Context\CartNotFoundException;
+use Sylius\Order\Context\ResettableCartContextInterface;
+use Sylius\Order\Model\OrderInterface as BaseOrderInterface;
 use Webmozart\Assert\Assert;
 
 final class ShopBasedCartContext implements ResettableCartContextInterface

@@ -16,7 +16,7 @@ namespace Tests\Sylius\Component\Core\Model;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\OrderSequence;
 use Sylius\Component\Core\Model\OrderSequenceInterface;
-use Sylius\Component\Order\Model\OrderSequence as BaseOrderSequence;
+use Sylius\Order\Model\OrderSequence as BaseOrderSequence;
 use Sylius\Resource\Model\VersionedInterface;
 
 final class OrderSequenceTest extends TestCase
