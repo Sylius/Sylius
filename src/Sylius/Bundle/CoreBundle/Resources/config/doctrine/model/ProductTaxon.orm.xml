@@ -34,7 +34,7 @@
             <join-column name="product_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
         </many-to-one>
 
-        <many-to-one field="taxon" target-entity="Sylius\Component\Taxonomy\Model\TaxonInterface">
+        <many-to-one field="taxon" target-entity="Sylius\Taxonomy\Model\TaxonInterface">
             <join-column name="taxon_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
             <gedmo:sortable-group />
         </many-to-one>

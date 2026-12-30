@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxonomy\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Taxonomy\Model\TaxonsAwareInterface::class);
 
-interface TaxonsAwareInterface
-{
-    /**
-     * @return Collection<array-key, TaxonInterface>
-     */
-    public function getTaxons(): Collection;
-
-    public function hasTaxon(TaxonInterface $taxon): bool;
-
-    public function addTaxon(TaxonInterface $taxon): void;
-
-    public function removeTaxon(TaxonInterface $taxon): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Model\TaxonsAwareInterface" instead. */
+    interface TaxonsAwareInterface extends \Sylius\Taxonomy\Model\TaxonsAwareInterface
+    {
+    }
 }

@@ -29,13 +29,9 @@
     ],
     "require": {
         "php": "^8.3",
-        "stof/doctrine-extensions-bundle": "^1.15",
-        "sylius/resource-bundle": "^1.14.2",
-        "sylius/taxonomy": "^2.0",
-        "symfony/framework-bundle": "^6.4.1 || ^7.4 || ^8.0"
+        "sylius/taxonomy": "^2.4"
     },
     "require-dev": {
-        "doctrine/doctrine-bundle": "^2.18 || ^3.2",
         "doctrine/orm": "^2.20 || ^3.6",
         "phpunit/phpunit": "^12.5",
         "symfony/dependency-injection": "^6.4.1 || ^7.4 || ^8.0"
@@ -64,10 +60,7 @@
     "autoload-dev": {
         "psr-4": {
             "Tests\\Sylius\\Bundle\\TaxonomyBundle\\": "tests/"
-        },
-        "files": [
-            "tests/Functional/app/AppKernel.php"
-        ]
+        }
     },
     "repositories": [
         {

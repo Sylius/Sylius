@@ -15,8 +15,8 @@ namespace Sylius\Bundle\ApiBundle\EventSubscriber;
 
 use ApiPlatform\Symfony\EventListener\EventPriorities;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Taxonomy\Generator\TaxonSlugGeneratorInterface;
-use Sylius\Component\Taxonomy\Model\TaxonTranslationInterface;
+use Sylius\Taxonomy\Generator\TaxonSlugGeneratorInterface;
+use Sylius\Taxonomy\Model\TaxonTranslationInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ViewEvent;

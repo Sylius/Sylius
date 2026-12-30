@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\TaxonomyBundle\Repository;
 
-use Gedmo\Tree\Entity\Repository\NestedTreeRepository;
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
+class_exists(\Sylius\Taxonomy\Doctrine\ORM\TaxonTreeRepository::class);
 
-class TaxonTreeRepository implements TaxonTreeRepositoryInterface
-{
-    /**
-     * @param NestedTreeRepository<TaxonInterface> $nestedTreeRepository
-     */
-    public function __construct(
-        private NestedTreeRepository $nestedTreeRepository,
-    ) {
-    }
-
-    public function children(?object $node = null, bool $direct = false, array|string|null $sortByField = null, array|string $direction = 'ASC', bool $includeNode = false): array|null
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Doctrine\ORM\TaxonTreeRepository" instead. */
+    class TaxonTreeRepository extends \Sylius\Taxonomy\Doctrine\ORM\TaxonTreeRepository
     {
-        return $this->nestedTreeRepository->children($node, $direct, $sortByField, $direction, $includeNode);
     }
 }

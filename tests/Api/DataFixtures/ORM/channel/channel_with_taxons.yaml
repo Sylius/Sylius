@@ -60,7 +60,7 @@ Sylius\Component\Core\Model\Taxon:
         parent: "@category_taxon"
         position: 1
 
-Sylius\Component\Taxonomy\Model\TaxonTranslation:
+Sylius\Taxonomy\Model\TaxonTranslation:
     en_category_translation:
         slug: "categories"
         locale: "en_US"

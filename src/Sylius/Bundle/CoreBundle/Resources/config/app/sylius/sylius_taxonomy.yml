@@ -6,4 +6,4 @@ sylius_taxonomy:
         taxon:
             classes:
                 model: Sylius\Component\Core\Model\Taxon
-                repository: Sylius\Bundle\TaxonomyBundle\Doctrine\ORM\TaxonRepository
+                repository: Sylius\Taxonomy\Doctrine\ORM\TaxonRepository

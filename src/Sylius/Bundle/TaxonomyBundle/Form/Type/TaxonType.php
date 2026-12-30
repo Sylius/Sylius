@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\TaxonomyBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Sylius\Bundle\ResourceBundle\Form\Type\ResourceTranslationsType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Taxonomy\Symfony\Form\Type\TaxonType::class);
 
-final class TaxonType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Symfony\Form\Type\TaxonType" instead. */
+    final class TaxonType extends \Sylius\Taxonomy\Symfony\Form\Type\TaxonType
     {
-        $builder
-            ->add('translations', ResourceTranslationsType::class, [
-                'entry_type' => TaxonTranslationType::class,
-                'label' => 'sylius.form.taxon.name',
-            ])
-            ->add('enabled', CheckboxType::class, [
-                'required' => false,
-                'label' => 'sylius.form.taxon.enabled',
-            ])
-            ->addEventSubscriber(new AddCodeFormSubscriber())
-            ->add('parent', TaxonAutocompleteChoiceType::class, [
-                'label' => 'sylius.form.taxon.parent',
-                'required' => false,
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_taxon';
     }
 }

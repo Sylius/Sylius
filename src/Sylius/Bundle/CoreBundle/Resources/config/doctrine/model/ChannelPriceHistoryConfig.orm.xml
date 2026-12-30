@@ -33,7 +33,7 @@
             </options>
         </field>
 
-        <many-to-many field="taxonsExcludedFromShowingLowestPrice" target-entity="Sylius\Component\Taxonomy\Model\TaxonInterface">
+        <many-to-many field="taxonsExcludedFromShowingLowestPrice" target-entity="Sylius\Taxonomy\Model\TaxonInterface">
             <join-table name="sylius_channel_price_history_config_excluded_taxons">
                 <join-columns>
                     <join-column name="channel_id" nullable="false" on-delete="CASCADE" />

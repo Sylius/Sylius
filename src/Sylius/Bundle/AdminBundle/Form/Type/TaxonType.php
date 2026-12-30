@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
 use Sylius\Bundle\CoreBundle\Form\Type\Taxon\TaxonImageType;
-use Sylius\Bundle\TaxonomyBundle\Form\Type\TaxonType as BaseTaxonType;
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
+use Sylius\Taxonomy\Model\TaxonInterface;
+use Sylius\Taxonomy\Symfony\Form\Type\TaxonType as BaseTaxonType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\UX\LiveComponent\Form\Type\LiveCollectionType;

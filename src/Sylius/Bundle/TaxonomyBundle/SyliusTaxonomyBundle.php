@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\TaxonomyBundle;
 
-use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
+class_exists(\Sylius\Taxonomy\Symfony\SyliusTaxonomyBundle::class);
 
-final class SyliusTaxonomyBundle extends AbstractResourceBundle
-{
-    /** @return string[] */
-    public function getSupportedDrivers(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Symfony\SyliusTaxonomyBundle" instead. */
+    final class SyliusTaxonomyBundle extends \Sylius\Taxonomy\Symfony\SyliusTaxonomyBundle
     {
-        return [
-            SyliusResourceBundle::DRIVER_DOCTRINE_ORM,
-            SyliusResourceBundle::DRIVER_DOCTRINE_MONGODB_ODM,
-        ];
-    }
-
-    protected function getModelNamespace(): string
-    {
-        return 'Sylius\Component\Taxonomy\Model';
     }
 }

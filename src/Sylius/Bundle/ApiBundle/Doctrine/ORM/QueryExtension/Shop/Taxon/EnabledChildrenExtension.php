@@ -19,7 +19,7 @@ use ApiPlatform\Metadata\Operation;
 use Doctrine\ORM\QueryBuilder;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
+use Sylius\Taxonomy\Model\TaxonInterface;
 
 final readonly class EnabledChildrenExtension implements QueryItemExtensionInterface
 {

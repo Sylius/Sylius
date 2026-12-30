@@ -15,7 +15,7 @@ namespace Sylius\Bundle\ApiBundle\StateProvider\Shop\TaxonTree;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
+use Sylius\Taxonomy\Model\TaxonInterface;
 
 final class TaxonTreeBranchProvider extends AbstractTaxonTreeProvider
 {

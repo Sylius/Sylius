@@ -56,7 +56,7 @@
             </join-table>
         </many-to-many>
 
-        <many-to-one field="mainTaxon" target-entity="Sylius\Component\Taxonomy\Model\TaxonInterface">
+        <many-to-one field="mainTaxon" target-entity="Sylius\Taxonomy\Model\TaxonInterface">
             <join-column name="main_taxon_id" referenced-column-name="id" nullable="true" on-delete="SET NULL" />
         </many-to-one>
 

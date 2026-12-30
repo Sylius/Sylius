@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxonomy\Provider;
 
-use Sylius\Component\Taxonomy\Exception\TaxonNotFoundException;
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
+interface_exists(\Sylius\Taxonomy\Provider\TaxonTreeProviderInterface::class);
 
-interface TaxonTreeProviderInterface
-{
-    /**
-     * Returns a branch of the tree containing the taxon with given code,
-     * includes the path up to the top and all children.
-     * Using the code of a root taxon will return the whole tree.
-     *
-     * @return TaxonInterface[]
-     *
-     * @throws TaxonNotFoundException
-     */
-    public function getBranchWith(string $taxonCode, bool $includeRoot = false): array;
-
-    /**
-     * Returns the path to the taxon with given code,
-     * starting from the top and ending with the taxon itself.
-     *
-     * @return TaxonInterface[]
-     *
-     * @throws TaxonNotFoundException
-     */
-    public function getPathTo(string $taxonCode, bool $includeRoot = false): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Provider\TaxonTreeProviderInterface" instead. */
+    interface TaxonTreeProviderInterface extends \Sylius\Taxonomy\Provider\TaxonTreeProviderInterface
+    {
+    }
 }
