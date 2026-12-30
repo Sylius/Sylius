@@ -1,6 +1,8 @@
 Customer Component
 ================
 
+This package also provides its Symfony bundle, `Sylius\Customer\Symfony\SyliusCustomerBundle`.
+
 Managing customers in PHP applications.
 
 Sylius

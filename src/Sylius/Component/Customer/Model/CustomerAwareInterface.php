@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Customer\Model;
 
-interface CustomerAwareInterface
-{
-    public function getCustomer(): ?CustomerInterface;
+interface_exists(\Sylius\Customer\Model\CustomerAwareInterface::class);
 
-    public function setCustomer(?CustomerInterface $customer): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Customer\Model\CustomerAwareInterface" instead. */
+    interface CustomerAwareInterface extends \Sylius\Customer\Model\CustomerAwareInterface
+    {
+    }
 }

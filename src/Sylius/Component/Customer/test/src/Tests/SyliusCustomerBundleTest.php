@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Sylius\Bundle\CustomerBundle\Tests;
+namespace Tests\Sylius\Customer;
 
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\Test;

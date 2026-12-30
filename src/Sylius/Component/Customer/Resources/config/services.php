@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Sylius\Bundle\CustomerBundle\Form\Type\CustomerChoiceType;
-use Sylius\Bundle\CustomerBundle\Form\Type\CustomerGroupChoiceType;
-use Sylius\Bundle\CustomerBundle\Form\Type\CustomerGroupCodeChoiceType;
-use Sylius\Bundle\CustomerBundle\Form\Type\CustomerGroupType;
-use Sylius\Bundle\CustomerBundle\Form\Type\CustomerProfileType;
-use Sylius\Bundle\CustomerBundle\Form\Type\CustomerType;
+use Sylius\Customer\Symfony\Form\Type\CustomerChoiceType;
+use Sylius\Customer\Symfony\Form\Type\CustomerGroupChoiceType;
+use Sylius\Customer\Symfony\Form\Type\CustomerGroupCodeChoiceType;
+use Sylius\Customer\Symfony\Form\Type\CustomerGroupType;
+use Sylius\Customer\Symfony\Form\Type\CustomerProfileType;
+use Sylius\Customer\Symfony\Form\Type\CustomerType;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

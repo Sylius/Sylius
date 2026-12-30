@@ -95,8 +95,8 @@ use Sylius\Component\Core\Updater\UnpaidOrdersStateUpdater;
 use Sylius\Component\Core\Updater\UnpaidOrdersStateUpdaterInterface;
 use Sylius\Component\Core\Uploader\ImageUploader;
 use Sylius\Component\Core\Uploader\ImageUploaderInterface;
-use Sylius\Component\Customer\Context\CustomerContextInterface;
 use Sylius\Component\Payment\Resolver\DefaultPaymentMethodResolverInterface;
+use Sylius\Customer\Context\CustomerContextInterface;
 
 return static function (ContainerConfigurator $container) {
     $container->import('services/*.php');

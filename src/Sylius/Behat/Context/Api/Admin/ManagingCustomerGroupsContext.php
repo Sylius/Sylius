@@ -20,7 +20,7 @@ use Sylius\Behat\Client\ApiClientInterface;
 use Sylius\Behat\Client\ResponseCheckerInterface;
 use Sylius\Behat\Context\Api\Admin\Helper\ValidationTrait;
 use Sylius\Behat\Context\Api\Resources;
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
+use Sylius\Customer\Model\CustomerGroupInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingCustomerGroupsContext implements Context

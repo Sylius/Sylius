@@ -33,3 +33,13 @@ Class names compared as strings are not covered: check your code if it compares 
 
 - the API Platform files have to use the new name of the class in `<resource class="...">` and `<property resource="...">`;
 - the unit tests that extend `TypeTestCase` and preload a form type have to use its new name.
+
+### Customer
+
+| Before                                               | After                                           |
+|------------------------------------------------------|-------------------------------------------------|
+| `Sylius\Component\Customer\*`                        | `Sylius\Customer\*`                             |
+| `Sylius\Bundle\CustomerBundle\DependencyInjection\*` | `Sylius\Customer\Symfony\DependencyInjection\*` |
+| `Sylius\Bundle\CustomerBundle\Doctrine\*`            | `Sylius\Customer\Doctrine\*`                    |
+| `Sylius\Bundle\CustomerBundle\Form\*`                | `Sylius\Customer\Symfony\Form\*`                |
+| `Sylius\Bundle\CustomerBundle\SyliusCustomerBundle`  | `Sylius\Customer\Symfony\SyliusCustomerBundle`  |

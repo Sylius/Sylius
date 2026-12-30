@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Model;
 
 use Sylius\Component\Addressing\Model\AddressInterface as BaseAddressInterface;
-use Sylius\Component\Customer\Model\CustomerAwareInterface;
+use Sylius\Customer\Model\CustomerAwareInterface;
 
 interface AddressInterface extends BaseAddressInterface, CustomerAwareInterface
 {

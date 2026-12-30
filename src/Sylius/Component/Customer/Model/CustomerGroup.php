@@ -13,44 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Customer\Model;
 
-class CustomerGroup implements CustomerGroupInterface, \Stringable
-{
-    /** @var mixed */
-    protected $id;
+class_exists(\Sylius\Customer\Model\CustomerGroup::class);
 
-    /** @var string|null */
-    protected $code;
-
-    /** @var string|null */
-    protected $name;
-
-    public function __toString(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Customer\Model\CustomerGroup" instead. */
+    class CustomerGroup extends \Sylius\Customer\Model\CustomerGroup
     {
-        return (string) $this->getName();
-    }
-
-    public function getId()
-    {
-        return $this->id;
-    }
-
-    public function getCode(): ?string
-    {
-        return $this->code;
-    }
-
-    public function setCode(?string $code): void
-    {
-        $this->code = $code;
-    }
-
-    public function getName(): ?string
-    {
-        return $this->name;
-    }
-
-    public function setName(?string $name): void
-    {
-        $this->name = $name;
     }
 }

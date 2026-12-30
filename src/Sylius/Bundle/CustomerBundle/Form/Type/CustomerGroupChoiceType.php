@@ -13,47 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CustomerBundle\Form\Type;
 
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Bridge\Doctrine\Form\DataTransformer\CollectionToArrayTransformer;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\Options;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Customer\Symfony\Form\Type\CustomerGroupChoiceType::class);
 
-final class CustomerGroupChoiceType extends AbstractType
-{
-    /** @param RepositoryInterface<CustomerGroupInterface> $customerGroupRepository */
-    public function __construct(private RepositoryInterface $customerGroupRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Customer\Symfony\Form\Type\CustomerGroupChoiceType" instead. */
+    final class CustomerGroupChoiceType extends \Sylius\Customer\Symfony\Form\Type\CustomerGroupChoiceType
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        if ($options['multiple']) {
-            $builder->addModelTransformer(new CollectionToArrayTransformer());
-        }
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'choices' => fn (Options $options): array => $this->customerGroupRepository->findAll(),
-            'choice_value' => 'code',
-            'choice_label' => 'name',
-            'choice_translation_domain' => false,
-            'label' => 'sylius.form.customer.group',
-        ]);
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_customer_group_choice';
     }
 }

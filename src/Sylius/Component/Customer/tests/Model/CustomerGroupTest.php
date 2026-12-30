@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Customer\Model;
+namespace Tests\Sylius\Customer\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Customer\Model\CustomerGroup;
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
+use Sylius\Customer\Model\CustomerGroup;
+use Sylius\Customer\Model\CustomerGroupInterface;
 
 final class CustomerGroupTest extends TestCase
 {

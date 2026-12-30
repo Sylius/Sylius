@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CustomerBundle\DependencyInjection;
 
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Extension\AbstractResourceExtension;
-use Symfony\Component\Config\FileLocator;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
+class_exists(\Sylius\Customer\Symfony\DependencyInjection\SyliusCustomerExtension::class);
 
-final class SyliusCustomerExtension extends AbstractResourceExtension
-{
-    public function load(array $configs, ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Customer\Symfony\DependencyInjection\SyliusCustomerExtension" instead. */
+    final class SyliusCustomerExtension extends \Sylius\Customer\Symfony\DependencyInjection\SyliusCustomerExtension
     {
-        $config = $this->processConfiguration($this->getConfiguration([], $container), $configs);
-        $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
-
-        $this->registerResources('sylius', $config['driver'], $config['resources'], $container);
-
-        $loader->load('services.php');
     }
 }

@@ -1,6 +1,9 @@
 SyliusCustomerBundle
 ==================
 
+The classes of this bundle have moved to the `sylius/customer` package, in the `Sylius\Customer\Symfony` and `Sylius\Customer` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 [**Symfony**](https://symfony.com) integration of Sylius Customer management component.
 
 Sylius

@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\Context;
 
 use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Customer\Context\CustomerContextInterface;
-use Sylius\Component\Customer\Model\CustomerInterface as BaseCustomerInterface;
+use Sylius\Customer\Context\CustomerContextInterface;
+use Sylius\Customer\Model\CustomerInterface as BaseCustomerInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 

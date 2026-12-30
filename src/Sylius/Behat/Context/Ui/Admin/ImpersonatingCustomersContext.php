@@ -23,7 +23,7 @@ use Sylius\Behat\Page\Admin\Customer\ShowPageInterface;
 use Sylius\Behat\Page\Admin\DashboardPageInterface;
 use Sylius\Behat\Page\Shop\HomePageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
-use Sylius\Component\Customer\Model\CustomerInterface;
+use Sylius\Customer\Model\CustomerInterface;
 use Webmozart\Assert\Assert;
 
 final class ImpersonatingCustomersContext implements Context

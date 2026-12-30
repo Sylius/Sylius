@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Model;
 
 use Sylius\Component\Addressing\Model\Address as BaseAddress;
-use Sylius\Component\Customer\Model\CustomerInterface as BaseCustomerInterface;
+use Sylius\Customer\Model\CustomerInterface as BaseCustomerInterface;
 use Webmozart\Assert\Assert;
 
 class Address extends BaseAddress implements AddressInterface

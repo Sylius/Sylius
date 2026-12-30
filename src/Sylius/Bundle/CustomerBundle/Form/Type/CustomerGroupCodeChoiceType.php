@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CustomerBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\DataTransformer\ResourceToIdentifierTransformer;
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\ReversedTransformer;
+class_exists(\Sylius\Customer\Symfony\Form\Type\CustomerGroupCodeChoiceType::class);
 
-final class CustomerGroupCodeChoiceType extends AbstractType
-{
-    /** @param RepositoryInterface<CustomerGroupInterface> $customerGroupRepository */
-    public function __construct(private RepositoryInterface $customerGroupRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Customer\Symfony\Form\Type\CustomerGroupCodeChoiceType" instead. */
+    final class CustomerGroupCodeChoiceType extends \Sylius\Customer\Symfony\Form\Type\CustomerGroupCodeChoiceType
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        $builder->addModelTransformer(new ReversedTransformer(new ResourceToIdentifierTransformer($this->customerGroupRepository, 'code')));
-    }
-
-    public function getParent(): string
-    {
-        return CustomerGroupChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_customer_group_code_choice';
     }
 }

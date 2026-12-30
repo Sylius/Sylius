@@ -17,7 +17,7 @@ use Behat\Mink\Session;
 use Sylius\Behat\Page\Admin\Crud\IndexPage as BaseIndexPage;
 use Sylius\Behat\Service\Accessor\TableAccessorInterface;
 use Sylius\Behat\Service\Helper\AutocompleteHelperInterface;
-use Sylius\Component\Customer\Model\CustomerInterface;
+use Sylius\Customer\Model\CustomerInterface;
 use Symfony\Component\Routing\RouterInterface;
 
 class IndexPage extends BaseIndexPage implements IndexPageInterface

@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Customer\Context;
 
-use Sylius\Component\Customer\Model\CustomerInterface;
+interface_exists(\Sylius\Customer\Context\CustomerContextInterface::class);
 
-interface CustomerContextInterface
-{
-    public function getCustomer(): ?CustomerInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Customer\Context\CustomerContextInterface" instead. */
+    interface CustomerContextInterface extends \Sylius\Customer\Context\CustomerContextInterface
+    {
+    }
 }

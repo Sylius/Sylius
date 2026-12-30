@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CustomerBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Customer\Symfony\Form\Type\CustomerGroupType::class);
 
-final class CustomerGroupType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options = []): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Customer\Symfony\Form\Type\CustomerGroupType" instead. */
+    final class CustomerGroupType extends \Sylius\Customer\Symfony\Form\Type\CustomerGroupType
     {
-        $builder
-            ->addEventSubscriber(new AddCodeFormSubscriber())
-            ->add('name', TextType::class, [
-                'label' => 'sylius.form.customer_group.name',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_customer_group';
     }
 }

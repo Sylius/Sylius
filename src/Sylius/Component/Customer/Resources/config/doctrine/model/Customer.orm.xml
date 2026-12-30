@@ -17,7 +17,7 @@
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
                                       http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
 
-    <mapped-superclass name="Sylius\Component\Customer\Model\Customer" table="sylius_customer">
+    <mapped-superclass name="Sylius\Customer\Model\Customer" table="sylius_customer">
         <id name="id" column="id" type="integer">
             <generator strategy="AUTO" />
         </id>
@@ -41,7 +41,7 @@
             <gedmo:timestampable on="update"/>
         </field>
 
-        <many-to-one field="group" target-entity="Sylius\Component\Customer\Model\CustomerGroupInterface">
+        <many-to-one field="group" target-entity="Sylius\Customer\Model\CustomerGroupInterface">
             <join-column name="customer_group_id" referenced-column-name="id" nullable="true" />
         </many-to-one>
 

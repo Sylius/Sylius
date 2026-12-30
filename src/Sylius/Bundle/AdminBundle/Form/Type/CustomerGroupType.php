@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\CustomerBundle\Form\Type\CustomerGroupType as BaseCustomerGroupType;
+use Sylius\Customer\Symfony\Form\Type\CustomerGroupType as BaseCustomerGroupType;
 use Symfony\Component\Form\AbstractType;
 
 final class CustomerGroupType extends AbstractType
