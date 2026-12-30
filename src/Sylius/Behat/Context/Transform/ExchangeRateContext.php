@@ -15,9 +15,9 @@ namespace Sylius\Behat\Context\Transform;
 
 use Behat\Behat\Context\Context;
 use Behat\Transformation\Transform;
-use Sylius\Component\Currency\Converter\CurrencyNameConverterInterface;
-use Sylius\Component\Currency\Model\ExchangeRateInterface;
-use Sylius\Component\Currency\Repository\ExchangeRateRepositoryInterface;
+use Sylius\Currency\Converter\CurrencyNameConverterInterface;
+use Sylius\Currency\Model\ExchangeRateInterface;
+use Sylius\Currency\Repository\ExchangeRateRepositoryInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Webmozart\Assert\Assert;
 

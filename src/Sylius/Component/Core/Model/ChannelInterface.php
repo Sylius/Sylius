@@ -17,11 +17,11 @@ use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Addressing\Model\CountryInterface;
 use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Channel\Model\ChannelInterface as BaseChannelInterface;
-use Sylius\Component\Currency\Model\CurrenciesAwareInterface;
-use Sylius\Component\Currency\Model\CurrencyInterface;
 use Sylius\Component\Locale\Model\LocaleInterface;
 use Sylius\Component\Locale\Model\LocalesAwareInterface;
 use Sylius\Component\Taxonomy\Model\TaxonInterface;
+use Sylius\Currency\Model\CurrenciesAwareInterface;
+use Sylius\Currency\Model\CurrencyInterface;
 
 interface ChannelInterface extends
     BaseChannelInterface,

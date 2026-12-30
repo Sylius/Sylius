@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\MoneyBundle\Twig;
 
-use Sylius\Component\Currency\Converter\CurrencyConverterInterface;
+use Sylius\Currency\Converter\CurrencyConverterInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 

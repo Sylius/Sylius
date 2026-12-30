@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Currency\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Currency\Model\ExchangeRateInterface::class);
 
-interface ExchangeRateInterface extends ResourceInterface
-{
-    public function getRatio(): ?float;
-
-    public function setRatio(?float $ratio): void;
-
-    public function getSourceCurrency(): ?CurrencyInterface;
-
-    public function setSourceCurrency(CurrencyInterface $currency): void;
-
-    public function getTargetCurrency(): ?CurrencyInterface;
-
-    public function setTargetCurrency(CurrencyInterface $currency): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Model\ExchangeRateInterface" instead. */
+    interface ExchangeRateInterface extends \Sylius\Currency\Model\ExchangeRateInterface
+    {
+    }
 }

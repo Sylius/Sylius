@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CurrencyBundle\Twig;
 
-use Symfony\Component\Intl\Currencies;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFilter;
+class_exists(\Sylius\Currency\Twig\CurrencyExtension::class);
 
-final class CurrencyExtension extends AbstractExtension
-{
-    public function getFilters(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Twig\CurrencyExtension" instead. */
+    final class CurrencyExtension extends \Sylius\Currency\Twig\CurrencyExtension
     {
-        return [
-            new TwigFilter('sylius_currency_symbol', [$this, 'convertCurrencyCodeToSymbol']),
-        ];
-    }
-
-    public function convertCurrencyCodeToSymbol(string $code): string
-    {
-        return Currencies::getSymbol($code);
     }
 }

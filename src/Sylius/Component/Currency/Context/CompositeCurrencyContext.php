@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Currency\Context;
 
-use Laminas\Stdlib\PriorityQueue;
+class_exists(\Sylius\Currency\Context\CompositeCurrencyContext::class);
 
-final class CompositeCurrencyContext implements CurrencyContextInterface
-{
-    /** @var PriorityQueue<CurrencyContextInterface> */
-    private PriorityQueue $currencyContexts;
-
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Context\CompositeCurrencyContext" instead. */
+    final class CompositeCurrencyContext extends \Sylius\Currency\Context\CompositeCurrencyContext
     {
-        $this->currencyContexts = new PriorityQueue();
-    }
-
-    public function addContext(CurrencyContextInterface $currencyContext, int $priority = 0): void
-    {
-        $this->currencyContexts->insert($currencyContext, $priority);
-    }
-
-    public function getCurrencyCode(): string
-    {
-        $lastException = null;
-
-        foreach ($this->currencyContexts as $currencyContext) {
-            try {
-                return $currencyContext->getCurrencyCode();
-            } catch (CurrencyNotFoundException $exception) {
-                $lastException = $exception;
-
-                continue;
-            }
-        }
-
-        throw new CurrencyNotFoundException(null, $lastException);
     }
 }

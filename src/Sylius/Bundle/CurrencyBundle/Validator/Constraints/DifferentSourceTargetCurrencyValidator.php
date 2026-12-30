@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CurrencyBundle\Validator\Constraints;
 
-use Sylius\Component\Currency\Model\ExchangeRateInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Currency\Symfony\Validator\Constraints\DifferentSourceTargetCurrencyValidator::class);
 
-class DifferentSourceTargetCurrencyValidator extends ConstraintValidator
-{
-    public function validate(mixed $value, Constraint $constraint): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Symfony\Validator\Constraints\DifferentSourceTargetCurrencyValidator" instead. */
+    class DifferentSourceTargetCurrencyValidator extends \Sylius\Currency\Symfony\Validator\Constraints\DifferentSourceTargetCurrencyValidator
     {
-        /** @var DifferentSourceTargetCurrency $constraint */
-        Assert::isInstanceOf($constraint, DifferentSourceTargetCurrency::class);
-
-        if (!$value instanceof ExchangeRateInterface) {
-            throw new UnexpectedTypeException($value, ExchangeRateInterface::class);
-        }
-
-        if ($value->getSourceCurrency() === $value->getTargetCurrency()) {
-            $this->context->buildViolation($constraint->message)->addViolation();
-        }
     }
 }

@@ -17,7 +17,7 @@ use Behat\Mink\Element\NodeElement;
 use Sylius\Behat\Behaviour\ChecksCodeImmutability;
 use Sylius\Behat\Page\Admin\Crud\UpdatePage as BaseUpdatePage;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Model\CurrencyInterface;
+use Sylius\Currency\Model\CurrencyInterface;
 
 class UpdatePage extends BaseUpdatePage implements UpdatePageInterface
 {

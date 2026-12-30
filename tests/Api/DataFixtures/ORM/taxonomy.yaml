@@ -21,7 +21,7 @@ Sylius\Component\Core\Model\ChannelPriceHistoryConfig:
             - addTaxonExcludedFromShowingLowestPrice: ["@mug_taxon"]
             - addTaxonExcludedFromShowingLowestPrice: ["@hat_taxon"]
 
-Sylius\Component\Currency\Model\Currency:
+Sylius\Currency\Model\Currency:
     dolar:
         code: USD
 

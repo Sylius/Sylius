@@ -16,9 +16,9 @@ namespace Sylius\Behat\Context\Setup;
 use Behat\Behat\Context\Context;
 use Behat\Step\Given;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Currency\Model\CurrencyInterface;
-use Sylius\Component\Currency\Model\ExchangeRateInterface;
-use Sylius\Component\Currency\Repository\ExchangeRateRepositoryInterface;
+use Sylius\Currency\Model\CurrencyInterface;
+use Sylius\Currency\Model\ExchangeRateInterface;
+use Sylius\Currency\Repository\ExchangeRateRepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 final class ExchangeRateContext implements Context

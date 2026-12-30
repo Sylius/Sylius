@@ -21,9 +21,9 @@ use Sylius\Bundle\PromotionBundle\Form\Type\CatalogPromotionAction\PercentageDis
 use Sylius\Bundle\PromotionBundle\Form\Type\CatalogPromotionActionType;
 use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Model\CurrencyInterface;
 use Sylius\Component\Promotion\Model\CatalogPromotionAction;
 use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+use Sylius\Currency\Model\CurrencyInterface;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Form\Test\TypeTestCase;

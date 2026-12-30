@@ -202,7 +202,7 @@ Sylius\Component\Core\Model\Channel:
         taxCalculationStrategy: "order_items_based"
         currencies: ["@currency"]
 
-Sylius\Component\Currency\Model\Currency:
+Sylius\Currency\Model\Currency:
     currency:
         code: USD
 

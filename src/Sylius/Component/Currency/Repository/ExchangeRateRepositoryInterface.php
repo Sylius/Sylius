@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Currency\Repository;
 
-use Sylius\Component\Currency\Model\ExchangeRateInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Currency\Repository\ExchangeRateRepositoryInterface::class);
 
-/**
- * @template T of ExchangeRateInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ExchangeRateRepositoryInterface extends RepositoryInterface
-{
-    public function findOneWithCurrencyPair(string $firstCurrencyCode, string $secondCurrencyCode): ?ExchangeRateInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Currency\Repository\ExchangeRateRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Currency\Model\ExchangeRateInterface
+     *
+     * @extends \Sylius\Currency\Repository\ExchangeRateRepositoryInterface<T>
+     */
+    interface ExchangeRateRepositoryInterface extends \Sylius\Currency\Repository\ExchangeRateRepositoryInterface
+    {
+    }
 }

@@ -13,46 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CurrencyBundle\Validator\Constraints;
 
-use Sylius\Component\Currency\Model\CurrencyInterface;
-use Sylius\Component\Currency\Model\ExchangeRateInterface;
-use Sylius\Component\Currency\Repository\ExchangeRateRepositoryInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Currency\Symfony\Validator\Constraints\UniqueCurrencyPairValidator::class);
 
-class UniqueCurrencyPairValidator extends ConstraintValidator
-{
-    public function __construct(private ExchangeRateRepositoryInterface $exchangeRateRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Symfony\Validator\Constraints\UniqueCurrencyPairValidator" instead. */
+    class UniqueCurrencyPairValidator extends \Sylius\Currency\Symfony\Validator\Constraints\UniqueCurrencyPairValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        /** @var UniqueCurrencyPair $constraint */
-        Assert::isInstanceOf($constraint, UniqueCurrencyPair::class);
-
-        if (!$value instanceof ExchangeRateInterface) {
-            throw new UnexpectedTypeException($value, ExchangeRateInterface::class);
-        }
-
-        if (null !== $value->getId()) {
-            return;
-        }
-
-        if (null === $value->getSourceCurrency() || null === $value->getTargetCurrency()) {
-            return;
-        }
-
-        if (!$this->isCurrencyPairUnique($value->getSourceCurrency(), $value->getTargetCurrency())) {
-            $this->context->buildViolation($constraint->message)->addViolation();
-        }
-    }
-
-    private function isCurrencyPairUnique(CurrencyInterface $baseCurrency, CurrencyInterface $targetCurrency): bool
-    {
-        $exchangeRate = $this->exchangeRateRepository->findOneWithCurrencyPair($baseCurrency->getCode(), $targetCurrency->getCode());
-
-        return null === $exchangeRate;
     }
 }

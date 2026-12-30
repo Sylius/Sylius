@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Currency\CurrencyStorage;
 use Sylius\Component\Core\Currency\CurrencyStorageInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Model\Currency;
+use Sylius\Currency\Model\Currency;
 use Sylius\Resource\Storage\StorageInterface;
 
 #[AllowMockObjectsWithoutExpectations]

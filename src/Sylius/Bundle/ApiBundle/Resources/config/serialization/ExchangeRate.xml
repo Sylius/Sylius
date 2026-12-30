@@ -15,7 +15,7 @@
             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:schemaLocation="http://symfony.com/schema/dic/serializer-mapping https://symfony.com/schema/dic/serializer-mapping/serializer-mapping-1.0.xsd"
 >
-    <class name="Sylius\Component\Currency\Model\ExchangeRate">
+    <class name="Sylius\Currency\Model\ExchangeRate">
         <attribute name="id">
             <group>sylius:admin:exchange_rate:index</group>
             <group>sylius:admin:exchange_rate:show</group>

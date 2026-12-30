@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CurrencyBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\CurrencyType as SymfonyCurrencyType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Currency\Symfony\Form\Type\CurrencyType::class);
 
-final class CurrencyType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Symfony\Form\Type\CurrencyType" instead. */
+    final class CurrencyType extends \Sylius\Currency\Symfony\Form\Type\CurrencyType
     {
-        $builder
-            ->addEventSubscriber(new AddCodeFormSubscriber(SymfonyCurrencyType::class, [
-                'label' => 'sylius.form.currency.code',
-            ]))
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_currency';
     }
 }

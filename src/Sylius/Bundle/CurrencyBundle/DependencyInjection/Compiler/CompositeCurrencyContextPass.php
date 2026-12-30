@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CurrencyBundle\DependencyInjection\Compiler;
 
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler\PrioritizedCompositeServicePass;
-use Sylius\Component\Currency\Context\CurrencyContextInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+class_exists(\Sylius\Currency\Symfony\DependencyInjection\Compiler\CompositeCurrencyContextPass::class);
 
-final class CompositeCurrencyContextPass extends PrioritizedCompositeServicePass
-{
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Symfony\DependencyInjection\Compiler\CompositeCurrencyContextPass" instead. */
+    final class CompositeCurrencyContextPass extends \Sylius\Currency\Symfony\DependencyInjection\Compiler\CompositeCurrencyContextPass
     {
-        parent::__construct(
-            'sylius.context.currency',
-            'sylius.context.currency.composite',
-            'sylius.context.currency',
-            'addContext',
-        );
-    }
-
-    public function process(ContainerBuilder $container): void
-    {
-        parent::process($container);
-
-        $container->setAlias(CurrencyContextInterface::class, 'sylius.context.currency');
     }
 }

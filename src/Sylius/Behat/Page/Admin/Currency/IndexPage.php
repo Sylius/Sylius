@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Page\Admin\Currency;
 
 use Sylius\Behat\Page\Admin\Crud\IndexPage as BaseIndexPage;
-use Sylius\Component\Currency\Model\CurrencyInterface;
+use Sylius\Currency\Model\CurrencyInterface;
 
 class IndexPage extends BaseIndexPage implements IndexPageInterface
 {

@@ -13,14 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Currency\Repository;
 
-use Sylius\Component\Currency\Model\CurrencyInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Currency\Repository\CurrencyRepositoryInterface::class);
 
-/**
- * @template T of CurrencyInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface CurrencyRepositoryInterface extends RepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Currency\Repository\CurrencyRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Currency\Model\CurrencyInterface
+     *
+     * @extends \Sylius\Currency\Repository\CurrencyRepositoryInterface<T>
+     */
+    interface CurrencyRepositoryInterface extends \Sylius\Currency\Repository\CurrencyRepositoryInterface
+    {
+    }
 }

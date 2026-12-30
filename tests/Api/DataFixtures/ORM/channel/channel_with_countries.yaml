@@ -13,7 +13,7 @@ Sylius\Component\Core\Model\Channel:
         taxCalculationStrategy: 'order_items_based'
         countries: ['@country_US', '@country_FR']
 
-Sylius\Component\Currency\Model\Currency:
+Sylius\Currency\Model\Currency:
     currency_usd:
         code: 'USD'
         

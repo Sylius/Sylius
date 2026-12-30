@@ -16,8 +16,8 @@ namespace Sylius\Component\Core\Currency\Context;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Currency\CurrencyStorageInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Context\CurrencyContextInterface;
-use Sylius\Component\Currency\Context\CurrencyNotFoundException;
+use Sylius\Currency\Context\CurrencyContextInterface;
+use Sylius\Currency\Context\CurrencyNotFoundException;
 
 final class StorageBasedCurrencyContext implements CurrencyContextInterface
 {

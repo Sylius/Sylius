@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Currency;
 
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Model\CurrencyInterface;
+use Sylius\Currency\Model\CurrencyInterface;
 use Sylius\Resource\Storage\StorageInterface;
 
 final class CurrencyStorage implements CurrencyStorageInterface

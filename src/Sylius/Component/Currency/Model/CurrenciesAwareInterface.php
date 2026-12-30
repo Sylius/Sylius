@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Currency\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Currency\Model\CurrenciesAwareInterface::class);
 
-interface CurrenciesAwareInterface
-{
-    /**
-     * @return Collection<array-key, CurrencyInterface>
-     */
-    public function getCurrencies(): Collection;
-
-    public function hasCurrency(CurrencyInterface $currency): bool;
-
-    public function addCurrency(CurrencyInterface $currency): void;
-
-    public function removeCurrency(CurrencyInterface $currency): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Model\CurrenciesAwareInterface" instead. */
+    interface CurrenciesAwareInterface extends \Sylius\Currency\Model\CurrenciesAwareInterface
+    {
+    }
 }
