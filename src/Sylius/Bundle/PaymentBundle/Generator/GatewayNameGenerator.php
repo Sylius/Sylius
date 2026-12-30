@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Generator;
 
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
+class_exists(\Sylius\Payment\Generator\GatewayNameGenerator::class);
 
-final readonly class GatewayNameGenerator implements GatewayNameGeneratorInterface
-{
-    public function generate(PaymentMethodInterface $paymentMethod): ?string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Generator\GatewayNameGenerator" instead. */
+    final readonly class GatewayNameGenerator extends \Sylius\Payment\Generator\GatewayNameGenerator
     {
-        $paymentMethodCode = $paymentMethod->getCode();
-        if (null === $paymentMethodCode) {
-            return null;
-        }
-
-        return strtolower(str_replace([' ', '-', '\''], '_', $paymentMethodCode));
     }
 }

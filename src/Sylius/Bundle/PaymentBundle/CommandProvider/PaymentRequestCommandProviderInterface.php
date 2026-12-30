@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\CommandProvider;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+interface_exists(\Sylius\Payment\CommandProvider\PaymentRequestCommandProviderInterface::class);
 
-interface PaymentRequestCommandProviderInterface
-{
-    public function supports(PaymentRequestInterface $paymentRequest): bool;
-
-    public function provide(PaymentRequestInterface $paymentRequest): object;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\CommandProvider\PaymentRequestCommandProviderInterface" instead. */
+    interface PaymentRequestCommandProviderInterface extends \Sylius\Payment\CommandProvider\PaymentRequestCommandProviderInterface
+    {
+    }
 }

@@ -15,7 +15,7 @@ namespace Sylius\Bundle\PayumBundle\Checker;
 
 use Payum\Core\Security\CryptedInterface;
 use Sylius\Bundle\PayumBundle\Model\GatewayConfigInterface;
-use Sylius\Component\Payment\Model\GatewayConfigInterface as BaseGatewayConfigInterface;
+use Sylius\Payment\Model\GatewayConfigInterface as BaseGatewayConfigInterface;
 
 /** @experimental */
 final readonly class PayumGatewayConfigEncryptionChecker implements PayumGatewayConfigEncryptionCheckerInterface

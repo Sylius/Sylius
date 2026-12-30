@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\PayumBundle\Model;
 
 use Payum\Core\Security\CypherInterface;
-use Sylius\Component\Payment\Model\GatewayConfig as BaseGatewayConfig;
+use Sylius\Payment\Model\GatewayConfig as BaseGatewayConfig;
 
 class GatewayConfig extends BaseGatewayConfig implements GatewayConfigInterface
 {

@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\OrderPay\Processor\RouteParametersProcessorInterface;
 use Sylius\Bundle\CoreBundle\OrderPay\Provider\FinalUrlProvider;
 use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
+use Sylius\Payment\Model\PaymentInterface as BasePaymentInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 final class FinalUrlProviderTest extends TestCase

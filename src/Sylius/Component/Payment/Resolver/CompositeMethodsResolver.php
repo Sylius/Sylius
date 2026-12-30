@@ -13,36 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Resolver;
 
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Registry\PrioritizedServiceRegistryInterface;
+class_exists(\Sylius\Payment\Resolver\CompositeMethodsResolver::class);
 
-final class CompositeMethodsResolver implements PaymentMethodsResolverInterface
-{
-    public function __construct(private PrioritizedServiceRegistryInterface $resolversRegistry)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Resolver\CompositeMethodsResolver" instead. */
+    final class CompositeMethodsResolver extends \Sylius\Payment\Resolver\CompositeMethodsResolver
     {
-    }
-
-    public function getSupportedMethods(PaymentInterface $subject): array
-    {
-        /** @var PaymentMethodsResolverInterface $resolver */
-        foreach ($this->resolversRegistry->all() as $resolver) {
-            if ($resolver->supports($subject)) {
-                return $resolver->getSupportedMethods($subject);
-            }
-        }
-
-        return [];
-    }
-
-    public function supports(PaymentInterface $subject): bool
-    {
-        /** @var PaymentMethodsResolverInterface $resolver */
-        foreach ($this->resolversRegistry->all() as $resolver) {
-            if ($resolver->supports($subject)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

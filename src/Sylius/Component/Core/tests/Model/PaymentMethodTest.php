@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\PaymentMethod;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\PaymentMethod as BasePaymentMethod;
+use Sylius\Payment\Model\PaymentMethod as BasePaymentMethod;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PaymentMethodTest extends TestCase

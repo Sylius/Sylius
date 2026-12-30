@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Payment\Resolver;
+namespace Tests\Sylius\Payment\Resolver;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Resolver\PaymentMethodsResolver;
-use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+use Sylius\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentMethodInterface;
+use Sylius\Payment\Resolver\PaymentMethodsResolver;
+use Sylius\Payment\Resolver\PaymentMethodsResolverInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

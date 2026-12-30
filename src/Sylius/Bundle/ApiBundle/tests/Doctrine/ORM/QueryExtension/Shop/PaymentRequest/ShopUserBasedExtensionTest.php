@@ -28,7 +28,7 @@ use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Component\Core\Model\AdminUserInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
 use Sylius\Resource\Model\ResourceInterface;
 
 final class ShopUserBasedExtensionTest extends TestCase

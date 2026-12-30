@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Checker;
 
-use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Component\Payment\PaymentRequestTransitions;
+class_exists(\Sylius\Payment\Checker\FinalizedPaymentRequestChecker::class);
 
-final class FinalizedPaymentRequestChecker implements FinalizedPaymentRequestCheckerInterface
-{
-    public function __construct(private StateMachineInterface $stateMachine)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Checker\FinalizedPaymentRequestChecker" instead. */
+    final class FinalizedPaymentRequestChecker extends \Sylius\Payment\Checker\FinalizedPaymentRequestChecker
     {
-    }
-
-    public function isFinal(PaymentRequestInterface $paymentRequest): bool
-    {
-        return null === $this->stateMachine->getTransitionFromState(
-            $paymentRequest,
-            PaymentRequestTransitions::GRAPH,
-            $paymentRequest->getState(),
-        );
     }
 }

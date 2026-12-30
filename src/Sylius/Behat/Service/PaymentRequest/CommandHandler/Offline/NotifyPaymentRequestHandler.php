@@ -15,8 +15,8 @@ namespace Sylius\Behat\Service\PaymentRequest\CommandHandler\Offline;
 
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Behat\Service\PaymentRequest\Command\Offline\NotifyPaymentRequest;
-use Sylius\Bundle\PaymentBundle\Provider\PaymentRequestProviderInterface;
-use Sylius\Component\Payment\PaymentRequestTransitions;
+use Sylius\Payment\PaymentRequestTransitions;
+use Sylius\Payment\Provider\PaymentRequestProviderInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]

@@ -21,10 +21,10 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
 use Sylius\Component\Core\Resolver\DefaultPaymentMethodResolver;
-use Sylius\Component\Payment\Exception\UnresolvedDefaultPaymentMethodException;
-use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Resolver\DefaultPaymentMethodResolverInterface;
+use Sylius\Payment\Exception\UnresolvedDefaultPaymentMethodException;
+use Sylius\Payment\Model\PaymentInterface as BasePaymentInterface;
+use Sylius\Payment\Model\PaymentMethodInterface;
+use Sylius\Payment\Resolver\DefaultPaymentMethodResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class DefaultPaymentMethodResolverTest extends TestCase

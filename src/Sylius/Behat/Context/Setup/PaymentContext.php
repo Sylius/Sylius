@@ -23,8 +23,8 @@ use Sylius\Bundle\PayumBundle\Model\GatewayConfigInterface;
 use Sylius\Component\Core\Formatter\StringInflector;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\PaymentMethodTranslationInterface;
-use Sylius\Component\Payment\Repository\PaymentMethodRepositoryInterface;
+use Sylius\Payment\Model\PaymentMethodTranslationInterface;
+use Sylius\Payment\Repository\PaymentMethodRepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 final readonly class PaymentContext implements Context

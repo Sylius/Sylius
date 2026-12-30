@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\CommandProvider;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Contracts\Service\ServiceProviderInterface;
+class_exists(\Sylius\Payment\Symfony\CommandProvider\ActionsCommandProvider::class);
 
-final class ActionsCommandProvider extends AbstractServiceCommandProvider
-{
-    /** @param ServiceProviderInterface<PaymentRequestCommandProviderInterface> $locator */
-    public function __construct(protected ServiceProviderInterface $locator)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\CommandProvider\ActionsCommandProvider" instead. */
+    final class ActionsCommandProvider extends \Sylius\Payment\Symfony\CommandProvider\ActionsCommandProvider
     {
-    }
-
-    protected function getCommandProviderIndex(PaymentRequestInterface $paymentRequest): string
-    {
-        return $paymentRequest->getAction();
     }
 }

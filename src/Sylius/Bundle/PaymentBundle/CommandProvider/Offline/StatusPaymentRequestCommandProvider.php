@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\CommandProvider\Offline;
 
-use Sylius\Bundle\PaymentBundle\Command\Offline\StatusPaymentRequest;
-use Sylius\Bundle\PaymentBundle\CommandProvider\PaymentRequestCommandProviderInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+class_exists(\Sylius\Payment\CommandProvider\Offline\StatusPaymentRequestCommandProvider::class);
 
-final class StatusPaymentRequestCommandProvider implements PaymentRequestCommandProviderInterface
-{
-    public function supports(PaymentRequestInterface $paymentRequest): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\CommandProvider\Offline\StatusPaymentRequestCommandProvider" instead. */
+    final class StatusPaymentRequestCommandProvider extends \Sylius\Payment\CommandProvider\Offline\StatusPaymentRequestCommandProvider
     {
-        return $paymentRequest->getAction() === PaymentRequestInterface::ACTION_STATUS;
-    }
-
-    public function provide(PaymentRequestInterface $paymentRequest): object
-    {
-        return new StatusPaymentRequest($paymentRequest->getId());
     }
 }

@@ -13,20 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Encryption;
 
-/**
- * @template T of EncryptionAwareInterface
- *
- * @experimental
- */
-interface EntityEncrypterInterface
-{
-    /**
-     * @phpstan-param T $resource
-     */
-    public function encrypt(EncryptionAwareInterface $resource): void;
+interface_exists(\Sylius\Payment\Encryption\EntityEncrypterInterface::class);
 
+if (false) {
     /**
-     * @phpstan-param T $resource
+     * @deprecated since Sylius 2.4, use "\Sylius\Payment\Encryption\EntityEncrypterInterface" instead.
+     *
+     * @template T of \Sylius\Payment\Encryption\EncryptionAwareInterface
+     *
+     * @extends \Sylius\Payment\Encryption\EntityEncrypterInterface<T>
      */
-    public function decrypt(EncryptionAwareInterface $resource): void;
+    interface EntityEncrypterInterface extends \Sylius\Payment\Encryption\EntityEncrypterInterface
+    {
+    }
 }

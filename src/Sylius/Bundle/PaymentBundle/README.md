@@ -1,6 +1,9 @@
 SyliusPaymentBundle
 ====================
 
+The classes of this bundle have moved to the `sylius/payment` package, in the `Sylius\Payment\Symfony` and `Sylius\Payment` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Payments component integration for [**Symfony**](https://symfony.com) eCommerce applications.
 
 Sylius

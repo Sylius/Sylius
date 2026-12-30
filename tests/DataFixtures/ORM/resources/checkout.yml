@@ -128,7 +128,7 @@ Sylius\Bundle\PayumBundle\Model\GatewayConfig:
         factoryName: "offline"
         config: []
 
-Sylius\Component\Payment\Model\PaymentMethodTranslation:
+Sylius\Payment\Model\PaymentMethodTranslation:
     cash_on_delivery_translation1:
         name: "Cash on delivery"
         locale: "en_US"

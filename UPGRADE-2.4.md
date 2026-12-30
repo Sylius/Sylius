@@ -33,3 +33,54 @@ Class names compared as strings are not covered: check your code if it compares 
 
 - the API Platform files have to use the new name of the class in `<resource class="...">` and `<property resource="...">`;
 - the unit tests that extend `TypeTestCase` and preload a form type have to use its new name.
+
+### Payment
+
+| Before                                                                                     | After                                                                         |
+|--------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| `Sylius\Component\Payment\*`                                                               | `Sylius\Payment\*`                                                            |
+| `Sylius\Bundle\PaymentBundle\Action\*`                                                     | `Sylius\Payment\Symfony\Action\*`                                             |
+| `Sylius\Bundle\PaymentBundle\Announcer\PaymentRequestAnnouncer`                            | `Sylius\Payment\Symfony\Announcer\PaymentRequestAnnouncer`                    |
+| `Sylius\Bundle\PaymentBundle\Announcer\PaymentRequestAnnouncerInterface`                   | `Sylius\Payment\Announcer\PaymentRequestAnnouncerInterface`                   |
+| `Sylius\Bundle\PaymentBundle\Attribute\*`                                                  | `Sylius\Payment\Attribute\*`                                                  |
+| `Sylius\Bundle\PaymentBundle\Canceller\*`                                                  | `Sylius\Payment\Canceller\*`                                                  |
+| `Sylius\Bundle\PaymentBundle\Checker\*`                                                    | `Sylius\Payment\Checker\*`                                                    |
+| `Sylius\Bundle\PaymentBundle\CommandHandler\*`                                             | `Sylius\Payment\Symfony\CommandHandler\*`                                     |
+| `Sylius\Bundle\PaymentBundle\CommandProvider\AbstractServiceCommandProvider`               | `Sylius\Payment\Symfony\CommandProvider\AbstractServiceCommandProvider`       |
+| `Sylius\Bundle\PaymentBundle\CommandProvider\ActionsCommandProvider`                       | `Sylius\Payment\Symfony\CommandProvider\ActionsCommandProvider`               |
+| `Sylius\Bundle\PaymentBundle\CommandProvider\GatewayFactoryCommandProvider`                | `Sylius\Payment\Symfony\CommandProvider\GatewayFactoryCommandProvider`        |
+| `Sylius\Bundle\PaymentBundle\CommandProvider\Offline\CapturePaymentRequestCommandProvider` | `Sylius\Payment\CommandProvider\Offline\CapturePaymentRequestCommandProvider` |
+| `Sylius\Bundle\PaymentBundle\CommandProvider\Offline\StatusPaymentRequestCommandProvider`  | `Sylius\Payment\CommandProvider\Offline\StatusPaymentRequestCommandProvider`  |
+| `Sylius\Bundle\PaymentBundle\CommandProvider\PaymentRequestCommandProviderInterface`       | `Sylius\Payment\CommandProvider\PaymentRequestCommandProviderInterface`       |
+| `Sylius\Bundle\PaymentBundle\CommandProvider\ServiceProviderAwareCommandProviderInterface` | `Sylius\Payment\CommandProvider\ServiceProviderAwareCommandProviderInterface` |
+| `Sylius\Bundle\PaymentBundle\Command\*`                                                    | `Sylius\Payment\Command\*`                                                    |
+| `Sylius\Bundle\PaymentBundle\Console\*`                                                    | `Sylius\Payment\Symfony\Console\*`                                            |
+| `Sylius\Bundle\PaymentBundle\DependencyInjection\*`                                        | `Sylius\Payment\Symfony\DependencyInjection\*`                                |
+| `Sylius\Bundle\PaymentBundle\Doctrine\*`                                                   | `Sylius\Payment\Doctrine\*`                                                   |
+| `Sylius\Bundle\PaymentBundle\EventListener\*`                                              | `Sylius\Payment\Doctrine\ORM\EventListener\*`                                 |
+| `Sylius\Bundle\PaymentBundle\Exception\*`                                                  | `Sylius\Payment\Exception\*`                                                  |
+| `Sylius\Bundle\PaymentBundle\Form\*`                                                       | `Sylius\Payment\Symfony\Form\*`                                               |
+| `Sylius\Bundle\PaymentBundle\Generator\*`                                                  | `Sylius\Payment\Generator\*`                                                  |
+| `Sylius\Bundle\PaymentBundle\Listener\EntityEncryptionListener`                            | `Sylius\Payment\Doctrine\ORM\EventListener\EntityEncryptionListener`          |
+| `Sylius\Bundle\PaymentBundle\Listener\GatewayConfigEncryptionListener`                     | `Sylius\Payment\Doctrine\EventListener\GatewayConfigEncryptionListener`       |
+| `Sylius\Bundle\PaymentBundle\Normalizer\*`                                                 | `Sylius\Payment\Symfony\Normalizer\*`                                         |
+| `Sylius\Bundle\PaymentBundle\Processor\*`                                                  | `Sylius\Payment\Symfony\Processor\*`                                          |
+| `Sylius\Bundle\PaymentBundle\Provider\AbstractServiceProvider`                             | `Sylius\Payment\Symfony\Provider\AbstractServiceProvider`                     |
+| `Sylius\Bundle\PaymentBundle\Provider\ActionsHttpResponseProvider`                         | `Sylius\Payment\Symfony\Provider\ActionsHttpResponseProvider`                 |
+| `Sylius\Bundle\PaymentBundle\Provider\CompositeNotifyPaymentProvider`                      | `Sylius\Payment\Symfony\Provider\CompositeNotifyPaymentProvider`              |
+| `Sylius\Bundle\PaymentBundle\Provider\DefaultActionProvider`                               | `Sylius\Payment\Provider\DefaultActionProvider`                               |
+| `Sylius\Bundle\PaymentBundle\Provider\DefaultActionProviderInterface`                      | `Sylius\Payment\Provider\DefaultActionProviderInterface`                      |
+| `Sylius\Bundle\PaymentBundle\Provider\DefaultPayloadProvider`                              | `Sylius\Payment\Provider\DefaultPayloadProvider`                              |
+| `Sylius\Bundle\PaymentBundle\Provider\DefaultPayloadProviderInterface`                     | `Sylius\Payment\Provider\DefaultPayloadProviderInterface`                     |
+| `Sylius\Bundle\PaymentBundle\Provider\GatewayFactoryHttpResponseProvider`                  | `Sylius\Payment\Symfony\Provider\GatewayFactoryHttpResponseProvider`          |
+| `Sylius\Bundle\PaymentBundle\Provider\GatewayFactoryNameProvider`                          | `Sylius\Payment\Provider\GatewayFactoryNameProvider`                          |
+| `Sylius\Bundle\PaymentBundle\Provider\GatewayFactoryNameProviderInterface`                 | `Sylius\Payment\Provider\GatewayFactoryNameProviderInterface`                 |
+| `Sylius\Bundle\PaymentBundle\Provider\HttpResponseProviderInterface`                       | `Sylius\Payment\Symfony\Provider\HttpResponseProviderInterface`               |
+| `Sylius\Bundle\PaymentBundle\Provider\NotifyPaymentProviderInterface`                      | `Sylius\Payment\Symfony\Provider\NotifyPaymentProviderInterface`              |
+| `Sylius\Bundle\PaymentBundle\Provider\NotifyResponseProvider`                              | `Sylius\Payment\Symfony\Provider\NotifyResponseProvider`                      |
+| `Sylius\Bundle\PaymentBundle\Provider\NotifyResponseProviderInterface`                     | `Sylius\Payment\Symfony\Provider\NotifyResponseProviderInterface`             |
+| `Sylius\Bundle\PaymentBundle\Provider\PaymentRequestProvider`                              | `Sylius\Payment\Provider\PaymentRequestProvider`                              |
+| `Sylius\Bundle\PaymentBundle\Provider\PaymentRequestProviderInterface`                     | `Sylius\Payment\Provider\PaymentRequestProviderInterface`                     |
+| `Sylius\Bundle\PaymentBundle\Provider\ServiceProviderAwareProviderInterface`               | `Sylius\Payment\Symfony\Provider\ServiceProviderAwareProviderInterface`       |
+| `Sylius\Bundle\PaymentBundle\SyliusPaymentBundle`                                          | `Sylius\Payment\Symfony\SyliusPaymentBundle`                                  |
+| `Sylius\Bundle\PaymentBundle\Validator\*`                                                  | `Sylius\Payment\Symfony\Validator\*`                                          |

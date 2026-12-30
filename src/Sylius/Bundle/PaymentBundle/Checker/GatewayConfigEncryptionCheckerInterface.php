@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Checker;
 
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
+interface_exists(\Sylius\Payment\Checker\GatewayConfigEncryptionCheckerInterface::class);
 
-/** @experimental */
-interface GatewayConfigEncryptionCheckerInterface
-{
-    public function isEncryptionEnabled(GatewayConfigInterface $gatewayConfig): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Checker\GatewayConfigEncryptionCheckerInterface" instead. */
+    interface GatewayConfigEncryptionCheckerInterface extends \Sylius\Payment\Checker\GatewayConfigEncryptionCheckerInterface
+    {
+    }
 }

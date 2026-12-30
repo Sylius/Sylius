@@ -42,8 +42,8 @@ use Sylius\Bundle\ApiBundle\Validator\Constraints\SingleValueForProductVariantOp
 use Sylius\Bundle\ApiBundle\Validator\Constraints\UniqueReviewerEmailValidator;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\UniqueShopUserEmailValidator;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\UpdateCartEmailNotAllowedValidator;
-use Sylius\Bundle\PaymentBundle\Validator\GroupsGenerator\PaymentMethodGroupsGenerator;
 use Sylius\Bundle\ShippingBundle\Validator\GroupsGenerator\ShippingMethodConfigurationGroupsGenerator;
+use Sylius\Payment\Symfony\Validator\GroupsGenerator\PaymentMethodGroupsGenerator;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

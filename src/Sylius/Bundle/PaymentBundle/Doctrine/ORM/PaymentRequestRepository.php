@@ -13,102 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Doctrine\ORM;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
-use Symfony\Bridge\Doctrine\Types\UuidType;
+class_exists(\Sylius\Payment\Doctrine\ORM\PaymentRequestRepository::class);
 
-/**
- * @template T of PaymentRequestInterface
- *
- * @implements PaymentRequestRepositoryInterface<T>
- */
-class PaymentRequestRepository extends EntityRepository implements PaymentRequestRepositoryInterface
-{
-    public function findOneByPaymentId(mixed $hash, mixed $paymentId): ?PaymentRequestInterface
-    {
-        $queryBuilder = $this->createQueryBuilder('o');
-
-        return $queryBuilder
-            ->andWhere($queryBuilder->expr()->eq('o.hash', ':hash'))
-            ->andWhere($queryBuilder->expr()->eq('o.payment', ':paymentId'))
-            ->setParameter('hash', $hash, UuidType::NAME)
-            ->setParameter('paymentId', $paymentId)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
-    }
-
-    public function createQueryBuilderForPayment(string $paymentId): QueryBuilder
-    {
-        $queryBuilder = $this->createQueryBuilder('o');
-        $queryBuilder
-            ->andWhere($queryBuilder->expr()->eq('o.payment', ':paymentId'))
-            ->setParameter('paymentId', $paymentId)
-        ;
-
-        return $queryBuilder;
-    }
-
-    public function duplicateExists(PaymentRequestInterface $paymentRequest): bool
-    {
-        /** @var PaymentRequestInterface[] $paymentRequests */
-        $paymentRequests = $this->createQueryBuilder('o')
-            ->innerJoin('o.payment', 'payment')
-            ->innerJoin('o.method', 'method')
-            ->where('o != :paymentRequest')
-            ->andWhere('o.action = :action')
-            ->andWhere('o.payment = :payment')
-            ->andWhere('o.method = :method')
-            ->setParameter('paymentRequest', $paymentRequest->getHash(), UuidType::NAME)
-            ->setParameter('action', $paymentRequest->getAction())
-            ->setParameter('payment', $paymentRequest->getPayment())
-            ->setParameter('method', $paymentRequest->getMethod())
-            ->getQuery()
-            ->getResult()
-        ;
-
-        return count($paymentRequests) > 0;
-    }
-
+if (false) {
     /**
-     * @param array<string> $states
+     * @deprecated since Sylius 2.4, use "\Sylius\Payment\Doctrine\ORM\PaymentRequestRepository" instead.
      *
-     * @return array<PaymentRequestInterface>
+     * @template T of \Sylius\Payment\Model\PaymentRequestInterface
+     *
+     * @extends \Sylius\Payment\Doctrine\ORM\PaymentRequestRepository<T>
      */
-    public function findByPaymentIdAndStates(mixed $paymentId, array $states): array
+    class PaymentRequestRepository extends \Sylius\Payment\Doctrine\ORM\PaymentRequestRepository
     {
-        return $this->createQueryBuilder('o')
-            ->where('o.payment = :paymentId')
-            ->andWhere('o.state IN (:states)')
-            ->setParameter('paymentId', $paymentId)
-            ->setParameter('states', $states)
-            ->getQuery()
-            ->getResult()
-        ;
-    }
-
-    public function findOneByActionPaymentAndMethod(
-        string $action,
-        PaymentInterface $payment,
-        PaymentMethodInterface $paymentMethod,
-    ): ?PaymentRequestInterface {
-        return $this->createQueryBuilder('o')
-            ->innerJoin('o.payment', 'payment')
-            ->innerJoin('o.method', 'method')
-            ->andWhere('o.action = :action')
-            ->andWhere('o.payment = :payment')
-            ->andWhere('o.method = :method')
-            ->setParameter('action', $action)
-            ->setParameter('payment', $payment)
-            ->setParameter('method', $paymentMethod)
-            ->orderBy('o.createdAt', 'DESC')
-            ->setMaxResults(1)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
     }
 }

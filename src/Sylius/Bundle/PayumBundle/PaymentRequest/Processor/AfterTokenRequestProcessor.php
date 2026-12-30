@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Sylius\Bundle\PayumBundle\PaymentRequest\Processor;
 
 use Payum\Core\Security\TokenInterface;
-use Sylius\Bundle\PaymentBundle\Announcer\PaymentRequestAnnouncerInterface;
-use Sylius\Component\Payment\Factory\PaymentRequestFactoryInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
+use Sylius\Payment\Announcer\PaymentRequestAnnouncerInterface;
+use Sylius\Payment\Factory\PaymentRequestFactoryInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Repository\PaymentRequestRepositoryInterface;
 
 final class AfterTokenRequestProcessor implements AfterTokenRequestProcessorInterface
 {

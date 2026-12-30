@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Processor;
 
-use Sylius\Bundle\PaymentBundle\Normalizer\SymfonyRequestNormalizerInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Component\HttpFoundation\Request;
+class_exists(\Sylius\Payment\Symfony\Processor\NotifyPayloadProcessor::class);
 
-final class NotifyPayloadProcessor implements NotifyPayloadProcessorInterface
-{
-    public function __construct(
-        private SymfonyRequestNormalizerInterface $requestNormalizer,
-    ) {
-    }
-
-    public function process(PaymentRequestInterface $paymentRequest, Request $request): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Processor\NotifyPayloadProcessor" instead. */
+    final class NotifyPayloadProcessor extends \Sylius\Payment\Symfony\Processor\NotifyPayloadProcessor
     {
-        $requestPayload = $this->requestNormalizer->normalize($request);
-        $payload = $paymentRequest->getPayload();
-
-        if (is_array($payload)) {
-            $paymentRequest->setPayload(array_merge($payload, $requestPayload));
-        }
-
-        if (null === $payload) {
-            $paymentRequest->setPayload($requestPayload);
-        }
     }
 }

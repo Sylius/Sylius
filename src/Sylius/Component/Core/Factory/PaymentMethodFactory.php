@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Factory;
 
 use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
+use Sylius\Payment\Model\GatewayConfigInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 /**

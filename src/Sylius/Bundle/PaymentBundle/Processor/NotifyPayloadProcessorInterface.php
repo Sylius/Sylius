@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Processor;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Component\HttpFoundation\Request;
+interface_exists(\Sylius\Payment\Symfony\Processor\NotifyPayloadProcessorInterface::class);
 
-interface NotifyPayloadProcessorInterface
-{
-    public function process(PaymentRequestInterface $paymentRequest, Request $request): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Processor\NotifyPayloadProcessorInterface" instead. */
+    interface NotifyPayloadProcessorInterface extends \Sylius\Payment\Symfony\Processor\NotifyPayloadProcessorInterface
+    {
+    }
 }

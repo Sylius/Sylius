@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Factory\PaymentMethodFactory;
 use Sylius\Component\Core\Factory\PaymentMethodFactoryInterface;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
+use Sylius\Payment\Model\GatewayConfigInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

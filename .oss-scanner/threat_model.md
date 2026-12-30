@@ -132,8 +132,8 @@ The paths below are under `src/Sylius`.
   `Bundle/ApiBundle/CommandHandler/Cart` and `Checkout`, `Component/Core/OrderProcessing`, and the order and checkout
   state machines with their guards.
 - Payments: `Component/Core/OrderProcessing/OrderPaymentProcessor`, `Component/Core/Payment`,
-  `Bundle/CoreBundle/OrderPay`, `Bundle/PaymentBundle`, `Bundle/PayumBundle`, `Bundle/ApiBundle/CommandHandler/Payment`,
-  `Component/Payment/Encryption`.
+  `Bundle/CoreBundle/OrderPay`, `Component/Payment/src`, `Bundle/PayumBundle`, `Bundle/ApiBundle/CommandHandler/Payment`,
+  `Component/Payment/src/Encryption`.
 - Promotions: `Component/Promotion`, `Component/Core/Promotion`,
   `Bundle/CoreBundle/Doctrine/ORM/Promotion/Modifier/AtomicOrderPromotionsUsageModifier`, the coupon eligibility
   checkers, and the catalog promotions.

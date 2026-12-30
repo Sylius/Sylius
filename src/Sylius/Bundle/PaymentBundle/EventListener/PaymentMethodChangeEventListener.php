@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\EventListener;
 
-use Doctrine\ORM\Event\PostUpdateEventArgs;
-use Sylius\Component\Payment\Canceller\PaymentRequestCancellerInterface;
-use Sylius\Component\Payment\Model\PaymentInterface;
+class_exists(\Sylius\Payment\Doctrine\ORM\EventListener\PaymentMethodChangeEventListener::class);
 
-final class PaymentMethodChangeEventListener
-{
-    public function __construct(private PaymentRequestCancellerInterface $paymentRequestCanceller)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Doctrine\ORM\EventListener\PaymentMethodChangeEventListener" instead. */
+    final class PaymentMethodChangeEventListener extends \Sylius\Payment\Doctrine\ORM\EventListener\PaymentMethodChangeEventListener
     {
-    }
-
-    public function postUpdate(PostUpdateEventArgs $args): void
-    {
-        $entity = $args->getObject();
-
-        if (!$entity instanceof PaymentInterface) {
-            return;
-        }
-
-        /** @var array<string, array<int, mixed>> $changeSet */
-        $changeSet = $args->getObjectManager()->getUnitOfWork()->getEntityChangeSet($entity);
-
-        if (array_key_exists('method', $changeSet)) {
-            [$oldMethod, $newMethod] = $changeSet['method'];
-
-            if ($newMethod === null) {
-                return;
-            }
-
-            if ($oldMethod !== $newMethod) {
-                $this->paymentRequestCanceller->cancelPaymentRequests($entity->getId(), $newMethod->getCode());
-            }
-        }
     }
 }

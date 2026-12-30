@@ -13,43 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Canceller;
 
-use Doctrine\Persistence\ObjectManager;
-use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Component\Payment\Canceller\PaymentRequestCancellerInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Component\Payment\PaymentRequestTransitions;
-use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
+class_exists(\Sylius\Payment\Canceller\PaymentRequestCanceller::class);
 
-final class PaymentRequestCanceller implements PaymentRequestCancellerInterface
-{
-    /**
-     * @param PaymentRequestRepositoryInterface<PaymentRequestInterface> $paymentRequestRepository
-     * @param array<string> $paymentRequestStatesToBeCancelled
-     */
-    public function __construct(
-        private PaymentRequestRepositoryInterface $paymentRequestRepository,
-        private StateMachineInterface $stateMachine,
-        private ObjectManager $objectManager,
-        private array $paymentRequestStatesToBeCancelled,
-    ) {
-    }
-
-    public function cancelPaymentRequests(mixed $paymentId, string $paymentMethodCode): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Canceller\PaymentRequestCanceller" instead. */
+    final class PaymentRequestCanceller extends \Sylius\Payment\Canceller\PaymentRequestCanceller
     {
-        $paymentRequests = $this->paymentRequestRepository->findByPaymentIdAndStates($paymentId, $this->paymentRequestStatesToBeCancelled);
-
-        foreach ($paymentRequests as $paymentRequest) {
-            if ($paymentRequest->getMethod()->getCode() !== $paymentMethodCode) {
-                $this->stateMachine->apply(
-                    $paymentRequest,
-                    PaymentRequestTransitions::GRAPH,
-                    PaymentRequestTransitions::TRANSITION_CANCEL,
-                );
-
-                $this->objectManager->persist($paymentRequest);
-            }
-        }
-
-        $this->objectManager->flush();
     }
 }

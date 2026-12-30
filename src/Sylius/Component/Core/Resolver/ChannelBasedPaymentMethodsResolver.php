@@ -15,8 +15,8 @@ namespace Sylius\Component\Core\Resolver;
 
 use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
-use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
-use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+use Sylius\Payment\Model\PaymentInterface as BasePaymentInterface;
+use Sylius\Payment\Resolver\PaymentMethodsResolverInterface;
 use Webmozart\Assert\Assert;
 
 final class ChannelBasedPaymentMethodsResolver implements PaymentMethodsResolverInterface

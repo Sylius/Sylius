@@ -13,60 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-use Sylius\Bundle\PaymentBundle\Exception\PaymentRequestNotSupportedException;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Contracts\Service\ServiceProviderInterface;
+class_exists(\Sylius\Payment\Symfony\Provider\AbstractServiceProvider::class);
 
-abstract class AbstractServiceProvider implements ServiceProviderAwareProviderInterface
-{
-    /** @var ServiceProviderInterface<HttpResponseProviderInterface> */
-    protected ServiceProviderInterface $locator;
-
-    public function supports(
-        Request $request,
-        PaymentRequestInterface $paymentRequest,
-    ): bool {
-        $index = $this->getHttpResponseProviderIndex($paymentRequest);
-        $httpResponseProvider = $this->getHttpResponseProvider($index);
-        if (null === $httpResponseProvider) {
-            return false;
-        }
-
-        return $httpResponseProvider->supports($request, $paymentRequest);
-    }
-
-    public function getResponse(
-        Request $request,
-        PaymentRequestInterface $paymentRequest,
-    ): Response {
-        $index = $this->getHttpResponseProviderIndex($paymentRequest);
-        $httpResponseProvider = $this->getHttpResponseProvider($index);
-        if (null === $httpResponseProvider) {
-            throw new PaymentRequestNotSupportedException(sprintf(
-                'No PaymentRequest HTTP Response provider supported for "%s" (providers available are: %s).',
-                $index,
-                implode(', ', $this->getProviderIndexes()),
-            ));
-        }
-
-        return $httpResponseProvider->getResponse($request, $paymentRequest);
-    }
-
-    public function getProviderIndexes(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Provider\AbstractServiceProvider" instead. */
+    abstract class AbstractServiceProvider extends \Sylius\Payment\Symfony\Provider\AbstractServiceProvider
     {
-        return array_keys($this->locator->getProvidedServices());
     }
-
-    public function getHttpResponseProvider(string $index): ?HttpResponseProviderInterface
-    {
-        if (false === $this->locator->has($index)) {
-            return null;
-        }
-
-        return $this->locator->get($index);
-    }
-
-    abstract protected function getHttpResponseProviderIndex(PaymentRequestInterface $paymentRequest): string;
 }

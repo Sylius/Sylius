@@ -15,7 +15,7 @@ namespace Sylius\Bundle\PayumBundle\Action\Offline;
 
 use Payum\Core\Action\ActionInterface;
 use Sylius\Bundle\PayumBundle\Request\ResolveNextRoute;
-use Sylius\Component\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentInterface;
 
 final class ResolveNextRouteAction implements ActionInterface
 {

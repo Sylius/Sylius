@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-use Sylius\Bundle\PaymentBundle\Command\PaymentRequestHashAwareInterface;
-use Sylius\Component\Payment\Exception\PaymentRequestNotFoundException;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
+class_exists(\Sylius\Payment\Provider\PaymentRequestProvider::class);
 
-final class PaymentRequestProvider implements PaymentRequestProviderInterface
-{
-    /** @param PaymentRequestRepositoryInterface<PaymentRequestInterface> $paymentRequestRepository */
-    public function __construct(private PaymentRequestRepositoryInterface $paymentRequestRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Provider\PaymentRequestProvider" instead. */
+    final class PaymentRequestProvider extends \Sylius\Payment\Provider\PaymentRequestProvider
     {
-    }
-
-    public function provide(PaymentRequestHashAwareInterface $command): PaymentRequestInterface
-    {
-        /** @var PaymentRequestInterface|null $paymentRequest */
-        $paymentRequest = $this->paymentRequestRepository->find($command->getHash());
-        if (null === $paymentRequest) {
-            throw new PaymentRequestNotFoundException();
-        }
-
-        return $paymentRequest;
     }
 }

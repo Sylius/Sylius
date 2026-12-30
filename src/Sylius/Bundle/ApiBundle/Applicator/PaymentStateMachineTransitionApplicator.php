@@ -15,8 +15,8 @@ namespace Sylius\Bundle\ApiBundle\Applicator;
 
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\ApiBundle\Exception\StateMachineTransitionFailedException;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\PaymentTransitions;
+use Sylius\Payment\Model\PaymentInterface;
+use Sylius\Payment\PaymentTransitions;
 
 final readonly class PaymentStateMachineTransitionApplicator implements PaymentStateMachineTransitionApplicatorInterface
 {

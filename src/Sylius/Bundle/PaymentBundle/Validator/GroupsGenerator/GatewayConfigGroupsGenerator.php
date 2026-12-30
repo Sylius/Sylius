@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Validator\GroupsGenerator;
 
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
+class_exists(\Sylius\Payment\Symfony\Validator\GroupsGenerator\GatewayConfigGroupsGenerator::class);
 
-final class GatewayConfigGroupsGenerator implements GatewayConfigGroupsGeneratorInterface
-{
-    /**
-     * @param array<string> $defaultValidationGroups
-     * @param array<string, array<array-key, string>> $validationGroups
-     */
-    public function __construct(private array $defaultValidationGroups, private array $validationGroups)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Validator\GroupsGenerator\GatewayConfigGroupsGenerator" instead. */
+    final class GatewayConfigGroupsGenerator extends \Sylius\Payment\Symfony\Validator\GroupsGenerator\GatewayConfigGroupsGenerator
     {
-    }
-
-    public function __invoke(GatewayConfigInterface $gatewayConfig): array
-    {
-        if ($gatewayConfig->getFactoryName() === null) {
-            return $this->defaultValidationGroups;
-        }
-
-        return $this->validationGroups[$gatewayConfig->getFactoryName()] ?? $this->defaultValidationGroups;
     }
 }

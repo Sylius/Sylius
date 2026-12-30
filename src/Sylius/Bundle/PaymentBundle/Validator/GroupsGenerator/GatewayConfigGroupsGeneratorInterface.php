@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Validator\GroupsGenerator;
 
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
+interface_exists(\Sylius\Payment\Symfony\Validator\GroupsGenerator\GatewayConfigGroupsGeneratorInterface::class);
 
-interface GatewayConfigGroupsGeneratorInterface
-{
-    /** @return array<string> */
-    public function __invoke(GatewayConfigInterface $gatewayConfig): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Validator\GroupsGenerator\GatewayConfigGroupsGeneratorInterface" instead. */
+    interface GatewayConfigGroupsGeneratorInterface extends \Sylius\Payment\Symfony\Validator\GroupsGenerator\GatewayConfigGroupsGeneratorInterface
+    {
+    }
 }

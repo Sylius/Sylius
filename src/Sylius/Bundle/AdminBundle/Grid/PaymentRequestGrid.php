@@ -20,7 +20,7 @@ use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\Filter\SelectFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
 
 #[AsGrid(resourceClass: '%sylius.model.payment_request.class%', name: self::NAME)]
 final class PaymentRequestGrid implements PaymentRequestGridInterface

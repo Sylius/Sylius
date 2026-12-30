@@ -15,7 +15,7 @@ namespace Sylius\Bundle\CoreBundle\OrderPay\Provider;
 
 use Sylius\Bundle\CoreBundle\OrderPay\Processor\RouteParametersProcessorInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
+use Sylius\Payment\Model\PaymentInterface as BasePaymentInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 final class FinalUrlProvider implements FinalUrlProviderInterface

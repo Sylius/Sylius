@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Payment\Symfony\Provider\CompositeNotifyPaymentProvider::class);
 
-final class CompositeNotifyPaymentProvider implements NotifyPaymentProviderInterface
-{
-    /**
-     * @param iterable<NotifyPaymentProviderInterface> $paymentNotifyProviders
-     */
-    public function __construct(
-        private iterable $paymentNotifyProviders,
-    ) {
-        Assert::allIsInstanceOf($this->paymentNotifyProviders, NotifyPaymentProviderInterface::class);
-    }
-
-    public function getPayment(Request $request, PaymentMethodInterface $paymentMethod): PaymentInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Provider\CompositeNotifyPaymentProvider" instead. */
+    final class CompositeNotifyPaymentProvider extends \Sylius\Payment\Symfony\Provider\CompositeNotifyPaymentProvider
     {
-        foreach ($this->paymentNotifyProviders as $provider) {
-            if ($provider->supports($request, $paymentMethod)) {
-                return $provider->getPayment($request, $paymentMethod);
-            }
-        }
-
-        throw new \LogicException(sprintf(
-            'No payment notify provider found supporting this request and payment method (code: %s).',
-            $paymentMethod->getCode(),
-        ));
-    }
-
-    public function supports(Request $request, PaymentMethodInterface $paymentMethod): bool
-    {
-        return true;
     }
 }

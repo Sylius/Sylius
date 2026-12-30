@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Normalizer;
 
-use Symfony\Component\HttpFoundation\Request;
+class_exists(\Sylius\Payment\Symfony\Normalizer\SymfonyRequestNormalizer::class);
 
-final class SymfonyRequestNormalizer implements SymfonyRequestNormalizerInterface
-{
-    public function normalize(Request $request): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Normalizer\SymfonyRequestNormalizer" instead. */
+    final class SymfonyRequestNormalizer extends \Sylius\Payment\Symfony\Normalizer\SymfonyRequestNormalizer
     {
-        return [
-            'http_request' => [
-                'uri' => $request->getUri(),
-                'method' => $request->getMethod(),
-                'query' => $request->query->all(),
-                'request' => $request->request->all(),
-                'headers' => $request->headers->all(),
-                'content' => $request->getContent(),
-                'clientIp' => $request->getClientIp(),
-            ],
-        ];
     }
 }

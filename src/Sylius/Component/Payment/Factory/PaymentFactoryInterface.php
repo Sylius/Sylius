@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Factory;
 
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Payment\Factory\PaymentFactoryInterface::class);
 
-/**
- * @template T of PaymentInterface
- *
- * @extends FactoryInterface<T>
- */
-interface PaymentFactoryInterface extends FactoryInterface
-{
-    public function createWithAmountAndCurrencyCode(int $amount, string $currency): PaymentInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Payment\Factory\PaymentFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Payment\Model\PaymentInterface
+     *
+     * @extends \Sylius\Payment\Factory\PaymentFactoryInterface<T>
+     */
+    interface PaymentFactoryInterface extends \Sylius\Payment\Factory\PaymentFactoryInterface
+    {
+    }
 }

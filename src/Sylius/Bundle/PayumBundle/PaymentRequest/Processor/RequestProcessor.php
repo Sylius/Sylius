@@ -17,8 +17,8 @@ use Payum\Core\Payum;
 use Payum\Core\Security\TokenAggregateInterface;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\PayumBundle\PaymentRequest\Context\PaymentRequestContextInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Component\Payment\PaymentRequestTransitions;
+use Sylius\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\PaymentRequestTransitions;
 
 final readonly class RequestProcessor implements RequestProcessorInterface
 {

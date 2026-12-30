@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Payment\Encryption;
+namespace Tests\Sylius\Payment\Encryption;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Payment\Encryption\EncrypterInterface;
-use Sylius\Component\Payment\Encryption\EntityEncrypterInterface;
-use Sylius\Component\Payment\Encryption\Exception\EncryptionException;
-use Sylius\Component\Payment\Encryption\GatewayConfigEncrypter;
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
+use Sylius\Payment\Encryption\EncrypterInterface;
+use Sylius\Payment\Encryption\EntityEncrypterInterface;
+use Sylius\Payment\Encryption\Exception\EncryptionException;
+use Sylius\Payment\Encryption\GatewayConfigEncrypter;
+use Sylius\Payment\Model\GatewayConfigInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class GatewayConfigEncrypterTest extends TestCase

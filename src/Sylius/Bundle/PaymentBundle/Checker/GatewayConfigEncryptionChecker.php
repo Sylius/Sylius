@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Checker;
 
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
+class_exists(\Sylius\Payment\Checker\GatewayConfigEncryptionChecker::class);
 
-/** @experimental */
-final readonly class GatewayConfigEncryptionChecker implements GatewayConfigEncryptionCheckerInterface
-{
-    /**
-     * @param array<string> $disabledGatewayFactories
-     */
-    public function __construct(
-        private array $disabledGatewayFactories,
-    ) {
-    }
-
-    public function isEncryptionEnabled(GatewayConfigInterface $gatewayConfig): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Checker\GatewayConfigEncryptionChecker" instead. */
+    final readonly class GatewayConfigEncryptionChecker extends \Sylius\Payment\Checker\GatewayConfigEncryptionChecker
     {
-        return !in_array($gatewayConfig->getFactoryName(), $this->disabledGatewayFactories, true);
     }
 }

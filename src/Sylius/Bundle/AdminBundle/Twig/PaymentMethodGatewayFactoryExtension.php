@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Twig;
 
-use Sylius\Component\Payment\Checker\PaymentMethodGatewayFactoryCheckerInterface;
+use Sylius\Payment\Checker\PaymentMethodGatewayFactoryCheckerInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 

@@ -13,58 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Encryption;
 
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Payment\Encryption\GatewayConfigEncrypter::class);
 
-/**
- * @implements EntityEncrypterInterface<GatewayConfigInterface>
- *
- * @experimental
- */
-final readonly class GatewayConfigEncrypter implements EntityEncrypterInterface
-{
-    use EncryptionCheckTrait;
-
-    /** @param bool|list<class-string> $allowedClasses */
-    public function __construct(
-        private EncrypterInterface $encrypter,
-        private array|bool $allowedClasses = true,
-        private bool $strictMode = false,
-    ) {
-        if (is_array($this->allowedClasses)) {
-            Assert::allStringNotEmpty($allowedClasses, 'Each allowed class must be a non-empty string. Got: %s');
-            Assert::allClassExists($allowedClasses, 'Allowed class %s does not exist.');
-        }
-    }
-
-    public function encrypt(EncryptionAwareInterface $resource): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Encryption\GatewayConfigEncrypter" instead. */
+    final readonly class GatewayConfigEncrypter extends \Sylius\Payment\Encryption\GatewayConfigEncrypter
     {
-        $encryptedConfig = [];
-        foreach ($resource->getConfig() as $key => $value) {
-            $encryptedConfig[$key] = $this->encrypter->encrypt(serialize($value));
-        }
-
-        $resource->setConfig($encryptedConfig);
-    }
-
-    public function decrypt(EncryptionAwareInterface $resource): void
-    {
-        $config = $resource->getConfig();
-        if ([] === $config) {
-            return;
-        }
-
-        if ($this->strictMode) {
-            $this->assertFullyEncrypted($config);
-        } elseif (!$this->isEncrypted(current($config))) {
-            return;
-        }
-
-        $decryptedConfig = [];
-        foreach ($config as $key => $value) {
-            $decryptedConfig[$key] = unserialize($this->encrypter->decrypt($value), ['allowed_classes' => $this->allowedClasses]);
-        }
-
-        $resource->setConfig($decryptedConfig);
     }
 }

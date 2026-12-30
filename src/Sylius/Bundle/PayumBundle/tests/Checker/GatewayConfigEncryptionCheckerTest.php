@@ -16,9 +16,9 @@ namespace Sylius\Bundle\PayumBundle\Tests\Checker;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\PaymentBundle\Checker\GatewayConfigEncryptionCheckerInterface as BaseGatewayConfigEncryptionCheckerInterface;
 use Sylius\Bundle\PayumBundle\Checker\GatewayConfigEncryptionChecker;
 use Sylius\Bundle\PayumBundle\Model\GatewayConfigInterface;
+use Sylius\Payment\Checker\GatewayConfigEncryptionCheckerInterface as BaseGatewayConfigEncryptionCheckerInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class GatewayConfigEncryptionCheckerTest extends TestCase

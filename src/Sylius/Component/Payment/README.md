@@ -1,6 +1,8 @@
 Payment Component
 =================
 
+This package also provides its Symfony bundle, `Sylius\Payment\Symfony\SyliusPaymentBundle`.
+
 Sylius Payment component **does not** provide any gateways. It is only a raw
 architecture for managing payments and payment methods. It can be integrated
 with many different services.

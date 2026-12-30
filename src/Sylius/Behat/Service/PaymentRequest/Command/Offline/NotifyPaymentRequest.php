@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Behat\Service\PaymentRequest\Command\Offline;
 
-use Sylius\Bundle\PaymentBundle\Command\PaymentRequestHashAwareInterface;
-use Sylius\Bundle\PaymentBundle\Command\PaymentRequestHashAwareTrait;
+use Sylius\Payment\Command\PaymentRequestHashAwareInterface;
+use Sylius\Payment\Command\PaymentRequestHashAwareTrait;
 
 class NotifyPaymentRequest implements PaymentRequestHashAwareInterface
 {

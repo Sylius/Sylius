@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Validator\GroupsGenerator;
 
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
+interface_exists(\Sylius\Payment\Symfony\Validator\GroupsGenerator\PaymentMethodGroupsGeneratorInterface::class);
 
-interface PaymentMethodGroupsGeneratorInterface
-{
-    /** @return array<string> */
-    public function __invoke(PaymentMethodInterface $paymentMethod): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Validator\GroupsGenerator\PaymentMethodGroupsGeneratorInterface" instead. */
+    interface PaymentMethodGroupsGeneratorInterface extends \Sylius\Payment\Symfony\Validator\GroupsGenerator\PaymentMethodGroupsGeneratorInterface
+    {
+    }
 }

@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PayumBundle\PaymentRequest\CommandProvider;
 
-use Sylius\Bundle\PaymentBundle\CommandProvider\PaymentRequestCommandProviderInterface;
 use Sylius\Bundle\PayumBundle\PaymentRequest\Command\AuthorizePaymentRequest;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\CommandProvider\PaymentRequestCommandProviderInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
 
 final class AuthorizeCommandProvider implements PaymentRequestCommandProviderInterface
 {

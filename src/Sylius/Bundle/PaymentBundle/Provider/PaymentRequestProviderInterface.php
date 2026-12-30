@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-use Sylius\Bundle\PaymentBundle\Command\PaymentRequestHashAwareInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+interface_exists(\Sylius\Payment\Provider\PaymentRequestProviderInterface::class);
 
-interface PaymentRequestProviderInterface
-{
-    public function provide(PaymentRequestHashAwareInterface $command): PaymentRequestInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Provider\PaymentRequestProviderInterface" instead. */
+    interface PaymentRequestProviderInterface extends \Sylius\Payment\Provider\PaymentRequestProviderInterface
+    {
+    }
 }
