@@ -27,6 +27,51 @@ parameters:
         - '**/Component/*/vendor/**.php'
 
         # Stubs of the former names, that will be removed in Sylius 3.0 (one block per package that has moved)
+        - 'src/Sylius/Bundle/CoreBundle'
+        - 'src/Sylius/Component/Core/Calculator'
+        - 'src/Sylius/Component/Core/Cart'
+        - 'src/Sylius/Component/Core/Checker'
+        - 'src/Sylius/Component/Core/Context'
+        - 'src/Sylius/Component/Core/Currency'
+        - 'src/Sylius/Component/Core/Customer'
+        - 'src/Sylius/Component/Core/Distributor'
+        - 'src/Sylius/Component/Core/Event'
+        - 'src/Sylius/Component/Core/Exception'
+        - 'src/Sylius/Component/Core/Factory'
+        - 'src/Sylius/Component/Core/Filesystem'
+        - 'src/Sylius/Component/Core/Formatter'
+        - 'src/Sylius/Component/Core/Generator'
+        - 'src/Sylius/Component/Core/Grid'
+        - 'src/Sylius/Component/Core/Inventory'
+        - 'src/Sylius/Component/Core/Locale'
+        - 'src/Sylius/Component/Core/Model'
+        - 'src/Sylius/Component/Core/Order'
+        - 'src/Sylius/Component/Core/OrderCheckoutStates.php'
+        - 'src/Sylius/Component/Core/OrderCheckoutTransitions.php'
+        - 'src/Sylius/Component/Core/OrderPaymentStates.php'
+        - 'src/Sylius/Component/Core/OrderPaymentTransitions.php'
+        - 'src/Sylius/Component/Core/OrderProcessing'
+        - 'src/Sylius/Component/Core/OrderShippingStates.php'
+        - 'src/Sylius/Component/Core/OrderShippingTransitions.php'
+        - 'src/Sylius/Component/Core/Payment'
+        - 'src/Sylius/Component/Core/Positioner'
+        - 'src/Sylius/Component/Core/ProductReviewTransitions.php'
+        - 'src/Sylius/Component/Core/Promotion'
+        - 'src/Sylius/Component/Core/Provider'
+        - 'src/Sylius/Component/Core/Repository'
+        - 'src/Sylius/Component/Core/Resolver'
+        - 'src/Sylius/Component/Core/Shipping'
+        - 'src/Sylius/Component/Core/ShippingMethod'
+        - 'src/Sylius/Component/Core/StateResolver'
+        - 'src/Sylius/Component/Core/Statistics'
+        - 'src/Sylius/Component/Core/Storage'
+        - 'src/Sylius/Component/Core/SyliusLocaleEvents.php'
+        - 'src/Sylius/Component/Core/Taxation'
+        - 'src/Sylius/Component/Core/Test'
+        - 'src/Sylius/Component/Core/TokenAssigner'
+        - 'src/Sylius/Component/Core/Translation'
+        - 'src/Sylius/Component/Core/Updater'
+        - 'src/Sylius/Component/Core/Uploader'
 
         # Temporary exclusion during upgrade to API Platform 3
         - 'src/Sylius/Bundle/ApiBundle/**.php'
@@ -43,10 +88,10 @@ parameters:
             path: src/Sylius/Bundle/AdminBundle/Notification/HubNotificationProvider.php
 
         -
-            message: '/Property Sylius\\Bundle\\CoreBundle\\Doctrine\\ORM\\Promotion\\Modifier\\AtomicOrderPromotionsUsageModifier::\$decoratedModifier is never read, only written\./'
+            message: '/Property Sylius\\Core\\Doctrine\\ORM\\Promotion\\Modifier\\AtomicOrderPromotionsUsageModifier::\$decoratedModifier is never read, only written\./'
             identifier: property.onlyWritten
             count: 1
-            path: src/Sylius/Bundle/CoreBundle/Doctrine/ORM/Promotion/Modifier/AtomicOrderPromotionsUsageModifier.php
+            path: src/Sylius/Component/Core/src/Doctrine/ORM/Promotion/Modifier/AtomicOrderPromotionsUsageModifier.php
 
         - identifier: missingType.generics # This need to be fixed, too many classes are using generics without PHPDoc type
         # Symfony 7.4 introduced generics on NodeBuilder which phpstan-symfony does not handle correctly yet
@@ -58,7 +103,7 @@ parameters:
         - '/Method Sylius\\Bundle\\(Admin|Shop)Bundle\\Twig\\Component\\[a-zA-Z\\]+\:\:getDataModelValue\(\) is unused./'
         - '/Method Sylius\\(Component\\)?(\w+)\\Model\\(\w+)\:\:getId\(\) has no return type specified./'
         - '/Unable to resolve the template type T in call to method Doctrine\\Persistence\\ObjectManager\:\:getRepository\(\)/' # Doctrine's ObjectManager is not generic-aware
-        - '/Trait Sylius\\Bundle\\CoreBundle\\Application\\SyliusPluginTrait is used zero times and is not analysed\./' # Exposed for plugins' usage
+        - '/Trait Sylius\\Core\\Symfony\\Application\\SyliusPluginTrait is used zero times and is not analysed\./' # Exposed for plugins' usage
         # Guards of the aliases of the former names, that will be removed in Sylius 3.0
         -
             message: '#^Call to function (class|interface|trait)_exists\(\) with ''Sylius\\\\(Bundle|Component)\\\\[^'']+'' and false will always evaluate to false\.$#'
@@ -88,4 +133,4 @@ parameters:
             message: '/Call to an undefined method Doctrine\\DBAL\\Connection::getSchemaManager\(\)\./'
             identifier: method.notFound
             paths:
-                - src/Sylius/Bundle/CoreBundle/Migrations/
+                - src/Sylius/Component/Core/Migrations/

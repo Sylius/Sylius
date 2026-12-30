@@ -13,16 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Storage;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Storage\CartStorageInterface::class);
 
-interface CartStorageInterface
-{
-    public function hasForChannel(ChannelInterface $channel): bool;
-
-    public function getForChannel(ChannelInterface $channel): ?OrderInterface;
-
-    public function setForChannel(ChannelInterface $channel, OrderInterface $cart): void;
-
-    public function removeForChannel(ChannelInterface $channel): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Storage\CartStorageInterface" instead. */
+    interface CartStorageInterface extends \Sylius\Core\Storage\CartStorageInterface
+    {
+    }
 }

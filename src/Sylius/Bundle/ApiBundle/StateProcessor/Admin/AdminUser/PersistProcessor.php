@@ -17,8 +17,8 @@ use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\State\ProcessorInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
 use Sylius\Component\User\Security\PasswordUpdaterInterface;
+use Sylius\Core\Model\AdminUserInterface;
 use Webmozart\Assert\Assert;
 
 /** @implements ProcessorInterface<AdminUserInterface> */

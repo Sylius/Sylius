@@ -13,41 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Bundle\CoreBundle\Command\ResendShipmentConfirmationEmail;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\ResendShipmentConfirmationEmailWithValidShipmentStateValidator::class);
 
-final class ResendShipmentConfirmationEmailWithValidShipmentStateValidator extends ConstraintValidator
-{
-    /** @param RepositoryInterface<ShipmentInterface> $shipmentRepository */
-    public function __construct(private RepositoryInterface $shipmentRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\ResendShipmentConfirmationEmailWithValidShipmentStateValidator" instead. */
+    final class ResendShipmentConfirmationEmailWithValidShipmentStateValidator extends \Sylius\Core\Symfony\Validator\Constraints\ResendShipmentConfirmationEmailWithValidShipmentStateValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (!$value instanceof ResendShipmentConfirmationEmail) {
-            throw new UnexpectedTypeException($value, ResendShipmentConfirmationEmail::class);
-        }
-
-        if (!$constraint instanceof ResendShipmentConfirmationEmailWithValidShipmentState) {
-            throw new UnexpectedTypeException($constraint, ResendShipmentConfirmationEmailWithValidShipmentState::class);
-        }
-
-        /** @var ShipmentInterface|null $shipment */
-        $shipment = $this->shipmentRepository->findOneBy(['id' => $value->shipmentId]);
-        if (null === $shipment) {
-            return;
-        }
-
-        if ($shipment->getState() !== ShipmentInterface::STATE_SHIPPED) {
-            $this->context->addViolation(
-                $constraint->message,
-                ['%state%' => $shipment->getState()],
-            );
-        }
     }
 }

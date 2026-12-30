@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Provider;
+namespace Tests\Sylius\Core\Provider;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Provider\TranslationLocaleProvider;
 use Sylius\Component\Locale\Model\LocaleInterface;
 use Sylius\Component\Locale\Provider\LocaleCollectionProviderInterface;
+use Sylius\Core\Provider\TranslationLocaleProvider;
 use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]

@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Address:
+Sylius\Core\Model\Address:
     address:
         firstName: "John"
         lastName: "Doe"
@@ -17,7 +17,7 @@ Sylius\Component\Customer\Model\CustomerGroup:
         code: 'premium'
         name: 'Premium'
 
-Sylius\Component\Core\Model\ShopUser:
+Sylius\Core\Model\ShopUser:
     shop_user_{oliver}:
         plainPassword: "sylius"
         roles: [ROLE_USER]
@@ -41,7 +41,7 @@ Sylius\Component\Core\Model\ShopUser:
         username: "<current()>\\@doe.com"
         usernameCanonical: "<current()>\\@doe.com"
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer_{oliver, dave}:
         firstName: "<current()>"
         lastName: "Doe"

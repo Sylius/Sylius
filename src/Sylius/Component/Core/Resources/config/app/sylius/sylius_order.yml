@@ -1,0 +1,24 @@
+# This file is part of the Sylius package.
+# (c) Sylius Sp. z o.o.
+
+sylius_order:
+    resources:
+        adjustment:
+            classes:
+                model: Sylius\Core\Model\Adjustment
+        order:
+            classes:
+                model: Sylius\Core\Model\Order
+                controller: Sylius\Core\Symfony\Controller\OrderController
+                repository: Sylius\Core\Doctrine\ORM\OrderRepository
+        order_item:
+            classes:
+                model: Sylius\Core\Model\OrderItem
+                repository: Sylius\Core\Doctrine\ORM\OrderItemRepository
+        order_item_unit:
+            classes:
+                model: Sylius\Core\Model\OrderItemUnit
+                repository: Sylius\Core\Doctrine\ORM\OrderItemUnitRepository
+        order_sequence:
+            classes:
+                model: Sylius\Core\Model\OrderSequence

@@ -18,7 +18,7 @@ use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
 use Doctrine\ORM\QueryBuilder;
 use Sylius\Bundle\ApiBundle\Serializer\ContextKeys;
-use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductInterface;
 use Webmozart\Assert\Assert;
 
 final class ProductPriceOrderFilter extends AbstractFilter

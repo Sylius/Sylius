@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ShopBundle\EventListener;
 
 use Doctrine\Persistence\ObjectManager;
-use Sylius\Bundle\CoreBundle\Order\Checker\OrderPromotionsIntegrityCheckerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Order\Checker\OrderPromotionsIntegrityCheckerInterface;
 use Sylius\Resource\Symfony\EventDispatcher\GenericEvent;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\RouterInterface;

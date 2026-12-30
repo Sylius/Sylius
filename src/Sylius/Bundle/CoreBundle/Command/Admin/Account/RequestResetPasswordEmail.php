@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Command\Admin\Account;
 
-class RequestResetPasswordEmail
-{
-    public function __construct(public string $email)
+class_exists(\Sylius\Core\Command\Admin\Account\RequestResetPasswordEmail::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Command\Admin\Account\RequestResetPasswordEmail" instead. */
+    class RequestResetPasswordEmail extends \Sylius\Core\Command\Admin\Account\RequestResetPasswordEmail
     {
     }
 }

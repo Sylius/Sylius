@@ -15,8 +15,8 @@ namespace Sylius\Bundle\ApiBundle\Applicator;
 
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\ApiBundle\Exception\StateMachineTransitionFailedException;
-use Sylius\Component\Core\ProductReviewTransitions;
 use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Core\ProductReviewTransitions;
 
 final class ProductReviewStateMachineTransitionApplicator implements ProductReviewStateMachineTransitionApplicatorInterface
 {

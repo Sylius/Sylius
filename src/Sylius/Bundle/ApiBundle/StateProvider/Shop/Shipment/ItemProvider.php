@@ -18,11 +18,11 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use Sylius\Bundle\ApiBundle\Context\UserContextInterface;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\Model\ShopUserInterface;
+use Sylius\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Webmozart\Assert\Assert;
 
 /** @implements ProviderInterface<ShipmentInterface> */

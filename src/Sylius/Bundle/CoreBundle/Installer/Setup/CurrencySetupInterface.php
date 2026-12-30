@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Installer\Setup;
 
-use Sylius\Component\Currency\Model\CurrencyInterface;
-use Symfony\Component\Console\Helper\QuestionHelper;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
+interface_exists(\Sylius\Core\Symfony\Installer\Setup\CurrencySetupInterface::class);
 
-interface CurrencySetupInterface
-{
-    public function setup(InputInterface $input, OutputInterface $output, QuestionHelper $questionHelper): CurrencyInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Installer\Setup\CurrencySetupInterface" instead. */
+    interface CurrencySetupInterface extends \Sylius\Core\Symfony\Installer\Setup\CurrencySetupInterface
+    {
+    }
 }

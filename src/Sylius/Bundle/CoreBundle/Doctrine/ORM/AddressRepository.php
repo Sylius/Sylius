@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Sylius\Bundle\AddressingBundle\Doctrine\ORM\AddressRepository as BaseAddressRepository;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Repository\AddressRepositoryInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\AddressRepository::class);
 
-class AddressRepository extends BaseAddressRepository implements AddressRepositoryInterface
-{
-    public function findByCustomer(CustomerInterface $customer): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\AddressRepository" instead. */
+    class AddressRepository extends \Sylius\Core\Doctrine\ORM\AddressRepository
     {
-        return $this->createQueryBuilder('o')
-            ->innerJoin('o.customer', 'customer')
-            ->andWhere('customer = :customer')
-            ->setParameter('customer', $customer)
-            ->getQuery()
-            ->getResult()
-        ;
-    }
-
-    public function findOneByCustomer(string $id, CustomerInterface $customer): ?AddressInterface
-    {
-        return $this->createQueryBuilder('o')
-            ->innerJoin('o.customer', 'customer')
-            ->andWhere('o.id = :id')
-            ->andWhere('customer = :customer')
-            ->setParameter('id', $id)
-            ->setParameter('customer', $customer)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
     }
 }

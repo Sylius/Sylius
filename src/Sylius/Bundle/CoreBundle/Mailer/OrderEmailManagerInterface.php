@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Mailer;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Mailer\OrderEmailManagerInterface::class);
 
-interface OrderEmailManagerInterface
-{
-    public function sendConfirmationEmail(OrderInterface $order): void;
-
-    public function resendConfirmationEmail(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Mailer\OrderEmailManagerInterface" instead. */
+    interface OrderEmailManagerInterface extends \Sylius\Core\Mailer\OrderEmailManagerInterface
+    {
+    }
 }

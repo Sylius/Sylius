@@ -18,8 +18,8 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\State\ProcessorInterface;
 use ApiPlatform\Validator\Exception\ValidationException;
 use Sylius\Bundle\ApiBundle\Resolver\UriTemplateParentResourceResolverInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
+use Sylius\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Model\PromotionInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /** @implements ProcessorInterface<object, mixed> */

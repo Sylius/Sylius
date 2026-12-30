@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Context;
 
-use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Customer\Context\CustomerContextInterface;
-use Sylius\Component\Customer\Model\CustomerInterface as BaseCustomerInterface;
-use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
-use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
+class_exists(\Sylius\Core\Symfony\Context\CustomerContext::class);
 
-final class CustomerContext implements CustomerContextInterface
-{
-    public function __construct(private TokenStorageInterface $tokenStorage, private AuthorizationCheckerInterface $authorizationChecker)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Context\CustomerContext" instead. */
+    final class CustomerContext extends \Sylius\Core\Symfony\Context\CustomerContext
     {
-    }
-
-    public function getCustomer(): ?BaseCustomerInterface
-    {
-        if (null === $token = $this->tokenStorage->getToken()) {
-            return null;
-        }
-
-        $user = $token->getUser();
-        if (
-            $user instanceof ShopUserInterface &&
-            $this->authorizationChecker->isGranted('IS_AUTHENTICATED_REMEMBERED')
-        ) {
-            return $user->getCustomer();
-        }
-
-        return null;
     }
 }

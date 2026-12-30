@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Symfony\Component\DependencyInjection\ContainerInterface;
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\Extension\Core\Type\FormType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Form\Extension\DisabledCsrfProtectionFormExtension::class);
 
-final class DisabledCsrfProtectionFormExtension extends AbstractTypeExtension
-{
-    public function __construct(
-        private readonly ContainerInterface $container,
-    ) {
-    }
-
-    public static function getExtendedTypes(): iterable
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Extension\DisabledCsrfProtectionFormExtension" instead. */
+    final class DisabledCsrfProtectionFormExtension extends \Sylius\Core\Symfony\Form\Extension\DisabledCsrfProtectionFormExtension
     {
-        return [FormType::class];
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $csrfEnabled = $this->container->hasParameter('form.type_extension.csrf.enabled')
-            ? $this->container->getParameter('form.type_extension.csrf.enabled')
-            : true;
-
-        if (!$csrfEnabled) {
-            $resolver->setDefault('csrf_protection', false);
-        }
     }
 }

@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Serializer\Normalizer\DoctrineCollectionValuesNormalizer;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 #[AllowMockObjectsWithoutExpectations]

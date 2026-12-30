@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Locale;
 
-use Sylius\Component\Channel\Context\ChannelNotFoundException;
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Resource\Exception\StorageUnavailableException;
+interface_exists(\Sylius\Core\Locale\LocaleStorageInterface::class);
 
-interface LocaleStorageInterface
-{
-    /**
-     * @throws StorageUnavailableException
-     */
-    public function set(ChannelInterface $channel, string $localeCode): void;
-
-    /**
-     * @throws ChannelNotFoundException
-     * @throws StorageUnavailableException
-     */
-    public function get(ChannelInterface $channel): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Locale\LocaleStorageInterface" instead. */
+    interface LocaleStorageInterface extends \Sylius\Core\Locale\LocaleStorageInterface
+    {
+    }
 }

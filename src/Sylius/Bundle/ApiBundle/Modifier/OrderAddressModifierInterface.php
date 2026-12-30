@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Modifier;
 
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\OrderInterface;
 
 interface OrderAddressModifierInterface
 {

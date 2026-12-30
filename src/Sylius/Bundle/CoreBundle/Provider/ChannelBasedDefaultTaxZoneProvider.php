@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Provider;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Provider\ZoneProviderInterface;
+class_exists(\Sylius\Core\Provider\ChannelBasedDefaultTaxZoneProvider::class);
 
-final class ChannelBasedDefaultTaxZoneProvider implements ZoneProviderInterface
-{
-    public function getZone(OrderInterface $order): ?ZoneInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\ChannelBasedDefaultTaxZoneProvider" instead. */
+    final class ChannelBasedDefaultTaxZoneProvider extends \Sylius\Core\Provider\ChannelBasedDefaultTaxZoneProvider
     {
-        return $order->getChannel()->getDefaultTaxZone();
     }
 }

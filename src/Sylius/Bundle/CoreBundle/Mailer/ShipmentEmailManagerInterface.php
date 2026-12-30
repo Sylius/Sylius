@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Mailer;
 
-use Sylius\Component\Core\Model\ShipmentInterface;
+interface_exists(\Sylius\Core\Mailer\ShipmentEmailManagerInterface::class);
 
-interface ShipmentEmailManagerInterface
-{
-    public function sendConfirmationEmail(ShipmentInterface $shipment): void;
-
-    public function resendConfirmationEmail(ShipmentInterface $shipment): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Mailer\ShipmentEmailManagerInterface" instead. */
+    interface ShipmentEmailManagerInterface extends \Sylius\Core\Mailer\ShipmentEmailManagerInterface
+    {
+    }
 }

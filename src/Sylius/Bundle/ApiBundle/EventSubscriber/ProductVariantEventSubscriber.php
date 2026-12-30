@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\EventSubscriber;
 
 use ApiPlatform\Symfony\EventListener\EventPriorities;
-use Sylius\Component\Core\Event\ProductVariantCreated;
-use Sylius\Component\Core\Event\ProductVariantUpdated;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Event\ProductVariantCreated;
+use Sylius\Core\Event\ProductVariantUpdated;
+use Sylius\Core\Model\ProductVariantInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\ViewEvent;

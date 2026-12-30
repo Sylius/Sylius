@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Remover;
 
-use Sylius\Component\Review\Model\ReviewerInterface;
+interface_exists(\Sylius\Core\Remover\ReviewerReviewsRemoverInterface::class);
 
-interface ReviewerReviewsRemoverInterface
-{
-    public function removeReviewerReviews(ReviewerInterface $author): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Remover\ReviewerReviewsRemoverInterface" instead. */
+    interface ReviewerReviewsRemoverInterface extends \Sylius\Core\Remover\ReviewerReviewsRemoverInterface
+    {
+    }
 }

@@ -13,23 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Promotion\Model\PromotionActionInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Core\Factory\PromotionActionFactoryInterface::class);
 
-/**
- * @template T of PromotionActionInterface
- *
- * @extends FactoryInterface<T>
- */
-interface PromotionActionFactoryInterface extends FactoryInterface
-{
-    public function createFixedDiscount(int $amount, string $channelCode): PromotionActionInterface;
-
-    public function createUnitFixedDiscount(int $amount, string $channelCode): PromotionActionInterface;
-
-    public function createPercentageDiscount(float $percentage): PromotionActionInterface;
-
-    public function createUnitPercentageDiscount(float $percentage, string $channelCode): PromotionActionInterface;
-
-    public function createShippingPercentageDiscount(float $percentage): PromotionActionInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\PromotionActionFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Component\Promotion\Model\PromotionActionInterface
+     *
+     * @extends \Sylius\Core\Factory\PromotionActionFactoryInterface<T>
+     */
+    interface PromotionActionFactoryInterface extends \Sylius\Core\Factory\PromotionActionFactoryInterface
+    {
+    }
 }

@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Resolver;
 
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
-use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
-use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Resolver\ChannelBasedPaymentMethodsResolver::class);
 
-final class ChannelBasedPaymentMethodsResolver implements PaymentMethodsResolverInterface
-{
-    public function __construct(private PaymentMethodRepositoryInterface $paymentMethodRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Resolver\ChannelBasedPaymentMethodsResolver" instead. */
+    final class ChannelBasedPaymentMethodsResolver extends \Sylius\Core\Resolver\ChannelBasedPaymentMethodsResolver
     {
-    }
-
-    public function getSupportedMethods(BasePaymentInterface $subject): array
-    {
-        /** @var PaymentInterface $subject */
-        Assert::isInstanceOf($subject, PaymentInterface::class);
-        Assert::true($this->supports($subject), 'This payment method is not support by resolver');
-
-        return $this->paymentMethodRepository->findEnabledForChannel($subject->getOrder()->getChannel());
-    }
-
-    public function supports(BasePaymentInterface $subject): bool
-    {
-        return $subject instanceof PaymentInterface &&
-            null !== $subject->getOrder() &&
-            null !== $subject->getOrder()->getChannel()
-        ;
     }
 }

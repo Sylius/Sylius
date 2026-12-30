@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Application\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
-use Sylius\Component\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\AdminUserInterface;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'foo')]

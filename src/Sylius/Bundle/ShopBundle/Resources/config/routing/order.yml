@@ -34,7 +34,7 @@ sylius_shop_order_show:
                 method: findOneBy
                 arguments: [tokenValue: $tokenValue]
             form:
-                type: Sylius\Bundle\CoreBundle\Form\Type\Checkout\SelectPaymentType
+                type: Sylius\Core\Symfony\Form\Type\Checkout\SelectPaymentType
                 options:
                     validation_groups: [sylius_order_pay]
             redirect:

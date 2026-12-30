@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Sylius\Bundle\CoreBundle\Provider\DeliveryTimeProviderInterface;
 use Sylius\Bundle\ShopBundle\Twig\Component\Common\DeliveryTimeComponent;
+use Sylius\Core\Provider\DeliveryTimeProviderInterface;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

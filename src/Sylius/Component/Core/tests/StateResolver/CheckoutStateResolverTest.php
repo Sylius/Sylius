@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\StateResolver;
+namespace Tests\Sylius\Core\StateResolver;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Component\Core\Checker\OrderPaymentMethodSelectionRequirementCheckerInterface;
-use Sylius\Component\Core\Checker\OrderShippingMethodSelectionRequirementCheckerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\OrderCheckoutTransitions;
-use Sylius\Component\Core\StateResolver\CheckoutStateResolver;
 use Sylius\Component\Order\StateResolver\StateResolverInterface;
+use Sylius\Core\Checker\OrderPaymentMethodSelectionRequirementCheckerInterface;
+use Sylius\Core\Checker\OrderShippingMethodSelectionRequirementCheckerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\OrderCheckoutTransitions;
+use Sylius\Core\StateResolver\CheckoutStateResolver;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CheckoutStateResolverTest extends TestCase

@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Controller;
 
-use Sylius\Component\Core\Customer\Statistics\CustomerStatisticsProviderInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
+use Sylius\Core\Customer\Statistics\CustomerStatisticsProviderInterface;
+use Sylius\Core\Model\CustomerInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

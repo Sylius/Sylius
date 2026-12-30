@@ -13,39 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Component\Attribute\AttributeType\AttributeTypeInterface;
-use Sylius\Component\Attribute\Model\AttributeValueInterface;
-use Sylius\Component\Registry\ServiceRegistryInterface;
-use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\LocalesAwareValidAttributeValueValidator::class);
 
-final class LocalesAwareValidAttributeValueValidator extends ConstraintValidator
-{
-    public function __construct(
-        private ServiceRegistryInterface $attributeTypeRegistry,
-        private TranslationLocaleProviderInterface $localeProvider,
-    ) {
-    }
-
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function validate(mixed $value, Constraint $constraint): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\LocalesAwareValidAttributeValueValidator" instead. */
+    final class LocalesAwareValidAttributeValueValidator extends \Sylius\Core\Symfony\Validator\Constraints\LocalesAwareValidAttributeValueValidator
     {
-        Assert::isInstanceOf($value, AttributeValueInterface::class);
-
-        $defaultLocale = $this->localeProvider->getDefaultLocaleCode();
-        $configuration = $value->getAttribute()->getConfiguration();
-
-        if ($defaultLocale === $value->getLocaleCode()) {
-            $configuration = array_merge($configuration, ['required' => true]);
-        }
-
-        /** @var AttributeTypeInterface $attributeType */
-        $attributeType = $this->attributeTypeRegistry->get($value->getType());
-
-        $attributeType->validate($value, $this->context, $configuration);
     }
 }

@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Shipping\Checker\Rule;
 
-final class OrderTotalGreaterThanOrEqualRuleChecker extends OrderTotalRuleChecker
-{
-    public const TYPE = 'order_total_greater_than_or_equal';
+class_exists(\Sylius\Core\Shipping\Checker\Rule\OrderTotalGreaterThanOrEqualRuleChecker::class);
 
-    protected function compare(int $total, int $threshold): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Shipping\Checker\Rule\OrderTotalGreaterThanOrEqualRuleChecker" instead. */
+    final class OrderTotalGreaterThanOrEqualRuleChecker extends \Sylius\Core\Shipping\Checker\Rule\OrderTotalGreaterThanOrEqualRuleChecker
     {
-        return $total >= $threshold;
     }
 }

@@ -17,7 +17,7 @@ use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\ApiBundle\Application\Entity\Foo;
 use Sylius\Bundle\ApiBundle\Application\Entity\FooSyliusResource;
-use Sylius\Component\Core\Model\AdminUser;
+use Sylius\Core\Model\AdminUser;
 
 final class FooTest extends ApiTestCase
 {

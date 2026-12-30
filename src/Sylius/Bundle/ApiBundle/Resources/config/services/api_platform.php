@@ -22,9 +22,9 @@ use Sylius\Bundle\ApiBundle\ApiPlatform\Metadata\Resource\Factory\ImageFilterAwa
 use Sylius\Bundle\ApiBundle\ApiPlatform\Routing\ApiLoader;
 use Sylius\Bundle\ApiBundle\ApiPlatform\Routing\IriConverter;
 use Sylius\Bundle\ApiBundle\Validator\DenormalizationViolationFactory;
-use Sylius\Component\Core\Model\ImageAwareInterface;
-use Sylius\Component\Core\Model\ImageInterface;
-use Sylius\Component\Core\Model\ImagesAwareInterface;
+use Sylius\Core\Model\ImageAwareInterface;
+use Sylius\Core\Model\ImageInterface;
+use Sylius\Core\Model\ImagesAwareInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 return static function (ContainerConfigurator $container) {

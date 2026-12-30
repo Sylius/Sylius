@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Review\Model\Review;
+class_exists(\Sylius\Core\Model\ProductReview::class);
 
-class ProductReview extends Review implements ProductReviewInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ProductReview" instead. */
+    class ProductReview extends \Sylius\Core\Model\ProductReview
+    {
+    }
 }

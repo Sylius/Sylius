@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Positioner;
 
-use Sylius\Component\Core\Model\PositionAwareInterface;
+interface_exists(\Sylius\Core\Positioner\PositionerInterface::class);
 
-interface PositionerInterface
-{
-    public function updatePosition(PositionAwareInterface $positionAwareObject, int $newPosition, int $maxPosition): void;
-
-    public function hasPositionChanged(PositionAwareInterface $positionAwareObject, int $newPosition): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Positioner\PositionerInterface" instead. */
+    interface PositionerInterface extends \Sylius\Core\Positioner\PositionerInterface
+    {
+    }
 }

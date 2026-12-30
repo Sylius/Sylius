@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Checker;
 
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
+interface_exists(\Sylius\Core\CatalogPromotion\Checker\CatalogPromotionEligibilityCheckerInterface::class);
 
-interface CatalogPromotionEligibilityCheckerInterface
-{
-    public function isCatalogPromotionEligible(CatalogPromotionInterface $catalogPromotion): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Checker\CatalogPromotionEligibilityCheckerInterface" instead. */
+    interface CatalogPromotionEligibilityCheckerInterface extends \Sylius\Core\CatalogPromotion\Checker\CatalogPromotionEligibilityCheckerInterface
+    {
+    }
 }

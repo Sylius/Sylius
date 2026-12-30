@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Type\Checkout;
 
-use Sylius\Bundle\CoreBundle\Form\Type\Checkout\AddressType as BaseAddressType;
 use Sylius\Bundle\ShopBundle\Form\Type\AddressType as SyliusAddressType;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Symfony\Form\Type\Checkout\AddressType as BaseAddressType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;

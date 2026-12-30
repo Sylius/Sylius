@@ -22,9 +22,9 @@ use stdClass;
 use Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Shop\Taxon\EnabledChildrenExtension;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\AddressInterface;
 use Sylius\Component\Taxonomy\Model\TaxonInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class EnabledChildrenExtensionTest extends TestCase

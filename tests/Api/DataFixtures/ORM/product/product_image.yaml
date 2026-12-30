@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product_mug:
         code: 'MUG'
         fallbackLocale: 'en_US'
@@ -10,7 +10,7 @@ Sylius\Component\Core\Model\Product:
         currentLocale: 'en'
         images: ['@product_cap_banner']
 
-Sylius\Component\Core\Model\ProductVariant:
+Sylius\Core\Model\ProductVariant:
     product_variant_mug_blue:
         code: 'MUG_BLUE'
         product: '@product_mug'
@@ -27,7 +27,7 @@ Sylius\Component\Core\Model\ProductVariant:
         fallbackLocale: 'en_US'
         currentLocale: 'en'
 
-Sylius\Component\Core\Model\ProductImage:
+Sylius\Core\Model\ProductImage:
     product_mug_thumbnail:
         type: 'thumbnail'
         path: 'uo/thumbnail.jpg'

@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Formatter;
+namespace Tests\Sylius\Core\Formatter;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Formatter\StringInflector;
+use Sylius\Core\Formatter\StringInflector;
 
 final class StringInflectorTest extends TestCase
 {

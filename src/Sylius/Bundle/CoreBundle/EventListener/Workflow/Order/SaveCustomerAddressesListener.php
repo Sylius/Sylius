@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\Order;
 
-use Sylius\Component\Core\Customer\OrderAddressesSaverInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Symfony\Component\Workflow\Event\CompletedEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\Order\SaveCustomerAddressesListener::class);
 
-final class SaveCustomerAddressesListener
-{
-    public function __construct(private OrderAddressesSaverInterface $orderAddressesSaver)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\Order\SaveCustomerAddressesListener" instead. */
+    final class SaveCustomerAddressesListener extends \Sylius\Core\Symfony\EventListener\Workflow\Order\SaveCustomerAddressesListener
     {
-    }
-
-    public function __invoke(CompletedEvent $event): void
-    {
-        /** @var OrderInterface $order */
-        $order = $event->getSubject();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $this->orderAddressesSaver->saveAddresses($order);
     }
 }

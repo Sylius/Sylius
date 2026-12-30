@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Mapper\AddressMapper;
-use Sylius\Component\Core\Model\AddressInterface;
+use Sylius\Core\Model\AddressInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class AddressMapperTest extends TestCase

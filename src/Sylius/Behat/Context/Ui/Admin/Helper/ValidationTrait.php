@@ -17,7 +17,7 @@ use Behat\Step\Then;
 use Behat\Step\When;
 use Sylius\Behat\Behaviour\SpecifiesItsField;
 use Sylius\Behat\Page\SyliusPageInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
+use Sylius\Core\Formatter\StringInflector;
 use Webmozart\Assert\Assert;
 
 trait ValidationTrait

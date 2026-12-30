@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Positioner;
+namespace Tests\Sylius\Core\Positioner;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\PositionAwareInterface;
-use Sylius\Component\Core\Positioner\Positioner;
+use Sylius\Core\Model\PositionAwareInterface;
+use Sylius\Core\Positioner\Positioner;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PositionerTest extends TestCase

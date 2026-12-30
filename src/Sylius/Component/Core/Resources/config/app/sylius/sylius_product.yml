@@ -1,0 +1,23 @@
+# This file is part of the Sylius package.
+# (c) Sylius Sp. z o.o.
+
+sylius_product:
+    resources:
+        product:
+            classes:
+                model: Sylius\Core\Model\Product
+                repository: Sylius\Core\Doctrine\ORM\ProductRepository
+            translation:
+                classes:
+                    model: Sylius\Core\Model\ProductTranslation
+        product_variant:
+            classes:
+                model: Sylius\Core\Model\ProductVariant
+                controller: Sylius\Core\Symfony\Controller\ProductVariantController
+                repository: Sylius\Core\Doctrine\ORM\ProductVariantRepository
+        product_option:
+            classes:
+                repository: Sylius\Core\Doctrine\ORM\ProductOptionRepository
+        product_association:
+            classes:
+                repository: Sylius\Core\Doctrine\ORM\ProductAssociationRepository

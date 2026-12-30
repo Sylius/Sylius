@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     order_001:
         channel: "@channel_web"
         currencyCode: USD
@@ -6,7 +6,7 @@ Sylius\Component\Core\Model\Order:
         customer: "@customer_oliver"
         state: completed
 
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     channel_web:
         code: "WEB"
         name: "Web Channel"
@@ -26,7 +26,7 @@ Sylius\Component\Locale\Model\Locale:
     locale:
         code: en_US
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer_oliver:
         firstName: Oliver
         lastName: Queen

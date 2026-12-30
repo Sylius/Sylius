@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Admin;
 
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
+use Sylius\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Model\PromotionInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Symfony\Component\HttpFoundation\Response;
 

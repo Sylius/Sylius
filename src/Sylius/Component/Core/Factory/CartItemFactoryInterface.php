@@ -13,19 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Core\Factory\CartItemFactoryInterface::class);
 
-/**
- * @template T of OrderItemInterface
- *
- * @extends FactoryInterface<T>
- */
-interface CartItemFactoryInterface extends FactoryInterface
-{
-    public function createForProduct(ProductInterface $product): OrderItemInterface;
-
-    public function createForCart(OrderInterface $order): OrderItemInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\CartItemFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\OrderItemInterface
+     *
+     * @extends \Sylius\Core\Factory\CartItemFactoryInterface<T>
+     */
+    interface CartItemFactoryInterface extends \Sylius\Core\Factory\CartItemFactoryInterface
+    {
+    }
 }

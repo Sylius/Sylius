@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Customer\Statistics;
 
-use Sylius\Component\Core\Model\ChannelInterface;
+class_exists(\Sylius\Core\Customer\Statistics\PerChannelCustomerStatistics::class);
 
-final class PerChannelCustomerStatistics
-{
-    public function __construct(private int $ordersCount, private int $ordersValue, private ChannelInterface $channel)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Customer\Statistics\PerChannelCustomerStatistics" instead. */
+    final class PerChannelCustomerStatistics extends \Sylius\Core\Customer\Statistics\PerChannelCustomerStatistics
     {
-    }
-
-    public function getOrdersCount(): int
-    {
-        return $this->ordersCount;
-    }
-
-    public function getOrdersValue(): int
-    {
-        return $this->ordersValue;
-    }
-
-    public function getChannel(): ChannelInterface
-    {
-        return $this->channel;
-    }
-
-    public function getAverageOrderValue(): int
-    {
-        if (0 === $this->ordersCount) {
-            return 0;
-        }
-
-        return (int) round($this->ordersValue / $this->ordersCount);
     }
 }

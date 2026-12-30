@@ -20,14 +20,14 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\ApiBundle\Command\Checkout\ChooseShippingMethod;
 use Sylius\Bundle\ApiBundle\CommandHandler\Checkout\ChooseShippingMethodHandler;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
-use Sylius\Component\Core\OrderCheckoutTransitions;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
-use Sylius\Component\Core\Repository\ShippingMethodRepositoryInterface;
 use Sylius\Component\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
+use Sylius\Core\OrderCheckoutTransitions;
+use Sylius\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\Repository\ShippingMethodRepositoryInterface;
 use Tests\Sylius\Bundle\ApiBundle\CommandHandler\MessageHandlerAttributeTrait;
 
 #[AllowMockObjectsWithoutExpectations]

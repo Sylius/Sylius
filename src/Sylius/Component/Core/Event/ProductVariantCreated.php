@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Event;
 
-class ProductVariantCreated
-{
-    public function __construct(public string $code)
+class_exists(\Sylius\Core\Event\ProductVariantCreated::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Event\ProductVariantCreated" instead. */
+    class ProductVariantCreated extends \Sylius\Core\Event\ProductVariantCreated
     {
     }
 }

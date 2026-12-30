@@ -13,47 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type;
 
-use Sylius\Bundle\MoneyBundle\Form\Type\MoneyType;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\Options;
-use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\GreaterThan;
-use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\Validator\Constraints\Type;
+class_exists(\Sylius\Core\Symfony\Form\Type\AmountType::class);
 
-final class AmountType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\AmountType" instead. */
+    final class AmountType extends \Sylius\Core\Symfony\Form\Type\AmountType
     {
-        $builder
-            ->add('amount', MoneyType::class, [
-                'label' => false,
-                'currency' => $options['channel']->getBaseCurrency()->getCode(),
-                'constraints' => [
-                    new NotBlank(groups: ['sylius']),
-                    new Type(type: 'integer', groups: ['sylius']),
-                    new GreaterThan(value: 0, groups: ['sylius']),
-                ],
-            ])
-        ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setRequired('channel')
-            ->setAllowedTypes('channel', [ChannelInterface::class])
-
-            ->setDefaults([
-                'label' => static fn (Options $options): string => $options['channel']->getName(),
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_shipping_total';
     }
 }

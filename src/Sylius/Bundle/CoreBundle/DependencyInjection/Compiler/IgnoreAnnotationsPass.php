@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+class_exists(\Sylius\Core\Symfony\DependencyInjection\Compiler\IgnoreAnnotationsPass::class);
 
-/**
- * @internal
- */
-final class IgnoreAnnotationsPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\DependencyInjection\Compiler\IgnoreAnnotationsPass" instead. */
+    final class IgnoreAnnotationsPass extends \Sylius\Core\Symfony\DependencyInjection\Compiler\IgnoreAnnotationsPass
     {
-        if (!$container->hasDefinition('annotations.reader')) {
-            return;
-        }
-
-        $annotationsReader = $container->getDefinition('annotations.reader');
-
-        $annotationsReader->addMethodCall('addGlobalIgnoredName', ['template']);
     }
 }

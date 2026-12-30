@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Installer\Setup;
 
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Currency\Model\CurrencyInterface;
-use Sylius\Component\Locale\Model\LocaleInterface;
+interface_exists(\Sylius\Core\Installer\Setup\ChannelSetupInterface::class);
 
-interface ChannelSetupInterface
-{
-    public function setup(
-        LocaleInterface $locale,
-        CurrencyInterface $currency,
-        ?CountryInterface $country = null,
-    ): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Installer\Setup\ChannelSetupInterface" instead. */
+    interface ChannelSetupInterface extends \Sylius\Core\Installer\Setup\ChannelSetupInterface
+    {
+    }
 }

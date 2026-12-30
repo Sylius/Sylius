@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\ShippingMethod\Updater;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Sylius\Component\Core\Repository\ShippingMethodRepositoryInterface;
-use Sylius\Component\Core\ShippingMethod\Updater\ChannelAwareShippingMethodUpdaterInterface;
+class_exists(\Sylius\Core\ShippingMethod\Updater\ShippingMethodUpdater::class);
 
-readonly class ShippingMethodUpdater implements ChannelAwareShippingMethodUpdaterInterface
-{
-    public function __construct(
-        private ShippingMethodRepositoryInterface $shippingMethodRepository,
-        private EntityManagerInterface $entityManager,
-    ) {
-    }
-
-    public function removeChannelConfigurationFromShippingMethods(string $channelCode): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\ShippingMethod\Updater\ShippingMethodUpdater" instead. */
+    readonly class ShippingMethodUpdater extends \Sylius\Core\ShippingMethod\Updater\ShippingMethodUpdater
     {
-        $shippingMethods = $this->shippingMethodRepository->findByChannelCodeInConfiguration($channelCode);
-
-        foreach ($shippingMethods as $shippingMethod) {
-            $configuration = $shippingMethod->getConfiguration();
-            unset($configuration[$channelCode]);
-            $shippingMethod->setConfiguration($configuration);
-        }
-
-        $this->entityManager->flush();
     }
 }

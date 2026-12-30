@@ -16,7 +16,7 @@ namespace Sylius\Behat\Page\Admin\ProductVariant;
 use Behat\Mink\Exception\ElementNotFoundException;
 use Sylius\Behat\Behaviour\SpecifiesItsField;
 use Sylius\Behat\Page\Admin\Crud\CreatePage as BaseCreatePage;
-use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelInterface;
 
 class CreatePage extends BaseCreatePage implements CreatePageInterface
 {

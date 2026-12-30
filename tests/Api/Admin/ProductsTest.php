@@ -15,7 +15,7 @@ namespace Sylius\Tests\Api\Admin;
 
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\ApiBundle\Serializer\Normalizer\ImageNormalizer;
-use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Sylius\Tests\Api\Utils\AdminUserLoginTrait;
 use Symfony\Component\HttpFoundation\Response;

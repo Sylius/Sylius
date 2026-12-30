@@ -22,9 +22,9 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\StateProcessor\Admin\Customer\PersistProcessor;
-use Sylius\Component\Core\Model\Customer;
-use Sylius\Component\Core\Model\ShopUser;
 use Sylius\Component\User\Security\PasswordUpdaterInterface;
+use Sylius\Core\Model\Customer;
+use Sylius\Core\Model\ShopUser;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PersistProcessorTest extends TestCase

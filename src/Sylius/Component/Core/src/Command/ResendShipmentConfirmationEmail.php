@@ -1,0 +1,25 @@
+<?php
+
+/*
+ * This file is part of the Sylius package.
+ *
+ * (c) Sylius Sp. z o.o.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
+namespace Sylius\Core\Command;
+
+class ResendShipmentConfirmationEmail
+{
+    public function __construct(public readonly mixed $shipmentId)
+    {
+    }
+}
+
+if (!class_exists(\Sylius\Bundle\CoreBundle\Command\ResendShipmentConfirmationEmail::class, false)) {
+    class_alias(ResendShipmentConfirmationEmail::class, \Sylius\Bundle\CoreBundle\Command\ResendShipmentConfirmationEmail::class);
+}

@@ -13,40 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\HasAllPricesDefinedValidator::class);
 
-final class HasAllPricesDefinedValidator extends ConstraintValidator
-{
-    public function validate(mixed $value, Constraint $constraint): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\HasAllPricesDefinedValidator" instead. */
+    final class HasAllPricesDefinedValidator extends \Sylius\Core\Symfony\Validator\Constraints\HasAllPricesDefinedValidator
     {
-        Assert::isInstanceOf($value, ProductVariantInterface::class);
-        Assert::isInstanceOf($constraint, HasAllPricesDefined::class);
-
-        /** @var ProductInterface|null $product */
-        $product = $value->getProduct();
-
-        if ($product === null) {
-            return;
-        }
-
-        $channels = $product->getChannels();
-
-        /** @var ChannelInterface $channel */
-        foreach ($channels as $channel) {
-            /** @var ChannelPricingInterface|null $channelPricing */
-            $channelPricing = $value->getChannelPricingForChannel($channel);
-            if (null === $channelPricing || null === $channelPricing->getPrice()) {
-                $this->context->buildViolation($constraint->message)
-                    ->atPath(sprintf('channelPricings[%s].price', $channel->getCode()))
-                    ->addViolation()
-                ;
-            }
-        }
     }
 }

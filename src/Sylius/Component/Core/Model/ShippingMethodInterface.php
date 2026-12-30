@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Channel\Model\ChannelsAwareInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface as BaseShippingMethodInterface;
-use Sylius\Component\Taxation\Model\TaxableInterface;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
+interface_exists(\Sylius\Core\Model\ShippingMethodInterface::class);
 
-interface ShippingMethodInterface extends BaseShippingMethodInterface, TaxableInterface, ChannelsAwareInterface
-{
-    public function getZone(): ?ZoneInterface;
-
-    public function setZone(?ZoneInterface $zone): void;
-
-    public function setTaxCategory(?TaxCategoryInterface $category): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ShippingMethodInterface" instead. */
+    interface ShippingMethodInterface extends \Sylius\Core\Model\ShippingMethodInterface
+    {
+    }
 }

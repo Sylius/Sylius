@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     channel_web:
         code: "WEB"
         name: "Web Channel"
@@ -17,26 +17,26 @@ Sylius\Component\Locale\Model\Locale:
     locale:
         code: "en_US"
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer_oliver:
         firstName: "Oliver"
         lastName: "Queen"
         email: "oliver.queen@star-city.com"
         emailCanonical: "oliver.queen@star-city.com"
 
-Sylius\Component\Core\Model\Promotion:
+Sylius\Core\Model\Promotion:
     promotion:
         code: "HOLIDAY"
         name: "Holiday promotion"
         couponBased: true
         channels: ["@channel_web"]
 
-Sylius\Component\Core\Model\PromotionCoupon:
+Sylius\Core\Model\PromotionCoupon:
     coupon:
         code: "HOLIDAY_COUPON"
         promotion: "@promotion"
 
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     cart:
         channel: "@channel_web"
         currencyCode: "USD"

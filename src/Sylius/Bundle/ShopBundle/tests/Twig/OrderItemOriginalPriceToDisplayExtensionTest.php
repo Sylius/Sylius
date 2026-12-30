@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ShopBundle\Twig\OrderItemOriginalPriceToDisplayExtension;
-use Sylius\Component\Core\Model\OrderItem;
+use Sylius\Core\Model\OrderItem;
 use Twig\Extension\AbstractExtension;
 
 #[AllowMockObjectsWithoutExpectations]

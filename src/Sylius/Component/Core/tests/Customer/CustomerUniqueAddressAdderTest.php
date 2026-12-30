@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Customer;
+namespace Tests\Sylius\Core\Customer;
 
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Addressing\Comparator\AddressComparatorInterface;
-use Sylius\Component\Core\Customer\CustomerAddressAdderInterface;
-use Sylius\Component\Core\Customer\CustomerUniqueAddressAdder;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
+use Sylius\Core\Customer\CustomerAddressAdderInterface;
+use Sylius\Core\Customer\CustomerUniqueAddressAdder;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\CustomerInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CustomerUniqueAddressAdderTest extends TestCase

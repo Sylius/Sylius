@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Repository\ProductRepositoryInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\ProductCodeExistsValidator::class);
 
-final class ProductCodeExistsValidator extends ConstraintValidator
-{
-    /** @param ProductRepositoryInterface<ProductInterface> $productRepository */
-    public function __construct(private ProductRepositoryInterface $productRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\ProductCodeExistsValidator" instead. */
+    final class ProductCodeExistsValidator extends \Sylius\Core\Symfony\Validator\Constraints\ProductCodeExistsValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (!$constraint instanceof ProductCodeExists) {
-            throw new UnexpectedTypeException($constraint, ProductCodeExists::class);
-        }
-
-        if (empty($value)) {
-            return;
-        }
-
-        if ($this->productRepository->findOneByCode($value) === null) {
-            $this->context->buildViolation($constraint->message)
-                ->setParameter('{{ code }}', $value)
-                ->addViolation()
-            ;
-        }
     }
 }

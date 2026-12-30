@@ -13,22 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Core\Repository\CustomerRepositoryInterface::class);
 
-/**
- * @template T of CustomerInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface CustomerRepositoryInterface extends RepositoryInterface
-{
-    public function countCustomers(): int;
-
-    public function countCustomersInPeriod(\DateTimeInterface $startDate, \DateTimeInterface $endDate): int;
-
+if (false) {
     /**
-     * @return array|CustomerInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\CustomerRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\CustomerInterface
+     *
+     * @extends \Sylius\Core\Repository\CustomerRepositoryInterface<T>
      */
-    public function findLatest(int $count): array;
+    interface CustomerRepositoryInterface extends \Sylius\Core\Repository\CustomerRepositoryInterface
+    {
+    }
 }

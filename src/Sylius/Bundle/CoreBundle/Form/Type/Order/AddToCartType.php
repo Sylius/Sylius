@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Order;
 
-use Sylius\Bundle\OrderBundle\Form\Type\CartItemType;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Sylius\Component\Core\Model\ProductInterface;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Form\Type\Order\AddToCartType::class);
 
-final class AddToCartType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Order\AddToCartType" instead. */
+    final class AddToCartType extends \Sylius\Core\Symfony\Form\Type\Order\AddToCartType
     {
-        $builder->add('cartItem', CartItemType::class, ['product' => $options['product']]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        parent::configureOptions($resolver);
-
-        $resolver
-            ->setDefined([
-                'product',
-            ])
-            ->setAllowedTypes('product', ProductInterface::class)
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_add_to_cart';
     }
 }

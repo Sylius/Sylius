@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Distributor;
+namespace Tests\Sylius\Core\Distributor;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Distributor\ProportionalIntegerDistributor;
-use Sylius\Component\Core\Distributor\ProportionalIntegerDistributorInterface;
+use Sylius\Core\Distributor\ProportionalIntegerDistributor;
+use Sylius\Core\Distributor\ProportionalIntegerDistributorInterface;
 
 final class ProportionalIntegerDistributorTest extends TestCase
 {

@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Checker;
 
-use Sylius\Component\Core\Model\ProductVariantInterface;
+interface_exists(\Sylius\Core\Checker\ProductVariantLowestPriceDisplayCheckerInterface::class);
 
-interface ProductVariantLowestPriceDisplayCheckerInterface
-{
-    /** @param array<string, mixed> $context */
-    public function isLowestPriceDisplayable(ProductVariantInterface $productVariant, array $context): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Checker\ProductVariantLowestPriceDisplayCheckerInterface" instead. */
+    interface ProductVariantLowestPriceDisplayCheckerInterface extends \Sylius\Core\Checker\ProductVariantLowestPriceDisplayCheckerInterface
+    {
+    }
 }

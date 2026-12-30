@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\PendingAction\Provider;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Repository\ShipmentRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class CountShipmentsToShipProvider implements PendingActionCountProviderInterface

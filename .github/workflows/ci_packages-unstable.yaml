@@ -91,7 +91,7 @@ jobs:
                 run: composer validate --ansi --strict
 
             -   name: Create test assets
-                if: contains(fromJson('["Bundle/AdminBundle","Bundle/ApiBundle","Bundle/CoreBundle"]'), matrix.package)
+                if: contains(fromJson('["Bundle/AdminBundle","Bundle/ApiBundle","Component/Core"]'), matrix.package)
                 run: |
                     for dir in tests/Application test; do
                         if [ -d "$dir" ]; then

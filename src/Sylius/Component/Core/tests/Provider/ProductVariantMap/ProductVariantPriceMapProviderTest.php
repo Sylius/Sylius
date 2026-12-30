@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Provider\ProductVariantMap;
+namespace Tests\Sylius\Core\Provider\ProductVariantMap;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Calculator\CatalogPricesCalculatorInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Provider\ProductVariantMap\ProductVariantMapProviderInterface;
-use Sylius\Component\Core\Provider\ProductVariantMap\ProductVariantPriceMapProvider;
+use Sylius\Core\Calculator\CatalogPricesCalculatorInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelPricingInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Provider\ProductVariantMap\ProductVariantMapProviderInterface;
+use Sylius\Core\Provider\ProductVariantMap\ProductVariantPriceMapProvider;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductVariantPriceMapProviderTest extends TestCase

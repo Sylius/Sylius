@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Serializer\Denormalizer;
 
-use Sylius\Component\Core\Model\CustomerInterface;
+use Sylius\Core\Model\CustomerInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;

@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Factory;
+namespace Tests\Sylius\Core\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Factory\CustomerAfterCheckoutFactory;
-use Sylius\Component\Core\Factory\CustomerAfterCheckoutFactoryInterface;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Factory\CustomerAfterCheckoutFactory;
+use Sylius\Core\Factory\CustomerAfterCheckoutFactoryInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

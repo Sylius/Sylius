@@ -13,28 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Core\Repository\PaymentRepositoryInterface::class);
 
-/**
- * @template T of PaymentInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface PaymentRepositoryInterface extends RepositoryInterface
-{
-    public function createListQueryBuilder(): QueryBuilder;
-
-    public function findOneByOrderId(mixed $paymentId, mixed $orderId): ?PaymentInterface;
-
-    public function findOneByOrderToken(mixed $paymentId, string $orderToken): ?PaymentInterface;
-
-    public function findOneByCustomer(mixed $id, CustomerInterface $customer): ?PaymentInterface;
-
-    public function findOneByCustomerAndOrderToken(mixed $id, CustomerInterface $customer, string $token): ?PaymentInterface;
-
-    public function countNewByChannel(ChannelInterface $channel): int;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\PaymentRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\PaymentInterface
+     *
+     * @extends \Sylius\Core\Repository\PaymentRepositoryInterface<T>
+     */
+    interface PaymentRepositoryInterface extends \Sylius\Core\Repository\PaymentRepositoryInterface
+    {
+    }
 }

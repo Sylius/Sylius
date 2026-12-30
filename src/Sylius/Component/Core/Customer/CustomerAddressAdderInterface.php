@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Customer;
 
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
+interface_exists(\Sylius\Core\Customer\CustomerAddressAdderInterface::class);
 
-interface CustomerAddressAdderInterface
-{
-    public function add(CustomerInterface $customer, AddressInterface $address): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Customer\CustomerAddressAdderInterface" instead. */
+    interface CustomerAddressAdderInterface extends \Sylius\Core\Customer\CustomerAddressAdderInterface
+    {
+    }
 }

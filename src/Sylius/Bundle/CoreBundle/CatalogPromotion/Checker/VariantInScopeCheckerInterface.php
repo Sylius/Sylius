@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Checker;
 
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionScopeInterface;
+interface_exists(\Sylius\Core\CatalogPromotion\Checker\VariantInScopeCheckerInterface::class);
 
-interface VariantInScopeCheckerInterface
-{
-    public function inScope(CatalogPromotionScopeInterface $scope, ProductVariantInterface $productVariant): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Checker\VariantInScopeCheckerInterface" instead. */
+    interface VariantInScopeCheckerInterface extends \Sylius\Core\CatalogPromotion\Checker\VariantInScopeCheckerInterface
+    {
+    }
 }

@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Serializer\Denormalizer;
 
 use ApiPlatform\Metadata\IriConverterInterface;
-use Sylius\Component\Core\Model\ChannelPriceHistoryConfigInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
+use Sylius\Core\Model\ChannelPriceHistoryConfigInterface;
+use Sylius\Core\Model\TaxonInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;

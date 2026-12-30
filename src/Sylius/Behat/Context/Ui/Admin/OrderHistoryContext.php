@@ -17,7 +17,7 @@ use Behat\Behat\Context\Context;
 use Behat\Step\Then;
 use Behat\Step\When;
 use Sylius\Behat\Page\Admin\Order\HistoryPageInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderInterface;
 use Webmozart\Assert\Assert;
 
 final class OrderHistoryContext implements Context

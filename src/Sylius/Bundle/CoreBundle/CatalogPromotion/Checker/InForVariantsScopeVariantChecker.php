@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Checker;
 
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionScopeInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\CatalogPromotion\Checker\InForVariantsScopeVariantChecker::class);
 
-final class InForVariantsScopeVariantChecker implements VariantInScopeCheckerInterface
-{
-    public const TYPE = 'for_variants';
-
-    public function inScope(CatalogPromotionScopeInterface $scope, ProductVariantInterface $productVariant): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Checker\InForVariantsScopeVariantChecker" instead. */
+    final class InForVariantsScopeVariantChecker extends \Sylius\Core\CatalogPromotion\Checker\InForVariantsScopeVariantChecker
     {
-        $configuration = $scope->getConfiguration();
-        Assert::keyExists($configuration, 'variants', 'This rule should have configured variants');
-
-        return in_array($productVariant->getCode(), $configuration['variants'], true);
     }
 }

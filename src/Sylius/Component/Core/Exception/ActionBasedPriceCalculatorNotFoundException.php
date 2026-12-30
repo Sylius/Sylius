@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Exception;
 
-final class ActionBasedPriceCalculatorNotFoundException extends \Exception
-{
-    public function __construct(?\Exception $previousException = null)
+class_exists(\Sylius\Core\Exception\ActionBasedPriceCalculatorNotFoundException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Exception\ActionBasedPriceCalculatorNotFoundException" instead. */
+    final class ActionBasedPriceCalculatorNotFoundException extends \Sylius\Core\Exception\ActionBasedPriceCalculatorNotFoundException
     {
-        parent::__construct('Price calculator for given action type was not found.', 0, $previousException);
     }
 }

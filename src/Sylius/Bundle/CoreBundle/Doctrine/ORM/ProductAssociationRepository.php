@@ -13,38 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ProductBundle\Doctrine\ORM\ProductAssociationRepository as BaseProductAssociationRepository;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Repository\ProductAssociationRepositoryInterface;
-use Sylius\Component\Product\Model\ProductAssociationInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\ProductAssociationRepository::class);
 
-/**
- * @template T of ProductAssociationInterface
- *
- * @extends BaseProductAssociationRepository<T>
- *
- * @implements ProductAssociationRepositoryInterface<T>
- */
-class ProductAssociationRepository extends BaseProductAssociationRepository implements ProductAssociationRepositoryInterface
-{
-    public function findWithProductsWithinChannel(int $associationId, ChannelInterface $channel): ProductAssociationInterface
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\ProductAssociationRepository" instead.
+     *
+     * @template T of \Sylius\Component\Product\Model\ProductAssociationInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\ProductAssociationRepository<T>
+     */
+    class ProductAssociationRepository extends \Sylius\Core\Doctrine\ORM\ProductAssociationRepository
     {
-        $productAssociation = $this->createQueryBuilder('o')
-            ->addSelect('associatedProduct')
-            ->leftJoin('o.associatedProducts', 'associatedProduct', 'WITH', 'associatedProduct.enabled = true')
-            ->innerJoin('associatedProduct.channels', 'channel', 'WITH', 'channel = :channel')
-            ->andWhere('o.id = :associationId')
-            ->setParameter('associationId', $associationId)
-            ->setParameter('channel', $channel)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
-
-        if (null === $productAssociation) {
-            $productAssociation = $this->find($associationId);
-            $productAssociation->clearAssociatedProducts();
-        }
-
-        return $productAssociation;
     }
 }

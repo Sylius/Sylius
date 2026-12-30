@@ -13,59 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Bundle\OrderBundle\Controller\AddToCartCommandInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Inventory\Checker\AvailabilityCheckerInterface;
-use Sylius\Component\Order\Model\OrderInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\CartItemAvailabilityValidator::class);
 
-final class CartItemAvailabilityValidator extends ConstraintValidator
-{
-    public function __construct(private AvailabilityCheckerInterface $availabilityChecker)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\CartItemAvailabilityValidator" instead. */
+    final class CartItemAvailabilityValidator extends \Sylius\Core\Symfony\Validator\Constraints\CartItemAvailabilityValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        /** @var AddToCartCommandInterface $value */
-        Assert::isInstanceOf($value, AddToCartCommandInterface::class);
-
-        /** @var CartItemAvailability $constraint */
-        Assert::isInstanceOf($constraint, CartItemAvailability::class);
-
-        /** @var OrderItemInterface $cartItem */
-        $cartItem = $value->getCartItem();
-
-        $variant = $cartItem->getVariant();
-
-        if ($variant === null) {
-            return;
-        }
-
-        $isStockSufficient = $this->availabilityChecker->isStockSufficient(
-            $variant,
-            $cartItem->getQuantity() + $this->getExistingCartItemQuantityFromCart($value->getCart(), $cartItem),
-        );
-
-        if (!$isStockSufficient) {
-            $this->context->buildViolation($constraint->message)
-                ->setParameter('%itemName%', $cartItem->getVariant()->getInventoryName())
-                ->atPath('cartItem.quantity')
-                ->addViolation()
-            ;
-        }
-    }
-
-    private function getExistingCartItemQuantityFromCart(OrderInterface $cart, OrderItemInterface $cartItem): int
-    {
-        foreach ($cart->getItems() as $existingCartItem) {
-            if ($existingCartItem->equals($cartItem)) {
-                return $existingCartItem->getQuantity();
-            }
-        }
-
-        return 0;
     }
 }

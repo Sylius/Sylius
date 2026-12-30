@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Core\Model\ChannelPricingLogEntryInterface::class);
 
-interface ChannelPricingLogEntryInterface extends ResourceInterface
-{
-    public function getChannelPricing(): ChannelPricingInterface;
-
-    public function getPrice(): int;
-
-    public function getOriginalPrice(): ?int;
-
-    public function getLoggedAt(): \DateTimeInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ChannelPricingLogEntryInterface" instead. */
+    interface ChannelPricingLogEntryInterface extends \Sylius\Core\Model\ChannelPricingLogEntryInterface
+    {
+    }
 }

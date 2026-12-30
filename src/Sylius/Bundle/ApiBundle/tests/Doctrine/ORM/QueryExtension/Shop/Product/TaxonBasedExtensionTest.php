@@ -24,9 +24,9 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Shop\Product\TaxonBasedExtension;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class TaxonBasedExtensionTest extends TestCase

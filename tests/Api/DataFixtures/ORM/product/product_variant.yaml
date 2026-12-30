@@ -1,10 +1,10 @@
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product:
         fallbackLocale: en_US
         currentLocale: en
         code: 'MUG_SW'
 
-Sylius\Component\Core\Model\ProductVariant:
+Sylius\Core\Model\ProductVariant:
     product_variant:
         code: 'MUG'
         version: 1
@@ -45,7 +45,7 @@ Sylius\Component\Product\Model\ProductVariantTranslation:
         locale: en_US
         translatable: '@product_variant_2'
 
-Sylius\Component\Core\Model\ChannelPricing:
+Sylius\Core\Model\ChannelPricing:
     product_variant_channel_web_pricing:
         channelCode: 'WEB'
         price: 2000
@@ -86,14 +86,14 @@ Sylius\Component\Product\Model\ProductOptionValueTranslation:
         value: 'Red'
         translatable: '@product_option_value_color_red'
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer:
         firstName: 'John'
         lastName: 'Doe'
         email: 'john.doe@example.com'
         emailCanonical: 'john.doe@example.com'
 
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     cart:
         channel: '@channel_web'
         items: ['@order_item']
@@ -102,7 +102,7 @@ Sylius\Component\Core\Model\Order:
         customer: '@customer'
         state: 'cart'
 
-Sylius\Component\Core\Model\OrderItem:
+Sylius\Core\Model\OrderItem:
     order_item:
         variant: '@product_variant'
         order: '@cart'

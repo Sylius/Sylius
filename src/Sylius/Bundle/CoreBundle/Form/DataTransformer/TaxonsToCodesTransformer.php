@@ -13,40 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\DataTransformer;
 
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
-use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
-use Symfony\Component\Form\DataTransformerInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\Form\DataTransformer\TaxonsToCodesTransformer::class);
 
-final class TaxonsToCodesTransformer implements DataTransformerInterface
-{
-    public function __construct(private TaxonRepositoryInterface $taxonRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\DataTransformer\TaxonsToCodesTransformer" instead. */
+    final class TaxonsToCodesTransformer extends \Sylius\Core\Symfony\Form\DataTransformer\TaxonsToCodesTransformer
     {
-    }
-
-    /** @throws \InvalidArgumentException */
-    public function transform($value): Collection
-    {
-        Assert::nullOrIsArray($value);
-
-        if (empty($value)) {
-            return new ArrayCollection();
-        }
-
-        return new ArrayCollection($this->taxonRepository->findBy(['code' => $value]));
-    }
-
-    /**
-     * @return array<string>
-     *
-     * @throws \InvalidArgumentException
-     */
-    public function reverseTransform($value): array
-    {
-        Assert::isInstanceOf($value, Collection::class);
-
-        return array_map(fn (TaxonInterface $taxon) => $taxon->getCode(), $value->toArray());
     }
 }

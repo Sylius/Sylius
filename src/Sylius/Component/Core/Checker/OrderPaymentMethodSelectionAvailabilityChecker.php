@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Checker;
 
-use Sylius\Component\Core\Model\OrderInterface;
+class_exists(\Sylius\Core\Checker\OrderPaymentMethodSelectionAvailabilityChecker::class);
 
-final class OrderPaymentMethodSelectionAvailabilityChecker implements OrderPaymentMethodSelectionAvailabilityCheckerInterface
-{
-    public function isPaymentMethodSelectionAvailable(OrderInterface $order): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Checker\OrderPaymentMethodSelectionAvailabilityChecker" instead. */
+    final class OrderPaymentMethodSelectionAvailabilityChecker extends \Sylius\Core\Checker\OrderPaymentMethodSelectionAvailabilityChecker
     {
-        return $order->getTotal() > 0;
     }
 }

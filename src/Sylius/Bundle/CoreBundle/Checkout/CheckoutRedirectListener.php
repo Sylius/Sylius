@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Checkout;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Resource\Symfony\EventDispatcher\GenericEvent;
-use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\HttpFoundation\RequestMatcherInterface;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\Checkout\CheckoutRedirectListener::class);
 
-final class CheckoutRedirectListener
-{
-    public function __construct(
-        private RequestStack $requestStack,
-        private CheckoutStateUrlGeneratorInterface $checkoutStateUrlGenerator,
-        private RequestMatcherInterface $requestMatcher,
-    ) {
-    }
-
-    public function handleCheckoutRedirect(GenericEvent $event): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Checkout\CheckoutRedirectListener" instead. */
+    final class CheckoutRedirectListener extends \Sylius\Core\Symfony\Checkout\CheckoutRedirectListener
     {
-        $request = $this->requestStack->getCurrentRequest();
-        if (
-            null === $request ||
-            !$this->requestMatcher->matches($request) ||
-            isset($request->attributes->get('_sylius', [])['redirect'])
-        ) {
-            return;
-        }
-
-        $order = $event->getSubject();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $event->setResponse(
-            new RedirectResponse($this->checkoutStateUrlGenerator->generateForOrderCheckoutState($order)),
-        );
     }
 }

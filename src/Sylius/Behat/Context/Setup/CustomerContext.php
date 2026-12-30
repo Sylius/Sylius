@@ -19,11 +19,11 @@ use Doctrine\Persistence\ObjectManager;
 use Sylius\Behat\Context\Ui\Admin\Helper\SecurePasswordTrait;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Core\Repository\CustomerRepositoryInterface;
 use Sylius\Component\Customer\Model\CustomerGroupInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\ShopUserInterface;
+use Sylius\Core\Repository\CustomerRepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 final class CustomerContext implements Context

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Type;
 
-use Sylius\Bundle\CoreBundle\Form\Type\Customer\CustomerRegistrationType as BaseCustomerRegistrationType;
+use Sylius\Core\Symfony\Form\Type\Customer\CustomerRegistrationType as BaseCustomerRegistrationType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Validator\Constraints\Valid;

@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Utils;
 
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
 use Sylius\Component\User\Repository\UserRepositoryInterface;
+use Sylius\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\ShopUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface as BaseUserInterface;
 
 class HeadersBuilder

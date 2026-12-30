@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Customer;
+namespace Tests\Sylius\Core\Customer;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Customer\CustomerAddressAdderInterface;
-use Sylius\Component\Core\Customer\CustomerOrderAddressesSaver;
-use Sylius\Component\Core\Customer\OrderAddressesSaverInterface;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
+use Sylius\Core\Customer\CustomerAddressAdderInterface;
+use Sylius\Core\Customer\CustomerOrderAddressesSaver;
+use Sylius\Core\Customer\OrderAddressesSaverInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShopUserInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CustomerOrderAddressesSaverTest extends TestCase

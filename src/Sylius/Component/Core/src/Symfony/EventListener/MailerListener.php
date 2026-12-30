@@ -1,0 +1,103 @@
+<?php
+
+/*
+ * This file is part of the Sylius package.
+ *
+ * (c) Sylius Sp. z o.o.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
+namespace Sylius\Core\Symfony\EventListener;
+
+use Sylius\Bundle\UserBundle\Mailer\Emails as UserBundleEmails;
+use Sylius\Component\Channel\Context\ChannelContextInterface;
+use Sylius\Component\Locale\Context\LocaleContextInterface;
+use Sylius\Component\Mailer\Sender\SenderInterface;
+use Sylius\Component\User\Model\UserInterface;
+use Sylius\Core\Mailer\Emails as CoreBundleEmails;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\ShopUserInterface;
+use Symfony\Component\EventDispatcher\GenericEvent;
+use Webmozart\Assert\Assert;
+
+final class MailerListener
+{
+    public function __construct(
+        private SenderInterface $emailSender,
+        private ChannelContextInterface $channelContext,
+        private LocaleContextInterface $localeContext,
+    ) {
+    }
+
+    public function sendResetPasswordTokenEmail(GenericEvent $event): void
+    {
+        $this->sendEmail($event->getSubject(), UserBundleEmails::RESET_PASSWORD_TOKEN);
+    }
+
+    public function sendVerificationTokenEmail(GenericEvent $event): void
+    {
+        $this->sendEmail($event->getSubject(), UserBundleEmails::EMAIL_VERIFICATION_TOKEN);
+    }
+
+    public function sendVerificationSuccessEmail(GenericEvent $event): void
+    {
+        $user = $event->getSubject();
+
+        Assert::isInstanceOf($user, ShopUserInterface::class);
+
+        $this->sendEmail($user, CoreBundleEmails::USER_REGISTRATION);
+    }
+
+    public function sendUserRegistrationEmail(GenericEvent $event): void
+    {
+        $channel = $this->channelContext->getChannel();
+        Assert::isInstanceOf($channel, ChannelInterface::class);
+
+        if ($channel->isAccountVerificationRequired()) {
+            return;
+        }
+
+        $customer = $event->getSubject();
+
+        Assert::isInstanceOf($customer, CustomerInterface::class);
+
+        $user = $customer->getUser();
+        if (null === $user) {
+            return;
+        }
+
+        $email = $customer->getEmail();
+        if (empty($email)) {
+            return;
+        }
+
+        Assert::isInstanceOf($user, ShopUserInterface::class);
+
+        $this->sendEmail($user, CoreBundleEmails::USER_REGISTRATION);
+    }
+
+    private function sendEmail(UserInterface $user, string $emailCode): void
+    {
+        $email = $user->getEmail();
+        Assert::notNull($email);
+
+        $this->emailSender->send(
+            $emailCode,
+            [$email],
+            [
+                'user' => $user,
+                'channel' => $this->channelContext->getChannel(),
+                'localeCode' => $this->localeContext->getLocaleCode(),
+            ],
+        );
+    }
+}
+
+if (!class_exists(\Sylius\Bundle\CoreBundle\EventListener\MailerListener::class, false)) {
+    class_alias(MailerListener::class, \Sylius\Bundle\CoreBundle\EventListener\MailerListener::class);
+}

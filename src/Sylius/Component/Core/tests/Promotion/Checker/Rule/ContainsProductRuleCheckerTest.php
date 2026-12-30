@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Promotion\Checker\Rule;
+namespace Tests\Sylius\Core\Promotion\Checker\Rule;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Promotion\Checker\Rule\ContainsProductRuleChecker;
 use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
 use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Promotion\Checker\Rule\ContainsProductRuleChecker;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 
 #[AllowMockObjectsWithoutExpectations]

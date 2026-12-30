@@ -22,7 +22,7 @@ A store is a Symfony application created from Sylius-Standard. It has three entr
   both authenticated with JWTs from `lexik/jwt-authentication-bundle`. It is off unless `sylius_api.enabled` is set.
 
 A payment method uses a Payum gateway (`PayumBundle`) or the payment requests of `PaymentBundle`, which
-`CoreBundle/OrderPay` drives from the shop. The root of the repository is the test application: `config/`,
+`Component/Core/src/OrderPay` drives from the shop. The root of the repository is the test application: `config/`,
 `src/Kernel.php` and `templates/` follow Sylius-Standard, with the API enabled.
 
 Every store also runs three packages that the Sylius team maintains in other repositories, installed in
@@ -118,26 +118,26 @@ The paths below are under `src/Sylius`.
   `TokenValueBasedCartContext`), `Bundle/ApiBundle/Serializer` (denormalizers, context builders),
   `Bundle/ApiBundle/Converter/IriToIdentifierConverter`, `Bundle/ApiBundle/Doctrine/ORM/Filter`, and the resources,
   operations and serialization groups in `Bundle/ApiBundle/Resources/config/api_platform`.
-- Section resolution and the API switch: `Bundle/CoreBundle/SectionResolver/UriBasedSectionProvider`,
+- Section resolution and the API switch: `Component/Core/src/Symfony/SectionResolver/UriBasedSectionProvider`,
   `Bundle/ApiBundle/SectionResolver`, `Bundle/ApiBundle/Provider/PathPrefixProvider`,
   `Bundle/ApiBundle/EventSubscriber/KernelRequestEventSubscriber`, `Bundle/ShopBundle/Router/LocaleStrippingRouter`.
 - Authentication and accounts: `config/packages/security.yaml` at the root, `Bundle/ApiBundle/EventListener`
   (`JwtAudienceListener` and the authentication success listeners), `Bundle/ApiBundle/CommandHandler/Account`,
-  `Bundle/UserBundle` (controllers, user providers, reset and verification), `Bundle/CoreBundle/Security`
+  `Bundle/UserBundle` (controllers, user providers, reset and verification), `Component/Core/src/Security` and `Component/Core/src/Symfony/Security`
   (`UserPasswordResetter`, `UserImpersonator`, `ImpersonationVoter`),
   `Bundle/AdminBundle/Controller/ImpersonateUserController`, and the code that builds links in emails
-  (`Bundle/CoreBundle/Mailer`, `Bundle/CoreBundle/Twig/ChannelUrlExtension`).
+  (`Component/Core/src/Mailer` and `Component/Core/src/Symfony/Mailer`, `Component/Core/src/Twig/ChannelUrlExtension`).
 - Cart and checkout: `Bundle/ShopBundle/Twig/Component/Cart` and `Checkout`, `Bundle/ShopBundle/EventListener`
   (`OrderIntegrityChecker`, the cart blamers), the routes of `Bundle/ShopBundle/Resources/config/routing`,
-  `Bundle/ApiBundle/CommandHandler/Cart` and `Checkout`, `Component/Core/OrderProcessing`, and the order and checkout
+  `Bundle/ApiBundle/CommandHandler/Cart` and `Checkout`, `Component/Core/src/OrderProcessing`, and the order and checkout
   state machines with their guards.
-- Payments: `Component/Core/OrderProcessing/OrderPaymentProcessor`, `Component/Core/Payment`,
-  `Bundle/CoreBundle/OrderPay`, `Bundle/PaymentBundle`, `Bundle/PayumBundle`, `Bundle/ApiBundle/CommandHandler/Payment`,
+- Payments: `Component/Core/src/OrderProcessing/OrderPaymentProcessor`, `Component/Core/src/Payment`,
+  `Component/Core/src/OrderPay` and `Component/Core/src/Symfony/OrderPay`, `Bundle/PaymentBundle`, `Bundle/PayumBundle`, `Bundle/ApiBundle/CommandHandler/Payment`,
   `Component/Payment/Encryption`.
-- Promotions: `Component/Promotion`, `Component/Core/Promotion`,
-  `Bundle/CoreBundle/Doctrine/ORM/Promotion/Modifier/AtomicOrderPromotionsUsageModifier`, the coupon eligibility
+- Promotions: `Component/Promotion`, `Component/Core/src/Promotion`,
+  `Component/Core/src/Doctrine/ORM/Promotion/Modifier/AtomicOrderPromotionsUsageModifier`, the coupon eligibility
   checkers, and the catalog promotions.
-- Uploads: `Component/Core/Uploader/ImageUploader`, `Bundle/CoreBundle/Validator/Constraints/AllowedImageMimeTypes`,
+- Uploads: `Component/Core/src/Uploader/ImageUploader`, `Component/Core/src/Symfony/Validator/Constraints/AllowedImageMimeTypes`,
   and the validation of `ProductImage`, `TaxonImage` and `AvatarImage`.
 - Output and redirects: the templates of `Bundle/ShopBundle/templates` and `Bundle/AdminBundle/templates`, the emails,
   the Twig extensions and the Stimulus controllers that write HTML, `Bundle/ShopBundle/Controller/RedirectTrait`,
@@ -151,7 +151,7 @@ The paths below are under `src/Sylius`.
   (`composer show sylius/grid-bundle`), because the fix is released from that repository.
 
 Less important but in scope: the grids and forms of the panel, the Live Components of `AdminBundle`, the console
-commands, `Bundle/CoreBundle/Installer`. Deprecated code paths are in scope as long as they ship.
+commands, `Component/Core/src/Installer` and `Component/Core/src/Symfony/Installer`. Deprecated code paths are in scope as long as they ship.
 
 ## How to exercise it
 

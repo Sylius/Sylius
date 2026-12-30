@@ -32,8 +32,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\ApiPlatform\Metadata\Resource\Factory\ImageFilterAwareResourceMetadataCollectionFactory;
 use Sylius\Bundle\ApiBundle\Serializer\Normalizer\ImageNormalizer;
-use Sylius\Component\Core\Model\Image;
-use Sylius\Component\Core\Model\ImageInterface;
+use Sylius\Core\Model\Image;
+use Sylius\Core\Model\ImageInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ImageFilterAwareResourceMetadataCollectionFactoryTest extends TestCase

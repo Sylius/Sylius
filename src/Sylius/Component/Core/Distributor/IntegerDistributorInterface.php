@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Distributor;
 
-interface IntegerDistributorInterface
-{
-    /**
-     * @return int[]
-     *
-     * @throws \InvalidArgumentException
-     */
-    public function distribute(float $amount, int $numberOfTargets): array;
+interface_exists(\Sylius\Core\Distributor\IntegerDistributorInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Distributor\IntegerDistributorInterface" instead. */
+    interface IntegerDistributorInterface extends \Sylius\Core\Distributor\IntegerDistributorInterface
+    {
+    }
 }

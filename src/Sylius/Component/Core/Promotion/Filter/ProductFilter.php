@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Filter;
 
-final class ProductFilter implements FilterInterface
-{
-    public function filter(array $items, array $configuration): array
+class_exists(\Sylius\Core\Promotion\Filter\ProductFilter::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Filter\ProductFilter" instead. */
+    final class ProductFilter extends \Sylius\Core\Promotion\Filter\ProductFilter
     {
-        if (empty($configuration['filters']['products_filter']['products'])) {
-            return $items;
-        }
-
-        $filteredItems = [];
-        foreach ($items as $item) {
-            if (in_array($item->getProduct()->getCode(), $configuration['filters']['products_filter']['products'], true)) {
-                $filteredItems[] = $item;
-            }
-        }
-
-        return $filteredItems;
     }
 }

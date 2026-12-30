@@ -13,43 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Provider;
 
-use Sylius\Component\Locale\Model\LocaleInterface;
-use Sylius\Component\Locale\Provider\LocaleCollectionProviderInterface;
-use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
+class_exists(\Sylius\Core\Provider\TranslationLocaleProvider::class);
 
-final class TranslationLocaleProvider implements TranslationLocaleProviderInterface
-{
-    public function __construct(
-        private LocaleCollectionProviderInterface $localeRepository,
-        private string $defaultLocaleCode,
-    ) {
-    }
-
-    public function getDefinedLocalesCodes(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\TranslationLocaleProvider" instead. */
+    final class TranslationLocaleProvider extends \Sylius\Core\Provider\TranslationLocaleProvider
     {
-        $locales = $this->localeRepository->getAll();
-
-        $localeCodes = array_map(
-            static function (LocaleInterface $locale): string {
-                return (string) $locale->getCode();
-            },
-            $locales,
-        );
-
-        $key = array_search($this->defaultLocaleCode, $localeCodes, true);
-
-        if ($key === false || $key === 0) {
-            return $localeCodes;
-        }
-
-        unset($localeCodes[$key]);
-        array_unshift($localeCodes, $this->defaultLocaleCode);
-
-        return $localeCodes;
-    }
-
-    public function getDefaultLocaleCode(): string
-    {
-        return $this->defaultLocaleCode;
     }
 }

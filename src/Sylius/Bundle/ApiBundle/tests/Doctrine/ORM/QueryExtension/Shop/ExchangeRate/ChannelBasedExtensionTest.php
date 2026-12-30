@@ -26,11 +26,11 @@ use Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Shop\ExchangeRate\Channe
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\ApiBundle\Serializer\ContextKeys;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Currency\Model\CurrencyInterface;
 use Sylius\Component\Currency\Model\ExchangeRate;
 use Sylius\Component\Currency\Model\ExchangeRateInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ChannelBasedExtensionTest extends TestCase

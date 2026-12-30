@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product:
         fallbackLocale: en_US
         currentLocale: en
@@ -10,7 +10,7 @@ Sylius\Component\Product\Model\ProductVariantTranslation:
         locale: en_US
         translatable: '@product_variant'
 
-Sylius\Component\Core\Model\ProductVariant:
+Sylius\Core\Model\ProductVariant:
     product_variant:
         code: 'MUG'
         product: '@product'
@@ -22,7 +22,7 @@ Sylius\Component\Core\Model\ProductVariant:
         translations:
             - '@product_variant_translation'
 
-Sylius\Component\Core\Model\ChannelPricing:
+Sylius\Core\Model\ChannelPricing:
     product_variant_channel_web_pricing:
         channelCode: 'WEB'
         price: 2500

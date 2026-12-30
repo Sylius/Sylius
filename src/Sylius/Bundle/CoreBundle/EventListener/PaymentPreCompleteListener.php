@@ -13,63 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Sylius\Component\Core\Inventory\Checker\OrderItemAvailabilityCheckerInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Inventory\Checker\AvailabilityCheckerInterface;
-use Sylius\Resource\Symfony\EventDispatcher\GenericEvent;
+class_exists(\Sylius\Core\Doctrine\EventListener\PaymentPreCompleteListener::class);
 
-final class PaymentPreCompleteListener
-{
-    public function __construct(
-        private AvailabilityCheckerInterface|OrderItemAvailabilityCheckerInterface $availabilityChecker,
-    ) {
-    }
-
-    public function checkStockAvailability(GenericEvent $event): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\EventListener\PaymentPreCompleteListener" instead. */
+    final class PaymentPreCompleteListener extends \Sylius\Core\Doctrine\EventListener\PaymentPreCompleteListener
     {
-        /** @var PaymentInterface $payment */
-        $payment = $event->getSubject();
-        $orderItems = $payment->getOrder()->getItems();
-
-        foreach ($orderItems as $orderItem) {
-            $variant = $orderItem->getVariant();
-
-            if ($this->availabilityChecker instanceof OrderItemAvailabilityCheckerInterface) {
-                if (!$this->availabilityChecker->isReservedStockSufficient($orderItem)) {
-                    $this->stopEvent($event, $variant->getCode());
-
-                    break;
-                }
-
-                continue;
-            }
-
-            if (!$this->isStockSufficient($variant, $orderItem->getQuantity())) {
-                $this->stopEvent($event, $variant->getCode());
-
-                break;
-            }
-        }
-    }
-
-    private function isStockSufficient(ProductVariantInterface $variant, int $quantity): bool
-    {
-        if (!$variant->isTracked()) {
-            return true;
-        }
-
-        return
-            $variant->getOnHold() - $quantity >= 0 &&
-            $variant->getOnHand() - $quantity >= 0
-        ;
-    }
-
-    private function stopEvent(GenericEvent $event, string $variantCode): void
-    {
-        $event->setMessageType('error');
-        $event->setMessage('sylius.resource.payment.cannot_be_completed');
-        $event->setMessageParameters(['%productVariantCode%' => $variantCode]);
-        $event->stopPropagation();
     }
 }

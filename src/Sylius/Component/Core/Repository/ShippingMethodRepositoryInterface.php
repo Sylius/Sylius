@@ -13,34 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
-use Sylius\Component\Shipping\Repository\ShippingMethodRepositoryInterface as BaseShippingMethodRepositoryInterface;
+interface_exists(\Sylius\Core\Repository\ShippingMethodRepositoryInterface::class);
 
-/**
- * @template T of ShippingMethodInterface
- *
- * @extends BaseShippingMethodRepositoryInterface<T>
- */
-interface ShippingMethodRepositoryInterface extends BaseShippingMethodRepositoryInterface
-{
-    public function createListQueryBuilder(string $locale): QueryBuilder;
-
+if (false) {
     /**
-     * @return T[]
-     */
-    public function findEnabledForChannel(ChannelInterface $channel): array;
-
-    /**
-     * @param array<array-key, mixed> $zones
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\ShippingMethodRepositoryInterface" instead.
      *
-     * @return T[]
+     * @template T of \Sylius\Core\Model\ShippingMethodInterface
+     *
+     * @extends \Sylius\Core\Repository\ShippingMethodRepositoryInterface<T>
      */
-    public function findEnabledForZonesAndChannel(array $zones, ChannelInterface $channel): array;
-
-    /**
-     * @return T[]
-     */
-    public function findByChannelCodeInConfiguration(string $channelCode): array;
+    interface ShippingMethodRepositoryInterface extends \Sylius\Core\Repository\ShippingMethodRepositoryInterface
+    {
+    }
 }

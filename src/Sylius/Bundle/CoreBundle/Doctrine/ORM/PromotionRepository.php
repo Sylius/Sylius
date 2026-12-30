@@ -13,64 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Mapping\ClassMetadata;
-use Sylius\Bundle\PromotionBundle\Doctrine\ORM\PromotionRepository as BasePromotionRepository;
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Core\Repository\PromotionRepositoryInterface;
-use SyliusLabs\AssociationHydrator\AssociationHydrator;
+class_exists(\Sylius\Core\Doctrine\ORM\PromotionRepository::class);
 
-/**
- * @template T of PromotionInterface
- *
- * @extends BasePromotionRepository<T>
- *
- * @implements PromotionRepositoryInterface<T>
- */
-class PromotionRepository extends BasePromotionRepository implements PromotionRepositoryInterface
-{
-    private AssociationHydrator $associationHydrator;
-
-    public function __construct(EntityManagerInterface $entityManager, ClassMetadata $class)
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\PromotionRepository" instead.
+     *
+     * @template T of \Sylius\Core\Model\PromotionInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\PromotionRepository<T>
+     */
+    class PromotionRepository extends \Sylius\Core\Doctrine\ORM\PromotionRepository
     {
-        parent::__construct($entityManager, $class);
-
-        $this->associationHydrator = new AssociationHydrator($entityManager, $class);
-    }
-
-    public function findActiveByChannel(ChannelInterface $channel): array
-    {
-        $promotions = $this->filterByActive($this->createQueryBuilder('o'))
-            ->andWhere(':channel MEMBER OF o.channels')
-            ->setParameter('channel', $channel)
-            ->addOrderBy('o.priority', 'DESC')
-            ->getQuery()
-            ->getResult()
-        ;
-
-        $this->associationHydrator->hydrateAssociations($promotions, [
-            'rules',
-        ]);
-
-        return $promotions;
-    }
-
-    public function findActiveNonCouponBasedByChannel(ChannelInterface $channel): array
-    {
-        $promotions = $this->filterByActive($this->createQueryBuilder('o'))
-            ->andWhere(':channel MEMBER OF o.channels')
-            ->andWhere('o.couponBased = false')
-            ->setParameter('channel', $channel)
-            ->addOrderBy('o.priority', 'DESC')
-            ->getQuery()
-            ->getResult()
-        ;
-
-        $this->associationHydrator->hydrateAssociations($promotions, [
-            'rules',
-        ]);
-
-        return $promotions;
     }
 }

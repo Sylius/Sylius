@@ -13,39 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Translation;
 
-use Sylius\Component\Core\Checker\CLIContextCheckerInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
-use Sylius\Resource\Model\TranslatableInterface;
-use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
-use Sylius\Resource\Translation\TranslatableEntityLocaleAssignerInterface;
+class_exists(\Sylius\Core\Translation\TranslatableEntityLocaleAssigner::class);
 
-final class TranslatableEntityLocaleAssigner implements TranslatableEntityLocaleAssignerInterface
-{
-    public function __construct(
-        private LocaleContextInterface $localeContext,
-        private TranslationLocaleProviderInterface $translationLocaleProvider,
-        private CLIContextCheckerInterface $commandBasedChecker,
-    ) {
-    }
-
-    public function assignLocale(TranslatableInterface $translatableEntity): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Translation\TranslatableEntityLocaleAssigner" instead. */
+    final class TranslatableEntityLocaleAssigner extends \Sylius\Core\Translation\TranslatableEntityLocaleAssigner
     {
-        $fallbackLocale = $this->translationLocaleProvider->getDefaultLocaleCode();
-        $translatableEntity->setFallbackLocale($fallbackLocale);
-
-        if ($this->commandBasedChecker->isExecutedFromCLI()) {
-            $translatableEntity->setCurrentLocale($fallbackLocale);
-
-            return;
-        }
-
-        try {
-            $currentLocale = $this->localeContext->getLocaleCode();
-        } catch (LocaleNotFoundException) {
-            $currentLocale = $fallbackLocale;
-        }
-
-        $translatableEntity->setCurrentLocale($currentLocale);
     }
 }

@@ -16,7 +16,7 @@ namespace Sylius\Bundle\ApiBundle\StateProcessor\Admin\Common;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
-use Sylius\Component\Core\Exception\ResourceDeleteException;
+use Sylius\Core\Exception\ResourceDeleteException;
 
 final class ResourceRemoveProcessor implements ProcessorInterface
 {

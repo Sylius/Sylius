@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Exception;
 
-use Doctrine\ORM\OptimisticLockException;
+class_exists(\Sylius\Core\Promotion\Exception\PromotionUsageLimitReachedException::class);
 
-final class PromotionUsageLimitReachedException extends OptimisticLockException
-{
-    private function __construct(string $message)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Exception\PromotionUsageLimitReachedException" instead. */
+    final class PromotionUsageLimitReachedException extends \Sylius\Core\Promotion\Exception\PromotionUsageLimitReachedException
     {
-        parent::__construct($message, null);
-    }
-
-    public static function withPromotionCode(string $code): self
-    {
-        return new self(sprintf('The "%s" promotion is no longer applicable.', $code));
-    }
-
-    public static function withCouponCode(string $code): self
-    {
-        return new self(sprintf('The "%s" promotion coupon is no longer applicable.', $code));
     }
 }

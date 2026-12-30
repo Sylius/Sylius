@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Processor;
 
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
+interface_exists(\Sylius\Core\CatalogPromotion\Processor\CatalogPromotionStateProcessorInterface::class);
 
-interface CatalogPromotionStateProcessorInterface
-{
-    public function process(CatalogPromotionInterface $catalogPromotion): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Processor\CatalogPromotionStateProcessorInterface" instead. */
+    interface CatalogPromotionStateProcessorInterface extends \Sylius\Core\CatalogPromotion\Processor\CatalogPromotionStateProcessorInterface
+    {
+    }
 }

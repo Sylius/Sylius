@@ -24,8 +24,8 @@ use Sylius\Behat\Context\Api\Admin\Helper\ValidationTrait;
 use Sylius\Behat\Context\Api\Resources;
 use Sylius\Behat\Context\Api\Subresources;
 use Sylius\Behat\Service\Converter\IriConverterInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
+use Sylius\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Model\PromotionInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingPromotionCouponsContext implements Context

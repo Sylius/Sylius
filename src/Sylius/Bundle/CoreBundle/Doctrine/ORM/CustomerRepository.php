@@ -13,46 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Repository\CustomerRepositoryInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\CustomerRepository::class);
 
-/**
- * @template T of CustomerInterface
- *
- * @implements CustomerRepositoryInterface<T>
- */
-class CustomerRepository extends EntityRepository implements CustomerRepositoryInterface
-{
-    public function countCustomers(): int
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\CustomerRepository" instead.
+     *
+     * @template T of \Sylius\Core\Model\CustomerInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\CustomerRepository<T>
+     */
+    class CustomerRepository extends \Sylius\Core\Doctrine\ORM\CustomerRepository
     {
-        return (int) $this->createQueryBuilder('o')
-            ->select('COUNT(o.id)')
-            ->getQuery()
-            ->getSingleScalarResult()
-        ;
-    }
-
-    public function countCustomersInPeriod(\DateTimeInterface $startDate, \DateTimeInterface $endDate): int
-    {
-        return (int) $this->createQueryBuilder('o')
-            ->select('COUNT(o.id)')
-            ->where('o.createdAt >= :startDate')
-            ->andWhere('o.createdAt <= :endDate')
-            ->setParameter('startDate', $startDate)
-            ->setParameter('endDate', $endDate)
-            ->getQuery()
-            ->getSingleScalarResult()
-        ;
-    }
-
-    public function findLatest(int $count): array
-    {
-        return $this->createQueryBuilder('o')
-            ->addOrderBy('o.createdAt', 'DESC')
-            ->setMaxResults($count)
-            ->getQuery()
-            ->getResult()
-        ;
     }
 }

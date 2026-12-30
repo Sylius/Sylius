@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\CommandDispatcher;
 
-use Sylius\Component\Core\Model\ChannelInterface;
+interface_exists(\Sylius\Core\PriceHistory\CommandDispatcher\ApplyLowestPriceOnChannelPricingsCommandDispatcherInterface::class);
 
-interface ApplyLowestPriceOnChannelPricingsCommandDispatcherInterface
-{
-    public function applyWithinChannel(ChannelInterface $channel): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\PriceHistory\CommandDispatcher\ApplyLowestPriceOnChannelPricingsCommandDispatcherInterface" instead. */
+    interface ApplyLowestPriceOnChannelPricingsCommandDispatcherInterface extends \Sylius\Core\PriceHistory\CommandDispatcher\ApplyLowestPriceOnChannelPricingsCommandDispatcherInterface
+    {
+    }
 }

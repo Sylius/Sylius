@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\CatalogPromotion:
+Sylius\Core\Model\CatalogPromotion:
     sale_1:
         code: sale1
         name: Sale1

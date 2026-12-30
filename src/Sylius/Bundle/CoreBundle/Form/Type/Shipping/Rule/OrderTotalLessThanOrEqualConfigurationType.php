@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Shipping\Rule;
 
-use Sylius\Bundle\MoneyBundle\Form\Type\MoneyType;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Form\Type\Shipping\Rule\OrderTotalLessThanOrEqualConfigurationType::class);
 
-final class OrderTotalLessThanOrEqualConfigurationType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Shipping\Rule\OrderTotalLessThanOrEqualConfigurationType" instead. */
+    final class OrderTotalLessThanOrEqualConfigurationType extends \Sylius\Core\Symfony\Form\Type\Shipping\Rule\OrderTotalLessThanOrEqualConfigurationType
     {
-        $builder
-            ->add('amount', MoneyType::class, [
-                'label' => 'sylius.form.shipping_method_rule.amount',
-                'currency' => $options['currency'],
-            ])
-        ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setRequired('currency')
-            ->setAllowedTypes('currency', 'string')
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_shipping_method_rule_order_total_less_than_or_equal_configuration';
     }
 }

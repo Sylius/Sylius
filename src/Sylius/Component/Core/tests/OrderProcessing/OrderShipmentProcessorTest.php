@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\OrderProcessing;
+namespace Tests\Sylius\Core\OrderProcessing;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemUnitInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\OrderProcessing\OrderShipmentProcessor;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
 use Sylius\Component\Shipping\Exception\UnresolvedDefaultShippingMethodException;
 use Sylius\Component\Shipping\Model\ShippingMethodInterface;
 use Sylius\Component\Shipping\Resolver\DefaultShippingMethodResolverInterface;
 use Sylius\Component\Shipping\Resolver\ShippingMethodsResolverInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemUnitInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\OrderProcessing\OrderShipmentProcessor;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

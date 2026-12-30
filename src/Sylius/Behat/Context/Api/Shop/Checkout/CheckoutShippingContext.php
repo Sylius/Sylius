@@ -20,9 +20,9 @@ use Sylius\Behat\Client\ApiClientInterface;
 use Sylius\Behat\Client\ResponseCheckerInterface;
 use Sylius\Behat\Service\Converter\IriConverterInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
-use Sylius\Component\Core\OrderCheckoutStates;
-use Sylius\Component\Core\Repository\ShippingMethodRepositoryInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
+use Sylius\Core\OrderCheckoutStates;
+use Sylius\Core\Repository\ShippingMethodRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class CheckoutShippingContext implements Context

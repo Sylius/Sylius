@@ -23,14 +23,14 @@ use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\ApiBundle\Serializer\ContextKeys;
 use Sylius\Bundle\ApiBundle\Serializer\Normalizer\ProductVariantNormalizer;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Calculator\CatalogPricesCalculatorInterface;
-use Sylius\Component\Core\Exception\MissingChannelConfigurationException;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Inventory\Checker\AvailabilityCheckerInterface;
+use Sylius\Core\Calculator\CatalogPricesCalculatorInterface;
+use Sylius\Core\Exception\MissingChannelConfigurationException;
+use Sylius\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 #[AllowMockObjectsWithoutExpectations]

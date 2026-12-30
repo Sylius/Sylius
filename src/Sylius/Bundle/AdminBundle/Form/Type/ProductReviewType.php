@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\CoreBundle\Form\Type\Product\ProductReviewType as BaseProductReviewType;
+use Sylius\Core\Symfony\Form\Type\Product\ProductReviewType as BaseProductReviewType;
 use Symfony\Component\Form\AbstractType;
 
 final class ProductReviewType extends AbstractType

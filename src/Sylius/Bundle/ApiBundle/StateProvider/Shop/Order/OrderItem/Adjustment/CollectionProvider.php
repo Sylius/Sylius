@@ -18,9 +18,9 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Repository\OrderItemRepositoryInterface;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Repository\OrderItemRepositoryInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Webmozart\Assert\Assert;
 
 /** @implements ProviderInterface<AdjustmentInterface> */

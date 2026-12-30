@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\Order;
 
-use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Payment\PaymentTransitions;
-use Symfony\Component\Workflow\Event\CompletedEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\Order\CreatePaymentListener::class);
 
-final class CreatePaymentListener
-{
-    public function __construct(private StateMachineInterface $compositeStateMachine)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\Order\CreatePaymentListener" instead. */
+    final class CreatePaymentListener extends \Sylius\Core\Symfony\EventListener\Workflow\Order\CreatePaymentListener
     {
-    }
-
-    public function __invoke(CompletedEvent $event): void
-    {
-        /** @var OrderInterface $order */
-        $order = $event->getSubject();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $payments = $order->getPayments();
-
-        foreach ($payments as $payment) {
-            if ($this->compositeStateMachine->can($payment, PaymentTransitions::GRAPH, PaymentTransitions::TRANSITION_CREATE)) {
-                $this->compositeStateMachine->apply($payment, PaymentTransitions::GRAPH, PaymentTransitions::TRANSITION_CREATE);
-            }
-        }
     }
 }

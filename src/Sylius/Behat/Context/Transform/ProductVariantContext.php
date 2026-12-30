@@ -16,10 +16,10 @@ namespace Sylius\Behat\Context\Transform;
 use Behat\Behat\Context\Context;
 use Behat\Transformation\Transform;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Repository\ProductRepositoryInterface;
 use Sylius\Component\Product\Repository\ProductVariantRepositoryInterface;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Repository\ProductRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final class ProductVariantContext implements Context

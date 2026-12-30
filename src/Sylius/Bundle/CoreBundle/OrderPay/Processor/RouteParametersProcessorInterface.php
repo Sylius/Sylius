@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\OrderPay\Processor;
 
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+interface_exists(\Sylius\Core\Symfony\OrderPay\Processor\RouteParametersProcessorInterface::class);
 
-interface RouteParametersProcessorInterface
-{
-    /**
-     * @param array<string, string|int|bool> $rawParameters
-     * @param array<string, mixed> $context
-     */
-    public function process(
-        string $route,
-        array $rawParameters = [],
-        int $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH,
-        array $context = [],
-    ): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\OrderPay\Processor\RouteParametersProcessorInterface" instead. */
+    interface RouteParametersProcessorInterface extends \Sylius\Core\Symfony\OrderPay\Processor\RouteParametersProcessorInterface
+    {
+    }
 }

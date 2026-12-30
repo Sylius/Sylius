@@ -13,19 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Core\Factory\CustomerAfterCheckoutFactoryInterface::class);
 
-/**
- * @template T of CustomerInterface
- *
- * @extends FactoryInterface<T>
- */
-interface CustomerAfterCheckoutFactoryInterface extends FactoryInterface
-{
+if (false) {
     /**
-     * @return T
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\CustomerAfterCheckoutFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\CustomerInterface
+     *
+     * @extends \Sylius\Core\Factory\CustomerAfterCheckoutFactoryInterface<T>
      */
-    public function createAfterCheckout(OrderInterface $order): CustomerInterface;
+    interface CustomerAfterCheckoutFactoryInterface extends \Sylius\Core\Factory\CustomerAfterCheckoutFactoryInterface
+    {
+    }
 }

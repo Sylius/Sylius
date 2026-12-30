@@ -18,8 +18,8 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use ApiPlatform\Validator\Exception\ValidationException;
 use Sylius\Bundle\ApiBundle\Creator\ImageCreatorInterface;
-use Sylius\Component\Core\Model\AvatarImageInterface;
-use Sylius\Component\Core\Repository\AvatarImageRepositoryInterface;
+use Sylius\Core\Model\AvatarImageInterface;
+use Sylius\Core\Repository\AvatarImageRepositoryInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Webmozart\Assert\Assert;
 

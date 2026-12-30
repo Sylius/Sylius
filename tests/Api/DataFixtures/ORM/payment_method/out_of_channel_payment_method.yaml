@@ -5,7 +5,7 @@ Sylius\Component\Payment\Model\PaymentMethodTranslation:
         description: '<paragraph(2)>'
         translatable: '@payment_method_not_in_channel'
 
-Sylius\Component\Core\Model\PaymentMethod:
+Sylius\Core\Model\PaymentMethod:
     payment_method_not_in_channel:
         code: 'PAYMENT_METHOD_NOT_IN_CHANNEL'
         enabled: true

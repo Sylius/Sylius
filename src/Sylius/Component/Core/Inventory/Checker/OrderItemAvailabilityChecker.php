@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Inventory\Checker;
 
-use Sylius\Component\Core\Model\OrderItemInterface;
+class_exists(\Sylius\Core\Inventory\Checker\OrderItemAvailabilityChecker::class);
 
-final class OrderItemAvailabilityChecker implements OrderItemAvailabilityCheckerInterface
-{
-    public function isReservedStockSufficient(OrderItemInterface $orderItem): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Inventory\Checker\OrderItemAvailabilityChecker" instead. */
+    final class OrderItemAvailabilityChecker extends \Sylius\Core\Inventory\Checker\OrderItemAvailabilityChecker
     {
-        $variant = $orderItem->getVariant();
-        if (!$variant->isTracked()) {
-            return true;
-        }
-
-        $quantity = $orderItem->getQuantity();
-
-        return
-            $variant->getOnHold() - $quantity >= 0 &&
-            $variant->getOnHand() - $quantity >= 0
-        ;
     }
 }

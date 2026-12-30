@@ -17,8 +17,8 @@ use Behat\Behat\Context\Context;
 use Behat\Step\Given;
 use Sylius\Behat\Service\SecurityServiceInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Bundle\CoreBundle\Fixture\Factory\ExampleFactoryInterface;
 use Sylius\Component\User\Repository\UserRepositoryInterface;
+use Sylius\Core\Fixture\Factory\ExampleFactoryInterface;
 use Webmozart\Assert\Assert;
 
 final class AdminSecurityContext implements Context

@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product_mug:
         code: 'MUG'
         enabled: true
@@ -21,7 +21,7 @@ Sylius\Component\Core\Model\Product:
             - '@product_option_color'
             - '@product_option_size'
 
-Sylius\Component\Core\Model\ProductTranslation:
+Sylius\Core\Model\ProductTranslation:
     product_translation_mug_en_US:
         locale: 'en_US'
         translatable: '@product_mug'
@@ -42,7 +42,7 @@ Sylius\Component\Core\Model\ProductTranslation:
         slug: 'socks'
         name: 'Socks'
 
-Sylius\Component\Core\Model\ProductVariant:
+Sylius\Core\Model\ProductVariant:
     product_variant_mug_blue:
         code: 'MUG_BLUE'
         product: '@product_mug'
@@ -125,13 +125,13 @@ Sylius\Component\Product\Model\ProductOptionValueTranslation:
         value: 'Large'
         translatable: '@product_option_value_size_large'
 
-Sylius\Component\Core\Model\Taxon:
+Sylius\Core\Model\Taxon:
     taxon_mugs:
         code: 'MUGS'
     taxon_caps:
         code: 'CAPS'
 
-Sylius\Component\Core\Model\ProductTaxon:
+Sylius\Core\Model\ProductTaxon:
     product_taxon:
         product: '@product_mug'
         taxon: '@taxon_mugs'

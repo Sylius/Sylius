@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\CoreBundle\Form\Type\User\AdminUserType as BaseAdminUserType;
+use Sylius\Core\Symfony\Form\Type\User\AdminUserType as BaseAdminUserType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\FormBuilderInterface;

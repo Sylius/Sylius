@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Symfony\Component\Validator\Attribute\HasNamedArguments;
-use Symfony\Component\Validator\Constraint;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\AtLeastOneAccessLevel::class);
 
-#[\Attribute]
-final class AtLeastOneAccessLevel extends Constraint
-{
-    #[HasNamedArguments]
-    public function __construct(
-        public string $message = 'sylius.admin_user.access_levels.at_least_one',
-        ?array $groups = null,
-        mixed $payload = null,
-    ) {
-        parent::__construct(groups: $groups, payload: $payload);
-    }
-
-    public function validatedBy(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\AtLeastOneAccessLevel" instead. */
+    final class AtLeastOneAccessLevel extends \Sylius\Core\Symfony\Validator\Constraints\AtLeastOneAccessLevel
     {
-        return 'sylius_at_least_one_access_level';
-    }
-
-    public function getTargets(): string
-    {
-        return Constraint::CLASS_CONSTRAINT;
     }
 }

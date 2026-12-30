@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Twig\ErrorTemplateFinder;
 
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Bundle\ShopBundle\SectionResolver\ShopSection;
 use Sylius\Bundle\UiBundle\Twig\ErrorTemplateFinder\ErrorTemplateFinderInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Twig\Environment;
 
 final readonly class ErrorTemplateFinder implements ErrorTemplateFinderInterface

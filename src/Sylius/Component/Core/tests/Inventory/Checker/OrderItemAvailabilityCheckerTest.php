@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Inventory\Checker;
+namespace Tests\Sylius\Core\Inventory\Checker;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Inventory\Checker\OrderItemAvailabilityChecker;
-use Sylius\Component\Core\Inventory\Checker\OrderItemAvailabilityCheckerInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Inventory\Checker\OrderItemAvailabilityChecker;
+use Sylius\Core\Inventory\Checker\OrderItemAvailabilityCheckerInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderItemAvailabilityCheckerTest extends TestCase

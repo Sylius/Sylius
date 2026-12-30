@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Assigner;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Symfony\Component\HttpFoundation\Request;
+interface_exists(\Sylius\Core\Symfony\Assigner\IpAssignerInterface::class);
 
-interface IpAssignerInterface
-{
-    public function assign(OrderInterface $order, Request $request): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Assigner\IpAssignerInterface" instead. */
+    interface IpAssignerInterface extends \Sylius\Core\Symfony\Assigner\IpAssignerInterface
+    {
+    }
 }

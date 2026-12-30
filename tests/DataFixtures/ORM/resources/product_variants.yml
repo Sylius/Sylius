@@ -24,7 +24,7 @@ Sylius\Component\Product\Model\ProductOptionValue:
         code: MUG_TYPE_LARGE
         option: "@productOption"
 
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product1:
         fallbackLocale: en_US
         currentLocale: en
@@ -50,7 +50,7 @@ Sylius\Component\Product\Model\ProductVariantTranslation:
         locale: en_US
         translatable: "@productVariant22"
 
-Sylius\Component\Core\Model\ProductVariant:
+Sylius\Core\Model\ProductVariant:
     productVariant{1..30}:
         code: MUG_<current()>
         version: 1

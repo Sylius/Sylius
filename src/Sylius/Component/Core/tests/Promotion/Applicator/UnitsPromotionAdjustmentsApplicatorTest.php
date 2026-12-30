@@ -11,24 +11,24 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Promotion\Applicator;
+namespace Tests\Sylius\Core\Promotion\Applicator;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Distributor\IntegerDistributorInterface;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\OrderItemUnitInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Promotion\Applicator\UnitsPromotionAdjustmentsApplicator;
-use Sylius\Component\Core\Promotion\Applicator\UnitsPromotionAdjustmentsApplicatorInterface;
 use Sylius\Component\Order\Factory\AdjustmentFactoryInterface;
 use Sylius\Component\Promotion\Model\PromotionInterface;
+use Sylius\Core\Distributor\IntegerDistributorInterface;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelPricingInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\OrderItemUnitInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Promotion\Applicator\UnitsPromotionAdjustmentsApplicator;
+use Sylius\Core\Promotion\Applicator\UnitsPromotionAdjustmentsApplicatorInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class UnitsPromotionAdjustmentsApplicatorTest extends TestCase

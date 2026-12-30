@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Statistics\Provider;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Statistics\ValueObject\Statistics;
+interface_exists(\Sylius\Core\Statistics\Provider\StatisticsProviderInterface::class);
 
-interface StatisticsProviderInterface
-{
-    public function provide(
-        string $intervalType,
-        \DatePeriod $datePeriod,
-        ChannelInterface $channel,
-    ): Statistics;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Statistics\Provider\StatisticsProviderInterface" instead. */
+    interface StatisticsProviderInterface extends \Sylius\Core\Statistics\Provider\StatisticsProviderInterface
+    {
+    }
 }

@@ -11,26 +11,26 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Promotion\Action;
+namespace Tests\Sylius\Core\Promotion\Action;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\OrderItemUnitInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Core\Promotion\Action\UnitDiscountPromotionActionCommand;
-use Sylius\Component\Core\Promotion\Action\UnitPercentageDiscountPromotionActionCommand;
-use Sylius\Component\Core\Promotion\Filter\FilterInterface;
 use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelPricingInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\OrderItemUnitInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\PromotionInterface;
+use Sylius\Core\Promotion\Action\UnitDiscountPromotionActionCommand;
+use Sylius\Core\Promotion\Action\UnitPercentageDiscountPromotionActionCommand;
+use Sylius\Core\Promotion\Filter\FilterInterface;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 use Sylius\Resource\Factory\FactoryInterface;
 

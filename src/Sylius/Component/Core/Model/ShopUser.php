@@ -13,71 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Customer\Model\CustomerInterface as BaseCustomerInterface;
-use Sylius\Component\User\Model\User as BaseUser;
-use Sylius\Resource\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Core\Model\ShopUser::class);
 
-class ShopUser extends BaseUser implements ShopUserInterface
-{
-    /** @var BaseCustomerInterface|null */
-    protected $customer;
-
-    public function getCustomer(): ?BaseCustomerInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ShopUser" instead. */
+    class ShopUser extends \Sylius\Core\Model\ShopUser
     {
-        return $this->customer;
-    }
-
-    public function setCustomer(?BaseCustomerInterface $customer): void
-    {
-        if ($this->customer === $customer) {
-            return;
-        }
-
-        $previousCustomer = $this->customer;
-        $this->customer = $customer;
-
-        if ($previousCustomer instanceof CustomerInterface) {
-            $previousCustomer->setUser(null);
-        }
-
-        if ($customer instanceof CustomerInterface) {
-            $customer->setUser($this);
-        }
-    }
-
-    public function getEmail(): ?string
-    {
-        if (null === $this->customer) {
-            return null;
-        }
-
-        return $this->customer->getEmail();
-    }
-
-    public function setEmail(?string $email): void
-    {
-        if (null === $this->customer) {
-            throw new UnexpectedTypeException($this->customer, BaseCustomerInterface::class);
-        }
-
-        $this->customer->setEmail($email);
-    }
-
-    public function getEmailCanonical(): ?string
-    {
-        if (null === $this->customer) {
-            return null;
-        }
-
-        return $this->customer->getEmailCanonical();
-    }
-
-    public function setEmailCanonical(?string $emailCanonical): void
-    {
-        if (null === $this->customer) {
-            throw new UnexpectedTypeException($this->customer, BaseCustomerInterface::class);
-        }
-
-        $this->customer->setEmailCanonical($emailCanonical);
     }
 }

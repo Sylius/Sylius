@@ -19,8 +19,8 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Post;
 use Doctrine\ORM\QueryBuilder;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Model\PromotionCouponInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 
 /** @implements QueryResultItemExtensionInterface<PromotionCouponInterface> */
 final readonly class PostResultExtension implements QueryResultItemExtensionInterface

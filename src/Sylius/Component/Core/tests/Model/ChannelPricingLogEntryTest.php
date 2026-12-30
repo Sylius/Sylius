@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ChannelPricingLogEntry;
-use Sylius\Component\Core\Model\ChannelPricingLogEntryInterface;
+use Sylius\Core\Model\ChannelPricingInterface;
+use Sylius\Core\Model\ChannelPricingLogEntry;
+use Sylius\Core\Model\ChannelPricingLogEntryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ChannelPricingLogEntryTest extends TestCase

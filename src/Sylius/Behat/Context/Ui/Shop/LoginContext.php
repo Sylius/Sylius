@@ -27,9 +27,9 @@ use Sylius\Behat\Page\Shop\HomePageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
 use Sylius\Behat\Service\Resolver\CurrentPageResolverInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Repository\CustomerRepositoryInterface;
 use Sylius\Component\User\Model\UserInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Repository\CustomerRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final class LoginContext implements Context

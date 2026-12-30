@@ -16,7 +16,7 @@ namespace Sylius\Behat\Page\Admin\Product;
 use Sylius\Behat\Page\Admin\Crud\UpdatePageInterface as BaseUpdatePageInterface;
 use Sylius\Behat\Page\Admin\EditToShowPageSwitcherInterface;
 use Sylius\Behat\Page\Admin\ShowPageButtonCheckerInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelInterface;
 
 interface UpdateSimpleProductPageInterface extends
     BaseUpdatePageInterface,

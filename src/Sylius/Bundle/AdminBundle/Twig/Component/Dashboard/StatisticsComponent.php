@@ -15,8 +15,8 @@ namespace Sylius\Bundle\AdminBundle\Twig\Component\Dashboard;
 
 use Sylius\Bundle\UiBundle\Twig\Component\TemplatePropTrait;
 use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Statistics\Provider\StatisticsProviderInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Statistics\Provider\StatisticsProviderInterface;
 use Sylius\TwigHooks\LiveComponent\HookableLiveComponentTrait;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Intl\Currencies;

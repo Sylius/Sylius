@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Installer\Setup;
 
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Symfony\Component\Console\Helper\QuestionHelper;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
+interface_exists(\Sylius\Core\Symfony\Installer\Setup\CountrySetupInterface::class);
 
-interface CountrySetupInterface
-{
-    public function setup(InputInterface $input, OutputInterface $output, QuestionHelper $questionHelper): CountryInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Installer\Setup\CountrySetupInterface" instead. */
+    interface CountrySetupInterface extends \Sylius\Core\Symfony\Installer\Setup\CountrySetupInterface
+    {
+    }
 }

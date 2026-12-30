@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Type;
 
-use Sylius\Bundle\CoreBundle\Form\Type\Order\AddToCartType as BaseAddToCartType;
+use Sylius\Core\Symfony\Form\Type\Order\AddToCartType as BaseAddToCartType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 

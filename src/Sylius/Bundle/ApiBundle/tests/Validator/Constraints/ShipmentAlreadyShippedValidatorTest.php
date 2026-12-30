@@ -19,9 +19,9 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Checkout\ShipShipment;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\ShipmentAlreadyShipped;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\ShipmentAlreadyShippedValidator;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\OrderShippingStates;
-use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\OrderShippingStates;
+use Sylius\Core\Repository\ShipmentRepositoryInterface;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[AllowMockObjectsWithoutExpectations]

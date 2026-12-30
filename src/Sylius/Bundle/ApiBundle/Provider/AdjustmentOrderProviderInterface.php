@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Provider;
 
-use Sylius\Component\Core\Model\AdjustmentInterface;
 use Sylius\Component\Order\Model\OrderInterface;
+use Sylius\Core\Model\AdjustmentInterface;
 
 /** @experimental */
 interface AdjustmentOrderProviderInterface

@@ -21,7 +21,7 @@ use Sylius\Behat\NotificationType;
 use Sylius\Behat\Page\Admin\Account\RequestPasswordResetPage;
 use Sylius\Behat\Page\Admin\Account\ResetPasswordPageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\AdminUserInterface;
 use Webmozart\Assert\Assert;
 
 final class ResettingPasswordContext implements Context

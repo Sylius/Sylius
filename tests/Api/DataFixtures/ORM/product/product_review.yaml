@@ -1,17 +1,17 @@
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product_mug:
         fallbackLocale: en_US
         currentLocale: en
         code: MUG
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer_oliver:
         firstName: "Oliver"
         lastName: "Queen"
         email: "oliver.queen@star-city.com"
         emailCanonical: "oliver.queen@star-city.com"
 
-Sylius\Component\Core\Model\ProductReview:
+Sylius\Core\Model\ProductReview:
     customer_review:
         title: "Greatest product!"
         comment: "I have never bought anything better."

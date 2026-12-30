@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Behat\Element\Admin\Product;
 
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 
 interface MediaFormElementInterface
 {

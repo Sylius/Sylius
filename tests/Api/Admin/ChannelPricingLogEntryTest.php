@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Admin;
 
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ChannelPricingLogEntryInterface;
+use Sylius\Core\Model\ChannelPricingInterface;
+use Sylius\Core\Model\ChannelPricingLogEntryInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Symfony\Component\HttpFoundation\Response;

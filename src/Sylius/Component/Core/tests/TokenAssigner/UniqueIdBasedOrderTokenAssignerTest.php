@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\TokenAssigner;
+namespace Tests\Sylius\Core\TokenAssigner;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\TokenAssigner\OrderTokenAssignerInterface;
-use Sylius\Component\Core\TokenAssigner\UniqueIdBasedOrderTokenAssigner;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\TokenAssigner\OrderTokenAssignerInterface;
+use Sylius\Core\TokenAssigner\UniqueIdBasedOrderTokenAssigner;
 use Sylius\Resource\Generator\RandomnessGeneratorInterface;
 
 #[AllowMockObjectsWithoutExpectations]

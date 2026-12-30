@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Resolver;
 
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Resolver\TaxationAddressResolverInterface::class);
 
-interface TaxationAddressResolverInterface
-{
-    public function getTaxationAddressFromOrder(OrderInterface $order): ?AddressInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Resolver\TaxationAddressResolverInterface" instead. */
+    interface TaxationAddressResolverInterface extends \Sylius\Core\Resolver\TaxationAddressResolverInterface
+    {
+    }
 }

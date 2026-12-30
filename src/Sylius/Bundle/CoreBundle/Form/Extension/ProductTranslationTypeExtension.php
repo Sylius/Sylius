@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Sylius\Bundle\ProductBundle\Form\Type\ProductTranslationType;
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Extension\ProductTranslationTypeExtension::class);
 
-final class ProductTranslationTypeExtension extends AbstractTypeExtension
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Extension\ProductTranslationTypeExtension" instead. */
+    final class ProductTranslationTypeExtension extends \Sylius\Core\Symfony\Form\Extension\ProductTranslationTypeExtension
     {
-        $builder
-            ->add('shortDescription', TextareaType::class, [
-                'required' => false,
-                'label' => 'sylius.form.product.short_description',
-            ])
-        ;
-    }
-
-    public static function getExtendedTypes(): iterable
-    {
-        return [ProductTranslationType::class];
     }
 }

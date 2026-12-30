@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\AdminUser:
+Sylius\Core\Model\AdminUser:
     admin1:
         plainPassword: "12345"
         roles: ["ROLE_ADMINISTRATION_ACCESS"]

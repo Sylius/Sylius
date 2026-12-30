@@ -13,24 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Promotion\Repository\PromotionRepositoryInterface as BasePromotionRepositoryInterface;
+interface_exists(\Sylius\Core\Repository\PromotionRepositoryInterface::class);
 
-/**
- * @template T of PromotionInterface
- *
- * @extends BasePromotionRepositoryInterface<T>
- */
-interface PromotionRepositoryInterface extends BasePromotionRepositoryInterface
-{
+if (false) {
     /**
-     * @return array|PromotionInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\PromotionRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\PromotionInterface
+     *
+     * @extends \Sylius\Core\Repository\PromotionRepositoryInterface<T>
      */
-    public function findActiveByChannel(ChannelInterface $channel): array;
-
-    /**
-     * @return array|PromotionInterface[]
-     */
-    public function findActiveNonCouponBasedByChannel(ChannelInterface $channel): array;
+    interface PromotionRepositoryInterface extends \Sylius\Core\Repository\PromotionRepositoryInterface
+    {
+    }
 }

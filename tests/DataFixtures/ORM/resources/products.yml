@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\ProductTranslation:
+Sylius\Core\Model\ProductTranslation:
     productTranslation1:
         locale: "en_US"
         name: "Star Wars mug"
@@ -12,13 +12,13 @@ Sylius\Component\Core\Model\ProductTranslation:
         description: <paragraph(2)>
         translatable: "@product1"
 
-Sylius\Component\Core\Model\ProductVariant:
+Sylius\Core\Model\ProductVariant:
     productVariant:
         code: MUG_1
         position: 0
         product: "@product2"
 
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product1:
         fallbackLocale: "en_US"
         currentLocale: "en_US"
@@ -44,7 +44,7 @@ Sylius\Component\Core\Model\Product:
         name: "Breaking bad mug"
         description: <paragraph(2)>
 
-Sylius\Component\Core\Model\ProductImage:
+Sylius\Core\Model\ProductImage:
     product_thumbnail:
         type: "thumbnail"
         path: "/uo/product.jpg"

@@ -21,8 +21,8 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Symfony\Component\Serializer\NameConverter\NameConverterInterface;
 
 final class OwnerBasedProductAssociationTypesFilter extends AbstractFilter

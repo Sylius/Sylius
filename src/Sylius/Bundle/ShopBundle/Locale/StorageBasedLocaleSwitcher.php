@@ -15,7 +15,7 @@ namespace Sylius\Bundle\ShopBundle\Locale;
 
 use Sylius\Bundle\ShopBundle\Controller\RedirectTrait;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Core\Locale\LocaleStorageInterface;
+use Sylius\Core\Locale\LocaleStorageInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouterInterface;

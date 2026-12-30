@@ -14,12 +14,12 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Changer;
 
 use Sylius\Bundle\ApiBundle\Exception\PaymentMethodCannotBeChangedException;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
-use Sylius\Component\Core\Repository\PaymentRepositoryInterface;
 use Sylius\Component\Payment\Model\PaymentInterface;
 use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Repository\PaymentMethodRepositoryInterface;
+use Sylius\Core\Repository\PaymentRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class PaymentMethodChanger implements PaymentMethodChangerInterface

@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Distributor;
+namespace Tests\Sylius\Core\Distributor;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Distributor\IntegerDistributor;
-use Sylius\Component\Core\Distributor\IntegerDistributorInterface;
+use Sylius\Core\Distributor\IntegerDistributor;
+use Sylius\Core\Distributor\IntegerDistributorInterface;
 
 final class IntegerDistributorTest extends TestCase
 {

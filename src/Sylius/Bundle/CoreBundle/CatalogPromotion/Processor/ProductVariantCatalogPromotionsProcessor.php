@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Processor;
 
-use Sylius\Bundle\CoreBundle\CatalogPromotion\CommandDispatcher\ApplyCatalogPromotionsOnVariantsCommandDispatcherInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+class_exists(\Sylius\Core\CatalogPromotion\Processor\ProductVariantCatalogPromotionsProcessor::class);
 
-final class ProductVariantCatalogPromotionsProcessor implements ProductVariantCatalogPromotionsProcessorInterface
-{
-    public function __construct(
-        private ApplyCatalogPromotionsOnVariantsCommandDispatcherInterface $commandDispatcher,
-    ) {
-    }
-
-    public function process(ProductVariantInterface $variant): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Processor\ProductVariantCatalogPromotionsProcessor" instead. */
+    final class ProductVariantCatalogPromotionsProcessor extends \Sylius\Core\CatalogPromotion\Processor\ProductVariantCatalogPromotionsProcessor
     {
-        $this->commandDispatcher->updateVariants([$variant->getCode()]);
     }
 }

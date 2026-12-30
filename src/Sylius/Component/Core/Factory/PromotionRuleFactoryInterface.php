@@ -13,24 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Promotion\Model\PromotionRuleInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Core\Factory\PromotionRuleFactoryInterface::class);
 
-/**
- * @template T of PromotionRuleInterface
- *
- * @extends FactoryInterface<T>
- */
-interface PromotionRuleFactoryInterface extends FactoryInterface
-{
-    public function createCartQuantity(int $count): PromotionRuleInterface;
-
-    public function createItemTotal(string $channelCode, int $amount): PromotionRuleInterface;
-
-    /** @param array<mixed> $taxons */
-    public function createHasTaxon(array $taxons): PromotionRuleInterface;
-
-    public function createNthOrder(int $nth): PromotionRuleInterface;
-
-    public function createContainsProduct(string $productCode): PromotionRuleInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\PromotionRuleFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Component\Promotion\Model\PromotionRuleInterface
+     *
+     * @extends \Sylius\Core\Factory\PromotionRuleFactoryInterface<T>
+     */
+    interface PromotionRuleFactoryInterface extends \Sylius\Core\Factory\PromotionRuleFactoryInterface
+    {
+    }
 }

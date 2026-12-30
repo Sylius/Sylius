@@ -13,52 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Applicator;
 
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\CatalogPromotionEligibilityCheckerInterface;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\ProductVariantForCatalogPromotionEligibilityInterface;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+class_exists(\Sylius\Core\CatalogPromotion\Applicator\CatalogPromotionApplicator::class);
 
-final class CatalogPromotionApplicator implements CatalogPromotionApplicatorInterface
-{
-    public function __construct(
-        private ActionBasedDiscountApplicatorInterface $actionBasedDiscountApplicator,
-        private ProductVariantForCatalogPromotionEligibilityInterface $checker,
-        private CatalogPromotionEligibilityCheckerInterface $catalogPromotionEligibilityChecker,
-    ) {
-    }
-
-    public function applyOnVariant(
-        ProductVariantInterface $variant,
-        CatalogPromotionInterface $catalogPromotion,
-    ): void {
-        if (!$this->catalogPromotionEligibilityChecker->isCatalogPromotionEligible($catalogPromotion)) {
-            return;
-        }
-
-        if (!$this->checker->isApplicableOnVariant($catalogPromotion, $variant)) {
-            return;
-        }
-
-        foreach ($catalogPromotion->getActions() as $action) {
-            $this->applyDiscountFromAction($catalogPromotion, $action, $variant);
-        }
-    }
-
-    private function applyDiscountFromAction(
-        CatalogPromotionInterface $catalogPromotion,
-        CatalogPromotionActionInterface $action,
-        ProductVariantInterface $variant,
-    ): void {
-        /** @var ChannelInterface $channel */
-        foreach ($catalogPromotion->getChannels() as $channel) {
-            $channelPricing = $variant->getChannelPricingForChannel($channel);
-            if ($channelPricing === null) {
-                continue;
-            }
-
-            $this->actionBasedDiscountApplicator->applyDiscountOnChannelPricing($catalogPromotion, $action, $channelPricing);
-        }
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Applicator\CatalogPromotionApplicator" instead. */
+    final class CatalogPromotionApplicator extends \Sylius\Core\CatalogPromotion\Applicator\CatalogPromotionApplicator
+    {
     }
 }

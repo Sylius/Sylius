@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Sylius\Bundle\CoreBundle\Context\SessionAndChannelBasedCartContext;
-use Sylius\Bundle\CoreBundle\Storage\CartSessionStorage;
 use Sylius\Bundle\GridBundle\Form\Type\Filter\StringFilterType;
 use Sylius\Bundle\ShopBundle\SectionResolver\ShopUriBasedSectionResolver;
-use Sylius\Component\Core\Storage\CartStorageInterface;
 use Sylius\Component\Grid\Filter\StringFilter;
+use Sylius\Core\Context\SessionAndChannelBasedCartContext;
+use Sylius\Core\Storage\CartStorageInterface;
+use Sylius\Core\Symfony\Storage\CartSessionStorage;
 
 return static function (ContainerConfigurator $container) {
     $container->import('services/**.php');

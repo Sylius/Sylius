@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Generator;
 
 use Behat\Transliterator\Transliterator;
-use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Taxonomy\Generator\TaxonSlugGeneratorInterface as BaseTaxonSlugGeneratorInterface;
+use Sylius\Core\Model\TaxonInterface;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
 final readonly class TaxonSlugGenerator implements TaxonSlugGeneratorInterface

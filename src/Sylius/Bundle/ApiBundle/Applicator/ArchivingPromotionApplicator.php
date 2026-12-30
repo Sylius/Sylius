@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Applicator;
 
 use Psr\Clock\ClockInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
+use Sylius\Core\Model\PromotionInterface;
 
 final class ArchivingPromotionApplicator implements ArchivingPromotionApplicatorInterface
 {

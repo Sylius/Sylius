@@ -18,7 +18,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Exception\ChannelPricingChannelCodeMismatchException;
 use Sylius\Bundle\ApiBundle\Serializer\Denormalizer\ProductVariantChannelPricingsChannelCodeKeyDenormalizer;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 #[AllowMockObjectsWithoutExpectations]

@@ -13,16 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Core\Factory\AddressFactoryInterface::class);
 
-/**
- * @template T of AddressInterface
- *
- * @extends FactoryInterface<T>
- */
-interface AddressFactoryInterface extends FactoryInterface
-{
-    public function createForCustomer(CustomerInterface $customer): AddressInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\AddressFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\AddressInterface
+     *
+     * @extends \Sylius\Core\Factory\AddressFactoryInterface<T>
+     */
+    interface AddressFactoryInterface extends \Sylius\Core\Factory\AddressFactoryInterface
+    {
+    }
 }

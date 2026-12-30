@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Locale;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
-use Sylius\Resource\Storage\StorageInterface;
+class_exists(\Sylius\Core\Locale\LocaleStorage::class);
 
-final class LocaleStorage implements LocaleStorageInterface
-{
-    public function __construct(private StorageInterface $storage)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Locale\LocaleStorage" instead. */
+    final class LocaleStorage extends \Sylius\Core\Locale\LocaleStorage
     {
-    }
-
-    public function set(ChannelInterface $channel, string $localeCode): void
-    {
-        $this->storage->set($this->provideKey($channel), $localeCode);
-    }
-
-    public function get(ChannelInterface $channel): string
-    {
-        $localeCode = $this->storage->get($this->provideKey($channel));
-        if (null === $localeCode) {
-            throw new LocaleNotFoundException('No locale is set for current channel!');
-        }
-
-        return $localeCode;
-    }
-
-    private function provideKey(ChannelInterface $channel): string
-    {
-        return '_locale_' . $channel->getCode();
     }
 }

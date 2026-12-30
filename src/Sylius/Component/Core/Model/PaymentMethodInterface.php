@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Channel\Model\ChannelsAwareInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface as BasePaymentMethodInterface;
+interface_exists(\Sylius\Core\Model\PaymentMethodInterface::class);
 
-interface PaymentMethodInterface extends BasePaymentMethodInterface, ChannelsAwareInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\PaymentMethodInterface" instead. */
+    interface PaymentMethodInterface extends \Sylius\Core\Model\PaymentMethodInterface
+    {
+    }
 }

@@ -15,8 +15,8 @@ namespace Sylius\Behat\Context\Domain;
 
 use Behat\Behat\Context\Context;
 use Behat\Step\Then;
-use Sylius\Component\Core\Repository\PaymentRepositoryInterface;
 use Sylius\Component\Payment\Model\PaymentMethodInterface;
+use Sylius\Core\Repository\PaymentRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingPaymentsContext implements Context

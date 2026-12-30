@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Updater;
 
-interface UnpaidOrdersStateUpdaterInterface
-{
-    public function cancel(): void;
+interface_exists(\Sylius\Core\Updater\UnpaidOrdersStateUpdaterInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Updater\UnpaidOrdersStateUpdaterInterface" instead. */
+    interface UnpaidOrdersStateUpdaterInterface extends \Sylius\Core\Updater\UnpaidOrdersStateUpdaterInterface
+    {
+    }
 }

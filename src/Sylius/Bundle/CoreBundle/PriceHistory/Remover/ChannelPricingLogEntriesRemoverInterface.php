@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\Remover;
 
-interface ChannelPricingLogEntriesRemoverInterface
-{
-    public function remove(int $fromDays): void;
+interface_exists(\Sylius\Core\PriceHistory\Remover\ChannelPricingLogEntriesRemoverInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\PriceHistory\Remover\ChannelPricingLogEntriesRemoverInterface" instead. */
+    interface ChannelPricingLogEntriesRemoverInterface extends \Sylius\Core\PriceHistory\Remover\ChannelPricingLogEntriesRemoverInterface
+    {
+    }
 }

@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Doctrine\DBAL\Schema\PostgreSQLSchemaManager;
-use Doctrine\ORM\Tools\Event\GenerateSchemaEventArgs;
+class_exists(\Sylius\Core\Doctrine\ORM\EventListener\PostgreSQLDefaultSchemaListener::class);
 
-final class PostgreSQLDefaultSchemaListener
-{
-    public function postGenerateSchema(GenerateSchemaEventArgs $args): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\EventListener\PostgreSQLDefaultSchemaListener" instead. */
+    final class PostgreSQLDefaultSchemaListener extends \Sylius\Core\Doctrine\ORM\EventListener\PostgreSQLDefaultSchemaListener
     {
-        $schemaManager = $args->getEntityManager()->getConnection()->createSchemaManager();
-
-        if (!is_a($schemaManager, PostgreSQLSchemaManager::class)) {
-            return;
-        }
-
-        $schema = $args->getSchema();
-
-        foreach ($schemaManager->listSchemaNames() as $namespace) {
-            if (!$schema->hasNamespace($namespace)) {
-                $schema->createNamespace($namespace);
-            }
-        }
     }
 }

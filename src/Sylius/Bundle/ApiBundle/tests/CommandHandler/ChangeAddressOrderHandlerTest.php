@@ -20,9 +20,9 @@ use Fidry\AliceDataFixtures\Persistence\PurgeMode;
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\ApiBundle\Command\Checkout\UpdateCart;
 use Sylius\Bundle\ApiBundle\CommandHandler\Checkout\UpdateCartHandler;
-use Sylius\Bundle\CoreBundle\Resolver\CustomerResolverInterface;
-use Sylius\Component\Core\Model\Address;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Model\Address;
+use Sylius\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Resolver\CustomerResolverInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 

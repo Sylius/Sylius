@@ -13,8 +13,6 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Sylius\Bundle\CoreBundle\Security\Checker\EmailVerificationUserChecker;
-use Sylius\Bundle\CoreBundle\Security\Checker\VerificationAwareEnabledUserChecker;
 use Sylius\Bundle\UserBundle\Authentication\AuthenticationFailureHandler;
 use Sylius\Bundle\UserBundle\Authentication\AuthenticationSuccessHandler;
 use Sylius\Bundle\UserBundle\Console\Command\DemoteUserCommand;
@@ -34,6 +32,8 @@ use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;
 use Sylius\Component\User\Security\Checker\EnabledUserChecker;
 use Sylius\Component\User\Security\PasswordUpdater;
 use Sylius\Component\User\Security\PasswordUpdaterInterface;
+use Sylius\Core\Symfony\Security\Checker\EmailVerificationUserChecker;
+use Sylius\Core\Symfony\Security\Checker\VerificationAwareEnabledUserChecker;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Application\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
-use Sylius\Component\Core\Model\Taxon as BaseTaxon;
+use Sylius\Core\Model\Taxon as BaseTaxon;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'sylius_taxon')]

@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\Logger;
 
-use Doctrine\Persistence\ObjectManager;
-use Sylius\Component\Core\Factory\ChannelPricingLogEntryFactoryInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Symfony\Component\Clock\ClockInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\PriceHistory\Logger\PriceChangeLogger::class);
 
-final class PriceChangeLogger implements PriceChangeLoggerInterface
-{
-    public function __construct(
-        private ChannelPricingLogEntryFactoryInterface $logEntryFactory,
-        private ObjectManager $logEntryManager,
-        private ClockInterface $clock,
-    ) {
-    }
-
-    public function log(ChannelPricingInterface $channelPricing): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\PriceHistory\Logger\PriceChangeLogger" instead. */
+    final class PriceChangeLogger extends \Sylius\Core\Symfony\PriceHistory\Logger\PriceChangeLogger
     {
-        Assert::notNull($channelPricing->getPrice());
-
-        $logEntry = $this->logEntryFactory->create(
-            $channelPricing,
-            \DateTime::createFromImmutable($this->clock->now()),
-            $channelPricing->getPrice(),
-            $channelPricing->getOriginalPrice(),
-        );
-
-        $this->logEntryManager->persist($logEntry);
     }
 }

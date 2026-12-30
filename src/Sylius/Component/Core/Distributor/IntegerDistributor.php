@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Distributor;
 
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Distributor\IntegerDistributor::class);
 
-final class IntegerDistributor implements IntegerDistributorInterface
-{
-    /** @return int[] */
-    public function distribute(float $amount, int $numberOfTargets): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Distributor\IntegerDistributor" instead. */
+    final class IntegerDistributor extends \Sylius\Core\Distributor\IntegerDistributor
     {
-        Assert::true((1 <= $numberOfTargets), 'Number of targets must be bigger than 0.');
-
-        $sign = $amount < 0 ? -1 : 1;
-        $amount = abs($amount);
-
-        $low = (int) ($amount / $numberOfTargets);
-        $high = $low + 1;
-
-        $remainder = $amount % $numberOfTargets;
-        $result = [];
-
-        for ($i = 0; $i < $remainder; ++$i) {
-            $result[] = $high * $sign;
-        }
-
-        for ($i = $remainder; $i < $numberOfTargets; ++$i) {
-            $result[] = $low * $sign;
-        }
-
-        return $result;
     }
 }

@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Checker;
+namespace Tests\Sylius\Core\Checker;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Checker\OrderPaymentMethodSelectionRequirementChecker;
-use Sylius\Component\Core\Checker\OrderPaymentMethodSelectionRequirementCheckerInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+use Sylius\Core\Checker\OrderPaymentMethodSelectionRequirementChecker;
+use Sylius\Core\Checker\OrderPaymentMethodSelectionRequirementCheckerInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPaymentMethodSelectionRequirementCheckerTest extends TestCase

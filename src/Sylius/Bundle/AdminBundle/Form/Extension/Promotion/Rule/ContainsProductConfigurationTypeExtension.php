@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Form\Extension\Promotion\Rule;
 
 use Sylius\Bundle\AdminBundle\Form\Type\ProductAutocompleteType;
-use Sylius\Bundle\CoreBundle\Form\Type\Promotion\Rule\ContainsProductConfigurationType;
 use Sylius\Bundle\ResourceBundle\Form\DataTransformer\ResourceToIdentifierTransformer;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Repository\ProductRepositoryInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Repository\ProductRepositoryInterface;
+use Sylius\Core\Symfony\Form\Type\Promotion\Rule\ContainsProductConfigurationType;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\ReversedTransformer;

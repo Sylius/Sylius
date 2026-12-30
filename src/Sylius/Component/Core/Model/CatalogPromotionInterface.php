@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Doctrine\Common\Collections\Collection;
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Channel\Model\ChannelsAwareInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionInterface as BaseCatalogPromotionInterface;
+interface_exists(\Sylius\Core\Model\CatalogPromotionInterface::class);
 
-interface CatalogPromotionInterface extends BaseCatalogPromotionInterface, ChannelsAwareInterface
-{
-    /**
-     * @return Collection<array-key, ChannelInterface>
-     */
-    public function getChannels(): Collection;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\CatalogPromotionInterface" instead. */
+    interface CatalogPromotionInterface extends \Sylius\Core\Model\CatalogPromotionInterface
+    {
+    }
 }

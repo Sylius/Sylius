@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\OrderPay\Provider;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+interface_exists(\Sylius\Core\Symfony\OrderPay\Provider\UrlProviderInterface::class);
 
-interface UrlProviderInterface
-{
-    public function getUrl(
-        PaymentRequestInterface $paymentRequest,
-        int $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH,
-    ): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\OrderPay\Provider\UrlProviderInterface" instead. */
+    interface UrlProviderInterface extends \Sylius\Core\Symfony\OrderPay\Provider\UrlProviderInterface
+    {
+    }
 }

@@ -16,8 +16,8 @@ namespace Sylius\Behat\Context\Ui\Admin;
 use Behat\Behat\Context\Context;
 use Behat\Step\When;
 use Sylius\Behat\Page\Admin\ProductVariant\UpdatePageInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 
 final class ManagingProductVariantsPricesContext implements Context
 {

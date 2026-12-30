@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Context;
+namespace Tests\Sylius\Core\Context;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Core\Context\ShopperContext;
-use Sylius\Component\Core\Context\ShopperContextInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Currency\Context\CurrencyContextInterface;
 use Sylius\Component\Customer\Context\CustomerContextInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
+use Sylius\Core\Context\ShopperContext;
+use Sylius\Core\Context\ShopperContextInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\CustomerInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ShopperContextTest extends TestCase

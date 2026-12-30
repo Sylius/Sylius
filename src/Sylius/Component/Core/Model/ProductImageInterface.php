@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Core\Model\ProductImageInterface::class);
 
-interface ProductImageInterface extends ImageInterface, PositionAwareInterface
-{
-    public function hasProductVariants(): bool;
-
-    /**
-     * @return Collection<array-key, ProductVariantInterface>
-     */
-    public function getProductVariants(): Collection;
-
-    public function addProductVariant(ProductVariantInterface $productVariant): void;
-
-    public function removeProductVariant(ProductVariantInterface $productVariant): void;
-
-    public function hasProductVariant(ProductVariantInterface $productVariant): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ProductImageInterface" instead. */
+    interface ProductImageInterface extends \Sylius\Core\Model\ProductImageInterface
+    {
+    }
 }

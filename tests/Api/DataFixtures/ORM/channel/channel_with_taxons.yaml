@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     channel_web:
         code: 'WEB'
         name: 'Web Channel'
@@ -15,14 +15,14 @@ Sylius\Component\Core\Model\Channel:
         channelPriceHistoryConfig: '@web_price_history_config'
         shopBillingData: '@channel_web_billing_data'
 
-Sylius\Component\Core\Model\ChannelPriceHistoryConfig:
+Sylius\Core\Model\ChannelPriceHistoryConfig:
     web_price_history_config:
         lowestPriceForDiscountedProductsVisible: false
         __calls:
             - addTaxonExcludedFromShowingLowestPrice: ["@mug_taxon"]
             - addTaxonExcludedFromShowingLowestPrice: ["@hat_taxon"]
 
-Sylius\Component\Core\Model\ShopBillingData:
+Sylius\Core\Model\ShopBillingData:
     channel_web_billing_data:
         company: 'Web Channel Company'
         taxId: 'Web Channel Tax ID'
@@ -41,7 +41,7 @@ Sylius\Component\Locale\Model\Locale:
     locale_pl:
         code: 'pl_PL'
 
-Sylius\Component\Core\Model\Taxon:
+Sylius\Core\Model\Taxon:
     category_taxon:
         code: "CATEGORY"
         currentLocale: "en_US"

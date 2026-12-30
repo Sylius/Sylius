@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Page\Admin;
 
 use Sylius\Behat\Page\SyliusPageInterface;
-use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductInterface;
 
 interface DashboardPageInterface extends SyliusPageInterface
 {

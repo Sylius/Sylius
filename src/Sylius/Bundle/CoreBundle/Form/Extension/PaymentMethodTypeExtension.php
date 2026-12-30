@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Sylius\Bundle\ChannelBundle\Form\Type\ChannelChoiceType;
-use Sylius\Bundle\PaymentBundle\Form\Type\PaymentMethodType;
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Extension\PaymentMethodTypeExtension::class);
 
-final class PaymentMethodTypeExtension extends AbstractTypeExtension
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Extension\PaymentMethodTypeExtension" instead. */
+    final class PaymentMethodTypeExtension extends \Sylius\Core\Symfony\Form\Extension\PaymentMethodTypeExtension
     {
-        $builder
-            ->add('channels', ChannelChoiceType::class, [
-                'multiple' => true,
-                'expanded' => true,
-                'label' => 'sylius.form.payment_method.channels',
-            ])
-        ;
-    }
-
-    public static function getExtendedTypes(): iterable
-    {
-        return [PaymentMethodType::class];
     }
 }

@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Checkout;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+interface_exists(\Sylius\Core\Symfony\Checkout\CheckoutStateUrlGeneratorInterface::class);
 
-interface CheckoutStateUrlGeneratorInterface extends UrlGeneratorInterface
-{
-    /** @param array<string, mixed> $parameters */
-    public function generateForOrderCheckoutState(
-        OrderInterface $order,
-        array $parameters = [],
-        int $referenceType = self::ABSOLUTE_PATH,
-    ): string;
-
-    /** @param array<string, mixed> $parameters */
-    public function generateForCart(array $parameters = [], int $referenceType = self::ABSOLUTE_PATH): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Checkout\CheckoutStateUrlGeneratorInterface" instead. */
+    interface CheckoutStateUrlGeneratorInterface extends \Sylius\Core\Symfony\Checkout\CheckoutStateUrlGeneratorInterface
+    {
+    }
 }

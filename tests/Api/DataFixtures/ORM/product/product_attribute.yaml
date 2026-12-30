@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product:
         fallbackLocale: en_US
         currentLocale: en_US

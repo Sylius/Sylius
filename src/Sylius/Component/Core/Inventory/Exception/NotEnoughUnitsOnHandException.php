@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Inventory\Exception;
 
-final class NotEnoughUnitsOnHandException extends \RuntimeException
-{
-    public function __construct(string $variantName)
+class_exists(\Sylius\Core\Inventory\Exception\NotEnoughUnitsOnHandException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Inventory\Exception\NotEnoughUnitsOnHandException" instead. */
+    final class NotEnoughUnitsOnHandException extends \Sylius\Core\Inventory\Exception\NotEnoughUnitsOnHandException
     {
-        parent::__construct(sprintf(
-            'Not enough units to decrease on hand quantity from the inventory of a variant "%s".',
-            $variantName,
-        ));
     }
 }

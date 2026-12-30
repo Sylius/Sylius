@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\Order;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Promotion\Remover\UnusedPromotionCouponRemoverInterface;
-use Symfony\Component\Workflow\Event\TransitionEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\Order\RemoveUnusedPromotionCouponListener::class);
 
-final class RemoveUnusedPromotionCouponListener
-{
-    public function __construct(private UnusedPromotionCouponRemoverInterface $unusedPromotionCouponRemover)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\Order\RemoveUnusedPromotionCouponListener" instead. */
+    final class RemoveUnusedPromotionCouponListener extends \Sylius\Core\Symfony\EventListener\Workflow\Order\RemoveUnusedPromotionCouponListener
     {
-    }
-
-    public function __invoke(TransitionEvent $event): void
-    {
-        /** @var OrderInterface $order */
-        $order = $event->getSubject();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $this->unusedPromotionCouponRemover->remove($order);
     }
 }

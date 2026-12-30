@@ -16,9 +16,9 @@ namespace Sylius\Bundle\ApiBundle\StateProcessor\Admin\AdminUser;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Sylius\Component\Core\Exception\ResourceDeleteException;
-use Sylius\Component\Core\Model\AdminUserInterface;
 use Sylius\Component\User\Model\UserInterface;
+use Sylius\Core\Exception\ResourceDeleteException;
+use Sylius\Core\Model\AdminUserInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Webmozart\Assert\Assert;
 

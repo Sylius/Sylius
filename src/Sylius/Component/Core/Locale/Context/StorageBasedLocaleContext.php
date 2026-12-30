@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Locale\Context;
 
-use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Channel\Context\ChannelNotFoundException;
-use Sylius\Component\Core\Locale\LocaleStorageInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
-use Sylius\Component\Locale\Provider\LocaleProviderInterface;
-use Sylius\Resource\Exception\StorageUnavailableException;
+class_exists(\Sylius\Core\Locale\Context\StorageBasedLocaleContext::class);
 
-final class StorageBasedLocaleContext implements LocaleContextInterface
-{
-    public function __construct(
-        private ChannelContextInterface $channelContext,
-        private LocaleStorageInterface $localeStorage,
-        private LocaleProviderInterface $localeProvider,
-    ) {
-    }
-
-    public function getLocaleCode(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Locale\Context\StorageBasedLocaleContext" instead. */
+    final class StorageBasedLocaleContext extends \Sylius\Core\Locale\Context\StorageBasedLocaleContext
     {
-        $availableLocalesCodes = $this->localeProvider->getAvailableLocalesCodes();
-
-        try {
-            $localeCode = $this->localeStorage->get($this->channelContext->getChannel());
-        } catch (ChannelNotFoundException|StorageUnavailableException $exception) {
-            throw new LocaleNotFoundException(null, $exception);
-        }
-
-        if (!in_array($localeCode, $availableLocalesCodes, true)) {
-            throw LocaleNotFoundException::notAvailable($localeCode, $availableLocalesCodes);
-        }
-
-        return $localeCode;
     }
 }

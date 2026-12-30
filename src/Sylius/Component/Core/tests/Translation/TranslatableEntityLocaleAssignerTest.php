@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Translation;
+namespace Tests\Sylius\Core\Translation;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Checker\CLIContextCheckerInterface;
-use Sylius\Component\Core\Translation\TranslatableEntityLocaleAssigner;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
 use Sylius\Component\Locale\Context\LocaleNotFoundException;
+use Sylius\Core\Checker\CLIContextCheckerInterface;
+use Sylius\Core\Translation\TranslatableEntityLocaleAssigner;
 use Sylius\Resource\Model\TranslatableInterface;
 use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
 

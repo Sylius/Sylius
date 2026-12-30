@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Taxation\Exception;
+namespace Tests\Sylius\Core\Taxation\Exception;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Taxation\Exception\UnsupportedTaxCalculationStrategyException;
+use Sylius\Core\Taxation\Exception\UnsupportedTaxCalculationStrategyException;
 
 final class UnsupportedTaxCalculationStrategyExceptionTest extends TestCase
 {

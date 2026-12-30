@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Shop;
 
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\Model\CatalogPromotionInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Symfony\Component\HttpFoundation\Response;
 

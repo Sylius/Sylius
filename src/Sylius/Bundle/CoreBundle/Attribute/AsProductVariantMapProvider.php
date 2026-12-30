@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsProductVariantMapProvider
-{
-    public const SERVICE_TAG = 'sylius.product_variant_data_map_provider';
+class_exists(\Sylius\Core\Attribute\AsProductVariantMapProvider::class);
 
-    public function __construct(
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getPriority(): int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Attribute\AsProductVariantMapProvider" instead. */
+    final class AsProductVariantMapProvider extends \Sylius\Core\Attribute\AsProductVariantMapProvider
     {
-        return $this->priority;
     }
 }

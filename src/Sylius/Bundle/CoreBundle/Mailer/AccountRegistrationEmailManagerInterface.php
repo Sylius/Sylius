@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Mailer;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\User\Model\UserInterface;
+interface_exists(\Sylius\Core\Mailer\AccountRegistrationEmailManagerInterface::class);
 
-interface AccountRegistrationEmailManagerInterface
-{
-    public function sendAccountRegistrationEmail(UserInterface $user, ChannelInterface $channel, string $localeCode): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Mailer\AccountRegistrationEmailManagerInterface" instead. */
+    interface AccountRegistrationEmailManagerInterface extends \Sylius\Core\Mailer\AccountRegistrationEmailManagerInterface
+    {
+    }
 }

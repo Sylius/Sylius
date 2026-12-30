@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\Constraints\RangeValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\CartItemQuantityRangeValidator::class);
 
-final class CartItemQuantityRangeValidator extends RangeValidator
-{
-    public function __construct(
-        PropertyAccessorInterface $propertyAccessor,
-        private readonly int $orderItemQuantityModifierLimit,
-    ) {
-        parent::__construct($propertyAccessor);
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\CartItemQuantityRangeValidator" instead. */
+    final class CartItemQuantityRangeValidator extends \Sylius\Core\Symfony\Validator\Constraints\CartItemQuantityRangeValidator
     {
-        if (!$constraint instanceof CartItemQuantityRange) {
-            throw new UnexpectedTypeException($constraint, CartItemQuantityRange::class);
-        }
-
-        $constraint->max = $this->orderItemQuantityModifierLimit;
-
-        parent::validate($value, $constraint);
     }
 }

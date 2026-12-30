@@ -13,6 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-interface AvatarImageInterface extends ImageInterface
-{
+interface_exists(\Sylius\Core\Model\AvatarImageInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\AvatarImageInterface" instead. */
+    interface AvatarImageInterface extends \Sylius\Core\Model\AvatarImageInterface
+    {
+    }
 }

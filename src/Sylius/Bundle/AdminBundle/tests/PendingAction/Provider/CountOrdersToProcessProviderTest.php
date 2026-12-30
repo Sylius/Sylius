@@ -17,8 +17,8 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\AdminBundle\PendingAction\Provider\CountOrdersToProcessProvider;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CountOrdersToProcessProviderTest extends TestCase

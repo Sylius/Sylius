@@ -13,52 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Statistics\Provider\OrdersTotals;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
+class_exists(\Sylius\Core\Statistics\Provider\OrdersTotals\YearBasedOrdersTotalProvider::class);
 
-final class YearBasedOrdersTotalProvider implements OrdersTotalsProviderInterface
-{
-    /** @param OrderRepositoryInterface<OrderInterface> $orderRepository */
-    public function __construct(private OrderRepositoryInterface $orderRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Statistics\Provider\OrdersTotals\YearBasedOrdersTotalProvider" instead. */
+    final class YearBasedOrdersTotalProvider extends \Sylius\Core\Statistics\Provider\OrdersTotals\YearBasedOrdersTotalProvider
     {
-    }
-
-    /** @return array<array-key, array{period: \DateTimeInterface, total: int}> */
-    public function provideForPeriodInChannel(\DatePeriod $period, ChannelInterface $channel): array
-    {
-        /** @var array<array{total: string|int, year: int}> $totals */
-        $totals = $this->orderRepository->getGroupedTotalPaidSalesForChannelInPeriod(
-            $channel,
-            $period->getStartDate(),
-            $period->getEndDate(),
-            [
-                'year' => 'YEAR(o.checkoutCompletedAt) AS year',
-            ],
-        );
-
-        $result = [];
-        foreach ($period as $date) {
-            $result[] = [
-                'period' => $date,
-                'total' => $this->getTotalForDate($totals, $date),
-            ];
-        }
-
-        return $result;
-    }
-
-    /** @param array<array{total: string|int, year: int}> $totals */
-    private function getTotalForDate(array $totals, \DateTimeInterface $date): int
-    {
-        $formattedPeriodDate = $date->format('Y');
-
-        foreach ($totals as $entry) {
-            if ($formattedPeriodDate === (string) $entry['year']) {
-                return (int) $entry['total'];
-            }
-        }
-
-        return 0;
     }
 }

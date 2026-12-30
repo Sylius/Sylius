@@ -21,8 +21,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\StateProcessor\Admin\Channel\RemoveProcessor;
 use Sylius\Component\Channel\Checker\ChannelDeletionCheckerInterface;
-use Sylius\Component\Core\Exception\ResourceDeleteException;
-use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Core\Exception\ResourceDeleteException;
+use Sylius\Core\Model\ChannelInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class RemoveProcessorTest extends TestCase

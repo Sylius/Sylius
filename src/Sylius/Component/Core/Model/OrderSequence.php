@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\OrderSequence as BaseOrderSequence;
+class_exists(\Sylius\Core\Model\OrderSequence::class);
 
-class OrderSequence extends BaseOrderSequence implements OrderSequenceInterface
-{
-    /** @var int */
-    protected $version = 1;
-
-    public function getVersion(): ?int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\OrderSequence" instead. */
+    class OrderSequence extends \Sylius\Core\Model\OrderSequence
     {
-        return $this->version;
-    }
-
-    public function setVersion(?int $version): void
-    {
-        $this->version = $version;
     }
 }

@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     channel_web:
         code: 'WEB'
         name: 'Web Channel'
@@ -19,7 +19,7 @@ Sylius\Component\Locale\Model\Locale:
     locale_en:
         code: 'en_US'
 
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product_kettle:
         code: 'KETTLE'
         channels: ['@channel_web']
@@ -30,7 +30,7 @@ Sylius\Component\Core\Model\Product:
         currentLocale: 'en_US'
         enabled: false
 
-Sylius\Component\Core\Model\ProductTranslation:
+Sylius\Core\Model\ProductTranslation:
     product_translation_kettle_en_US:
         slug: 'kettle'
         locale: 'en_US'

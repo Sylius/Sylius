@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Command\Account;
 
-readonly class ResendVerificationEmail
-{
-    public function __construct(
-        public string $channelCode,
-        public string $localeCode,
-        public string $email,
-        public bool $sendVerificationLink = false,
-    ) {
+class_exists(\Sylius\Core\Command\Account\ResendVerificationEmail::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Command\Account\ResendVerificationEmail" instead. */
+    readonly class ResendVerificationEmail extends \Sylius\Core\Command\Account\ResendVerificationEmail
+    {
     }
 }

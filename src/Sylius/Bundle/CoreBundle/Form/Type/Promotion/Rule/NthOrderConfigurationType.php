@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Promotion\Rule;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Type\Promotion\Rule\NthOrderConfigurationType::class);
 
-final class NthOrderConfigurationType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Promotion\Rule\NthOrderConfigurationType" instead. */
+    final class NthOrderConfigurationType extends \Sylius\Core\Symfony\Form\Type\Promotion\Rule\NthOrderConfigurationType
     {
-        $builder
-            ->add('nth', IntegerType::class, [
-                'label' => 'sylius.form.promotion_rule.nth_order_configuration.nth',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_rule_nth_order_configuration';
     }
 }

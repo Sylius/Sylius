@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Filesystem\Exception;
 
-final class FileNotFoundException extends \RuntimeException
-{
-    public function __construct(string $fileLocation, ?\Exception $previousException = null)
+class_exists(\Sylius\Core\Filesystem\Exception\FileNotFoundException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Filesystem\Exception\FileNotFoundException" instead. */
+    final class FileNotFoundException extends \Sylius\Core\Filesystem\Exception\FileNotFoundException
     {
-        parent::__construct(sprintf('File "%s" could not be found.', $fileLocation), 0, $previousException);
     }
 }

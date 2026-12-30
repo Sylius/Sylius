@@ -13,21 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ChannelPricingLogEntryInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Core\Factory\ChannelPricingLogEntryFactoryInterface::class);
 
-/**
- * @template T of ChannelPricingLogEntryInterface
- *
- * @extends FactoryInterface<T>
- */
-interface ChannelPricingLogEntryFactoryInterface extends FactoryInterface
-{
-    public function create(
-        ChannelPricingInterface $channelPricing,
-        \DateTimeInterface $loggedAt,
-        int $price,
-        ?int $originalPrice = null,
-    ): ChannelPricingLogEntryInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\ChannelPricingLogEntryFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\ChannelPricingLogEntryInterface
+     *
+     * @extends \Sylius\Core\Factory\ChannelPricingLogEntryFactoryInterface<T>
+     */
+    interface ChannelPricingLogEntryFactoryInterface extends \Sylius\Core\Factory\ChannelPricingLogEntryFactoryInterface
+    {
+    }
 }

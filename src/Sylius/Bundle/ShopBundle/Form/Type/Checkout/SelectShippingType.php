@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Type\Checkout;
 
-use Sylius\Bundle\CoreBundle\Form\Type\Checkout\SelectShippingType as BaseSelectShippingType;
+use Sylius\Core\Symfony\Form\Type\Checkout\SelectShippingType as BaseSelectShippingType;
 use Symfony\Component\Form\AbstractType;
 
 final class SelectShippingType extends AbstractType

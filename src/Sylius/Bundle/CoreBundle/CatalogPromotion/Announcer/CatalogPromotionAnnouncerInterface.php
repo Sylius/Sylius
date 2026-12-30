@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Announcer;
 
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
+interface_exists(\Sylius\Core\CatalogPromotion\Announcer\CatalogPromotionAnnouncerInterface::class);
 
-interface CatalogPromotionAnnouncerInterface
-{
-    public function dispatchCatalogPromotionCreatedEvent(CatalogPromotionInterface $catalogPromotion): void;
-
-    public function dispatchCatalogPromotionUpdatedEvent(CatalogPromotionInterface $catalogPromotion): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Announcer\CatalogPromotionAnnouncerInterface" instead. */
+    interface CatalogPromotionAnnouncerInterface extends \Sylius\Core\CatalogPromotion\Announcer\CatalogPromotionAnnouncerInterface
+    {
+    }
 }

@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Inventory\Checker;
 
-use Sylius\Component\Core\Model\OrderItemInterface;
+interface_exists(\Sylius\Core\Inventory\Checker\OrderItemAvailabilityCheckerInterface::class);
 
-interface OrderItemAvailabilityCheckerInterface
-{
-    public function isReservedStockSufficient(OrderItemInterface $orderItem): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Inventory\Checker\OrderItemAvailabilityCheckerInterface" instead. */
+    interface OrderItemAvailabilityCheckerInterface extends \Sylius\Core\Inventory\Checker\OrderItemAvailabilityCheckerInterface
+    {
+    }
 }

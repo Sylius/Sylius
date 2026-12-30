@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Page\Admin\ShippingMethod;
 
 use Sylius\Behat\Page\Admin\Crud\IndexPageInterface as BaseIndexPageInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
 
 interface IndexPageInterface extends BaseIndexPageInterface
 {

@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\ShopUser;
-use Sylius\Component\Core\Model\ShopUserInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\ShopUser;
+use Sylius\Core\Model\ShopUserInterface;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 
 #[AllowMockObjectsWithoutExpectations]

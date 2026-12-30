@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\FileType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Type\ImageType::class);
 
-abstract class ImageType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\ImageType" instead. */
+    abstract class ImageType extends \Sylius\Core\Symfony\Form\Type\ImageType
     {
-        $builder
-            ->add('type', TextType::class, [
-                'label' => 'sylius.form.image.type',
-                'required' => false,
-            ])
-            ->add('file', FileType::class, [
-                'label' => 'sylius.form.image.file',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_image';
     }
 }

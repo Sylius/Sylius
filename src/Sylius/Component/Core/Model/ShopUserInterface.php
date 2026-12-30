@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Customer\Model\CustomerAwareInterface;
-use Sylius\Component\User\Model\UserInterface as BaseUserInterface;
+interface_exists(\Sylius\Core\Model\ShopUserInterface::class);
 
-interface ShopUserInterface extends BaseUserInterface, CustomerAwareInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ShopUserInterface" instead. */
+    interface ShopUserInterface extends \Sylius\Core\Model\ShopUserInterface
+    {
+    }
 }

@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Payment;
 
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Payment\Model\PaymentInterface;
+class_exists(\Sylius\Core\Payment\RandomInvoiceNumberGenerator::class);
 
-final class RandomInvoiceNumberGenerator implements InvoiceNumberGeneratorInterface
-{
-    public function generate(OrderInterface $order, PaymentInterface $payment): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Payment\RandomInvoiceNumberGenerator" instead. */
+    final class RandomInvoiceNumberGenerator extends \Sylius\Core\Payment\RandomInvoiceNumberGenerator
     {
-        return random_int(1, 100000) . '-' . random_int(1, 100000);
     }
 }

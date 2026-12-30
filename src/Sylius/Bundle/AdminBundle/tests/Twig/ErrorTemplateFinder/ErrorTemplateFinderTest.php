@@ -19,9 +19,9 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\AdminBundle\Provider\LoggedInAdminUserProviderInterface;
 use Sylius\Bundle\AdminBundle\SectionResolver\AdminSection;
 use Sylius\Bundle\AdminBundle\Twig\ErrorTemplateFinder\ErrorTemplateFinder;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionInterface;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Bundle\UiBundle\Twig\ErrorTemplateFinder\ErrorTemplateFinderInterface;
+use Sylius\Core\SectionResolver\SectionInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Twig\Environment;
 use Twig\Loader\LoaderInterface;
 

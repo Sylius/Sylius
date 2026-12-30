@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Distributor;
+namespace Tests\Sylius\Core\Distributor;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Distributor\MinimumPriceDistributor;
-use Sylius\Component\Core\Distributor\ProportionalIntegerDistributorInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Distributor\MinimumPriceDistributor;
+use Sylius\Core\Distributor\ProportionalIntegerDistributorInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelPricingInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class MinimumPriceDistributorTest extends TestCase

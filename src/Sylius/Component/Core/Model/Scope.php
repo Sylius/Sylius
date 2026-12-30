@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Addressing\Model\Scope as BaseScope;
+interface_exists(\Sylius\Core\Model\Scope::class);
 
-interface Scope extends BaseScope
-{
-    public const SHIPPING = 'shipping';
-
-    public const TAX = 'tax';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\Scope" instead. */
+    interface Scope extends \Sylius\Core\Model\Scope
+    {
+    }
 }

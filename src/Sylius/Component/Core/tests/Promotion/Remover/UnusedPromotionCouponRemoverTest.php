@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Promotion\Remover;
+namespace Tests\Sylius\Core\Promotion\Remover;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Core\Promotion\Remover\UnusedPromotionCouponRemover;
-use Sylius\Component\Core\Promotion\Remover\UnusedPromotionCouponRemoverInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Model\PromotionInterface;
+use Sylius\Core\Promotion\Remover\UnusedPromotionCouponRemover;
+use Sylius\Core\Promotion\Remover\UnusedPromotionCouponRemoverInterface;
 
 final class UnusedPromotionCouponRemoverTest extends TestCase
 {

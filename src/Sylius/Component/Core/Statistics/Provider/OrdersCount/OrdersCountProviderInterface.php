@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Statistics\Provider\OrdersCount;
 
-use Sylius\Component\Core\Statistics\Provider\SalesProviderInterface;
+interface_exists(\Sylius\Core\Statistics\Provider\OrdersCount\OrdersCountProviderInterface::class);
 
-interface OrdersCountProviderInterface extends SalesProviderInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Statistics\Provider\OrdersCount\OrdersCountProviderInterface" instead. */
+    interface OrdersCountProviderInterface extends \Sylius\Core\Statistics\Provider\OrdersCount\OrdersCountProviderInterface
+    {
+    }
 }

@@ -15,7 +15,7 @@ namespace Sylius\Behat\Context\Transform;
 
 use Behat\Behat\Context\Context;
 use Behat\Transformation\Transform;
-use Sylius\Component\Core\Repository\ProductRepositoryInterface;
+use Sylius\Core\Repository\ProductRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final class ProductContext implements Context

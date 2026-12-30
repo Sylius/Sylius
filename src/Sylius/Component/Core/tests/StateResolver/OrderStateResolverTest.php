@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\StateResolver;
+namespace Tests\Sylius\Core\StateResolver;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\OrderPaymentStates;
-use Sylius\Component\Core\OrderShippingStates;
-use Sylius\Component\Core\StateResolver\OrderStateResolver;
 use Sylius\Component\Order\OrderTransitions;
 use Sylius\Component\Order\StateResolver\StateResolverInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\OrderPaymentStates;
+use Sylius\Core\OrderShippingStates;
+use Sylius\Core\StateResolver\OrderStateResolver;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderStateResolverTest extends TestCase

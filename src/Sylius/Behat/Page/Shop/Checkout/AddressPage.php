@@ -21,8 +21,8 @@ use Sylius\Behat\Context\Ui\Admin\Helper\SecurePasswordTrait;
 use Sylius\Behat\Page\Shop\Page as ShopPage;
 use Sylius\Behat\Service\DriverHelper;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Factory\AddressFactoryInterface;
-use Sylius\Component\Core\Model\AddressInterface;
+use Sylius\Core\Factory\AddressFactoryInterface;
+use Sylius\Core\Model\AddressInterface;
 use Symfony\Component\Routing\RouterInterface;
 use Webmozart\Assert\Assert;
 

@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Twig\Component\Customer;
 
 use Sylius\Bundle\UiBundle\Twig\Component\TemplatePropTrait;
-use Sylius\Component\Core\Customer\Statistics\CustomerStatisticsProviderInterface;
-use Sylius\Component\Core\Customer\Statistics\PerChannelCustomerStatistics;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Repository\CustomerRepositoryInterface;
+use Sylius\Core\Customer\Statistics\CustomerStatisticsProviderInterface;
+use Sylius\Core\Customer\Statistics\PerChannelCustomerStatistics;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Repository\CustomerRepositoryInterface;
 use Sylius\TwigHooks\LiveComponent\HookableLiveComponentTrait;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;

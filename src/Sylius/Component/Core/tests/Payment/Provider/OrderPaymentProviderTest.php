@@ -11,22 +11,22 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Payment\Provider;
+namespace Tests\Sylius\Core\Payment\Provider;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Core\Payment\Exception\NotProvidedOrderPaymentException;
-use Sylius\Component\Core\Payment\Provider\OrderPaymentProvider;
-use Sylius\Component\Core\Payment\Provider\OrderPaymentProviderInterface;
 use Sylius\Component\Payment\Exception\UnresolvedDefaultPaymentMethodException;
 use Sylius\Component\Payment\Factory\PaymentFactoryInterface;
 use Sylius\Component\Payment\PaymentTransitions;
 use Sylius\Component\Payment\Resolver\DefaultPaymentMethodResolverInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Payment\Exception\NotProvidedOrderPaymentException;
+use Sylius\Core\Payment\Provider\OrderPaymentProvider;
+use Sylius\Core\Payment\Provider\OrderPaymentProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPaymentProviderTest extends TestCase

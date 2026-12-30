@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Listener;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Processor\ProductCatalogPromotionsProcessorInterface;
-use Sylius\Component\Core\Event\ProductCreated;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Repository\ProductRepositoryInterface;
+class_exists(\Sylius\Core\CatalogPromotion\Listener\ProductCreatedListener::class);
 
-final class ProductCreatedListener
-{
-    public function __construct(
-        private ProductRepositoryInterface $productRepository,
-        private ProductCatalogPromotionsProcessorInterface $productCatalogPromotionsProcessor,
-        private EntityManagerInterface $entityManager,
-    ) {
-    }
-
-    public function __invoke(ProductCreated $event): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Listener\ProductCreatedListener" instead. */
+    final class ProductCreatedListener extends \Sylius\Core\CatalogPromotion\Listener\ProductCreatedListener
     {
-        /** @var ProductInterface|null $product */
-        $product = $this->productRepository->findOneBy(['code' => $event->code]);
-        if ($product === null) {
-            return;
-        }
-
-        $this->productCatalogPromotionsProcessor->process($product);
-
-        $this->entityManager->flush();
     }
 }

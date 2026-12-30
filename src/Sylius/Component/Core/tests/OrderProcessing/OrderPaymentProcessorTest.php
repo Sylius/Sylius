@@ -11,21 +11,21 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\OrderProcessing;
+namespace Tests\Sylius\Core\OrderProcessing;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\OrderProcessing\OrderPaymentProcessor;
-use Sylius\Component\Core\Payment\Exception\NotProvidedOrderPaymentException;
-use Sylius\Component\Core\Payment\Provider\OrderPaymentProviderInterface;
-use Sylius\Component\Core\Payment\Remover\OrderPaymentsRemoverInterface;
 use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
 use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\OrderProcessing\OrderPaymentProcessor;
+use Sylius\Core\Payment\Exception\NotProvidedOrderPaymentException;
+use Sylius\Core\Payment\Provider\OrderPaymentProviderInterface;
+use Sylius\Core\Payment\Remover\OrderPaymentsRemoverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPaymentProcessorTest extends TestCase

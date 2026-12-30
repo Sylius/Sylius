@@ -18,8 +18,8 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiOrdersSubSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiUriBasedSectionResolver;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionCannotBeResolvedException;
-use Sylius\Bundle\CoreBundle\SectionResolver\UriBasedSectionResolverInterface;
+use Sylius\Core\SectionResolver\SectionCannotBeResolvedException;
+use Sylius\Core\SectionResolver\UriBasedSectionResolverInterface;
 
 final class ShopApiUriBasedSectionResolverTest extends TestCase
 {

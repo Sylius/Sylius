@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Command\Admin\Account;
 
 use Sylius\Bundle\ApiBundle\Attribute\TokenAware;
-use Sylius\Bundle\CoreBundle\Command\Admin\Account\ResetPassword as BaseResetPassword;
+use Sylius\Core\Command\Admin\Account\ResetPassword as BaseResetPassword;
 
 #[TokenAware]
 class ResetPassword extends BaseResetPassword

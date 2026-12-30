@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Checker;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Shipping\Resolver\ShippingMethodsResolverInterface;
+class_exists(\Sylius\Core\Checker\OrderShippingMethodSelectionRequirementChecker::class);
 
-final class OrderShippingMethodSelectionRequirementChecker implements OrderShippingMethodSelectionRequirementCheckerInterface
-{
-    public function __construct(private ShippingMethodsResolverInterface $shippingMethodsResolver)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Checker\OrderShippingMethodSelectionRequirementChecker" instead. */
+    final class OrderShippingMethodSelectionRequirementChecker extends \Sylius\Core\Checker\OrderShippingMethodSelectionRequirementChecker
     {
-    }
-
-    public function isShippingMethodSelectionRequired(OrderInterface $order): bool
-    {
-        if (!$order->isShippingRequired()) {
-            return false;
-        }
-
-        if (!$order->hasShipments()) {
-            return true;
-        }
-
-        if (!$order->getChannel()->isSkippingShippingStepAllowed()) {
-            return true;
-        }
-
-        /** @var ShipmentInterface $shipment */
-        foreach ($order->getShipments() as $shipment) {
-            if (1 !== count($this->shippingMethodsResolver->getSupportedMethods($shipment))) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

@@ -17,7 +17,7 @@ use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Bundle\CoreBundle\Doctrine\ORM\SqlWalker\OrderByIdentifierSqlWalker;
+use Sylius\Core\Doctrine\ORM\SqlWalker\OrderByIdentifierSqlWalker;
 
 final class OrderByIdentifierSqlWalkerTest extends AbstractOrmTestCase
 {

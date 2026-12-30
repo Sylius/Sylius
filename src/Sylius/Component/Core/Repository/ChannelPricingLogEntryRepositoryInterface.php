@@ -13,30 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ChannelPricingLogEntryInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Core\Repository\ChannelPricingLogEntryRepositoryInterface::class);
 
-/**
- * @template T of ChannelPricingLogEntryInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ChannelPricingLogEntryRepositoryInterface extends RepositoryInterface
-{
-    public function createByChannelPricingIdListQueryBuilder(mixed $channelPricingId): QueryBuilder;
-
-    public function findLatestOneByChannelPricing(ChannelPricingInterface $channelPricing): ?ChannelPricingLogEntryInterface;
-
-    public function findLowestPriceInPeriod(
-        int $latestChannelPricingLogEntryId,
-        ChannelPricingInterface $channelPricing,
-        \DateTimeInterface $startDate,
-    ): ?int;
-
+if (false) {
     /**
-     * @return array|ChannelPricingLogEntryInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\ChannelPricingLogEntryRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\ChannelPricingLogEntryInterface
+     *
+     * @extends \Sylius\Core\Repository\ChannelPricingLogEntryRepositoryInterface<T>
      */
-    public function findOlderThan(\DateTimeInterface $date, ?int $limit = null): array;
+    interface ChannelPricingLogEntryRepositoryInterface extends \Sylius\Core\Repository\ChannelPricingLogEntryRepositoryInterface
+    {
+    }
 }

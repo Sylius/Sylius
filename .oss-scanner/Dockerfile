@@ -51,7 +51,7 @@ RUN for d in admin shop app/admin app/shop; do mkdir -p "public/build/$d" && ech
         /src/Sylius/Bundle/UserBundle/tests/Functional/app/db.sql >> .git/info/exclude \
     && git update-index --skip-worktree src/Sylius/Bundle/AddressingBundle/test/var/db.sql
 
-RUN for app in src/Sylius/Bundle/AdminBundle src/Sylius/Bundle/ApiBundle src/Sylius/Bundle/CoreBundle; do \
+RUN for app in src/Sylius/Bundle/AdminBundle src/Sylius/Bundle/ApiBundle src/Sylius/Component/Core; do \
         for dir in "$app/tests/Application" "$app/test"; do \
             [ -d "$dir" ] || continue; \
             for d in admin shop; do mkdir -p "$dir/public/build/$d" && echo '{}' > "$dir/public/build/$d/manifest.json"; done; \

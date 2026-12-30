@@ -1,0 +1,9 @@
+# This file is part of the Sylius package.
+# (c) Sylius Sp. z o.o.
+
+sylius_taxonomy:
+    resources:
+        taxon:
+            classes:
+                model: Sylius\Core\Model\Taxon
+                repository: Sylius\Bundle\TaxonomyBundle\Doctrine\ORM\TaxonRepository

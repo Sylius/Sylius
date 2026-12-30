@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\CommandHandler\Checkout;
 
 use Sylius\Bundle\ApiBundle\Command\Checkout\SendOrderConfirmation;
-use Sylius\Bundle\CoreBundle\Mailer\OrderEmailManagerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Mailer\OrderEmailManagerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Webmozart\Assert\Assert;
 

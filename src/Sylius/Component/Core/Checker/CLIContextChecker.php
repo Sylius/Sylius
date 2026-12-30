@@ -13,16 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Checker;
 
-use Symfony\Component\HttpFoundation\RequestStack;
+class_exists(\Sylius\Core\Checker\CLIContextChecker::class);
 
-final class CLIContextChecker implements CLIContextCheckerInterface
-{
-    public function __construct(private RequestStack $requestStack)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Checker\CLIContextChecker" instead. */
+    final class CLIContextChecker extends \Sylius\Core\Checker\CLIContextChecker
     {
-    }
-
-    public function isExecutedFromCLI(): bool
-    {
-        return null === $this->requestStack->getCurrentRequest();
     }
 }

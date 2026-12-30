@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Promotion\Action;
 
-use Sylius\Bundle\CoreBundle\Form\Type\ChannelCollectionType;
-use Sylius\Bundle\PromotionBundle\Form\Type\Action\PercentageDiscountConfigurationType;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Form\Type\Promotion\Action\ChannelBasedPercentageDiscountConfigurationType::class);
 
-final class ChannelBasedPercentageDiscountConfigurationType extends AbstractType
-{
-    public function configureOptions(OptionsResolver $resolver): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Promotion\Action\ChannelBasedPercentageDiscountConfigurationType" instead. */
+    final class ChannelBasedPercentageDiscountConfigurationType extends \Sylius\Core\Symfony\Form\Type\Promotion\Action\ChannelBasedPercentageDiscountConfigurationType
     {
-        $resolver->setDefaults([
-            'entry_type' => PercentageDiscountConfigurationType::class,
-            'entry_options' => fn (ChannelInterface $channel) => [
-                'label' => $channel->getName(),
-            ],
-        ]);
-    }
-
-    public function getParent(): string
-    {
-        return ChannelCollectionType::class;
     }
 }

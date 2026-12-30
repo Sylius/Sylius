@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Listener;
 
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Command\UpdateCatalogPromotionState;
-use Sylius\Component\Promotion\Event\CatalogPromotionCreated;
-use Sylius\Component\Promotion\Event\CatalogPromotionEnded;
-use Sylius\Component\Promotion\Event\CatalogPromotionUpdated;
-use Symfony\Component\Messenger\MessageBusInterface;
+class_exists(\Sylius\Core\Symfony\CatalogPromotion\Listener\CatalogPromotionStateChangedListener::class);
 
-final class CatalogPromotionStateChangedListener
-{
-    public function __construct(private MessageBusInterface $messageBus)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\CatalogPromotion\Listener\CatalogPromotionStateChangedListener" instead. */
+    final class CatalogPromotionStateChangedListener extends \Sylius\Core\Symfony\CatalogPromotion\Listener\CatalogPromotionStateChangedListener
     {
-    }
-
-    public function __invoke(CatalogPromotionCreated|CatalogPromotionEnded|CatalogPromotionUpdated $event): void
-    {
-        $this->messageBus->dispatch(new UpdateCatalogPromotionState($event->code));
     }
 }

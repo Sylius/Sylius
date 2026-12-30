@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Checker;
+namespace Tests\Sylius\Core\Checker;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Checker\ProductVariantLowestPriceDisplayChecker;
-use Sylius\Component\Core\Checker\ProductVariantLowestPriceDisplayCheckerInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPriceHistoryConfigInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
+use Sylius\Core\Checker\ProductVariantLowestPriceDisplayChecker;
+use Sylius\Core\Checker\ProductVariantLowestPriceDisplayCheckerInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelPriceHistoryConfigInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\TaxonInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductVariantLowestPriceDisplayCheckerTest extends TestCase

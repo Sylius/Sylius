@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer_{tony, dave}:
         firstName: "<current()>"
         lastName: "Doe"

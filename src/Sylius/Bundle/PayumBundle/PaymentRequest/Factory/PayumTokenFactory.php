@@ -15,9 +15,9 @@ namespace Sylius\Bundle\PayumBundle\PaymentRequest\Factory;
 
 use Payum\Core\Payum;
 use Payum\Core\Security\TokenInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Payment\Exception\InvalidPaymentRequestPayloadException;
 use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 use Webmozart\Assert\Assert;
 
 final class PayumTokenFactory implements PayumTokenFactoryInterface

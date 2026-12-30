@@ -13,51 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Modifier;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
+class_exists(\Sylius\Core\Promotion\Modifier\OrderPromotionsUsageModifier::class);
 
-final class OrderPromotionsUsageModifier implements OrderPromotionsUsageModifierInterface
-{
-    public function increment(OrderInterface $order): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Modifier\OrderPromotionsUsageModifier" instead. */
+    final class OrderPromotionsUsageModifier extends \Sylius\Core\Promotion\Modifier\OrderPromotionsUsageModifier
     {
-        foreach ($order->getPromotions() as $promotion) {
-            if (!$promotion->isTrackUsage()) {
-                continue;
-            }
-
-            $promotion->incrementUsed();
-        }
-
-        $promotionCoupon = $order->getPromotionCoupon();
-        if (null !== $promotionCoupon && $promotionCoupon->isTrackUsage()) {
-            $promotionCoupon->incrementUsed();
-        }
-    }
-
-    public function decrement(OrderInterface $order): void
-    {
-        foreach ($order->getPromotions() as $promotion) {
-            if (!$promotion->isTrackUsage()) {
-                continue;
-            }
-
-            $promotion->decrementUsed();
-        }
-
-        /** @var PromotionCouponInterface|null $promotionCoupon */
-        $promotionCoupon = $order->getPromotionCoupon();
-        if (null === $promotionCoupon) {
-            return;
-        }
-
-        if (!$promotionCoupon->isTrackUsage()) {
-            return;
-        }
-
-        if (OrderInterface::STATE_CANCELLED === $order->getState() && !$promotionCoupon->isReusableFromCancelledOrders()) {
-            return;
-        }
-
-        $promotionCoupon->decrementUsed();
     }
 }

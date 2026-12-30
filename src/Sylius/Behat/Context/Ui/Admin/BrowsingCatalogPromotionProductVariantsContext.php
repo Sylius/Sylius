@@ -19,9 +19,9 @@ use Behat\Step\Then;
 use Behat\Step\When;
 use Sylius\Behat\Page\Admin\CatalogPromotion\ProductVariant\IndexPageInterface;
 use Sylius\Behat\Page\Admin\Product\ShowPageInterface;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class BrowsingCatalogPromotionProductVariantsContext implements Context

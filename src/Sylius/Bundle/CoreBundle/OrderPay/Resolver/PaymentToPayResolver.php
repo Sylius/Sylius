@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\OrderPay\Resolver;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
+class_exists(\Sylius\Core\OrderPay\Resolver\PaymentToPayResolver::class);
 
-final class PaymentToPayResolver implements PaymentToPayResolverInterface
-{
-    public function __construct(private string $state)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\OrderPay\Resolver\PaymentToPayResolver" instead. */
+    final class PaymentToPayResolver extends \Sylius\Core\OrderPay\Resolver\PaymentToPayResolver
     {
-    }
-
-    public function getPayment(OrderInterface $order): ?PaymentInterface
-    {
-        return $order->getLastPayment($this->state);
     }
 }

@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Cart\Context;
+namespace Tests\Sylius\Core\Cart\Context;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Context\ChannelNotFoundException;
-use Sylius\Component\Core\Cart\Context\ShopBasedCartContext;
-use Sylius\Component\Core\Cart\Resolver\CreatedByGuestFlagResolverInterface;
-use Sylius\Component\Core\Context\ShopperContextInterface;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Currency\Model\CurrencyInterface;
 use Sylius\Component\Locale\Context\LocaleNotFoundException;
 use Sylius\Component\Order\Context\CartContextInterface;
 use Sylius\Component\Order\Context\CartNotFoundException;
+use Sylius\Core\Cart\Context\ShopBasedCartContext;
+use Sylius\Core\Cart\Resolver\CreatedByGuestFlagResolverInterface;
+use Sylius\Core\Context\ShopperContextInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
 use Symfony\Contracts\Service\ResetInterface;
 
 #[AllowMockObjectsWithoutExpectations]

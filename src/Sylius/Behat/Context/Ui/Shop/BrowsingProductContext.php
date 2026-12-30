@@ -16,8 +16,8 @@ namespace Sylius\Behat\Context\Ui\Shop;
 use Behat\Behat\Context\Context;
 use Behat\Step\Then;
 use Sylius\Behat\Page\Shop\Product\ShowPageInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ProductInterface;
 use Webmozart\Assert\Assert;
 
 final class BrowsingProductContext implements Context

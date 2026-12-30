@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Order;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Order\OrderItemNamesSetterInterface::class);
 
-interface OrderItemNamesSetterInterface
-{
-    public function __invoke(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Order\OrderItemNamesSetterInterface" instead. */
+    interface OrderItemNamesSetterInterface extends \Sylius\Core\Order\OrderItemNamesSetterInterface
+    {
+    }
 }

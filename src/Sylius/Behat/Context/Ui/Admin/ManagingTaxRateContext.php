@@ -24,7 +24,7 @@ use Sylius\Behat\Page\Admin\TaxRate\CreatePageInterface;
 use Sylius\Behat\Page\Admin\TaxRate\UpdatePageInterface;
 use Sylius\Behat\Page\SyliusPageInterface;
 use Sylius\Behat\Service\Resolver\CurrentPageResolverInterface;
-use Sylius\Component\Core\Model\TaxRateInterface;
+use Sylius\Core\Model\TaxRateInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingTaxRateContext implements Context

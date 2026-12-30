@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product_mug:
         code: 'MUG'
         enabled: true
@@ -20,7 +20,7 @@ Sylius\Component\Core\Model\Product:
         currentLocale: 'en_US'
         options: ['@product_option_color']
 
-Sylius\Component\Core\Model\ProductTranslation:
+Sylius\Core\Model\ProductTranslation:
     product_translation_mug_en_US:
         locale: 'en_US'
         translatable: '@product_mug'
@@ -50,7 +50,7 @@ Sylius\Component\Core\Model\ProductTranslation:
         slug: 'socks'
         name: 'Socks'
 
-Sylius\Component\Core\Model\ProductVariant:
+Sylius\Core\Model\ProductVariant:
     product_variant_mug_blue:
         code: 'MUG_BLUE'
         product: '@product_mug'
@@ -85,7 +85,7 @@ Sylius\Component\Product\Model\ProductVariantTranslation:
         name: 'Red Mug'
         translatable: '@product_variant_mug_red'
 
-Sylius\Component\Core\Model\ChannelPricing:
+Sylius\Core\Model\ChannelPricing:
     channel_pricing_mug_blue_web:
         channelCode: 'WEB'
         price: 2000
@@ -130,19 +130,19 @@ Sylius\Component\Product\Model\ProductOptionValueTranslation:
         value: 'Red'
         translatable: '@product_option_value_color_red'
 
-Sylius\Component\Core\Model\Taxon:
+Sylius\Core\Model\Taxon:
     taxon_mugs:
         code: 'MUGS'
     taxon_caps:
         code: 'CAPS'
 
-Sylius\Component\Core\Model\ProductTaxon:
+Sylius\Core\Model\ProductTaxon:
     product_taxon:
         product: '@product_mug'
         taxon: '@taxon_mugs'
         position: 0
 
-Sylius\Component\Core\Model\ProductReview:
+Sylius\Core\Model\ProductReview:
     product_review_1:
         title: 'The best mug'
         rating: 5
@@ -165,7 +165,7 @@ Sylius\Component\Core\Model\ProductReview:
         status: 'rejected'
         reviewSubject: '@product_mug'
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer:
         firstName: 'John'
         lastName: 'Doe'
@@ -199,13 +199,13 @@ Sylius\Component\Product\Model\ProductAttributeTranslation:
         name: 'Mug material'
         translatable: '@product_attribute_material'
 
-Sylius\Component\Core\Model\ProductImage:
+Sylius\Core\Model\ProductImage:
     product_mug_thumbnail:
         type: 'thumbnail'
         path: 'product.jpg'
         owner: '@product_mug'
 
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     cart_with_items:
         channel: '@channel_web'
         items: ['@order_item']
@@ -214,7 +214,7 @@ Sylius\Component\Core\Model\Order:
         customer: '@customer'
         state: 'cart'
 
-Sylius\Component\Core\Model\OrderItem:
+Sylius\Core\Model\OrderItem:
     order_item:
         variant: '@product_variant_cap_red'
         order: '@cart_with_items'

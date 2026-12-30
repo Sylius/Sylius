@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Statistics\ValueObject;
 
-class Statistics
-{
-    /** @param array<array{period: string, ...}> $sales */
-    public function __construct(
-        private array $sales,
-        private BusinessActivitySummary $businessActivitySummary,
-    ) {
-    }
+class_exists(\Sylius\Core\Statistics\ValueObject\Statistics::class);
 
-    /** @return array<array{period: string, ...}> */
-    public function getSales(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Statistics\ValueObject\Statistics" instead. */
+    class Statistics extends \Sylius\Core\Statistics\ValueObject\Statistics
     {
-        return $this->sales;
-    }
-
-    public function getBusinessActivitySummary(): BusinessActivitySummary
-    {
-        return $this->businessActivitySummary;
     }
 }

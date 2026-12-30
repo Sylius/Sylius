@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core;
 
-interface OrderPaymentStates
-{
-    public const STATE_CART = 'cart';
+interface_exists(\Sylius\Core\OrderPaymentStates::class);
 
-    public const STATE_AWAITING_PAYMENT = 'awaiting_payment';
-
-    public const STATE_PARTIALLY_AUTHORIZED = 'partially_authorized';
-
-    public const STATE_AUTHORIZED = 'authorized';
-
-    public const STATE_PARTIALLY_PAID = 'partially_paid';
-
-    public const STATE_CANCELLED = 'cancelled';
-
-    public const STATE_PAID = 'paid';
-
-    public const STATE_PARTIALLY_REFUNDED = 'partially_refunded';
-
-    public const STATE_REFUNDED = 'refunded';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\OrderPaymentStates" instead. */
+    interface OrderPaymentStates extends \Sylius\Core\OrderPaymentStates
+    {
+    }
 }

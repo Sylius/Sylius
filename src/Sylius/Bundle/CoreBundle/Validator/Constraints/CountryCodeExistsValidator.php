@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\CountryCodeExistsValidator::class);
 
-final class CountryCodeExistsValidator extends ConstraintValidator
-{
-    /** @param RepositoryInterface<CountryInterface> $countryRepository */
-    public function __construct(private RepositoryInterface $countryRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\CountryCodeExistsValidator" instead. */
+    final class CountryCodeExistsValidator extends \Sylius\Core\Symfony\Validator\Constraints\CountryCodeExistsValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (!$constraint instanceof CountryCodeExists) {
-            throw new UnexpectedTypeException($constraint, CountryCodeExists::class);
-        }
-
-        if (empty($value)) {
-            return;
-        }
-
-        if ($this->countryRepository->findOneBy(['code' => $value]) === null) {
-            $this->context->buildViolation($constraint->message)
-                ->setParameter('{{ code }}', $value)
-                ->addViolation()
-            ;
-        }
     }
 }

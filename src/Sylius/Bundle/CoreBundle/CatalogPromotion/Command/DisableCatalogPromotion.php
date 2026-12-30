@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Command;
 
-final class DisableCatalogPromotion
-{
-    public function __construct(public string $code)
+class_exists(\Sylius\Core\CatalogPromotion\Command\DisableCatalogPromotion::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Command\DisableCatalogPromotion" instead. */
+    final class DisableCatalogPromotion extends \Sylius\Core\CatalogPromotion\Command\DisableCatalogPromotion
     {
     }
 }

@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer_example1:
         firstName: Example
         lastName: Queen
@@ -10,7 +10,7 @@ Sylius\Component\Core\Model\Customer:
         email: example.king@example.com
         emailCanonical: example.king@example.com
 
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product1:
         fallbackLocale: en_US
         currentLocale: en
@@ -20,7 +20,7 @@ Sylius\Component\Core\Model\Product:
         currentLocale: en
         code: MUG_REVIEW_GOOD
 
-Sylius\Component\Core\Model\ProductReview:
+Sylius\Core\Model\ProductReview:
     productReview1:
         title: mug_review_best
         rating: 4

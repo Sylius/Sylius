@@ -13,34 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Review\Model\ReviewInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Core\Repository\ProductReviewRepositoryInterface::class);
 
-/**
- * @template T of ReviewInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ProductReviewRepositoryInterface extends RepositoryInterface
-{
+if (false) {
     /**
-     * @return array|ReviewInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\ProductReviewRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Component\Review\Model\ReviewInterface
+     *
+     * @extends \Sylius\Core\Repository\ProductReviewRepositoryInterface<T>
      */
-    public function findLatestByProductId(mixed $productId, int $count): array;
-
-    /**
-     * @return array|ReviewInterface[]
-     */
-    public function findAcceptedByProductSlugAndChannel(string $slug, string $locale, ChannelInterface $channel): array;
-
-    public function countAcceptedByProduct(ProductInterface $product): int;
-
-    public function createQueryBuilderByProductCode(string $locale, string $productCode): QueryBuilder;
-
-    public function findOneByIdAndProductCode(mixed $id, string $productCode): ?ReviewInterface;
-
-    public function countNew(): int;
+    interface ProductReviewRepositoryInterface extends \Sylius\Core\Repository\ProductReviewRepositoryInterface
+    {
+    }
 }

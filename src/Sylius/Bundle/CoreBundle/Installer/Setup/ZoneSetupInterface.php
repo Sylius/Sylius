@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Installer\Setup;
 
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Addressing\Model\ZoneInterface;
+interface_exists(\Sylius\Core\Installer\Setup\ZoneSetupInterface::class);
 
-interface ZoneSetupInterface
-{
-    public function setup(CountryInterface $country): ZoneInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Installer\Setup\ZoneSetupInterface" instead. */
+    interface ZoneSetupInterface extends \Sylius\Core\Installer\Setup\ZoneSetupInterface
+    {
+    }
 }

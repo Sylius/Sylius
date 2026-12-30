@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\DQL;
 
-use Doctrine\ORM\Query\AST\ArithmeticExpression;
-use Doctrine\ORM\Query\AST\Functions\FunctionNode;
-use Doctrine\ORM\Query\AST\Node;
-use Doctrine\ORM\Query\Parser;
-use Doctrine\ORM\Query\SqlWalker;
-use Doctrine\ORM\Query\TokenType;
+class_exists(\Sylius\Core\Doctrine\DQL\DateFormat::class);
 
-final class DateFormat extends FunctionNode
-{
-    public ?ArithmeticExpression $date = null;
-
-    public ?Node $pattern = null;
-
-    public function parse(Parser $parser): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\DQL\DateFormat" instead. */
+    final class DateFormat extends \Sylius\Core\Doctrine\DQL\DateFormat
     {
-        $parser->match(TokenType::T_IDENTIFIER);
-        $parser->match(TokenType::T_OPEN_PARENTHESIS);
-        $this->date = $parser->ArithmeticExpression();
-        $parser->match(TokenType::T_COMMA);
-        $this->pattern = $parser->StringPrimary();
-        $parser->match(TokenType::T_CLOSE_PARENTHESIS);
-    }
-
-    public function getSql(SqlWalker $sqlWalker): string
-    {
-        return sprintf('DATE_FORMAT(%s, %s)', $this->date->dispatch($sqlWalker), $this->pattern->dispatch($sqlWalker));
     }
 }

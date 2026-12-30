@@ -19,13 +19,13 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ShopBundle\EventListener\UserImpersonatedListener;
 use Sylius\Bundle\UserBundle\Event\UserEvent;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Core\Storage\CartStorageInterface;
 use Sylius\Component\User\Model\UserInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShopUserInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Storage\CartStorageInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class UserImpersonatedListenerTest extends TestCase

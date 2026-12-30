@@ -13,49 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\CommandDispatcher;
 
-use Doctrine\Common\Collections\ArrayCollection;
-use Sylius\Bundle\CoreBundle\PriceHistory\Command\ApplyLowestPriceOnChannelPricings;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Messenger\MessageBusInterface;
+class_exists(\Sylius\Core\Symfony\PriceHistory\CommandDispatcher\BatchedApplyLowestPriceOnChannelPricingsCommandDispatcher::class);
 
-final class BatchedApplyLowestPriceOnChannelPricingsCommandDispatcher implements ApplyLowestPriceOnChannelPricingsCommandDispatcherInterface
-{
-    /** @param RepositoryInterface<ChannelPricingInterface> $channelPricingRepository */
-    public function __construct(
-        private RepositoryInterface $channelPricingRepository,
-        private MessageBusInterface $commandBus,
-        private int $batchSize,
-    ) {
-    }
-
-    public function applyWithinChannel(ChannelInterface $channel): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\PriceHistory\CommandDispatcher\BatchedApplyLowestPriceOnChannelPricingsCommandDispatcher" instead. */
+    final class BatchedApplyLowestPriceOnChannelPricingsCommandDispatcher extends \Sylius\Core\Symfony\PriceHistory\CommandDispatcher\BatchedApplyLowestPriceOnChannelPricingsCommandDispatcher
     {
-        $limit = $this->batchSize;
-        $offset = 0;
-
-        while ([] !== ($channelPricingsIds = $this->getIdsBatch($channel, $limit, $offset))) {
-            $this->commandBus->dispatch(new ApplyLowestPriceOnChannelPricings($channelPricingsIds));
-
-            $offset += $limit;
-        }
-    }
-
-    /** @return array<int> */
-    private function getIdsBatch(ChannelInterface $channel, int $limit, int $offset): array
-    {
-        /** @var ChannelPricingInterface[] $channelPricings */
-        $channelPricings = $this->channelPricingRepository->findBy(
-            ['channelCode' => $channel->getCode()],
-            ['id' => 'ASC'],
-            $limit,
-            $offset,
-        );
-
-        return (new ArrayCollection($channelPricings))
-            ->map(fn (ChannelPricingInterface $channelPricing): mixed => $channelPricing->getId())
-            ->getValues()
-        ;
     }
 }

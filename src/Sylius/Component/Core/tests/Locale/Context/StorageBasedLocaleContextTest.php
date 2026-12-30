@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Locale\Context;
+namespace Tests\Sylius\Core\Locale\Context;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -19,11 +19,11 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Channel\Context\ChannelNotFoundException;
 use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Core\Locale\Context\StorageBasedLocaleContext;
-use Sylius\Component\Core\Locale\LocaleStorageInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
 use Sylius\Component\Locale\Context\LocaleNotFoundException;
 use Sylius\Component\Locale\Provider\LocaleProviderInterface;
+use Sylius\Core\Locale\Context\StorageBasedLocaleContext;
+use Sylius\Core\Locale\LocaleStorageInterface;
 use Sylius\Resource\Exception\StorageUnavailableException;
 
 #[AllowMockObjectsWithoutExpectations]

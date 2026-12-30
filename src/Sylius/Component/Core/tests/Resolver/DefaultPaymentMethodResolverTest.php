@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Resolver;
+namespace Tests\Sylius\Core\Resolver;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
-use Sylius\Component\Core\Resolver\DefaultPaymentMethodResolver;
 use Sylius\Component\Payment\Exception\UnresolvedDefaultPaymentMethodException;
 use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
 use Sylius\Component\Payment\Model\PaymentMethodInterface;
 use Sylius\Component\Payment\Resolver\DefaultPaymentMethodResolverInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Repository\PaymentMethodRepositoryInterface;
+use Sylius\Core\Resolver\DefaultPaymentMethodResolver;
 
 #[AllowMockObjectsWithoutExpectations]
 final class DefaultPaymentMethodResolverTest extends TestCase

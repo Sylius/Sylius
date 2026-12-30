@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\PaymentMethod;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Payment\Model\PaymentMethod as BasePaymentMethod;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\PaymentMethod;
+use Sylius\Core\Model\PaymentMethodInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PaymentMethodTest extends TestCase

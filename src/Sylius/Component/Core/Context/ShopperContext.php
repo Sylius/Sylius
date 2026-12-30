@@ -13,43 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Context;
 
-use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Currency\Context\CurrencyContextInterface;
-use Sylius\Component\Customer\Context\CustomerContextInterface;
-use Sylius\Component\Customer\Model\CustomerInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
+class_exists(\Sylius\Core\Context\ShopperContext::class);
 
-/**
- * Should not be extended, final removed to make this class lazy.
- */
-/* final */ class ShopperContext implements ShopperContextInterface
-{
-    public function __construct(
-        private ChannelContextInterface $channelContext,
-        private CurrencyContextInterface $currencyContext,
-        private LocaleContextInterface $localeContext,
-        private CustomerContextInterface $customerContext,
-    ) {
-    }
-
-    public function getChannel(): ChannelInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Context\ShopperContext" instead. */
+    class ShopperContext extends \Sylius\Core\Context\ShopperContext
     {
-        return $this->channelContext->getChannel();
-    }
-
-    public function getCurrencyCode(): string
-    {
-        return $this->currencyContext->getCurrencyCode();
-    }
-
-    public function getLocaleCode(): string
-    {
-        return $this->localeContext->getLocaleCode();
-    }
-
-    public function getCustomer(): ?CustomerInterface
-    {
-        return $this->customerContext->getCustomer();
     }
 }

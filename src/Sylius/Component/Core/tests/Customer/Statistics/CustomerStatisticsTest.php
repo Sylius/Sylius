@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Customer\Statistics;
+namespace Tests\Sylius\Core\Customer\Statistics;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Customer\Statistics\CustomerStatistics;
-use Sylius\Component\Core\Customer\Statistics\PerChannelCustomerStatistics;
-use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Core\Customer\Statistics\CustomerStatistics;
+use Sylius\Core\Customer\Statistics\PerChannelCustomerStatistics;
+use Sylius\Core\Model\ChannelInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CustomerStatisticsTest extends TestCase

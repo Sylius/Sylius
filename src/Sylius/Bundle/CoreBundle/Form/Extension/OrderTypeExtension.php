@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Sylius\Bundle\AddressingBundle\Form\Type\AddressType;
-use Sylius\Bundle\OrderBundle\Form\Type\OrderType;
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Extension\OrderTypeExtension::class);
 
-final class OrderTypeExtension extends AbstractTypeExtension
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Extension\OrderTypeExtension" instead. */
+    final class OrderTypeExtension extends \Sylius\Core\Symfony\Form\Extension\OrderTypeExtension
     {
-        $builder
-            ->add('shippingAddress', AddressType::class)
-            ->add('billingAddress', AddressType::class)
-        ;
-    }
-
-    public static function getExtendedTypes(): iterable
-    {
-        return [OrderType::class];
     }
 }

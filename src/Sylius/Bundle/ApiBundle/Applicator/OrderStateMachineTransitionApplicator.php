@@ -15,8 +15,8 @@ namespace Sylius\Bundle\ApiBundle\Applicator;
 
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\ApiBundle\Exception\StateMachineTransitionFailedException;
-use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Order\OrderTransitions;
+use Sylius\Core\Model\OrderInterface;
 
 final class OrderStateMachineTransitionApplicator implements OrderStateMachineTransitionApplicatorInterface
 {

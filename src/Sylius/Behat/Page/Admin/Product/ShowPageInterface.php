@@ -15,7 +15,7 @@ namespace Sylius\Behat\Page\Admin\Product;
 
 use Sylius\Behat\Page\Admin\ShowToEditPageSwitcherInterface;
 use Sylius\Behat\Page\SyliusPageInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 
 interface ShowPageInterface extends SyliusPageInterface, ShowToEditPageSwitcherInterface
 {

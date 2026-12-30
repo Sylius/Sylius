@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Exception;
 
-final class HandleException extends \RuntimeException
-{
-    public function __construct(string $handlerName, string $message, ?\Exception $previousException = null)
+class_exists(\Sylius\Core\Exception\HandleException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Exception\HandleException" instead. */
+    final class HandleException extends \Sylius\Core\Exception\HandleException
     {
-        parent::__construct(
-            sprintf(
-                '%s was unable to handle this request. %s',
-                $handlerName,
-                $message,
-            ),
-            0,
-            $previousException,
-        );
     }
 }

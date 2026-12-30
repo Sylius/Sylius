@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Checker;
 
-use Sylius\Component\Core\Model\ProductInterface;
+interface_exists(\Sylius\Core\Promotion\Checker\ProductInPromotionRuleCheckerInterface::class);
 
-interface ProductInPromotionRuleCheckerInterface
-{
-    public function isInUse(ProductInterface $product): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Checker\ProductInPromotionRuleCheckerInterface" instead. */
+    interface ProductInPromotionRuleCheckerInterface extends \Sylius\Core\Promotion\Checker\ProductInPromotionRuleCheckerInterface
+    {
+    }
 }

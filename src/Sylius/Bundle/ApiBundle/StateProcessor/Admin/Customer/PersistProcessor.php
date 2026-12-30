@@ -18,8 +18,8 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\State\ProcessorInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\User\Security\PasswordUpdaterInterface;
+use Sylius\Core\Model\CustomerInterface;
 use Webmozart\Assert\Assert;
 
 /** @implements ProcessorInterface<Customer> */

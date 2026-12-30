@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Provider\ProductVariantMap;
 
-use Sylius\Component\Core\Model\ProductVariantInterface;
+class_exists(\Sylius\Core\Provider\ProductVariantMap\ProductVariantOptionsMapProvider::class);
 
-final class ProductVariantOptionsMapProvider implements ProductVariantMapProviderInterface
-{
-    public function provide(ProductVariantInterface $variant, array $context): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\ProductVariantMap\ProductVariantOptionsMapProvider" instead. */
+    final class ProductVariantOptionsMapProvider extends \Sylius\Core\Provider\ProductVariantMap\ProductVariantOptionsMapProvider
     {
-        $data = [];
-        foreach ($variant->getOptionValues() as $optionValue) {
-            $data[$optionValue->getOptionCode()] = $optionValue->getCode();
-        }
-
-        return $data;
-    }
-
-    /** @param array<string, mixed> $context */
-    public function supports(ProductVariantInterface $variant, array $context): bool
-    {
-        return !$variant->getOptionValues()->isEmpty();
     }
 }

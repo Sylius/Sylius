@@ -13,55 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Action;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Promotion\Action\PromotionActionCommandInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Sylius\Resource\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Core\Promotion\Action\PerChannelPromotionActionCommand::class);
 
-final class PerChannelPromotionActionCommand implements PromotionActionCommandInterface
-{
-    public function __construct(private PromotionActionCommandInterface $promotionActionCommand)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Action\PerChannelPromotionActionCommand" instead. */
+    final class PerChannelPromotionActionCommand extends \Sylius\Core\Promotion\Action\PerChannelPromotionActionCommand
     {
-    }
-
-    /** @param array<string, mixed> $configuration */
-    public function execute(PromotionSubjectInterface $subject, array $configuration, PromotionInterface $promotion): bool
-    {
-        if (!$subject instanceof OrderInterface) {
-            throw new UnexpectedTypeException($subject, OrderInterface::class);
-        }
-
-        $channel = $subject->getChannel();
-        if (null === $channel) {
-            return false;
-        }
-
-        $channelCode = $channel->getCode();
-        if (!isset($configuration[$channelCode]) || !is_array($configuration[$channelCode])) {
-            return false;
-        }
-
-        return $this->promotionActionCommand->execute($subject, $configuration[$channelCode], $promotion);
-    }
-
-    /** @param array<string, mixed> $configuration */
-    public function revert(PromotionSubjectInterface $subject, array $configuration, PromotionInterface $promotion): void
-    {
-        if (!$subject instanceof OrderInterface) {
-            throw new UnexpectedTypeException($subject, OrderInterface::class);
-        }
-
-        $channel = $subject->getChannel();
-        if (null === $channel) {
-            return;
-        }
-
-        $channelCode = $channel->getCode();
-        if (!isset($configuration[$channelCode]) || !is_array($configuration[$channelCode])) {
-            return;
-        }
-
-        $this->promotionActionCommand->revert($subject, $configuration[$channelCode], $promotion);
     }
 }

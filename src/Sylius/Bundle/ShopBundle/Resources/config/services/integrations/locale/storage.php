@@ -15,9 +15,9 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Sylius\Bundle\ShopBundle\Locale\StorageBasedLocaleSwitcher;
 use Sylius\Bundle\ShopBundle\Router\LocaleStrippingRouter;
-use Sylius\Component\Core\Locale\Context\StorageBasedLocaleContext;
-use Sylius\Component\Core\Locale\LocaleStorage;
-use Sylius\Component\Core\Locale\LocaleStorageInterface;
+use Sylius\Core\Locale\Context\StorageBasedLocaleContext;
+use Sylius\Core\Locale\LocaleStorage;
+use Sylius\Core\Locale\LocaleStorageInterface;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

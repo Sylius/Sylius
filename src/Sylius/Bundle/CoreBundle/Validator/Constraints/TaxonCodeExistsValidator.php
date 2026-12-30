@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\TaxonCodeExistsValidator::class);
 
-final class TaxonCodeExistsValidator extends ConstraintValidator
-{
-    /** @param TaxonRepositoryInterface<TaxonInterface> $taxonRepository */
-    public function __construct(private TaxonRepositoryInterface $taxonRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\TaxonCodeExistsValidator" instead. */
+    final class TaxonCodeExistsValidator extends \Sylius\Core\Symfony\Validator\Constraints\TaxonCodeExistsValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (!$constraint instanceof TaxonCodeExists) {
-            throw new UnexpectedTypeException($constraint, TaxonCodeExists::class);
-        }
-
-        if (empty($value)) {
-            return;
-        }
-
-        if ($this->taxonRepository->findOneBy(['code' => $value]) === null) {
-            $this->context->buildViolation($constraint->message)
-                ->setParameter('{{ code }}', $value)
-                ->addViolation()
-            ;
-        }
     }
 }

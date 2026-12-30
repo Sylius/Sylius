@@ -51,7 +51,7 @@ return static function (Config $config): void {
         Rule::allClasses()
             ->except('Sylius\Component\Core')
             ->that(new ResideInOneOfTheseNamespaces('Sylius\Component'))
-            ->should(new NotDependsOnTheseNamespaces(['Sylius\Component\Core']))
+            ->should(new NotDependsOnTheseNamespaces(['Sylius\Component\Core', 'Sylius\Core']))
             ->because('Stand-alone components should not depend on Core'),
         Rule::allClasses()
             ->except(
@@ -62,7 +62,7 @@ return static function (Config $config): void {
                 'Sylius\Bundle\ShopBundle',
             )
             ->that(new ResideInOneOfTheseNamespaces('Sylius\Bundle'))
-            ->should(new NotDependsOnTheseNamespaces(['Sylius\Component\Core']))
+            ->should(new NotDependsOnTheseNamespaces(['Sylius\Component\Core', 'Sylius\Core']))
             ->because('Stand-alone bundles should not depend on Core'),
         Rule::allClasses()
             ->except(
@@ -73,21 +73,23 @@ return static function (Config $config): void {
                 'Sylius\Bundle\ShopBundle',
             )
             ->that(new ResideInOneOfTheseNamespaces('Sylius\Bundle'))
-            ->should(new NotDependsOnTheseNamespaces(['Sylius\Bundle\CoreBundle']))
+            ->should(new NotDependsOnTheseNamespaces(['Sylius\Bundle\CoreBundle', 'Sylius\Core\Symfony']))
             ->because('Stand-alone bundles should not depend on CoreBundle'),
         Rule::allClasses()
             ->except(
                 'Sylius\Bundle',
                 'Sylius\Component',
+                'Sylius\Core',
             )
             ->that(new ResideInOneOfTheseNamespaces('Sylius'))
-            ->should(new NotDependsOnTheseNamespaces(['Sylius\Bundle\CoreBundle', 'Sylius\Component\Core']))
+            ->should(new NotDependsOnTheseNamespaces(['Sylius\Bundle\CoreBundle', 'Sylius\Component\Core', 'Sylius\Core']))
             ->because('Stand-alone packages should not depend on Core'),
         Rule::allClasses()
             ->except(
                 'Sylius\Bundle',
                 'Sylius\Component',
                 'Sylius\*\Symfony',
+                'Sylius\Core', // To be removed once every bundle has joined its component
             )
             ->that(new ResideInOneOfTheseNamespaces('Sylius'))
             ->should(new NotDependsOnTheseNamespaces(['Sylius\Bundle', 'Sylius\*\Symfony'], ['Sylius\Bundle\ResourceBundle']))

@@ -16,7 +16,7 @@ Sylius\Bundle\AdminApiBundle\Model\RefreshToken:
         user: "@admin"
         token: SampleRefreshTokenODllODY4ZTQyOThlNWIyMjA1ZDhmZjE1ZDYyMGMwOTUxOWM2NGFmNGRjNjQ2NDBhMDVlNGZjMmQ0YzgyNDM2Ng
 
-Sylius\Component\Core\Model\AdminUser:
+Sylius\Core\Model\AdminUser:
     admin:
         plainPassword: sylius
         roles: [ROLE_API_ACCESS]

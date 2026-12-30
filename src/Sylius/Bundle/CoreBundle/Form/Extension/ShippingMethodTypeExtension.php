@@ -13,51 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Sylius\Bundle\AddressingBundle\Form\Type\ZoneChoiceType;
-use Sylius\Bundle\ChannelBundle\Form\Type\ChannelChoiceType;
-use Sylius\Bundle\ShippingBundle\Form\Type\ShippingMethodType;
-use Sylius\Bundle\ShippingBundle\Validator\GroupsGenerator\ShippingMethodConfigurationGroupsGenerator;
-use Sylius\Bundle\TaxationBundle\Form\Type\TaxCategoryChoiceType;
-use Sylius\Component\Core\Model\Scope;
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Form\Extension\ShippingMethodTypeExtension::class);
 
-final class ShippingMethodTypeExtension extends AbstractTypeExtension
-{
-    public function __construct(private ShippingMethodConfigurationGroupsGenerator $configurationGroupsGenerator)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Extension\ShippingMethodTypeExtension" instead. */
+    final class ShippingMethodTypeExtension extends \Sylius\Core\Symfony\Form\Extension\ShippingMethodTypeExtension
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        $builder
-            ->add('zone', ZoneChoiceType::class, [
-                'label' => 'sylius.form.shipping_method.zone',
-                'zone_scope' => Scope::SHIPPING,
-            ])
-            ->add('taxCategory', TaxCategoryChoiceType::class, [
-                'required' => false,
-                'placeholder' => '---',
-                'label' => 'sylius.form.shipping_method.tax_category',
-            ])
-            ->add('channels', ChannelChoiceType::class, [
-                'multiple' => true,
-                'expanded' => true,
-                'label' => 'sylius.form.shipping_method.channels',
-            ])
-        ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'validation_groups' => $this->configurationGroupsGenerator,
-        ]);
-    }
-
-    public static function getExtendedTypes(): iterable
-    {
-        return [ShippingMethodType::class];
     }
 }

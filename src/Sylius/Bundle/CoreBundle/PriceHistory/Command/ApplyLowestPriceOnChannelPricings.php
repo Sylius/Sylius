@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\Command;
 
-final class ApplyLowestPriceOnChannelPricings
-{
-    /** @param array<int> $channelPricingIds */
-    public function __construct(public array $channelPricingIds)
+class_exists(\Sylius\Core\PriceHistory\Command\ApplyLowestPriceOnChannelPricings::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\PriceHistory\Command\ApplyLowestPriceOnChannelPricings" instead. */
+    final class ApplyLowestPriceOnChannelPricings extends \Sylius\Core\PriceHistory\Command\ApplyLowestPriceOnChannelPricings
     {
     }
 }

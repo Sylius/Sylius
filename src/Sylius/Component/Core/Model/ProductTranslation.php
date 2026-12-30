@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Product\Model\ProductTranslation as BaseProductTranslation;
+class_exists(\Sylius\Core\Model\ProductTranslation::class);
 
-class ProductTranslation extends BaseProductTranslation implements ProductTranslationInterface
-{
-    /** @var string|null */
-    protected $shortDescription;
-
-    public function getShortDescription(): ?string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ProductTranslation" instead. */
+    class ProductTranslation extends \Sylius\Core\Model\ProductTranslation
     {
-        return $this->shortDescription;
-    }
-
-    public function setShortDescription(?string $shortDescription): void
-    {
-        $this->shortDescription = $shortDescription;
     }
 }

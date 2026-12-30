@@ -15,7 +15,7 @@ namespace Sylius\Behat\Context\Api\Admin\Helper;
 
 use Behat\Step\Then;
 use Behat\Step\When;
-use Sylius\Component\Core\Formatter\StringInflector;
+use Sylius\Core\Formatter\StringInflector;
 use Webmozart\Assert\Assert;
 
 trait ValidationTrait

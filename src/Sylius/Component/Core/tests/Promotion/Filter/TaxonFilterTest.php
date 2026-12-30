@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Promotion\Filter;
+namespace Tests\Sylius\Core\Promotion\Filter;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Core\Promotion\Filter\FilterInterface;
-use Sylius\Component\Core\Promotion\Filter\TaxonFilter;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\TaxonInterface;
+use Sylius\Core\Promotion\Filter\FilterInterface;
+use Sylius\Core\Promotion\Filter\TaxonFilter;
 
 #[AllowMockObjectsWithoutExpectations]
 final class TaxonFilterTest extends TestCase

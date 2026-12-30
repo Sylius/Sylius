@@ -13,41 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\PaymentBundle\Doctrine\ORM\PaymentMethodRepository as BasePaymentMethodRepository;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\PaymentMethodRepository::class);
 
-/**
- * @template T of PaymentMethodInterface
- *
- * @extends BasePaymentMethodRepository<T>
- *
- * @implements PaymentMethodRepositoryInterface<T>
- */
-class PaymentMethodRepository extends BasePaymentMethodRepository implements PaymentMethodRepositoryInterface
-{
-    public function createListQueryBuilder(string $locale): QueryBuilder
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\PaymentMethodRepository" instead.
+     *
+     * @template T of \Sylius\Core\Model\PaymentMethodInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\PaymentMethodRepository<T>
+     */
+    class PaymentMethodRepository extends \Sylius\Core\Doctrine\ORM\PaymentMethodRepository
     {
-        return $this->createQueryBuilder('o')
-            ->addSelect('translation')
-            ->leftJoin('o.gatewayConfig', 'gatewayConfig')
-            ->leftJoin('o.translations', 'translation', 'WITH', 'translation.locale = :locale')
-            ->setParameter('locale', $locale)
-        ;
-    }
-
-    public function findEnabledForChannel(ChannelInterface $channel): array
-    {
-        return $this->createQueryBuilder('o')
-            ->andWhere('o.enabled = :enabled')
-            ->andWhere(':channel MEMBER OF o.channels')
-            ->setParameter('channel', $channel)
-            ->setParameter('enabled', true)
-            ->addOrderBy('o.position')
-            ->getQuery()
-            ->getResult()
-        ;
     }
 }

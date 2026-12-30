@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Core\Factory\PaymentMethodFactoryInterface::class);
 
-/**
- * @template T of PaymentMethodInterface
- *
- * @extends FactoryInterface<T>
- */
-interface PaymentMethodFactoryInterface extends FactoryInterface
-{
-    public function createWithGateway(string $gatewayFactory): PaymentMethodInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\PaymentMethodFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\PaymentMethodInterface
+     *
+     * @extends \Sylius\Core\Factory\PaymentMethodFactoryInterface<T>
+     */
+    interface PaymentMethodFactoryInterface extends \Sylius\Core\Factory\PaymentMethodFactoryInterface
+    {
+    }
 }

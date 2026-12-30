@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Processor;
 
-use Sylius\Component\Core\Model\ProductVariantInterface;
+interface_exists(\Sylius\Core\CatalogPromotion\Processor\CatalogPromotionClearerInterface::class);
 
-interface CatalogPromotionClearerInterface
-{
-    public function clearVariant(ProductVariantInterface $variant): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Processor\CatalogPromotionClearerInterface" instead. */
+    interface CatalogPromotionClearerInterface extends \Sylius\Core\CatalogPromotion\Processor\CatalogPromotionClearerInterface
+    {
+    }
 }

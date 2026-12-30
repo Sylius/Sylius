@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Fixture;
 
-use Doctrine\Persistence\ObjectManager;
-use Sylius\Bundle\CoreBundle\Fixture\Factory\ExampleFactoryInterface;
-use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
+class_exists(\Sylius\Core\Symfony\Fixture\ProductAttributeFixture::class);
 
-class ProductAttributeFixture extends AbstractResourceFixture
-{
-    /** @var string[] */
-    private array $attributeTypes;
-
-    /** @param array<string, mixed> $attributeTypes */
-    public function __construct(ObjectManager $objectManager, ExampleFactoryInterface $exampleFactory, array $attributeTypes)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Fixture\ProductAttributeFixture" instead. */
+    class ProductAttributeFixture extends \Sylius\Core\Symfony\Fixture\ProductAttributeFixture
     {
-        parent::__construct($objectManager, $exampleFactory);
-
-        $this->attributeTypes = array_keys($attributeTypes);
-    }
-
-    public function getName(): string
-    {
-        return 'product_attribute';
-    }
-
-    protected function configureResourceNode(ArrayNodeDefinition $resourceNode): void
-    {
-        $resourceNode
-            ->children()
-                ->scalarNode('name')->cannotBeEmpty()->end()
-                ->scalarNode('code')->cannotBeEmpty()->end()
-                ->booleanNode('translatable')->defaultTrue()->end()
-                ->enumNode('type')->values($this->attributeTypes)->cannotBeEmpty()->end()
-                ->variableNode('configuration')->end()
-                ->variableNode('translations')->cannotBeEmpty()->defaultValue([])->end()
-        ;
     }
 }

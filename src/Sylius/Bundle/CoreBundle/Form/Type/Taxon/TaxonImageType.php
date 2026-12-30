@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Taxon;
 
-use Sylius\Bundle\CoreBundle\Form\Type\ImageType;
+class_exists(\Sylius\Core\Symfony\Form\Type\Taxon\TaxonImageType::class);
 
-final class TaxonImageType extends ImageType
-{
-    public function getBlockPrefix(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Taxon\TaxonImageType" instead. */
+    final class TaxonImageType extends \Sylius\Core\Symfony\Form\Type\Taxon\TaxonImageType
     {
-        return 'sylius_taxon_image';
     }
 }

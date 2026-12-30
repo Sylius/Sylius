@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product_cap:
         code: 'CAP'
         channels: ['@channel_web']

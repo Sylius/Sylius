@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Sylius\Bundle\CoreBundle\Form\Type\ChannelCollectionType;
-use Sylius\Bundle\CoreBundle\Form\Type\Product\ChannelPricingType;
-use Sylius\Bundle\ProductBundle\Form\Type\ProductVariantGenerationType;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
+class_exists(\Sylius\Core\Symfony\Form\Extension\ProductVariantGenerationTypeExtension::class);
 
-final class ProductVariantGenerationTypeExtension extends AbstractTypeExtension
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Extension\ProductVariantGenerationTypeExtension" instead. */
+    final class ProductVariantGenerationTypeExtension extends \Sylius\Core\Symfony\Form\Extension\ProductVariantGenerationTypeExtension
     {
-        $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event): void {
-            $productVariant = $event->getData();
-
-            $event->getForm()->add('channelPricings', ChannelCollectionType::class, [
-                'entry_type' => ChannelPricingType::class,
-                'entry_options' => fn (ChannelInterface $channel) => [
-                    'channel' => $channel,
-                    'product_variant' => $productVariant,
-                ],
-                'label' => 'sylius.form.variant.price',
-            ]);
-        });
-    }
-
-    public static function getExtendedTypes(): iterable
-    {
-        return [ProductVariantGenerationType::class];
     }
 }

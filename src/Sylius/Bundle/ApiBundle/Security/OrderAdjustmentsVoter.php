@@ -15,8 +15,8 @@ namespace Sylius\Bundle\ApiBundle\Security;
 
 use Doctrine\Common\Collections\Collection;
 use Sylius\Bundle\ApiBundle\Provider\AdjustmentOrderProviderInterface;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Model\OrderInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 

@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Mailer;
 
-use Sylius\Component\Core\Model\ChannelInterface;
+interface_exists(\Sylius\Core\Mailer\ContactEmailManagerInterface::class);
 
-interface ContactEmailManagerInterface
-{
-    /**
-     * @param array<array-key, mixed> $data
-     * @param array<string> $recipients
-     */
-    public function sendContactRequest(
-        array $data,
-        array $recipients,
-        ChannelInterface $channel,
-        string $localeCode,
-    ): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Mailer\ContactEmailManagerInterface" instead. */
+    interface ContactEmailManagerInterface extends \Sylius\Core\Mailer\ContactEmailManagerInterface
+    {
+    }
 }

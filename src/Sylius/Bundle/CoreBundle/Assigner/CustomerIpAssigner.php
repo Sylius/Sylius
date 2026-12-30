@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Assigner;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Symfony\Component\HttpFoundation\Request;
+class_exists(\Sylius\Core\Symfony\Assigner\CustomerIpAssigner::class);
 
-final class CustomerIpAssigner implements IpAssignerInterface
-{
-    public function assign(OrderInterface $order, Request $request): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Assigner\CustomerIpAssigner" instead. */
+    final class CustomerIpAssigner extends \Sylius\Core\Symfony\Assigner\CustomerIpAssigner
     {
-        $order->setCustomerIp($request->getClientIp());
     }
 }

@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Customer;
 
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+class_exists(\Sylius\Core\Customer\CustomerOrderAddressesSaver::class);
 
-final class CustomerOrderAddressesSaver implements OrderAddressesSaverInterface
-{
-    public function __construct(private CustomerAddressAdderInterface $addressAdder)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Customer\CustomerOrderAddressesSaver" instead. */
+    final class CustomerOrderAddressesSaver extends \Sylius\Core\Customer\CustomerOrderAddressesSaver
     {
-    }
-
-    public function saveAddresses(OrderInterface $order): void
-    {
-        /** @var CustomerInterface $customer */
-        $customer = $order->getCustomer();
-        if (null === $customer->getUser()) {
-            return;
-        }
-
-        $this->addAddress($customer, $order->getBillingAddress());
-        $this->addAddress($customer, $order->getShippingAddress());
-    }
-
-    private function addAddress(CustomerInterface $customer, ?AddressInterface $address): void
-    {
-        if (null !== $address) {
-            $this->addressAdder->add($customer, clone $address);
-        }
     }
 }

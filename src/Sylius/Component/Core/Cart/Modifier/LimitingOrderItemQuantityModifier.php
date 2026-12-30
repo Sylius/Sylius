@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Cart\Modifier;
 
-use Sylius\Component\Order\Model\OrderItemInterface;
-use Sylius\Component\Order\Modifier\OrderItemQuantityModifierInterface;
+class_exists(\Sylius\Core\Cart\Modifier\LimitingOrderItemQuantityModifier::class);
 
-final class LimitingOrderItemQuantityModifier implements OrderItemQuantityModifierInterface
-{
-    public function __construct(private OrderItemQuantityModifierInterface $decoratedOrderItemQuantityModifier, private int $limit)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Cart\Modifier\LimitingOrderItemQuantityModifier" instead. */
+    final class LimitingOrderItemQuantityModifier extends \Sylius\Core\Cart\Modifier\LimitingOrderItemQuantityModifier
     {
-    }
-
-    public function modify(OrderItemInterface $orderItem, int $targetQuantity): void
-    {
-        $targetQuantity = min($targetQuantity, $this->limit);
-
-        $this->decoratedOrderItemQuantityModifier->modify($orderItem, $targetQuantity);
     }
 }

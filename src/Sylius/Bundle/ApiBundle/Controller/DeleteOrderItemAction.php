@@ -15,7 +15,7 @@ namespace Sylius\Bundle\ApiBundle\Controller;
 
 use Sylius\Bundle\ApiBundle\Command\Cart\RemoveItemFromCart;
 use Sylius\Bundle\ApiBundle\Exception\OrderItemNotFoundException;
-use Sylius\Component\Core\Repository\OrderItemRepositoryInterface;
+use Sylius\Core\Repository\OrderItemRepositoryInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

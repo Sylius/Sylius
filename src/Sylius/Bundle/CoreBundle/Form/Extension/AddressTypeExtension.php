@@ -13,44 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Sylius\Bundle\AddressingBundle\Form\Type\AddressType;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Form\Extension\AddressTypeExtension::class);
 
-final class AddressTypeExtension extends AbstractTypeExtension
-{
-    public function configureOptions(OptionsResolver $resolver): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Extension\AddressTypeExtension" instead. */
+    final class AddressTypeExtension extends \Sylius\Core\Symfony\Form\Extension\AddressTypeExtension
     {
-        $resolver
-            ->setDefault('channel', null)
-            ->setAllowedTypes('channel', ['null', ChannelInterface::class])
-        ;
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        /** @var ChannelInterface|null $channel */
-        $channel = $options['channel'];
-
-        if ($channel === null || $channel->getEnabledCountries()->count() === 0) {
-            return;
-        }
-
-        $oldCountryCodeField = $builder->get('countryCode');
-
-        $countryCodeField = $builder->create(
-            $oldCountryCodeField->getName(),
-            $oldCountryCodeField->getType()->getInnerType()::class,
-            array_replace($oldCountryCodeField->getOptions(), ['choices' => $channel->getEnabledCountries()->toArray()]),
-        );
-
-        $builder->add($countryCodeField);
-    }
-
-    public static function getExtendedTypes(): array
-    {
-        return [AddressType::class];
     }
 }

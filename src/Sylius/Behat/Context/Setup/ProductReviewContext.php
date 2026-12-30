@@ -17,10 +17,10 @@ use Behat\Behat\Context\Context;
 use Behat\Step\Given;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\ProductReviewTransitions;
 use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\ProductReviewTransitions;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 

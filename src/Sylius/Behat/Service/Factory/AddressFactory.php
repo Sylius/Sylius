@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Behat\Service\Factory;
 
-use Sylius\Component\Core\Factory\AddressFactory as BaseAddressFactory;
-use Sylius\Component\Core\Model\AddressInterface;
+use Sylius\Core\Factory\AddressFactory as BaseAddressFactory;
+use Sylius\Core\Model\AddressInterface;
 
 final class AddressFactory extends BaseAddressFactory implements AddressFactoryInterface
 {

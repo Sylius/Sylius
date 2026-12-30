@@ -15,10 +15,10 @@ namespace Sylius\Tests\Api\Shop\Checkout;
 
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\ApiBundle\Command\Cart\ChangeItemQuantityInCart;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
-use Sylius\Component\Core\Promotion\Checker\Rule\CartQuantityRuleChecker;
 use Sylius\Component\Promotion\Model\PromotionRuleInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Promotion\Checker\Rule\CartQuantityRuleChecker;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Sylius\Tests\Api\Utils\OrderPlacerTrait;
 use Symfony\Component\HttpFoundation\Response;

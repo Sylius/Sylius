@@ -16,9 +16,9 @@ namespace Sylius\Bundle\ApiBundle\QueryHandler;
 use Sylius\Bundle\ApiBundle\Exception\ChannelNotFoundException;
 use Sylius\Bundle\ApiBundle\Query\GetStatistics;
 use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Statistics\Provider\StatisticsProviderInterface;
-use Sylius\Component\Core\Statistics\ValueObject\Statistics;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Statistics\Provider\StatisticsProviderInterface;
+use Sylius\Core\Statistics\ValueObject\Statistics;
 
 final class GetStatisticsHandler
 {

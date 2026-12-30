@@ -1,6 +1,9 @@
 SyliusCoreBundle
 ================
 
+The classes of this bundle have moved to the `sylius/core` package, in the `Sylius\Core\Symfony` and `Sylius\Core` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Sylius Core Bundle integrates all other bundles into complete eCommerce solution for [Symfony](https://symfony.com).
 
 Sylius

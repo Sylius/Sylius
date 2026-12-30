@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     channel_web:
         code: 'WEB'
         name: 'Web Channel'
@@ -23,7 +23,7 @@ Sylius\Component\Locale\Model\Locale:
     locale_de:
         code: 'de_DE'
 
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product_mug:
         code: 'MUG'
         channels: ['@channel_web']
@@ -35,7 +35,7 @@ Sylius\Component\Core\Model\Product:
         currentLocale: 'en_US'
         enabled: false
 
-Sylius\Component\Core\Model\ProductTranslation:
+Sylius\Core\Model\ProductTranslation:
     product_translation_mug:
         slug: 'mug'
         locale: 'en_US'
@@ -49,7 +49,7 @@ Sylius\Component\Core\Model\ProductTranslation:
         description: '<paragraph(2)>'
         translatable: '@product_mug_disabled'
 
-Sylius\Component\Core\Model\ProductVariant:
+Sylius\Core\Model\ProductVariant:
     product_variant_mug_blue:
         code: 'MUG_BLUE'
         product: '@product_mug'
@@ -75,7 +75,7 @@ Sylius\Component\Product\Model\ProductVariantTranslation:
         name: 'Red Mug'
         translatable: '@product_variant_mug_red'
     
-Sylius\Component\Core\Model\ChannelPricing:
+Sylius\Core\Model\ChannelPricing:
     channel_pricing_product_variant_mug_blue_web:
         channelCode: 'WEB'
         price: 2000

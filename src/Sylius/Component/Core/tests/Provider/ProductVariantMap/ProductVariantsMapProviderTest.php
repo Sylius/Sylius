@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Provider\ProductVariantMap;
+namespace Tests\Sylius\Core\Provider\ProductVariantMap;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Provider\ProductVariantMap\ProductVariantMapProviderInterface;
-use Sylius\Component\Core\Provider\ProductVariantMap\ProductVariantsMapProvider;
-use Sylius\Component\Core\Provider\ProductVariantMap\ProductVariantsMapProviderInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Provider\ProductVariantMap\ProductVariantMapProviderInterface;
+use Sylius\Core\Provider\ProductVariantMap\ProductVariantsMapProvider;
+use Sylius\Core\Provider\ProductVariantMap\ProductVariantsMapProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductVariantsMapProviderTest extends TestCase

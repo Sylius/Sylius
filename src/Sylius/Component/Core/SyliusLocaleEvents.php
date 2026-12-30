@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core;
 
-/** @deprecated since Sylius 1.13 and will be removed in Sylius 2.0. */
-interface SyliusLocaleEvents
-{
-    public const CODE_CHANGED = 'sylius.locale.code_changed';
+interface_exists(\Sylius\Core\SyliusLocaleEvents::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\SyliusLocaleEvents" instead. */
+    interface SyliusLocaleEvents extends \Sylius\Core\SyliusLocaleEvents
+    {
+    }
 }

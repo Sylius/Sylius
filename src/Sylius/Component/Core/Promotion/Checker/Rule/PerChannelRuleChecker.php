@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Checker\Rule;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Promotion\Exception\UnsupportedTypeException;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+class_exists(\Sylius\Core\Promotion\Checker\Rule\PerChannelRuleChecker::class);
 
-final class PerChannelRuleChecker implements RuleCheckerInterface
-{
-    public function __construct(private RuleCheckerInterface $ruleChecker)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Checker\Rule\PerChannelRuleChecker" instead. */
+    final class PerChannelRuleChecker extends \Sylius\Core\Promotion\Checker\Rule\PerChannelRuleChecker
     {
-    }
-
-    /**
-     * @param array<string, mixed> $configuration
-     *
-     * @throws UnsupportedTypeException
-     */
-    public function isEligible(PromotionSubjectInterface $subject, array $configuration): bool
-    {
-        if (!$subject instanceof OrderInterface) {
-            throw new UnsupportedTypeException($subject, OrderInterface::class);
-        }
-
-        $channel = $subject->getChannel();
-        if (null === $channel) {
-            return false;
-        }
-
-        $channelCode = $channel->getCode();
-        if (!isset($configuration[$channelCode]) || !is_array($configuration[$channelCode])) {
-            return false;
-        }
-
-        return $this->ruleChecker->isEligible($subject, $configuration[$channelCode]);
     }
 }

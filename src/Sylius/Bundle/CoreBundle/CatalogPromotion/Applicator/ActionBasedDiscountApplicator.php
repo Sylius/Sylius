@@ -13,48 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Applicator;
 
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator\CatalogPromotionPriceCalculatorInterface;
-use Sylius\Bundle\PromotionBundle\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface;
-use Sylius\Component\Core\Exception\ActionBasedPriceCalculatorNotFoundException;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+class_exists(\Sylius\Core\CatalogPromotion\Applicator\ActionBasedDiscountApplicator::class);
 
-final class ActionBasedDiscountApplicator implements ActionBasedDiscountApplicatorInterface
-{
-    /** @param iterable<DiscountApplicationCriteriaInterface> $discountApplicatorCriteria */
-    public function __construct(
-        private CatalogPromotionPriceCalculatorInterface $priceCalculator,
-        private iterable $discountApplicatorCriteria,
-    ) {
-    }
-
-    public function applyDiscountOnChannelPricing(
-        CatalogPromotionInterface $catalogPromotion,
-        CatalogPromotionActionInterface $action,
-        ChannelPricingInterface $channelPricing,
-    ): void {
-        foreach ($this->discountApplicatorCriteria as $applicatorCriterion) {
-            if (!$applicatorCriterion->isApplicable($catalogPromotion, ['channelPricing' => $channelPricing, 'action' => $action])) {
-                return;
-            }
-        }
-
-        if ($channelPricing->getAppliedPromotions()->isEmpty() && $channelPricing->getOriginalPrice() !== null) {
-            $channelPricing->setPrice($channelPricing->getOriginalPrice());
-        }
-
-        try {
-            $price = $this->priceCalculator->calculate($channelPricing, $action);
-        } catch (ActionBasedPriceCalculatorNotFoundException) {
-            return;
-        }
-
-        if (null === $channelPricing->getOriginalPrice()) {
-            $channelPricing->setOriginalPrice($channelPricing->getPrice());
-        }
-
-        $channelPricing->setPrice($price);
-        $channelPricing->addAppliedPromotion($catalogPromotion);
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Applicator\ActionBasedDiscountApplicator" instead. */
+    final class ActionBasedDiscountApplicator extends \Sylius\Core\CatalogPromotion\Applicator\ActionBasedDiscountApplicator
+    {
     }
 }

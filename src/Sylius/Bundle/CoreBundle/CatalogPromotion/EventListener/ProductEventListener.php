@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\EventListener;
 
-use Sylius\Component\Core\Event\ProductCreated;
-use Sylius\Component\Core\Event\ProductUpdated;
-use Sylius\Component\Core\Model\ProductInterface;
-use Symfony\Component\EventDispatcher\GenericEvent;
-use Symfony\Component\Messenger\MessageBusInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\CatalogPromotion\EventListener\ProductEventListener::class);
 
-final class ProductEventListener
-{
-    public function __construct(private MessageBusInterface $eventBus)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\CatalogPromotion\EventListener\ProductEventListener" instead. */
+    final class ProductEventListener extends \Sylius\Core\Symfony\CatalogPromotion\EventListener\ProductEventListener
     {
-    }
-
-    public function dispatchProductCreatedEvent(GenericEvent $event): void
-    {
-        $product = $event->getSubject();
-        Assert::isInstanceOf($product, ProductInterface::class);
-
-        $this->eventBus->dispatch(new ProductCreated($product->getCode()));
-    }
-
-    public function dispatchProductUpdatedEvent(GenericEvent $event): void
-    {
-        $product = $event->getSubject();
-        Assert::isInstanceOf($product, ProductInterface::class);
-
-        $this->eventBus->dispatch(new ProductUpdated($product->getCode()));
     }
 }

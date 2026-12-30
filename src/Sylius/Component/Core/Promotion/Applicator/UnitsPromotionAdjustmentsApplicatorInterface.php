@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Applicator;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface;
+interface_exists(\Sylius\Core\Promotion\Applicator\UnitsPromotionAdjustmentsApplicatorInterface::class);
 
-interface UnitsPromotionAdjustmentsApplicatorInterface
-{
-    /**
-     * @param array|int[] $adjustmentsAmounts
-     */
-    public function apply(OrderInterface $order, PromotionInterface $promotion, array $adjustmentsAmounts): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Applicator\UnitsPromotionAdjustmentsApplicatorInterface" instead. */
+    interface UnitsPromotionAdjustmentsApplicatorInterface extends \Sylius\Core\Promotion\Applicator\UnitsPromotionAdjustmentsApplicatorInterface
+    {
+    }
 }

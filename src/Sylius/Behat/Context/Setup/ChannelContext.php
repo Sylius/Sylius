@@ -22,12 +22,12 @@ use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Addressing\Model\CountryInterface;
 use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ShopBillingDataInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Core\Test\Services\DefaultChannelFactoryInterface;
 use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ShopBillingDataInterface;
+use Sylius\Core\Model\TaxonInterface;
+use Sylius\Core\Test\Services\DefaultChannelFactoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 final readonly class ChannelContext implements Context

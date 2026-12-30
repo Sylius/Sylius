@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-interface PositionAwareInterface
-{
-    public function getPosition(): ?int;
+interface_exists(\Sylius\Core\Model\PositionAwareInterface::class);
 
-    public function setPosition(?int $position): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\PositionAwareInterface" instead. */
+    interface PositionAwareInterface extends \Sylius\Core\Model\PositionAwareInterface
+    {
+    }
 }

@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\HttpKernel\Event\ResponseEvent;
-use Symfony\Component\HttpKernel\KernelEvents;
+class_exists(\Sylius\Core\Symfony\EventListener\XFrameOptionsSubscriber::class);
 
-final class XFrameOptionsSubscriber implements EventSubscriberInterface
-{
-    public static function getSubscribedEvents(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\XFrameOptionsSubscriber" instead. */
+    final class XFrameOptionsSubscriber extends \Sylius\Core\Symfony\EventListener\XFrameOptionsSubscriber
     {
-        return [
-            KernelEvents::RESPONSE => 'onKernelResponse',
-        ];
-    }
-
-    public function onKernelResponse(ResponseEvent $event): void
-    {
-        if (!$event->isMainRequest()) {
-            return;
-        }
-
-        $response = $event->getResponse();
-
-        $response->headers->set('X-Frame-Options', 'sameorigin');
     }
 }

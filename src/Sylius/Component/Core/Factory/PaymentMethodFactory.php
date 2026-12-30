@@ -13,41 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+class_exists(\Sylius\Core\Factory\PaymentMethodFactory::class);
 
-/**
- * @template T of PaymentMethodInterface
- *
- * @implements PaymentMethodFactoryInterface<T>
- */
-final class PaymentMethodFactory implements PaymentMethodFactoryInterface
-{
+if (false) {
     /**
-     * @param FactoryInterface<T> $decoratedFactory
-     * @param FactoryInterface<GatewayConfigInterface> $gatewayConfigFactory
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\PaymentMethodFactory" instead.
+     *
+     * @template T of \Sylius\Core\Model\PaymentMethodInterface
+     *
+     * @extends \Sylius\Core\Factory\PaymentMethodFactory<T>
      */
-    public function __construct(private FactoryInterface $decoratedFactory, private FactoryInterface $gatewayConfigFactory)
+    final class PaymentMethodFactory extends \Sylius\Core\Factory\PaymentMethodFactory
     {
-    }
-
-    /** @inheritdoc */
-    public function createNew(): PaymentMethodInterface
-    {
-        return $this->decoratedFactory->createNew();
-    }
-
-    public function createWithGateway(string $gatewayFactory): PaymentMethodInterface
-    {
-        /** @var GatewayConfigInterface $gatewayConfig */
-        $gatewayConfig = $this->gatewayConfigFactory->createNew();
-        $gatewayConfig->setFactoryName($gatewayFactory);
-
-        /** @var PaymentMethodInterface $paymentMethod */
-        $paymentMethod = $this->decoratedFactory->createNew();
-        $paymentMethod->setGatewayConfig($gatewayConfig);
-
-        return $paymentMethod;
     }
 }

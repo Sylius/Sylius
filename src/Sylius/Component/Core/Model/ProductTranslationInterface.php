@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Product\Model\ProductTranslationInterface as BaseProductTranslationInterface;
+interface_exists(\Sylius\Core\Model\ProductTranslationInterface::class);
 
-interface ProductTranslationInterface extends BaseProductTranslationInterface
-{
-    public function getShortDescription(): ?string;
-
-    public function setShortDescription(?string $shortDescription): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ProductTranslationInterface" instead. */
+    interface ProductTranslationInterface extends \Sylius\Core\Model\ProductTranslationInterface
+    {
+    }
 }

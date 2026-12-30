@@ -13,41 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-class ChannelPricingLogEntry implements ChannelPricingLogEntryInterface
-{
-    /** @var mixed|null */
-    protected $id;
+class_exists(\Sylius\Core\Model\ChannelPricingLogEntry::class);
 
-    public function __construct(
-        protected ChannelPricingInterface $channelPricing,
-        protected \DateTimeInterface $loggedAt,
-        protected int $price,
-        protected ?int $originalPrice,
-    ) {
-    }
-
-    public function getId()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ChannelPricingLogEntry" instead. */
+    class ChannelPricingLogEntry extends \Sylius\Core\Model\ChannelPricingLogEntry
     {
-        return $this->id;
-    }
-
-    public function getChannelPricing(): ChannelPricingInterface
-    {
-        return $this->channelPricing;
-    }
-
-    public function getPrice(): int
-    {
-        return $this->price;
-    }
-
-    public function getOriginalPrice(): ?int
-    {
-        return $this->originalPrice;
-    }
-
-    public function getLoggedAt(): \DateTimeInterface
-    {
-        return $this->loggedAt;
     }
 }

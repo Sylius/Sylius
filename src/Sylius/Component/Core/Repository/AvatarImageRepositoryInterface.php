@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Sylius\Component\Core\Model\ImageInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Core\Repository\AvatarImageRepositoryInterface::class);
 
-/**
- * @template T of ImageInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface AvatarImageRepositoryInterface extends RepositoryInterface
-{
-    public function findOneByOwnerId(string $id): ?ImageInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\AvatarImageRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\ImageInterface
+     *
+     * @extends \Sylius\Core\Repository\AvatarImageRepositoryInterface<T>
+     */
+    interface AvatarImageRepositoryInterface extends \Sylius\Core\Repository\AvatarImageRepositoryInterface
+    {
+    }
 }

@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Provider;
 
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
+interface_exists(\Sylius\Core\Provider\CatalogPromotionVariantsProviderInterface::class);
 
-interface CatalogPromotionVariantsProviderInterface
-{
-    /** @return array<mixed> */
-    public function provideEligibleVariants(CatalogPromotionInterface $catalogPromotion): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\CatalogPromotionVariantsProviderInterface" instead. */
+    interface CatalogPromotionVariantsProviderInterface extends \Sylius\Core\Provider\CatalogPromotionVariantsProviderInterface
+    {
+    }
 }

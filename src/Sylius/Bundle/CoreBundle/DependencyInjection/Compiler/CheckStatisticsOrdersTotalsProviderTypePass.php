@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+class_exists(\Sylius\Core\Symfony\DependencyInjection\Compiler\CheckStatisticsOrdersTotalsProviderTypePass::class);
 
-final class CheckStatisticsOrdersTotalsProviderTypePass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\DependencyInjection\Compiler\CheckStatisticsOrdersTotalsProviderTypePass" instead. */
+    final class CheckStatisticsOrdersTotalsProviderTypePass extends \Sylius\Core\Symfony\DependencyInjection\Compiler\CheckStatisticsOrdersTotalsProviderTypePass
     {
-        if (!$container->hasParameter('sylius_core.orders_statistics.intervals_map')) {
-            return;
-        }
-
-        $intervalsTypes = $container->getParameter('sylius_core.orders_statistics.intervals_map');
-        $ordersTotalsProviderTypes = [];
-
-        foreach ($container->findTaggedServiceIds('sylius.statistics.orders_totals_provider') as $attributes) {
-            foreach ($attributes as $attribute) {
-                if (!isset($attribute['type'])) {
-                    throw new \InvalidArgumentException('Tagged orders totals providers need to have `type` attribute.');
-                }
-
-                $ordersTotalsProviderTypes[] = $attribute['type'];
-            }
-        }
-
-        foreach ($intervalsTypes as $type => $interval) {
-            if (!in_array($type, $ordersTotalsProviderTypes, true)) {
-                throw new \InvalidArgumentException(sprintf('There is no orders totals provider for interval type "%s"', $type));
-            }
-        }
     }
 }

@@ -17,13 +17,13 @@ use Doctrine\ORM\EntityManagerInterface;
 use Fidry\AliceDataFixtures\LoaderInterface;
 use Fidry\AliceDataFixtures\Persistence\PurgeMode;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Core\Model\Order;
-use Sylius\Component\Core\Model\Payment;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Payment\Factory\PaymentRequestFactoryInterface;
 use Sylius\Component\Payment\Model\PaymentRequestInterface;
 use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
+use Sylius\Core\Model\Order;
+use Sylius\Core\Model\Payment;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class PaymentRequestRepositoryTest extends KernelTestCase

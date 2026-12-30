@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\OrderProcessing;
+namespace Tests\Sylius\Core\OrderProcessing;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\OrderItemUnitInterface;
-use Sylius\Component\Core\OrderProcessing\OrderItemUnitAdjustmentsPreloader;
-use Sylius\Component\Core\Repository\OrderItemUnitRepositoryInterface;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\OrderItemUnitInterface;
+use Sylius\Core\OrderProcessing\OrderItemUnitAdjustmentsPreloader;
+use Sylius\Core\Repository\OrderItemUnitRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderItemUnitAdjustmentsPreloaderTest extends TestCase

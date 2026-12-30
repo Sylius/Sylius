@@ -83,7 +83,7 @@
                 class="ApiPlatform\Metadata\Post"
                 uriTemplate="/shop/customers/verification-request"
                 messenger="input"
-                input="Sylius\Bundle\CoreBundle\Command\Account\ResendVerificationEmail"
+                input="Sylius\Core\Command\Account\ResendVerificationEmail"
                 output="false"
                 status="202"
                 read="false"

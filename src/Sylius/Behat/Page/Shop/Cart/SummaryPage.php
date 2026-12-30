@@ -15,7 +15,7 @@ namespace Sylius\Behat\Page\Shop\Cart;
 
 use Behat\Mink\Exception\ElementNotFoundException;
 use Sylius\Behat\Page\Shop\Page as ShopPage;
-use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductInterface;
 
 class SummaryPage extends ShopPage implements SummaryPageInterface
 {

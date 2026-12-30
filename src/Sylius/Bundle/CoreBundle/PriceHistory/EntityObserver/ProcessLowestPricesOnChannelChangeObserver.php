@@ -13,49 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\EntityObserver;
 
-use Sylius\Bundle\CoreBundle\PriceHistory\CommandDispatcher\ApplyLowestPriceOnChannelPricingsCommandDispatcherInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\PriceHistory\EntityObserver\ProcessLowestPricesOnChannelChangeObserver::class);
 
-final class ProcessLowestPricesOnChannelChangeObserver implements EntityObserverInterface
-{
-    /** @var array<mixed> */
-    private array $channelsCurrentlyProcessed = [];
-
-    public function __construct(private ApplyLowestPriceOnChannelPricingsCommandDispatcherInterface $commandDispatcher)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\PriceHistory\EntityObserver\ProcessLowestPricesOnChannelChangeObserver" instead. */
+    final class ProcessLowestPricesOnChannelChangeObserver extends \Sylius\Core\PriceHistory\EntityObserver\ProcessLowestPricesOnChannelChangeObserver
     {
-    }
-
-    public function onChange(object $entity): void
-    {
-        Assert::isInstanceOf($entity, ChannelInterface::class);
-
-        $this->channelsCurrentlyProcessed = [(string) $entity->getCode() => true];
-
-        $this->commandDispatcher->applyWithinChannel($entity);
-
-        unset($this->channelsCurrentlyProcessed[(string) $entity->getCode()]);
-    }
-
-    public function supports(object $entity): bool
-    {
-        return
-            $entity instanceof ChannelInterface &&
-            !isset($this->channelsCurrentlyProcessed[$entity->getCode()]) &&
-            $this->hasNewPriceHistoryConfig($entity)
-        ;
-    }
-
-    public function observedFields(): array
-    {
-        return ['channelPriceHistoryConfig'];
-    }
-
-    private function hasNewPriceHistoryConfig(ChannelInterface $channel): bool
-    {
-        return
-            (null !== $config = $channel->getChannelPriceHistoryConfig()) &&
-            null === $config->getId()
-        ;
     }
 }

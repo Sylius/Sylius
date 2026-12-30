@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Statistics\Registry;
 
-use Sylius\Component\Core\Statistics\Provider\OrdersCount\OrdersCountProviderInterface;
+interface_exists(\Sylius\Core\Statistics\Registry\OrdersCountProviderRegistryInterface::class);
 
-interface OrdersCountProviderRegistryInterface
-{
-    public function getByType(string $type): OrdersCountProviderInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Statistics\Registry\OrdersCountProviderRegistryInterface" instead. */
+    interface OrdersCountProviderRegistryInterface extends \Sylius\Core\Statistics\Registry\OrdersCountProviderRegistryInterface
+    {
+    }
 }

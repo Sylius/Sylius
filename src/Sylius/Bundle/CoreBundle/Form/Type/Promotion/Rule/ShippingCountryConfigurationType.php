@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Promotion\Rule;
 
-use Sylius\Bundle\AddressingBundle\Form\Type\CountryCodeChoiceType;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Type\Promotion\Rule\ShippingCountryConfigurationType::class);
 
-final class ShippingCountryConfigurationType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Promotion\Rule\ShippingCountryConfigurationType" instead. */
+    final class ShippingCountryConfigurationType extends \Sylius\Core\Symfony\Form\Type\Promotion\Rule\ShippingCountryConfigurationType
     {
-        $builder
-            ->add('country', CountryCodeChoiceType::class, [
-                'label' => 'sylius.form.promotion_rule.shipping_country_configuration.country',
-                'placeholder' => 'sylius.form.country.select',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_rule_shipping_country_configuration';
     }
 }

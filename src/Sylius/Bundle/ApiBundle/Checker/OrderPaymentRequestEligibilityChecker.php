@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Checker;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\OrderCheckoutStates;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\OrderCheckoutStates;
 
 final readonly class OrderPaymentRequestEligibilityChecker implements OrderPaymentRequestEligibilityCheckerInterface
 {

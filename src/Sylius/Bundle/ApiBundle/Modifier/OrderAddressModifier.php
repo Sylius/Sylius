@@ -15,9 +15,9 @@ namespace Sylius\Bundle\ApiBundle\Modifier;
 
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\ApiBundle\Mapper\AddressMapperInterface;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\OrderCheckoutTransitions;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\OrderCheckoutTransitions;
 use Webmozart\Assert\Assert;
 
 final readonly class OrderAddressModifier implements OrderAddressModifierInterface

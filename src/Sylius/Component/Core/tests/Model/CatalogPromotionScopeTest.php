@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\CatalogPromotionScope;
-use Sylius\Component\Core\Model\CatalogPromotionScopeInterface;
+use Sylius\Core\Model\CatalogPromotionScope;
+use Sylius\Core\Model\CatalogPromotionScopeInterface;
 
 final class CatalogPromotionScopeTest extends TestCase
 {

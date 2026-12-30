@@ -21,7 +21,7 @@ use Sylius\Bundle\ApiBundle\Command\Checkout\UpdateCart;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\CorrectOrderAddress;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\CorrectOrderAddressValidator;
 use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Core\Model\AddressInterface;
+use Sylius\Core\Model\AddressInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidatorInterface;

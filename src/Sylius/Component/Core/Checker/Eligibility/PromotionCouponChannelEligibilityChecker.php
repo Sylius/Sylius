@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Checker\Eligibility;
 
-use Sylius\Component\Channel\Model\ChannelAwareInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
-use Sylius\Component\Promotion\Model\PromotionCouponInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Checker\Eligibility\PromotionCouponChannelEligibilityChecker::class);
 
-final class PromotionCouponChannelEligibilityChecker implements PromotionCouponEligibilityCheckerInterface
-{
-    public function isEligible(PromotionSubjectInterface $promotionSubject, PromotionCouponInterface $promotionCoupon): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Checker\Eligibility\PromotionCouponChannelEligibilityChecker" instead. */
+    final class PromotionCouponChannelEligibilityChecker extends \Sylius\Core\Checker\Eligibility\PromotionCouponChannelEligibilityChecker
     {
-        Assert::isInstanceOf($promotionSubject, ChannelAwareInterface::class);
-        $orderChannel = $promotionSubject->getChannel();
-        Assert::notNull($orderChannel);
-
-        $promotion = $promotionCoupon->getPromotion();
-        Assert::isInstanceOf($promotion, PromotionInterface::class);
-
-        return $promotion->hasChannel($orderChannel);
     }
 }

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Type;
 
-use Sylius\Bundle\CoreBundle\Form\Type\User\ShopUserRegistrationType as BaseShopUserRegistrationType;
+use Sylius\Core\Symfony\Form\Type\User\ShopUserRegistrationType as BaseShopUserRegistrationType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;

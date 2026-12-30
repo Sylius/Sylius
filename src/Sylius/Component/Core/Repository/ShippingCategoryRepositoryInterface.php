@@ -13,16 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Core\Repository\ShippingCategoryRepositoryInterface::class);
 
-/**
- * @template T of ShippingCategoryInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ShippingCategoryRepositoryInterface extends RepositoryInterface
-{
-    public function createListQueryBuilder(): QueryBuilder;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\ShippingCategoryRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Component\Shipping\Model\ShippingCategoryInterface
+     *
+     * @extends \Sylius\Core\Repository\ShippingCategoryRepositoryInterface<T>
+     */
+    interface ShippingCategoryRepositoryInterface extends \Sylius\Core\Repository\ShippingCategoryRepositoryInterface
+    {
+    }
 }

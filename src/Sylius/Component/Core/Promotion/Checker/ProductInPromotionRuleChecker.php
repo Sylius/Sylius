@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Checker;
 
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Promotion\Checker\Rule\ContainsProductRuleChecker;
-use Sylius\Component\Promotion\Model\PromotionRuleInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+class_exists(\Sylius\Core\Promotion\Checker\ProductInPromotionRuleChecker::class);
 
-final class ProductInPromotionRuleChecker implements ProductInPromotionRuleCheckerInterface
-{
-    /** @param RepositoryInterface<PromotionRuleInterface> $promotionRuleRepository */
-    public function __construct(private RepositoryInterface $promotionRuleRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Checker\ProductInPromotionRuleChecker" instead. */
+    final class ProductInPromotionRuleChecker extends \Sylius\Core\Promotion\Checker\ProductInPromotionRuleChecker
     {
-    }
-
-    public function isInUse(ProductInterface $product): bool
-    {
-        $promotionRules = $this->promotionRuleRepository->findBy(['type' => ContainsProductRuleChecker::TYPE]);
-
-        /** @var PromotionRuleInterface $promotionRule */
-        foreach ($promotionRules as $promotionRule) {
-            $configuration = $promotionRule->getConfiguration();
-
-            if ($product->getCode() === $configuration['product_code']) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

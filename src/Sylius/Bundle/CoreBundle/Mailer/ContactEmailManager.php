@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Mailer;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Mailer\Sender\SenderInterface;
+class_exists(\Sylius\Core\Mailer\ContactEmailManager::class);
 
-final class ContactEmailManager implements ContactEmailManagerInterface
-{
-    public function __construct(private SenderInterface $emailSender)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Mailer\ContactEmailManager" instead. */
+    final class ContactEmailManager extends \Sylius\Core\Mailer\ContactEmailManager
     {
-    }
-
-    public function sendContactRequest(
-        array $data,
-        array $recipients,
-        ChannelInterface $channel,
-        string $localeCode,
-    ): void {
-        $this->emailSender->send(
-            Emails::CONTACT_REQUEST,
-            $recipients,
-            [
-                'data' => $data,
-                'channel' => $channel,
-                'localeCode' => $localeCode,
-            ],
-            [],
-            [$data['email']],
-        );
     }
 }

@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Twig;
 
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+class_exists(\Sylius\Core\Twig\BundleLoadedCheckerExtension::class);
 
-final class BundleLoadedCheckerExtension extends AbstractExtension
-{
-    /** @param array<string> $listOfBundles */
-    public function __construct(private array $listOfBundles)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Twig\BundleLoadedCheckerExtension" instead. */
+    final class BundleLoadedCheckerExtension extends \Sylius\Core\Twig\BundleLoadedCheckerExtension
     {
-    }
-
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('sylius_bundle_loaded_checker', [$this, 'isBundleLoaded']),
-        ];
-    }
-
-    public function isBundleLoaded(string $bundleName): bool
-    {
-        return array_key_exists($bundleName, $this->listOfBundles);
     }
 }

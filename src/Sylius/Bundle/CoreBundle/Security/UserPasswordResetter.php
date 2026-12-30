@@ -13,42 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Security;
 
-use Sylius\Bundle\UserBundle\Exception\UserNotFoundException;
-use Sylius\Component\User\Model\UserInterface;
-use Sylius\Component\User\Repository\UserRepositoryInterface;
-use Sylius\Component\User\Security\PasswordUpdaterInterface;
+class_exists(\Sylius\Core\Security\UserPasswordResetter::class);
 
-final readonly class UserPasswordResetter implements UserPasswordResetterInterface
-{
-    public function __construct(
-        private UserRepositoryInterface $userRepository,
-        private PasswordUpdaterInterface $passwordUpdater,
-        private string $tokenTtl,
-    ) {
-    }
-
-    /**
-     * @throws UserNotFoundException
-     */
-    public function reset(string $token, string $password): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Security\UserPasswordResetter" instead. */
+    final readonly class UserPasswordResetter extends \Sylius\Core\Security\UserPasswordResetter
     {
-        /** @var UserInterface|null $user */
-        $user = $this->userRepository->findOneBy(['passwordResetToken' => $token]);
-
-        if (null === $user) {
-            throw new UserNotFoundException(message: sprintf('No user found with reset token: %s', $token));
-        }
-
-        $lifetime = new \DateInterval($this->tokenTtl);
-
-        if (!$user->isPasswordRequestNonExpired($lifetime)) {
-            throw new \InvalidArgumentException('Password reset token has expired');
-        }
-
-        $user->setPlainPassword($password);
-
-        $this->passwordUpdater->updatePassword($user);
-        $user->setPasswordResetToken(null);
-        $user->setPasswordRequestedAt(null);
     }
 }

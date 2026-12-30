@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Behat\Service\Factory;
 
-use Sylius\Component\Core\Factory\AddressFactoryInterface as BaseAddressFactoryInterface;
-use Sylius\Component\Core\Model\AddressInterface;
+use Sylius\Core\Factory\AddressFactoryInterface as BaseAddressFactoryInterface;
+use Sylius\Core\Model\AddressInterface;
 
 /** @extends BaseAddressFactoryInterface<AddressInterface> */
 interface AddressFactoryInterface extends BaseAddressFactoryInterface

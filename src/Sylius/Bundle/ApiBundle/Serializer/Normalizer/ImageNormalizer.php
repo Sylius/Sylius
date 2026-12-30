@@ -16,7 +16,7 @@ namespace Sylius\Bundle\ApiBundle\Serializer\Normalizer;
 use ApiPlatform\Metadata\Exception\InvalidArgumentException;
 use Liip\ImagineBundle\Exception\Imagine\Filter\NonExistingFilterException;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
-use Sylius\Component\Core\Model\ImageInterface;
+use Sylius\Core\Model\ImageInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;

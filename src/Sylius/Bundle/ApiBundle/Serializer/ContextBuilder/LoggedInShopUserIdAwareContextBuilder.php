@@ -15,7 +15,7 @@ namespace Sylius\Bundle\ApiBundle\Serializer\ContextBuilder;
 
 use ApiPlatform\State\SerializerContextBuilderInterface;
 use Sylius\Bundle\ApiBundle\Context\UserContextInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
+use Sylius\Core\Model\ShopUserInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 final class LoggedInShopUserIdAwareContextBuilder extends AbstractInputContextBuilder

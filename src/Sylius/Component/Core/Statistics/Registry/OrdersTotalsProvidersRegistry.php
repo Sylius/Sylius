@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Statistics\Registry;
 
-use Sylius\Component\Core\Statistics\Provider\OrdersTotals\OrdersTotalsProviderInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Statistics\Registry\OrdersTotalsProvidersRegistry::class);
 
-final class OrdersTotalsProvidersRegistry implements OrdersTotalsProviderRegistryInterface, StatisticsProviderRegistryInterface
-{
-    /** @var array<string, OrdersTotalsProviderInterface> */
-    private array $ordersTotalProviders;
-
-    /**
-     * @param \Traversable<string, OrdersTotalsProviderInterface> $ordersTotalsProviders
-     */
-    public function __construct(\Traversable $ordersTotalsProviders)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Statistics\Registry\OrdersTotalsProvidersRegistry" instead. */
+    final class OrdersTotalsProvidersRegistry extends \Sylius\Core\Statistics\Registry\OrdersTotalsProvidersRegistry
     {
-        $this->ordersTotalProviders = iterator_to_array($ordersTotalsProviders);
-    }
-
-    public function getByType(string $type): OrdersTotalsProviderInterface
-    {
-        Assert::keyExists($this->ordersTotalProviders, $type);
-
-        return $this->ordersTotalProviders[$type];
     }
 }

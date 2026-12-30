@@ -11,21 +11,21 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ImageInterface;
-use Sylius\Component\Core\Model\ImagesAwareInterface;
-use Sylius\Component\Core\Model\Product;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductTaxonInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Product\Model\Product as BaseProduct;
+use Sylius\Core\Model\ImageInterface;
+use Sylius\Core\Model\ImagesAwareInterface;
+use Sylius\Core\Model\Product;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductTaxonInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\TaxonInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductTest extends TestCase

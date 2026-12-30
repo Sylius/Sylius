@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Checker;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+class_exists(\Sylius\Core\Checker\OrderPaymentMethodSelectionRequirementChecker::class);
 
-final class OrderPaymentMethodSelectionRequirementChecker implements OrderPaymentMethodSelectionRequirementCheckerInterface
-{
-    public function __construct(private PaymentMethodsResolverInterface $paymentMethodsResolver)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Checker\OrderPaymentMethodSelectionRequirementChecker" instead. */
+    final class OrderPaymentMethodSelectionRequirementChecker extends \Sylius\Core\Checker\OrderPaymentMethodSelectionRequirementChecker
     {
-    }
-
-    public function isPaymentMethodSelectionRequired(OrderInterface $order): bool
-    {
-        if ($order->getTotal() <= 0) {
-            return false;
-        }
-
-        if (!$order->getChannel()->isSkippingPaymentStepAllowed() || $order->getPayments()->isEmpty()) {
-            return true;
-        }
-
-        foreach ($order->getPayments() as $payment) {
-            $supportedMethods = $this->paymentMethodsResolver->getSupportedMethods($payment);
-
-            if (count($supportedMethods) !== 1) {
-                return true;
-            }
-
-            $currentMethod = $payment->getMethod();
-            if (null !== $currentMethod && !in_array($currentMethod, $supportedMethods, true)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

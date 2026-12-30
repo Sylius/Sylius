@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CommandDispatcher;
 
-use Sylius\Bundle\CoreBundle\Command\Admin\Account\ResetPassword;
-use Symfony\Component\Messenger\MessageBusInterface;
+class_exists(\Sylius\Core\Symfony\CommandDispatcher\ResetPasswordDispatcher::class);
 
-final class ResetPasswordDispatcher implements ResetPasswordDispatcherInterface
-{
-    public function __construct(private MessageBusInterface $messageBus)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\CommandDispatcher\ResetPasswordDispatcher" instead. */
+    final class ResetPasswordDispatcher extends \Sylius\Core\Symfony\CommandDispatcher\ResetPasswordDispatcher
     {
-    }
-
-    public function dispatch(string $token, string $password): void
-    {
-        $this->messageBus->dispatch(new ResetPassword($token, $password));
     }
 }

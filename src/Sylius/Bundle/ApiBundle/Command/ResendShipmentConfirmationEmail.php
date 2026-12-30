@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Command;
 
 use Sylius\Bundle\ApiBundle\Attribute\ShipmentIdAware;
-use Sylius\Bundle\CoreBundle\Command\ResendShipmentConfirmationEmail as BaseResendShipmentConfirmationEmail;
+use Sylius\Core\Command\ResendShipmentConfirmationEmail as BaseResendShipmentConfirmationEmail;
 
 #[ShipmentIdAware]
 class ResendShipmentConfirmationEmail extends BaseResendShipmentConfirmationEmail

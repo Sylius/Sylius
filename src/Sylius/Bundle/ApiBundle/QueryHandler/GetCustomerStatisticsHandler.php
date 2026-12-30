@@ -14,11 +14,11 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\QueryHandler;
 
 use Sylius\Bundle\ApiBundle\Query\GetCustomerStatistics;
-use Sylius\Component\Core\Customer\Statistics\CustomerStatistics;
-use Sylius\Component\Core\Customer\Statistics\CustomerStatisticsProviderInterface;
-use Sylius\Component\Core\Exception\CustomerNotFoundException;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Repository\CustomerRepositoryInterface;
+use Sylius\Core\Customer\Statistics\CustomerStatistics;
+use Sylius\Core\Customer\Statistics\CustomerStatisticsProviderInterface;
+use Sylius\Core\Exception\CustomerNotFoundException;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Repository\CustomerRepositoryInterface;
 
 final readonly class GetCustomerStatisticsHandler
 {

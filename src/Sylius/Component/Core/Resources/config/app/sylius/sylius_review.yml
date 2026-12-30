@@ -1,0 +1,15 @@
+# This file is part of the Sylius package.
+# (c) Sylius Sp. z o.o.
+
+sylius_review:
+    resources:
+        product:
+            subject: "%sylius.model.product.class%"
+            review:
+                classes:
+                    model: Sylius\Core\Model\ProductReview
+                    repository: Sylius\Core\Doctrine\ORM\ProductReviewRepository
+                    form: Sylius\Core\Symfony\Form\Type\Product\ProductReviewType
+            reviewer:
+                classes:
+                    model: "%sylius.model.customer.class%"

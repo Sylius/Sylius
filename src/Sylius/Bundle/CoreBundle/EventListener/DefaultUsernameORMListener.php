@@ -13,55 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Event\OnFlushEventArgs;
-use Doctrine\ORM\UnitOfWork;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\EventListener\DefaultUsernameORMListener::class);
 
-/**
- * Keeps user's username synchronized with email.
- */
-final class DefaultUsernameORMListener
-{
-    public function onFlush(OnFlushEventArgs $onFlushEventArgs): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\EventListener\DefaultUsernameORMListener" instead. */
+    final class DefaultUsernameORMListener extends \Sylius\Core\Doctrine\ORM\EventListener\DefaultUsernameORMListener
     {
-        $entityManager = $onFlushEventArgs->getObjectManager();
-        $unitOfWork = $entityManager->getUnitOfWork();
-
-        $this->processEntities($unitOfWork->getScheduledEntityInsertions(), $entityManager, $unitOfWork);
-        $this->processEntities($unitOfWork->getScheduledEntityUpdates(), $entityManager, $unitOfWork);
-    }
-
-    /** @param array<mixed> $entities */
-    private function processEntities(array $entities, EntityManagerInterface $entityManager, UnitOfWork $unitOfWork): void
-    {
-        foreach ($entities as $entity) {
-            if (!$entity instanceof ShopUserInterface && !$entity instanceof CustomerInterface) {
-                continue;
-            }
-
-            if ($entity instanceof ShopUserInterface) {
-                $user = $entity;
-                $customer = $user->getCustomer();
-            } else {
-                $customer = $entity;
-                $user = $customer->getUser();
-            }
-
-            if (!$customer || !$user) {
-                continue;
-            }
-
-            if ($customer->getEmail() === $user->getUsername() && $customer->getEmailCanonical() === $user->getUsernameCanonical()) {
-                continue;
-            }
-
-            $user->setUsername($customer->getEmail());
-            $user->setUsernameCanonical($customer->getEmailCanonical());
-
-            $userMetadata = $entityManager->getClassMetadata($user::class);
-            $unitOfWork->recomputeSingleEntityChangeSet($userMetadata, $user);
-        }
     }
 }

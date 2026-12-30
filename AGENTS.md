@@ -7,9 +7,9 @@ Guidelines for AI assistants contributing to Sylius.
 When working on specific areas, check these files for patterns:
 
 ### Entities & Models
-- Entity pattern: `src/Sylius/Component/Core/Model/Product.php`
-- Interface pattern: `src/Sylius/Component/Core/Model/ProductInterface.php`
-- Doctrine mapping: `src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/`
+- Entity pattern: `src/Sylius/Component/Core/src/Model/Product.php`
+- Interface pattern: `src/Sylius/Component/Core/src/Model/ProductInterface.php`
+- Doctrine mapping: `src/Sylius/Component/Core/Resources/config/doctrine/model/`
 
 ### API Platform 4.x
 - Resource definitions: `src/Sylius/Bundle/ApiBundle/Resources/config/api_platform/resources/`
@@ -31,10 +31,10 @@ When working on specific areas, check these files for patterns:
 - Behat contexts: `src/Sylius/Behat/Context/`
 
 ### Migrations
-- Location: `src/Sylius/Bundle/CoreBundle/Migrations/`
+- Location: `src/Sylius/Component/Core/Migrations/` (their namespace remains `Sylius\Bundle\CoreBundle\Migrations`, which is stored in the databases)
 - **ALWAYS create TWO migrations**: one for MySQL, one for PostgreSQL
-- MySQL: extend `Sylius\Bundle\CoreBundle\Doctrine\Migrations\AbstractMigration`
-- PostgreSQL: extend `Sylius\Bundle\CoreBundle\Doctrine\Migrations\AbstractPostgreSQLMigration`
+- MySQL: extend `Sylius\Core\Doctrine\Migrations\AbstractMigration`
+- PostgreSQL: extend `Sylius\Core\Doctrine\Migrations\AbstractPostgreSQLMigration`
 - When reviewing PRs that touch migrations, verify both versions exist
 
 ## General Guidelines

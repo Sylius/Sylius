@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Address:
+Sylius\Core\Model\Address:
     address:
         firstName: "John"
         lastName: "Doe"

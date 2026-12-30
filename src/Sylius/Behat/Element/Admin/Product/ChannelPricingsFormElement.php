@@ -15,7 +15,7 @@ namespace Sylius\Behat\Element\Admin\Product;
 
 use Sylius\Behat\Element\Admin\Crud\FormElement as BaseFormElement;
 use Sylius\Behat\Service\DriverHelper;
-use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelInterface;
 
 class ChannelPricingsFormElement extends BaseFormElement implements ChannelPricingsFormElementInterface
 {

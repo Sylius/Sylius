@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\ChannelDefaultLocaleEnabledValidator::class);
 
-final class ChannelDefaultLocaleEnabledValidator extends ConstraintValidator
-{
-    public function validate(mixed $value, Constraint $constraint): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\ChannelDefaultLocaleEnabledValidator" instead. */
+    final class ChannelDefaultLocaleEnabledValidator extends \Sylius\Core\Symfony\Validator\Constraints\ChannelDefaultLocaleEnabledValidator
     {
-        /** @var ChannelDefaultLocaleEnabled $constraint */
-        Assert::isInstanceOf($constraint, ChannelDefaultLocaleEnabled::class);
-
-        /** @var ChannelInterface $value */
-        Assert::isInstanceOf($value, ChannelInterface::class);
-
-        $defaultLocale = $value->getDefaultLocale();
-        if ($defaultLocale !== null && !$value->hasLocale($defaultLocale)) {
-            $this->context->buildViolation($constraint->message)->atPath('defaultLocale')->addViolation();
-        }
     }
 }

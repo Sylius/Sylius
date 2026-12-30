@@ -13,94 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM\SqlWalker;
 
-use Doctrine\ORM\Query\AST\AggregateExpression;
-use Doctrine\ORM\Query\AST\Functions\FunctionNode;
-use Doctrine\ORM\Query\AST\OrderByClause;
-use Doctrine\ORM\Query\AST\OrderByItem;
-use Doctrine\ORM\Query\AST\PathExpression;
-use Doctrine\ORM\Query\AST\SelectStatement;
-use Doctrine\ORM\Query\SqlWalker;
+class_exists(\Sylius\Core\Doctrine\ORM\SqlWalker\OrderByIdentifierSqlWalker::class);
 
-final class OrderByIdentifierSqlWalker extends SqlWalker
-{
-    public function walkSelectStatement(SelectStatement $AST): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\SqlWalker\OrderByIdentifierSqlWalker" instead. */
+    final class OrderByIdentifierSqlWalker extends \Sylius\Core\Doctrine\ORM\SqlWalker\OrderByIdentifierSqlWalker
     {
-        $dqlAlias = $this->getDqlAlias();
-
-        if (null !== $dqlAlias && $this->isOrderByIdentifierAllowed($AST)) {
-            $this->appendOrderByIdentifiers($AST, $dqlAlias);
-        }
-
-        return parent::walkSelectStatement($AST);
-    }
-
-    private function appendOrderByIdentifiers(SelectStatement $ast, string $dqlAlias): void
-    {
-        $metadata = $this->getMetadataForDqlAlias($dqlAlias);
-        $identifierFieldNames = $metadata->getIdentifierFieldNames();
-
-        if (empty($identifierFieldNames)) {
-            return;
-        }
-
-        if (null === $ast->orderByClause) {
-            $ast->orderByClause = new OrderByClause([]);
-        }
-
-        if (!$metadata->isIdentifierComposite) {
-            $ast->orderByClause->orderByItems[] = $this->createOrderByItem($dqlAlias, $identifierFieldNames[0]);
-
-            return;
-        }
-
-        foreach ($identifierFieldNames as $fieldName) {
-            $ast->orderByClause->orderByItems[] = $this->createOrderByItem($dqlAlias, $fieldName);
-        }
-    }
-
-    private function createOrderByItem(string $dqlAlias, string $fieldName): OrderByItem
-    {
-        $expression = new PathExpression(
-            PathExpression::TYPE_STATE_FIELD | PathExpression::TYPE_SINGLE_VALUED_ASSOCIATION,
-            $dqlAlias,
-            $fieldName,
-        );
-        $expression->type = PathExpression::TYPE_STATE_FIELD;
-
-        $orderByItem = new OrderByItem($expression);
-        $orderByItem->type = 'ASC';
-
-        return $orderByItem;
-    }
-
-    /**
-     * @see https://www.doctrine-project.org/projects/doctrine-orm/en/2.13/cookbook/dql-custom-walkers.html#extending-dql-in-doctrine-orm-custom-ast-walkers
-     */
-    private function getDqlAlias(): ?string
-    {
-        foreach ($this->getQueryComponents() as $dqlAlias => $queryComponent) {
-            if (
-                isset($queryComponent['metadata']) &&
-                null === ($queryComponent['parent'] ?? null) &&
-                0 === ($queryComponent['nestingLevel'] ?? 0)
-            ) {
-                return $dqlAlias;
-            }
-        }
-
-        return null;
-    }
-
-    private function isOrderByIdentifierAllowed(SelectStatement $ast): bool
-    {
-        // false if not sure the identifier is added to the GROUP BY clause
-        if (null !== $ast->groupByClause) {
-            return false;
-        }
-
-        $expression = current($ast->selectClause->selectExpressions)->expression;
-
-        // false if aggregate functions is used
-        return !$expression instanceof AggregateExpression && !$expression instanceof FunctionNode;
     }
 }

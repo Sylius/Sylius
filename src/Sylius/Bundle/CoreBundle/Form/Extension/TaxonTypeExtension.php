@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Sylius\Bundle\CoreBundle\Form\Type\Taxon\TaxonImageType;
-use Sylius\Bundle\TaxonomyBundle\Form\Type\TaxonType;
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\Extension\Core\Type\CollectionType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Extension\TaxonTypeExtension::class);
 
-final class TaxonTypeExtension extends AbstractTypeExtension
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Extension\TaxonTypeExtension" instead. */
+    final class TaxonTypeExtension extends \Sylius\Core\Symfony\Form\Extension\TaxonTypeExtension
     {
-        $builder
-            ->add('images', CollectionType::class, [
-                'entry_type' => TaxonImageType::class,
-                'allow_add' => true,
-                'allow_delete' => true,
-                'by_reference' => false,
-                'label' => 'sylius.form.taxon.images',
-            ])
-        ;
-    }
-
-    public static function getExtendedTypes(): iterable
-    {
-        return [TaxonType::class];
     }
 }

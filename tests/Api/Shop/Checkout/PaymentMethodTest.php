@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Shop\Checkout;
 
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Customer\Model\CustomerInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Sylius\Tests\Api\Utils\OrderPlacerTrait;
 use Symfony\Component\HttpFoundation\Response;

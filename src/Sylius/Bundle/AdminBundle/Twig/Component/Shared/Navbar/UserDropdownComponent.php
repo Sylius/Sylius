@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Twig\Component\Shared\Navbar;
 
 use Sylius\Bundle\AdminBundle\Provider\LoggedInAdminUserProviderInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\AdminUserInterface;
 use Sylius\TwigHooks\Twig\Component\HookableComponentTrait;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;

@@ -17,12 +17,12 @@ use Behat\Behat\Context\Context;
 use Behat\Step\Given;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\ApiBundle\Command\Payment\AddPaymentRequest;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Payment\Factory\PaymentRequestFactoryInterface;
 use Sylius\Component\Payment\Model\PaymentRequestInterface;
 use Sylius\Component\Payment\PaymentRequestTransitions;
 use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 final readonly class PaymentRequestContext implements Context

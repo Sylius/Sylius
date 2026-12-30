@@ -21,10 +21,10 @@ use PHPUnit\Framework\TestCase;
 use stdClass;
 use Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Shop\ProductReview\AcceptedExtension;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionInterface;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\ProductReview;
 use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Core\Model\ProductReview;
+use Sylius\Core\SectionResolver\SectionInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class AcceptedExtensionTest extends TestCase

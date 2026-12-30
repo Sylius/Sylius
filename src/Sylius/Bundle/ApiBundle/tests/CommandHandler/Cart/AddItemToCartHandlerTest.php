@@ -20,14 +20,14 @@ use Sylius\Bundle\ApiBundle\Command\Cart\AddItemToCart;
 use Sylius\Bundle\ApiBundle\CommandHandler\Cart\AddItemToCartHandler;
 use Sylius\Bundle\ApiBundle\Exception\ProductVariantUnprocessableException;
 use Sylius\Bundle\ApiBundle\Exception\UnprocessableCartException;
-use Sylius\Component\Core\Factory\CartItemFactoryInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Core\Repository\ProductVariantRepositoryInterface;
 use Sylius\Component\Order\Modifier\OrderItemQuantityModifierInterface;
 use Sylius\Component\Order\Modifier\OrderModifierInterface;
+use Sylius\Core\Factory\CartItemFactoryInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Repository\ProductVariantRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class AddItemToCartHandlerTest extends TestCase

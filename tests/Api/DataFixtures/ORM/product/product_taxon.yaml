@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product_mug:
         code: 'MUG'
         channels: ['@channel_web']
@@ -8,13 +8,13 @@ Sylius\Component\Core\Model\Product:
         channels: ['@channel_web']
         currentLocale: 'en_US'
 
-Sylius\Component\Core\Model\Taxon:
+Sylius\Core\Model\Taxon:
     taxon_mugs:
         code: 'MUGS'
     taxon_caps:
         code: 'CAPS'
 
-Sylius\Component\Core\Model\ProductTaxon:
+Sylius\Core\Model\ProductTaxon:
     product_mug_taxon_mugs:
         product: '@product_mug'
         taxon: '@taxon_mugs'

@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\Platform;
 
-use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
-use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
+class_exists(\Sylius\Core\Doctrine\Platform\PlatformHelper::class);
 
-final class PlatformHelper
-{
-    private function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\Platform\PlatformHelper" instead. */
+    final class PlatformHelper extends \Sylius\Core\Doctrine\Platform\PlatformHelper
     {
-    }
-
-    /** Matches both MySQL and MariaDB, as they share the same AbstractMySQLPlatform ancestor. */
-    public static function isMysql(object $platform): bool
-    {
-        return is_a($platform, AbstractMySQLPlatform::class, true);
-    }
-
-    public static function isPostgreSQL(object $platform): bool
-    {
-        return is_a($platform, PostgreSQLPlatform::class, true);
-    }
-
-    /** Compatibility layer for DBAL 3.x (SqlitePlatform) and 4.x (SQLitePlatform). */
-    public static function isSqlite(object $platform): bool
-    {
-        return str_contains(strtolower($platform::class), 'sqliteplatform');
     }
 }

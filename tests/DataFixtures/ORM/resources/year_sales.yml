@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     mug:
         code: "MUG"
         channels: ["@channel"]
@@ -6,7 +6,7 @@ Sylius\Component\Core\Model\Product:
         translations:
             en_US: "@mug_translation"
 
-Sylius\Component\Core\Model\ProductTranslation:
+Sylius\Core\Model\ProductTranslation:
     mug_translation:
         slug: "mug"
         locale: "en_US"
@@ -14,7 +14,7 @@ Sylius\Component\Core\Model\ProductTranslation:
         description: "<paragraph(2)>"
         translatable: "@mug"
 
-Sylius\Component\Core\Model\ProductVariant:
+Sylius\Core\Model\ProductVariant:
     mug_sw:
         code: "MUG_SW"
         product: "@mug"
@@ -35,7 +35,7 @@ Sylius\Component\Core\Model\ProductVariant:
         channelPricings:
             CHANNEL: "@hard_available_mug_channel_pricing"
 
-Sylius\Component\Core\Model\ChannelPricing:
+Sylius\Core\Model\ChannelPricing:
     sw_mug_channel_pricing:
         channelCode: "CHANNEL"
         price: 2000
@@ -56,7 +56,7 @@ Sylius\Component\Product\Model\ProductVariantTranslation:
         name: "Breaking bad mug"
         translatable: "@hard_available_mug"
 
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     order_001:
         channel: "@channel"
         currencyCode: USD
@@ -130,7 +130,7 @@ Sylius\Component\Core\Model\Order:
         paymentState: new
         checkoutCompletedAt: "<(new \\DateTime('2020-01-18 09:30:01'))>"
 
-Sylius\Component\Core\Model\OrderItem:
+Sylius\Core\Model\OrderItem:
     sw_mug_item_1:
         variant: "@mug_sw"
         order: "@order_001"
@@ -156,7 +156,7 @@ Sylius\Component\Core\Model\OrderItem:
         variant: "@mug_sw"
         order: "@expensive_order_002"
 
-Sylius\Component\Core\Model\OrderItemUnit:
+Sylius\Core\Model\OrderItemUnit:
     sw_mug_item_unit1:
         __construct: ["@sw_mug_item_1"]
     sw_mug_item_unit2:
@@ -178,7 +178,7 @@ Sylius\Component\Core\Model\OrderItemUnit:
     expensive_sw_mug_item_unit4:
         __construct: ["@expensive_sw_mug_item_2"]
 
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     channel:
         code: "CHANNEL"
         name: "Channel"
@@ -210,7 +210,7 @@ Sylius\Component\Locale\Model\Locale:
     locale:
         code: en_US
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer_oliver:
         firstName: "Oliver"
         lastName: "Queen"

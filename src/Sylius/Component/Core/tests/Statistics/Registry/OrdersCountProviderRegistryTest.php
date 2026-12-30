@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Statistics\Registry;
+namespace Tests\Sylius\Core\Statistics\Registry;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Statistics\Provider\OrdersCount\OrdersCountProviderInterface;
-use Sylius\Component\Core\Statistics\Registry\OrdersCountProviderRegistry;
-use Sylius\Component\Core\Statistics\Registry\OrdersCountProviderRegistryInterface;
+use Sylius\Core\Statistics\Provider\OrdersCount\OrdersCountProviderInterface;
+use Sylius\Core\Statistics\Registry\OrdersCountProviderRegistry;
+use Sylius\Core\Statistics\Registry\OrdersCountProviderRegistryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrdersCountProviderRegistryTest extends TestCase

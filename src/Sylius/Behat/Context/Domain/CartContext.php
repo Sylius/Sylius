@@ -17,8 +17,8 @@ use Behat\Behat\Context\Context;
 use Behat\Step\Given;
 use Behat\Step\Then;
 use Doctrine\Persistence\ObjectManager;
-use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Order\Remover\ExpiredCartsRemoverInterface;
+use Sylius\Core\Model\OrderInterface;
 use Webmozart\Assert\Assert;
 
 final class CartContext implements Context

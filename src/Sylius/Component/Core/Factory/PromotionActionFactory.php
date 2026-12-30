@@ -13,81 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Core\Promotion\Action\FixedDiscountPromotionActionCommand;
-use Sylius\Component\Core\Promotion\Action\PercentageDiscountPromotionActionCommand;
-use Sylius\Component\Core\Promotion\Action\ShippingPercentageDiscountPromotionActionCommand;
-use Sylius\Component\Core\Promotion\Action\UnitFixedDiscountPromotionActionCommand;
-use Sylius\Component\Core\Promotion\Action\UnitPercentageDiscountPromotionActionCommand;
-use Sylius\Component\Promotion\Model\PromotionActionInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+class_exists(\Sylius\Core\Factory\PromotionActionFactory::class);
 
-/**
- * @template T of PromotionActionInterface
- *
- * @implements PromotionActionFactoryInterface<PromotionActionInterface>
- */
-final class PromotionActionFactory implements PromotionActionFactoryInterface
-{
+if (false) {
     /**
-     * @param FactoryInterface<T> $decoratedFactory
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\PromotionActionFactory" instead.
+     *
+     * @template T of \Sylius\Component\Promotion\Model\PromotionActionInterface
+     *
+     * @extends \Sylius\Core\Factory\PromotionActionFactory<T>
      */
-    public function __construct(private FactoryInterface $decoratedFactory)
+    final class PromotionActionFactory extends \Sylius\Core\Factory\PromotionActionFactory
     {
-    }
-
-    public function createNew(): PromotionActionInterface
-    {
-        return $this->decoratedFactory->createNew();
-    }
-
-    public function createFixedDiscount(int $amount, string $channelCode): PromotionActionInterface
-    {
-        return $this->createAction(
-            FixedDiscountPromotionActionCommand::TYPE,
-            [$channelCode => ['amount' => $amount]],
-        );
-    }
-
-    public function createUnitFixedDiscount(int $amount, string $channelCode): PromotionActionInterface
-    {
-        return $this->createAction(
-            UnitFixedDiscountPromotionActionCommand::TYPE,
-            [$channelCode => ['amount' => $amount]],
-        );
-    }
-
-    public function createPercentageDiscount(float $percentage): PromotionActionInterface
-    {
-        return $this->createAction(
-            PercentageDiscountPromotionActionCommand::TYPE,
-            ['percentage' => $percentage],
-        );
-    }
-
-    public function createUnitPercentageDiscount(float $percentage, string $channelCode): PromotionActionInterface
-    {
-        return $this->createAction(
-            UnitPercentageDiscountPromotionActionCommand::TYPE,
-            [$channelCode => ['percentage' => $percentage]],
-        );
-    }
-
-    public function createShippingPercentageDiscount(float $percentage): PromotionActionInterface
-    {
-        return $this->createAction(
-            ShippingPercentageDiscountPromotionActionCommand::TYPE,
-            ['percentage' => $percentage],
-        );
-    }
-
-    /** @param array<string, mixed> $configuration */
-    private function createAction(string $type, array $configuration): PromotionActionInterface
-    {
-        /** @var PromotionActionInterface $action */
-        $action = $this->createNew();
-        $action->setType($type);
-        $action->setConfiguration($configuration);
-
-        return $action;
     }
 }

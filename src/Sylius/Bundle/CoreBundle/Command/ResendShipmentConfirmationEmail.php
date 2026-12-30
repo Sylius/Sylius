@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Command;
 
-class ResendShipmentConfirmationEmail
-{
-    public function __construct(public readonly mixed $shipmentId)
+class_exists(\Sylius\Core\Command\ResendShipmentConfirmationEmail::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Command\ResendShipmentConfirmationEmail" instead. */
+    class ResendShipmentConfirmationEmail extends \Sylius\Core\Command\ResendShipmentConfirmationEmail
     {
     }
 }

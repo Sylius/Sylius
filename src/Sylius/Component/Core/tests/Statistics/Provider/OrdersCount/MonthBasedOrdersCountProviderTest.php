@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Statistics\Provider\OrdersCount;
+namespace Tests\Sylius\Core\Statistics\Provider\OrdersCount;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Core\Statistics\Provider\OrdersCount\MonthBasedOrdersCountProvider;
-use Sylius\Component\Core\Statistics\Provider\OrdersCount\OrdersCountProviderInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Statistics\Provider\OrdersCount\MonthBasedOrdersCountProvider;
+use Sylius\Core\Statistics\Provider\OrdersCount\OrdersCountProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class MonthBasedOrdersCountProviderTest extends TestCase

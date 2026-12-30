@@ -13,67 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Factory;
 
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+class_exists(\Sylius\Core\Factory\OrderFactory::class);
 
-/**
- * @template T of OrderInterface
- *
- * @implements OrderFactoryInterface<T>
- */
-final class OrderFactory implements OrderFactoryInterface
-{
-    /** @param FactoryInterface<T> $decoratedFactory */
-    public function __construct(
-        private FactoryInterface $decoratedFactory,
-    ) {
-    }
-
-    public function createNew(): OrderInterface
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\OrderFactory" instead.
+     *
+     * @template T of \Sylius\Core\Model\OrderInterface
+     *
+     * @extends \Sylius\Core\Factory\OrderFactory<T>
+     */
+    final class OrderFactory extends \Sylius\Core\Factory\OrderFactory
     {
-        /** @var OrderInterface $order */
-        $order = $this->decoratedFactory->createNew();
-
-        return $order;
-    }
-
-    public function createNewCart(
-        ChannelInterface $channel,
-        ?CustomerInterface $customer,
-        string $localeCode,
-        ?string $tokenValue = null,
-    ): OrderInterface {
-        $cart = $this->createNew();
-        $cart->setState(OrderInterface::STATE_CART);
-        $cart->setChannel($channel);
-        $cart->setLocaleCode($localeCode);
-        $cart->setCurrencyCode($channel->getBaseCurrency()->getCode());
-
-        if (null !== $tokenValue) {
-            $cart->setTokenValue($tokenValue);
-        }
-
-        if (null !== $customer) {
-            $cart->setCustomerWithAuthorization($customer);
-            $cart->setBillingAddress($this->getDefaultAddress($customer));
-        }
-
-        return $cart;
-    }
-
-    private function getDefaultAddress(CustomerInterface $customer): ?AddressInterface
-    {
-        $defaultAddress = $customer->getDefaultAddress();
-        if (null !== $defaultAddress) {
-            $clonedAddress = clone $defaultAddress;
-            $clonedAddress->setCustomer(null);
-
-            return $clonedAddress;
-        }
-
-        return null;
     }
 }

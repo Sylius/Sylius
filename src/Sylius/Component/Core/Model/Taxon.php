@@ -13,71 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
-use Doctrine\Common\Comparable;
-use Sylius\Component\Taxonomy\Model\Taxon as BaseTaxon;
-use Sylius\Component\Taxonomy\Model\TaxonTranslation;
-use Sylius\Resource\Model\TimestampableTrait;
+class_exists(\Sylius\Core\Model\Taxon::class);
 
-class Taxon extends BaseTaxon implements TaxonInterface, Comparable
-{
-    use TimestampableTrait;
-
-    /** @var Collection<array-key, ImageInterface> */
-    protected $images;
-
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\Taxon" instead. */
+    class Taxon extends \Sylius\Core\Model\Taxon
     {
-        parent::__construct();
-
-        $this->createdAt = new \DateTime();
-        $this->images = new ArrayCollection();
-    }
-
-    public function getImages(): Collection
-    {
-        return $this->images;
-    }
-
-    public function getImagesByType(string $type): Collection
-    {
-        return $this->images->filter(function (ImageInterface $image) use ($type): bool {
-            return $type === $image->getType();
-        });
-    }
-
-    public function hasImages(): bool
-    {
-        return !$this->images->isEmpty();
-    }
-
-    public function hasImage(ImageInterface $image): bool
-    {
-        return $this->images->contains($image);
-    }
-
-    public function addImage(ImageInterface $image): void
-    {
-        $image->setOwner($this);
-        $this->images->add($image);
-    }
-
-    public function removeImage(ImageInterface $image): void
-    {
-        if ($this->hasImage($image)) {
-            $image->setOwner(null);
-            $this->images->removeElement($image);
-        }
-    }
-
-    public static function getTranslationClass(): string
-    {
-        return TaxonTranslation::class;
-    }
-
-    public function compareTo($other): int
-    {
-        return $this->code === $other->getCode() ? 0 : 1;
     }
 }

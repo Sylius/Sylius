@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Command\Admin\Account;
 
-class ResetPassword
-{
-    public function __construct(
-        public readonly string $token,
-        #[\SensitiveParameter]
-        public readonly string $newPassword,
-        #[\SensitiveParameter]
-        public readonly ?string $confirmNewPassword = null,
-    ) {
+class_exists(\Sylius\Core\Command\Admin\Account\ResetPassword::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Command\Admin\Account\ResetPassword" instead. */
+    class ResetPassword extends \Sylius\Core\Command\Admin\Account\ResetPassword
+    {
     }
 }

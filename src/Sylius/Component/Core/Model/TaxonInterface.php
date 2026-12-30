@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Taxonomy\Model\TaxonInterface as BaseTaxonInterface;
-use Sylius\Resource\Model\TimestampableInterface;
+interface_exists(\Sylius\Core\Model\TaxonInterface::class);
 
-interface TaxonInterface extends BaseTaxonInterface, ImagesAwareInterface, TimestampableInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\TaxonInterface" instead. */
+    interface TaxonInterface extends \Sylius\Core\Model\TaxonInterface
+    {
+    }
 }

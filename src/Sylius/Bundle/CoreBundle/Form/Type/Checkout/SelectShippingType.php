@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Checkout;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\CollectionType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Type\Checkout\SelectShippingType::class);
 
-final class SelectShippingType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Checkout\SelectShippingType" instead. */
+    final class SelectShippingType extends \Sylius\Core\Symfony\Form\Type\Checkout\SelectShippingType
     {
-        $builder->add('shipments', CollectionType::class, [
-            'entry_type' => ShipmentType::class,
-            'label' => false,
-        ]);
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_checkout_select_shipping';
     }
 }

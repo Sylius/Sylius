@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Page\Shop\Cart;
 
 use Sylius\Behat\Page\Shop\PageInterface as ShopPageInterface;
-use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductInterface;
 
 interface SummaryPageInterface extends ShopPageInterface
 {

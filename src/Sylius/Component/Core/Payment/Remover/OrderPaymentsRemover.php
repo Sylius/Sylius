@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Payment\Remover;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Payment\ClaimedByGatewayCheckerTrait;
-use Sylius\Component\Payment\Model\PaymentInterface;
+class_exists(\Sylius\Core\Payment\Remover\OrderPaymentsRemover::class);
 
-final class OrderPaymentsRemover implements OrderPaymentsRemoverInterface
-{
-    use ClaimedByGatewayCheckerTrait;
-
-    public function canRemovePayments(OrderInterface $order): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Payment\Remover\OrderPaymentsRemover" instead. */
+    final class OrderPaymentsRemover extends \Sylius\Core\Payment\Remover\OrderPaymentsRemover
     {
-        return 0 === $order->getTotal();
-    }
-
-    public function removePayments(OrderInterface $order): void
-    {
-        $removablePayments = $order->getPayments()->filter(function (PaymentInterface $payment): bool {
-            return $payment->getState() === PaymentInterface::STATE_CART && !$this->isClaimedByGateway($payment);
-        });
-
-        foreach ($removablePayments as $payment) {
-            $order->removePayment($payment);
-        }
     }
 }

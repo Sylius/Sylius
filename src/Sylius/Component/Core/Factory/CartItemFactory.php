@@ -13,53 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Order\Modifier\OrderItemQuantityModifierInterface;
-use Sylius\Component\Product\Resolver\ProductVariantResolverInterface;
-use Sylius\Resource\Factory\FactoryInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Factory\CartItemFactory::class);
 
-/**
- * @template T of OrderItemInterface
- *
- * @implements CartItemFactoryInterface<T>
- */
-final readonly class CartItemFactory implements CartItemFactoryInterface
-{
-    /** @param FactoryInterface<T> $decoratedFactory */
-    public function __construct(
-        private FactoryInterface $decoratedFactory,
-        private ProductVariantResolverInterface $variantResolver,
-        private OrderItemQuantityModifierInterface $orderItemQuantityModifier,
-    ) {
-    }
-
-    public function createNew(): OrderItemInterface
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\CartItemFactory" instead.
+     *
+     * @template T of \Sylius\Core\Model\OrderItemInterface
+     *
+     * @extends \Sylius\Core\Factory\CartItemFactory<T>
+     */
+    final readonly class CartItemFactory extends \Sylius\Core\Factory\CartItemFactory
     {
-        return $this->decoratedFactory->createNew();
-    }
-
-    public function createForProduct(ProductInterface $product): OrderItemInterface
-    {
-        /** @var OrderItemInterface $cartItem */
-        $cartItem = $this->createNew();
-        $variant = $this->variantResolver->getVariant($product);
-        Assert::nullOrIsInstanceOf($variant, ProductVariantInterface::class);
-        $cartItem->setVariant($variant);
-        $this->orderItemQuantityModifier->modify($cartItem, 1);
-
-        return $cartItem;
-    }
-
-    public function createForCart(OrderInterface $order): OrderItemInterface
-    {
-        /** @var OrderItemInterface $cartItem */
-        $cartItem = $this->createNew();
-        $cartItem->setOrder($order);
-
-        return $cartItem;
     }
 }

@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Exception;
+namespace Tests\Sylius\Core\Exception;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Exception\MissingChannelConfigurationException;
+use Sylius\Core\Exception\MissingChannelConfigurationException;
 
 final class MissingChannelConfigurationExceptionTest extends TestCase
 {

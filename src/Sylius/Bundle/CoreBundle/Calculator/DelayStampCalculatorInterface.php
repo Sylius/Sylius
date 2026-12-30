@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Calculator;
 
-use DateTimeInterface;
-use Symfony\Component\Messenger\Stamp\DelayStamp;
+interface_exists(\Sylius\Core\Symfony\Calculator\DelayStampCalculatorInterface::class);
 
-interface DelayStampCalculatorInterface
-{
-    public function calculate(?DateTimeInterface $currentTime, ?DateTimeInterface $targetTime): DelayStamp;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Calculator\DelayStampCalculatorInterface" instead. */
+    interface DelayStampCalculatorInterface extends \Sylius\Core\Symfony\Calculator\DelayStampCalculatorInterface
+    {
+    }
 }

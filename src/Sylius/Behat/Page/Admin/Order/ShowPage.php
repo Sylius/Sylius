@@ -19,7 +19,7 @@ use Behat\Mink\Session;
 use Sylius\Behat\Page\SyliusPage;
 use Sylius\Behat\Service\Accessor\TableAccessorInterface;
 use Sylius\Behat\Service\DriverHelper;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderInterface;
 use Symfony\Component\Routing\RouterInterface;
 
 class ShowPage extends SyliusPage implements ShowPageInterface

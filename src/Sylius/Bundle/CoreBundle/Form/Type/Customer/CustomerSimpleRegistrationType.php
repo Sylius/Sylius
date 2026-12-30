@@ -13,52 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Customer;
 
-use Sylius\Bundle\CoreBundle\Form\EventSubscriber\CustomerRegistrationFormSubscriber;
-use Sylius\Bundle\CoreBundle\Form\Type\User\ShopUserRegistrationType;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Form\Extension\Core\Type\EmailType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Valid;
+class_exists(\Sylius\Core\Symfony\Form\Type\Customer\CustomerSimpleRegistrationType::class);
 
-final class CustomerSimpleRegistrationType extends AbstractResourceType
-{
-    /** @param RepositoryInterface<CustomerInterface> $customerRepository */
-    public function __construct(
-        string $dataClass,
-        array $validationGroups,
-        private RepositoryInterface $customerRepository,
-    ) {
-        parent::__construct($dataClass, $validationGroups);
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options = []): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Customer\CustomerSimpleRegistrationType" instead. */
+    final class CustomerSimpleRegistrationType extends \Sylius\Core\Symfony\Form\Type\Customer\CustomerSimpleRegistrationType
     {
-        $builder
-            ->add('email', EmailType::class, [
-                'label' => 'sylius.form.customer.email',
-            ])
-            ->add('user', ShopUserRegistrationType::class, [
-                'label' => false,
-                'constraints' => [new Valid()],
-            ])
-            ->addEventSubscriber(new CustomerRegistrationFormSubscriber($this->customerRepository))
-            ->setDataLocked(false)
-        ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => $this->dataClass,
-            'validation_groups' => $this->validationGroups,
-        ]);
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_customer_simple_registration';
     }
 }
