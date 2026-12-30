@@ -19,6 +19,6 @@ Sylius\Component\Locale\Model\Locale:
     locale:
         code: 'en_US'
 
-Sylius\Component\Addressing\Model\Country:
+Sylius\Addressing\Model\Country:
     country_US:
         code: 'US'

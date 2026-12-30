@@ -12,7 +12,7 @@
 # innodb_snapshot_isolation is off, as before 11.6, so the concurrent checkouts of the tests behave as in the CI.
 # The checkout stays clean: composer.json and symfony.lock are restored after the install, Git ignores the Encore
 # manifests and the config/reference.php that Symfony writes in the test applications of the packages, as well as the
-# SQLite database that the tests of UserBundle create, and the one that the tests of AddressingBundle rewrite is marked
+# SQLite database that the tests of UserBundle create, and the one that the tests of the Addressing component rewrite is marked
 # skip-worktree.
 # The scan runs without network access: every dependency is installed here.
 FROM php:8.5-cli-trixie
@@ -49,7 +49,7 @@ RUN for d in admin shop app/admin app/shop; do mkdir -p "public/build/$d" && ech
     && composer clear-cache \
     && printf '%s\n' '**/config/reference.php' '**/public/build/' \
         /src/Sylius/Bundle/UserBundle/tests/Functional/app/db.sql >> .git/info/exclude \
-    && git update-index --skip-worktree src/Sylius/Bundle/AddressingBundle/test/var/db.sql
+    && git update-index --skip-worktree src/Sylius/Component/Addressing/test/var/db.sql
 
 RUN for app in src/Sylius/Bundle/AdminBundle src/Sylius/Bundle/ApiBundle src/Sylius/Bundle/CoreBundle; do \
         for dir in "$app/tests/Application" "$app/test"; do \

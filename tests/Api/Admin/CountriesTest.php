@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Admin;
 
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Addressing\Model\CountryInterface;
+use Sylius\Addressing\Model\CountryInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Sylius\Tests\Api\Utils\AdminUserLoginTrait;
 use Symfony\Component\HttpFoundation\Response;

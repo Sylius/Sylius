@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Addressing\Converter;
+namespace Tests\Sylius\Addressing\Converter;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Addressing\Converter\CountryNameConverter;
-use Sylius\Component\Addressing\Converter\CountryNameConverterInterface;
+use Sylius\Addressing\Converter\CountryNameConverter;
+use Sylius\Addressing\Converter\CountryNameConverterInterface;
 
 final class CountryNameConverterTest extends TestCase
 {

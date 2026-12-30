@@ -1,8 +1,8 @@
-Sylius\Component\Addressing\Model\ZoneMember:
+Sylius\Addressing\Model\ZoneMember:
     member_{NL, BE}:
         code: <current()>
 
-Sylius\Component\Addressing\Model\Zone:
+Sylius\Addressing\Model\Zone:
     zone_eu:
         code: EU
         name: European Union

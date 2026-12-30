@@ -13,57 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\DataTransformer\ResourceToIdentifierTransformer;
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\ReversedTransformer;
-use Symfony\Component\OptionsResolver\Options;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Addressing\Symfony\Form\Type\ZoneCodeChoiceType::class);
 
-final class ZoneCodeChoiceType extends AbstractType
-{
-    /** @param RepositoryInterface<ZoneInterface> $zoneRepository */
-    public function __construct(private RepositoryInterface $zoneRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Symfony\Form\Type\ZoneCodeChoiceType" instead. */
+    final class ZoneCodeChoiceType extends \Sylius\Addressing\Symfony\Form\Type\ZoneCodeChoiceType
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        $builder->addModelTransformer(new ReversedTransformer(new ResourceToIdentifierTransformer($this->zoneRepository, 'code')));
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setDefaults([
-                'choice_filter' => null,
-                'choices' => function (Options $options): iterable {
-                    $zones = $this->zoneRepository->findAll();
-                    if ($options['choice_filter']) {
-                        $zones = array_filter($zones, $options['choice_filter']);
-                    }
-
-                    return $zones;
-                },
-                'choice_value' => 'code',
-                'choice_label' => 'name',
-                'choice_translation_domain' => false,
-                'label' => 'sylius.form.zone.types.zone',
-                'placeholder' => 'sylius.form.zone.select',
-            ])
-        ;
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_zone_code_choice';
     }
 }

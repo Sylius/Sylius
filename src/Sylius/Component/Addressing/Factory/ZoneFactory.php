@@ -13,53 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Factory;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Addressing\Model\ZoneMemberInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+class_exists(\Sylius\Addressing\Factory\ZoneFactory::class);
 
-/**
- * @template T of ZoneInterface
- *
- * @implements ZoneFactoryInterface<T>
- */
-final class ZoneFactory implements ZoneFactoryInterface
-{
+if (false) {
     /**
-     * @param FactoryInterface<T> $factory
-     * @param FactoryInterface<ZoneMemberInterface> $zoneMemberFactory
+     * @deprecated since Sylius 2.4, use "\Sylius\Addressing\Factory\ZoneFactory" instead.
+     *
+     * @template T of \Sylius\Addressing\Model\ZoneInterface
+     *
+     * @extends \Sylius\Addressing\Factory\ZoneFactory<T>
      */
-    public function __construct(
-        private FactoryInterface $factory,
-        private FactoryInterface $zoneMemberFactory,
-    ) {
-    }
-
-    public function createNew(): ZoneInterface
+    final class ZoneFactory extends \Sylius\Addressing\Factory\ZoneFactory
     {
-        return $this->factory->createNew();
-    }
-
-    public function createTyped(string $type): ZoneInterface
-    {
-        /** @var ZoneInterface $zone */
-        $zone = $this->createNew();
-        $zone->setType($type);
-
-        return $zone;
-    }
-
-    public function createWithMembers(array $membersCodes): ZoneInterface
-    {
-        /** @var ZoneInterface $zone */
-        $zone = $this->createNew();
-        foreach ($membersCodes as $memberCode) {
-            /** @var ZoneMemberInterface $zoneMember */
-            $zoneMember = $this->zoneMemberFactory->createNew();
-            $zoneMember->setCode($memberCode);
-
-            $zone->addMember($zoneMember);
-        }
-
-        return $zone;
     }
 }

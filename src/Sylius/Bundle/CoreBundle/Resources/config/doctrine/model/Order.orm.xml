@@ -22,7 +22,7 @@
             <join-column name="channel_id" referenced-column-name="id" nullable="true" />
         </many-to-one>
 
-        <one-to-one field="shippingAddress" target-entity="Sylius\Component\Addressing\Model\AddressInterface">
+        <one-to-one field="shippingAddress" target-entity="Sylius\Addressing\Model\AddressInterface">
             <cascade>
                 <cascade-persist/>
                 <cascade-remove/>
@@ -30,7 +30,7 @@
             <join-column name="shipping_address_id" referenced-column-name="id" nullable="true" />
         </one-to-one>
 
-        <one-to-one field="billingAddress" target-entity="Sylius\Component\Addressing\Model\AddressInterface">
+        <one-to-one field="billingAddress" target-entity="Sylius\Addressing\Model\AddressInterface">
             <cascade>
                 <cascade-persist/>
                 <cascade-remove/>

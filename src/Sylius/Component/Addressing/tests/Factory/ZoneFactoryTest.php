@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Addressing\Factory;
+namespace Tests\Sylius\Addressing\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Addressing\Factory\ZoneFactory;
-use Sylius\Component\Addressing\Factory\ZoneFactoryInterface;
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Addressing\Model\ZoneMemberInterface;
+use Sylius\Addressing\Factory\ZoneFactory;
+use Sylius\Addressing\Factory\ZoneFactoryInterface;
+use Sylius\Addressing\Model\ZoneInterface;
+use Sylius\Addressing\Model\ZoneMemberInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

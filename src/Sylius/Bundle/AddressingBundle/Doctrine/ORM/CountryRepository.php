@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Addressing\Repository\CountryRepositoryInterface;
+class_exists(\Sylius\Addressing\Doctrine\ORM\CountryRepository::class);
 
-/**
- * @implements CountryRepositoryInterface<CountryInterface>
- */
-class CountryRepository extends EntityRepository implements CountryRepositoryInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Doctrine\ORM\CountryRepository" instead. */
+    class CountryRepository extends \Sylius\Addressing\Doctrine\ORM\CountryRepository
+    {
+    }
 }

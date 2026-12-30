@@ -15,8 +15,8 @@ namespace Tests\Sylius\Bundle\CoreBundle\Taxation\Strategy;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Sylius\Addressing\Model\ZoneInterface;
 use Sylius\Bundle\CoreBundle\Taxation\Strategy\TaxCalculationStrategy;
-use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Taxation\Applicator\OrderTaxesApplicatorInterface;

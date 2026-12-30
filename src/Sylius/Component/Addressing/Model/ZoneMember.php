@@ -13,39 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Model;
 
-class ZoneMember implements ZoneMemberInterface
-{
-    /** @var mixed */
-    protected $id;
+class_exists(\Sylius\Addressing\Model\ZoneMember::class);
 
-    /** @var string|null */
-    protected $code;
-
-    /** @var ZoneInterface|null */
-    protected $belongsTo;
-
-    public function getId()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Model\ZoneMember" instead. */
+    class ZoneMember extends \Sylius\Addressing\Model\ZoneMember
     {
-        return $this->id;
-    }
-
-    public function getCode(): ?string
-    {
-        return $this->code;
-    }
-
-    public function setCode(?string $code): void
-    {
-        $this->code = $code;
-    }
-
-    public function getBelongsTo(): ?ZoneInterface
-    {
-        return $this->belongsTo;
-    }
-
-    public function setBelongsTo(?ZoneInterface $belongsTo): void
-    {
-        $this->belongsTo = $belongsTo;
     }
 }

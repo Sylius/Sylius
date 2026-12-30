@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Addressing\Model\ProvinceInterface;
-use Sylius\Component\Addressing\Repository\ProvinceRepositoryInterface;
+class_exists(\Sylius\Addressing\Doctrine\ORM\ProvinceRepository::class);
 
-/**
- * @implements ProvinceRepositoryInterface<ProvinceInterface>
- */
-class ProvinceRepository extends EntityRepository implements ProvinceRepositoryInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Doctrine\ORM\ProvinceRepository" instead. */
+    class ProvinceRepository extends \Sylius\Addressing\Doctrine\ORM\ProvinceRepository
+    {
+    }
 }

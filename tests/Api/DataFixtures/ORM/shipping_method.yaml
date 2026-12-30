@@ -56,11 +56,11 @@ Sylius\Component\Core\Model\ShippingMethod:
         translations: ["@shipping_method_translation_fedex"]
         channels: ["@channel_mobile"]
 
-Sylius\Component\Addressing\Model\ZoneMember:
+Sylius\Addressing\Model\ZoneMember:
     zone_member_{US, FR, DE}:
         code: '<current()>'
 
-Sylius\Component\Addressing\Model\Zone:
+Sylius\Addressing\Model\Zone:
     zone_world:
         code: 'WORLD'
         name: 'World'

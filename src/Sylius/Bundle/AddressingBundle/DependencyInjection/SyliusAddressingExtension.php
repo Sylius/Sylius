@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\DependencyInjection;
 
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Extension\AbstractResourceExtension;
-use Symfony\Component\Config\FileLocator;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
+class_exists(\Sylius\Addressing\Symfony\DependencyInjection\SyliusAddressingExtension::class);
 
-final class SyliusAddressingExtension extends AbstractResourceExtension
-{
-    public function load(array $configs, ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Symfony\DependencyInjection\SyliusAddressingExtension" instead. */
+    final class SyliusAddressingExtension extends \Sylius\Addressing\Symfony\DependencyInjection\SyliusAddressingExtension
     {
-        $config = $this->processConfiguration($this->getConfiguration([], $container), $configs);
-        $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
-
-        $this->registerResources('sylius', $config['driver'], $config['resources'], $container);
-
-        $loader->load('services.php');
-
-        $container->setParameter('sylius.scope.zone', $config['scopes']);
-        $container->setParameter('sylius.addressing.zone_member.validation_groups', $config['zone_member']['validation_groups']);
     }
 }

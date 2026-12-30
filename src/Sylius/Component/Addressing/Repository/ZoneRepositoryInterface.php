@@ -13,29 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Addressing\Model\AddressInterface;
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Addressing\Repository\ZoneRepositoryInterface::class);
 
-/**
- * @template T of ZoneInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ZoneRepositoryInterface extends RepositoryInterface
-{
-    public function findOneByAddressAndType(AddressInterface $address, string $type, ?string $scope = null): ?ZoneInterface;
-
-    /** @return ZoneInterface[] */
-    public function findByAddress(AddressInterface $address, ?string $scope = null): array;
-
-    public function createByAddressQueryBuilder(AddressInterface $address, ?string $scope = null): QueryBuilder;
-
+if (false) {
     /**
-     * @param array<ZoneInterface> $members
+     * @deprecated since Sylius 2.4, use "\Sylius\Addressing\Repository\ZoneRepositoryInterface" instead.
      *
-     * @return array<ZoneInterface>
+     * @template T of \Sylius\Addressing\Model\ZoneInterface
+     *
+     * @extends \Sylius\Addressing\Repository\ZoneRepositoryInterface<T>
      */
-    public function findByMembers(array $members, ?string $scope = null): array;
+    interface ZoneRepositoryInterface extends \Sylius\Addressing\Repository\ZoneRepositoryInterface
+    {
+    }
 }

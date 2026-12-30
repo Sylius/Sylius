@@ -19,12 +19,12 @@ use ApiPlatform\Metadata\UrlGeneratorInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Sylius\Addressing\Model\Country;
+use Sylius\Addressing\Model\CountryInterface;
 use Sylius\Behat\Service\Converter\IriConverter;
 use Sylius\Behat\Service\Converter\IriConverterInterface;
 use Sylius\Bundle\ApiBundle\Provider\PathPrefixes;
 use Sylius\Bundle\ApiBundle\Resolver\OperationResolverInterface;
-use Sylius\Component\Addressing\Model\Country;
-use Sylius\Component\Addressing\Model\CountryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class IriConverterTest extends TestCase

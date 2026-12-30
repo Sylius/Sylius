@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Model;
 
-use Doctrine\Common\Collections\Collection;
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\ToggleableInterface;
+interface_exists(\Sylius\Addressing\Model\CountryInterface::class);
 
-interface CountryInterface extends ToggleableInterface, ResourceInterface, CodeAwareInterface
-{
-    public function getName(?string $locale = null): ?string;
-
-    /**
-     * @return Collection<array-key, ProvinceInterface>
-     */
-    public function getProvinces(): Collection;
-
-    public function hasProvinces(): bool;
-
-    public function addProvince(ProvinceInterface $province): void;
-
-    public function removeProvince(ProvinceInterface $province): void;
-
-    public function hasProvince(ProvinceInterface $province): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Model\CountryInterface" instead. */
+    interface CountryInterface extends \Sylius\Addressing\Model\CountryInterface
+    {
+    }
 }

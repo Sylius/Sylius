@@ -23,7 +23,7 @@ use Nelmio\Alice\Bridge\Symfony\NelmioAliceBundle;
 use Payum\Bundle\PayumBundle\PayumBundle;
 use Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle;
 use Sylius\Abstraction\StateMachine\SyliusStateMachineAbstractionBundle;
-use Sylius\Bundle\AddressingBundle\SyliusAddressingBundle;
+use Sylius\Addressing\Symfony\SyliusAddressingBundle;
 use Sylius\Bundle\ApiBundle\SyliusApiBundle;
 use Sylius\Bundle\AttributeBundle\SyliusAttributeBundle;
 use Sylius\Bundle\ChannelBundle\SyliusChannelBundle;

@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Sylius\Bundle\AddressingBundle\Form\Type\CountryChoiceType;
-use Sylius\Bundle\AddressingBundle\Form\Type\ZoneChoiceType;
+use Sylius\Addressing\Symfony\Form\Type\CountryChoiceType;
+use Sylius\Addressing\Symfony\Form\Type\ZoneChoiceType;
 use Sylius\Bundle\ChannelBundle\Form\Type\ChannelType;
 use Sylius\Bundle\CoreBundle\Form\EventSubscriber\AddBaseCurrencySubscriber;
 use Sylius\Bundle\CoreBundle\Form\EventSubscriber\ChannelFormSubscriber;

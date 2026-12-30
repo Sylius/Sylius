@@ -13,49 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Provider;
 
-use Sylius\Component\Addressing\Model\AddressInterface;
-use Sylius\Component\Addressing\Model\ProvinceInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Addressing\Provider\ProvinceNamingProvider::class);
 
-class ProvinceNamingProvider implements ProvinceNamingProviderInterface
-{
-    /** @param RepositoryInterface<ProvinceInterface> $provinceRepository */
-    public function __construct(private RepositoryInterface $provinceRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Provider\ProvinceNamingProvider" instead. */
+    class ProvinceNamingProvider extends \Sylius\Addressing\Provider\ProvinceNamingProvider
     {
-    }
-
-    public function getName(AddressInterface $address): string
-    {
-        if (null !== $address->getProvinceName()) {
-            return $address->getProvinceName();
-        }
-
-        if (null === $address->getProvinceCode()) {
-            return '';
-        }
-
-        /** @var ProvinceInterface|null $province */
-        $province = $this->provinceRepository->findOneBy(['code' => $address->getProvinceCode()]);
-        Assert::notNull($province, sprintf('Province with code "%s" not found.', $address->getProvinceCode()));
-
-        return $province->getName();
-    }
-
-    public function getAbbreviation(AddressInterface $address): string
-    {
-        if (null !== $address->getProvinceName()) {
-            return $address->getProvinceName();
-        }
-
-        if (null === $address->getProvinceCode()) {
-            return '';
-        }
-
-        /** @var ProvinceInterface|null $province */
-        $province = $this->provinceRepository->findOneBy(['code' => $address->getProvinceCode()]);
-        Assert::notNull($province, sprintf('Province with code "%s" not found.', $address->getProvinceCode()));
-
-        return $province->getAbbreviation() ?: $province->getName();
     }
 }

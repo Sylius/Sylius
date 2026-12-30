@@ -1,6 +1,8 @@
 Addressing Component
 ====================
 
+This package also provides its Symfony bundle, `Sylius\Addressing\Symfony\SyliusAddressingBundle`.
+
 Addresses management is a common task for almost every eCommerce project.  
 This component provides basic models and services for handling addresses in
 your PHP application.

@@ -1,6 +1,9 @@
 SyliusAddressingBundle
 ======================
 
+The classes of this bundle have moved to the `sylius/addressing` package, in the `Sylius\Addressing\Symfony` and `Sylius\Addressing` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Addresses management is a common task for almost every ecommerce application.  
 This bundle, with minimal configuration, provides you sensible models and architecture for addresses, countries and provinces.
 

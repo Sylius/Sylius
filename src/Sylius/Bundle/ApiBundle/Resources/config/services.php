@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+use Sylius\Addressing\Model\AddressInterface;
 use Sylius\Bundle\ApiBundle\Assigner\OrderPromotionCodeAssigner;
 use Sylius\Bundle\ApiBundle\Assigner\OrderPromotionCodeAssignerInterface;
 use Sylius\Bundle\ApiBundle\Changer\PaymentMethodChanger;
@@ -36,7 +37,6 @@ use Sylius\Bundle\ApiBundle\Mapper\AddressMapperInterface;
 use Sylius\Bundle\ApiBundle\Modifier\OrderAddressModifier;
 use Sylius\Bundle\ApiBundle\Modifier\OrderAddressModifierInterface;
 use Sylius\Bundle\ApiBundle\PropertyInfo\Extractor\EmptyPropertyListExtractor;
-use Sylius\Component\Addressing\Model\AddressInterface;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 
 return static function (ContainerConfigurator $container) {

@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Installer\Setup;
 
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Addressing\Model\ZoneInterface;
+use Sylius\Addressing\Model\CountryInterface;
+use Sylius\Addressing\Model\ZoneInterface;
 
 interface ZoneSetupInterface
 {

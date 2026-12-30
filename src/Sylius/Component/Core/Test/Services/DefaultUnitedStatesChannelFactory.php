@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Test\Services;
 
-use Sylius\Component\Addressing\Factory\ZoneFactoryInterface;
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Addressing\Model\ZoneInterface;
+use Sylius\Addressing\Factory\ZoneFactoryInterface;
+use Sylius\Addressing\Model\CountryInterface;
+use Sylius\Addressing\Model\ZoneInterface;
 use Sylius\Component\Channel\Factory\ChannelFactoryInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Currency\Model\CurrencyInterface;

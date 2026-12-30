@@ -15,8 +15,8 @@ namespace Modifier;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
+use Sylius\Addressing\Model\AddressInterface;
 use Sylius\Bundle\ShopBundle\Modifier\DefaultAddressFormValuesModifier;
-use Sylius\Component\Addressing\Model\AddressInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class DefaultAddressFormValuesModifierTest extends TestCase

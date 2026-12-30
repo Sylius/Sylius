@@ -16,7 +16,7 @@ namespace Tests\Sylius\Component\Core\Promotion\Checker\Rule;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Addressing\Model\CountryInterface;
+use Sylius\Addressing\Model\CountryInterface;
 use Sylius\Component\Core\Model\AddressInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Promotion\Checker\Rule\ShippingCountryRuleChecker;

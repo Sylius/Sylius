@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Checker;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Addressing\Model\ZoneMemberInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+class_exists(\Sylius\Addressing\Checker\ZoneDeletionChecker::class);
 
-final class ZoneDeletionChecker implements ZoneDeletionCheckerInterface
-{
-    /** @param RepositoryInterface<ZoneMemberInterface> $zoneMemberRepository */
-    public function __construct(private RepositoryInterface $zoneMemberRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Checker\ZoneDeletionChecker" instead. */
+    final class ZoneDeletionChecker extends \Sylius\Addressing\Checker\ZoneDeletionChecker
     {
-    }
-
-    public function isDeletable(ZoneInterface $zone): bool
-    {
-        $zoneMember = $this->zoneMemberRepository->findOneBy(['code' => $zone->getCode()]);
-
-        return null === $zoneMember;
     }
 }

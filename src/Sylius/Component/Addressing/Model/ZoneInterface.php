@@ -13,49 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Model;
 
-use Doctrine\Common\Collections\Collection;
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Addressing\Model\ZoneInterface::class);
 
-interface ZoneInterface extends ResourceInterface, CodeAwareInterface
-{
-    public const TYPE_COUNTRY = 'country';
-
-    public const TYPE_PROVINCE = 'province';
-
-    public const TYPE_ZONE = 'zone';
-
-    /**
-     * @return string[]
-     */
-    public static function getTypes(): array;
-
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
-    public function getType(): ?string;
-
-    public function setType(?string $type): void;
-
-    public function getScope(): ?string;
-
-    public function setScope(?string $scope): void;
-
-    /**
-     * @return Collection<array-key, ZoneMemberInterface>
-     */
-    public function getMembers(): Collection;
-
-    public function hasMembers(): bool;
-
-    public function addMember(ZoneMemberInterface $member): void;
-
-    public function removeMember(ZoneMemberInterface $member): void;
-
-    public function hasMember(ZoneMemberInterface $member): bool;
-
-    public function getPriority(): int;
-
-    public function setPriority(int $priority): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Model\ZoneInterface" instead. */
+    interface ZoneInterface extends \Sylius\Addressing\Model\ZoneInterface
+    {
+    }
 }

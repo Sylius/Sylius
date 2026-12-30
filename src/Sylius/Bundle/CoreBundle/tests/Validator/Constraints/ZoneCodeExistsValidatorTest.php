@@ -15,9 +15,9 @@ namespace Tests\Sylius\Bundle\CoreBundle\Validator\Constraints;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Sylius\Addressing\Model\ZoneInterface;
 use Sylius\Bundle\CoreBundle\Validator\Constraints\ZoneCodeExists;
 use Sylius\Bundle\CoreBundle\Validator\Constraints\ZoneCodeExistsValidator;
-use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;

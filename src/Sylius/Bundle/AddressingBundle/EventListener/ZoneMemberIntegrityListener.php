@@ -13,62 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AddressingBundle\EventListener;
 
-use Sylius\Component\Addressing\Checker\CountryProvincesDeletionCheckerInterface;
-use Sylius\Component\Addressing\Checker\ZoneDeletionCheckerInterface;
-use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Symfony\Component\EventDispatcher\GenericEvent;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpFoundation\Session\Flash\FlashBagInterface;
-use Symfony\Component\HttpFoundation\Session\SessionInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Addressing\Symfony\EventListener\ZoneMemberIntegrityListener::class);
 
-final class ZoneMemberIntegrityListener
-{
-    public function __construct(
-        private RequestStack $requestStack,
-        private ZoneDeletionCheckerInterface $zoneDeletionChecker,
-        private CountryProvincesDeletionCheckerInterface $countryProvincesDeletionChecker,
-    ) {
-    }
-
-    public function protectFromRemovingZone(GenericEvent $event): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Symfony\EventListener\ZoneMemberIntegrityListener" instead. */
+    final class ZoneMemberIntegrityListener extends \Sylius\Addressing\Symfony\EventListener\ZoneMemberIntegrityListener
     {
-        $zone = $event->getSubject();
-        Assert::isInstanceOf($zone, ZoneInterface::class);
-
-        if (!$this->zoneDeletionChecker->isDeletable($zone)) {
-            /** @var FlashBagInterface $flashes */
-            $flashes = $this->getSession()->getBag('flashes');
-            $flashes->add('error', [
-                'message' => 'sylius.resource.delete_error',
-                'parameters' => ['%resource%' => 'Zone'],
-            ]);
-
-            $event->stopPropagation();
-        }
-    }
-
-    public function protectFromRemovingProvinceWithinCountry(GenericEvent $event): void
-    {
-        /** @var CountryInterface $country */
-        $country = $event->getSubject();
-        Assert::isInstanceOf($country, CountryInterface::class);
-
-        if (!$this->countryProvincesDeletionChecker->isDeletable($country)) {
-            /** @var FlashBagInterface $flashes */
-            $flashes = $this->getSession()->getBag('flashes');
-            $flashes->add('error', [
-                'message' => 'sylius.resource.delete_error',
-                'parameters' => ['%resource%' => 'Province'],
-            ]);
-
-            $event->stopPropagation();
-        }
-    }
-
-    private function getSession(): SessionInterface
-    {
-        return $this->requestStack->getSession();
     }
 }

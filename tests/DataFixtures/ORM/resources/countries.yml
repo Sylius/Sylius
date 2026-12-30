@@ -1,4 +1,4 @@
-Sylius\Component\Addressing\Model\Country:
+Sylius\Addressing\Model\Country:
     country_NL:
         code: "NL"
     country_BE:
@@ -6,7 +6,7 @@ Sylius\Component\Addressing\Model\Country:
     country_PL:
         code: "PL"
 
-Sylius\Component\Addressing\Model\Province:
+Sylius\Addressing\Model\Province:
     province_BE_limburg:
         name: "Limburg"
         abbreviation: "lim"

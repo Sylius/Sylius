@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Checker;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
+interface_exists(\Sylius\Addressing\Checker\ZoneDeletionCheckerInterface::class);
 
-interface ZoneDeletionCheckerInterface
-{
-    public function isDeletable(ZoneInterface $zone): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Checker\ZoneDeletionCheckerInterface" instead. */
+    interface ZoneDeletionCheckerInterface extends \Sylius\Addressing\Checker\ZoneDeletionCheckerInterface
+    {
+    }
 }

@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Behat\Page\Admin\Country;
 
+use Sylius\Addressing\Model\CountryInterface;
 use Sylius\Behat\Page\Admin\Crud\IndexPageInterface as BaseIndexPageInterface;
-use Sylius\Component\Addressing\Model\CountryInterface;
 
 interface IndexPageInterface extends BaseIndexPageInterface
 {

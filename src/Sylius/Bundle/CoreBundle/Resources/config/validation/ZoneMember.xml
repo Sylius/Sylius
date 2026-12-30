@@ -12,7 +12,7 @@
 -->
 
 <constraint-mapping xmlns="http://symfony.com/schema/dic/constraint-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://symfony.com/schema/dic/constraint-mapping http://symfony.com/schema/dic/services/constraint-mapping-1.0.xsd">
-    <class name="Sylius\Component\Addressing\Model\ZoneMember">
+    <class name="Sylius\Addressing\Model\ZoneMember">
         <property name="code">
             <constraint name="Sylius\Bundle\CoreBundle\Validator\Constraints\CountryCodeExists">
                 <option name="groups">sylius_zone_member_country</option>

@@ -15,10 +15,10 @@ namespace Tests\Sylius\Bundle\ApiBundle\Resolver;
 
 use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInterface;
 use PHPUnit\Framework\Attributes\Test;
+use Sylius\Addressing\Model\Country;
 use Sylius\Bundle\ApiBundle\Provider\PathPrefixes;
 use Sylius\Bundle\ApiBundle\Resolver\OperationResolverInterface;
 use Sylius\Bundle\ApiBundle\Resolver\PathPrefixBasedOperationResolver;
-use Sylius\Component\Addressing\Model\Country;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class PathPrefixBasedOperationResolverTest extends KernelTestCase

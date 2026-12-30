@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Checker;
 
-use Sylius\Component\Addressing\Model\CountryInterface;
+interface_exists(\Sylius\Addressing\Checker\CountryProvincesDeletionCheckerInterface::class);
 
-interface CountryProvincesDeletionCheckerInterface
-{
-    public function isDeletable(CountryInterface $country): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Checker\CountryProvincesDeletionCheckerInterface" instead. */
+    interface CountryProvincesDeletionCheckerInterface extends \Sylius\Addressing\Checker\CountryProvincesDeletionCheckerInterface
+    {
+    }
 }

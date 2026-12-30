@@ -18,9 +18,9 @@ use ApiPlatform\State\ProcessorInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Sylius\Addressing\Checker\ZoneDeletionCheckerInterface;
+use Sylius\Addressing\Model\ZoneInterface;
 use Sylius\Bundle\ApiBundle\StateProcessor\Admin\Zone\RemoveProcessor;
-use Sylius\Component\Addressing\Checker\ZoneDeletionCheckerInterface;
-use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Core\Exception\ResourceDeleteException;
 
 #[AllowMockObjectsWithoutExpectations]

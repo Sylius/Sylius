@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Addressing\Model;
+namespace Tests\Sylius\Addressing\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Addressing\Model\Address;
-use Sylius\Component\Addressing\Model\AddressInterface;
+use Sylius\Addressing\Model\Address;
+use Sylius\Addressing\Model\AddressInterface;
 
 final class AddressTest extends TestCase
 {

@@ -17,13 +17,13 @@ use Behat\Behat\Context\Context;
 use Behat\Mink\Exception\ElementNotFoundException;
 use Behat\Step\Then;
 use Behat\Step\When;
+use Sylius\Addressing\Model\CountryInterface;
 use Sylius\Behat\NotificationType;
 use Sylius\Behat\Page\Admin\Country\CreatePageInterface;
 use Sylius\Behat\Page\Admin\Country\IndexPageInterface;
 use Sylius\Behat\Page\Admin\Country\UpdatePageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
 use Sylius\Behat\Service\Resolver\CurrentPageResolverInterface;
-use Sylius\Component\Addressing\Model\CountryInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingCountriesContext implements Context

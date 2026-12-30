@@ -13,18 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Factory;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Addressing\Factory\ZoneFactoryInterface::class);
 
-/**
- * @template T of ZoneInterface
- *
- * @extends FactoryInterface<T>
- */
-interface ZoneFactoryInterface extends FactoryInterface
-{
-    public function createTyped(string $type): ZoneInterface;
-
-    /** @param array<string> $membersCodes */
-    public function createWithMembers(array $membersCodes): ZoneInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Addressing\Factory\ZoneFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Addressing\Model\ZoneInterface
+     *
+     * @extends \Sylius\Addressing\Factory\ZoneFactoryInterface<T>
+     */
+    interface ZoneFactoryInterface extends \Sylius\Addressing\Factory\ZoneFactoryInterface
+    {
+    }
 }

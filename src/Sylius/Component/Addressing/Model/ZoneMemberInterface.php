@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Addressing\Model;
 
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Addressing\Model\ZoneMemberInterface::class);
 
-interface ZoneMemberInterface extends ResourceInterface, CodeAwareInterface
-{
-    public function getBelongsTo(): ?ZoneInterface;
-
-    public function setBelongsTo(?ZoneInterface $belongsTo): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Addressing\Model\ZoneMemberInterface" instead. */
+    interface ZoneMemberInterface extends \Sylius\Addressing\Model\ZoneMemberInterface
+    {
+    }
 }

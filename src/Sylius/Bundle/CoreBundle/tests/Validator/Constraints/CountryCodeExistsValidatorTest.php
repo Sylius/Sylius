@@ -15,9 +15,9 @@ namespace Tests\Sylius\Bundle\CoreBundle\Validator\Constraints;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Sylius\Addressing\Model\CountryInterface;
 use Sylius\Bundle\CoreBundle\Validator\Constraints\CountryCodeExists;
 use Sylius\Bundle\CoreBundle\Validator\Constraints\CountryCodeExistsValidator;
-use Sylius\Component\Addressing\Model\CountryInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
