@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Inventory\Checker;
 
-use Sylius\Component\Inventory\Model\StockableInterface;
+class_exists(\Sylius\Inventory\Checker\AvailabilityChecker::class);
 
-final class AvailabilityChecker implements AvailabilityCheckerInterface
-{
-    public function isStockAvailable(StockableInterface $stockable): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Inventory\Checker\AvailabilityChecker" instead. */
+    final class AvailabilityChecker extends \Sylius\Inventory\Checker\AvailabilityChecker
     {
-        return $this->isStockSufficient($stockable, 1);
-    }
-
-    public function isStockSufficient(StockableInterface $stockable, int $quantity): bool
-    {
-        return !$stockable->isTracked() || $quantity <= ($stockable->getOnHand() - $stockable->getOnHold());
     }
 }

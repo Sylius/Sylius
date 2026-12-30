@@ -16,7 +16,7 @@ namespace Sylius\Bundle\CoreBundle\EventListener;
 use Sylius\Component\Core\Inventory\Checker\OrderItemAvailabilityCheckerInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Inventory\Checker\AvailabilityCheckerInterface;
+use Sylius\Inventory\Checker\AvailabilityCheckerInterface;
 use Sylius\Resource\Symfony\EventDispatcher\GenericEvent;
 
 final class PaymentPreCompleteListener

@@ -22,9 +22,9 @@ use Sylius\Component\Core\Model\OrderItemUnit;
 use Sylius\Component\Core\Model\OrderItemUnitInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Inventory\Model\InventoryUnitInterface;
 use Sylius\Component\Order\Model\OrderItemUnit as BaseOrderItemUnit;
 use Sylius\Component\Shipping\Model\ShipmentUnitInterface;
+use Sylius\Inventory\Model\InventoryUnitInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderItemUnitTest extends TestCase

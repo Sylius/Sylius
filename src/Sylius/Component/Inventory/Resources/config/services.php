@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Sylius\Bundle\InventoryBundle\Twig\InventoryExtension;
-use Sylius\Bundle\InventoryBundle\Validator\Constraints\InStockValidator;
-use Sylius\Component\Inventory\Checker\AvailabilityChecker;
-use Sylius\Component\Inventory\Checker\AvailabilityCheckerInterface;
+use Sylius\Inventory\Checker\AvailabilityChecker;
+use Sylius\Inventory\Checker\AvailabilityCheckerInterface;
+use Sylius\Inventory\Symfony\Validator\Constraints\InStockValidator;
+use Sylius\Inventory\Twig\InventoryExtension;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

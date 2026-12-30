@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Sylius\Bundle\InventoryBundle\Tests;
+namespace Tests\Sylius\Inventory;
 
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\Test;

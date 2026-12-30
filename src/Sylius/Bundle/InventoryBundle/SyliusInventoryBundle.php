@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\InventoryBundle;
 
-use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
+class_exists(\Sylius\Inventory\Symfony\SyliusInventoryBundle::class);
 
-final class SyliusInventoryBundle extends AbstractResourceBundle
-{
-    /** @return string[] */
-    public function getSupportedDrivers(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Inventory\Symfony\SyliusInventoryBundle" instead. */
+    final class SyliusInventoryBundle extends \Sylius\Inventory\Symfony\SyliusInventoryBundle
     {
-        return [
-            SyliusResourceBundle::DRIVER_DOCTRINE_ORM,
-            SyliusResourceBundle::DRIVER_DOCTRINE_MONGODB_ODM,
-        ];
-    }
-
-    protected function getModelNamespace(): string
-    {
-        return 'Sylius\Component\Inventory\Model';
     }
 }

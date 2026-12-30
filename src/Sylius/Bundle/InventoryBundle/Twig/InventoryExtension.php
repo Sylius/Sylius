@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\InventoryBundle\Twig;
 
-use Sylius\Component\Inventory\Checker\AvailabilityCheckerInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+class_exists(\Sylius\Inventory\Twig\InventoryExtension::class);
 
-final class InventoryExtension extends AbstractExtension
-{
-    public function __construct(private AvailabilityCheckerInterface $availabilityChecker)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Inventory\Twig\InventoryExtension" instead. */
+    final class InventoryExtension extends \Sylius\Inventory\Twig\InventoryExtension
     {
-    }
-
-    public function getFunctions(): array
-    {
-        return [
-             new TwigFunction('sylius_inventory_is_available', [$this->availabilityChecker, 'isStockAvailable']),
-             new TwigFunction('sylius_inventory_is_sufficient', [$this->availabilityChecker, 'isStockSufficient']),
-        ];
     }
 }

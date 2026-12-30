@@ -1,6 +1,8 @@
 Inventory Component
 ===================
 
+This package also provides its Symfony bundle, `Sylius\Inventory\Symfony\SyliusInventoryBundle`.
+
 Inventory management for PHP applications.
 
 Sylius

@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Bundle\InventoryBundle\Validator\Constraints;
+namespace Tests\Sylius\Inventory\Symfony\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\InventoryBundle\Validator\Constraints\InStock;
-use Sylius\Bundle\InventoryBundle\Validator\Constraints\InStockValidator;
-use Sylius\Component\Inventory\Checker\AvailabilityCheckerInterface;
-use Sylius\Component\Inventory\Model\InventoryUnitInterface;
-use Sylius\Component\Inventory\Model\StockableInterface;
+use Sylius\Inventory\Checker\AvailabilityCheckerInterface;
+use Sylius\Inventory\Model\InventoryUnitInterface;
+use Sylius\Inventory\Model\StockableInterface;
+use Sylius\Inventory\Symfony\Validator\Constraints\InStock;
+use Sylius\Inventory\Symfony\Validator\Constraints\InStockValidator;
 use Symfony\Component\Validator\Context\ExecutionContext;
 
 #[AllowMockObjectsWithoutExpectations]

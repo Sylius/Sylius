@@ -23,7 +23,7 @@ class AppKernel extends Kernel
             new Symfony\Bundle\FrameworkBundle\FrameworkBundle(),
             new Doctrine\Bundle\DoctrineBundle\DoctrineBundle(),
             new Sylius\Bundle\ResourceBundle\SyliusResourceBundle(),
-            new Sylius\Bundle\InventoryBundle\SyliusInventoryBundle(),
+            new Sylius\Inventory\Symfony\SyliusInventoryBundle(),
             new Symfony\Bundle\TwigBundle\TwigBundle(),
         ];
     }

@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Inventory\Checker;
 
-use Sylius\Component\Inventory\Model\StockableInterface;
+interface_exists(\Sylius\Inventory\Checker\AvailabilityCheckerInterface::class);
 
-interface AvailabilityCheckerInterface
-{
-    public function isStockAvailable(StockableInterface $stockable): bool;
-
-    public function isStockSufficient(StockableInterface $stockable, int $quantity): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Inventory\Checker\AvailabilityCheckerInterface" instead. */
+    interface AvailabilityCheckerInterface extends \Sylius\Inventory\Checker\AvailabilityCheckerInterface
+    {
+    }
 }

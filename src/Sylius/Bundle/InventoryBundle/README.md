@@ -1,6 +1,9 @@
 SyliusInventoryBundle
 =====================
 
+The classes of this bundle have moved to the `sylius/inventory` package, in the `Sylius\Inventory\Symfony` and `Sylius\Inventory` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Flexible inventory management for [**Symfony**](https://symfony.com) eCommerce applications.
 
 It was heavily inspired by [Spree inventory system](https://dev-docs.spreecommerce.org/internals/inventory).

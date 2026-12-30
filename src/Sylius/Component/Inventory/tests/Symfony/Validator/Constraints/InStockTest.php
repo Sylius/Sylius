@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Bundle\InventoryBundle\Validator\Constraints;
+namespace Tests\Sylius\Inventory\Symfony\Validator\Constraints;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\InventoryBundle\Validator\Constraints\InStock;
+use Sylius\Inventory\Symfony\Validator\Constraints\InStock;
 use Symfony\Component\Validator\Constraint;
 
 final class InStockTest extends TestCase
