@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Inventory\Model;
 
-class InventoryUnit implements InventoryUnitInterface
-{
-    /** @var mixed */
-    protected $id;
+class_exists(\Sylius\Inventory\Model\InventoryUnit::class);
 
-    /** @var StockableInterface|null */
-    protected $stockable;
-
-    public function getId()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Inventory\Model\InventoryUnit" instead. */
+    class InventoryUnit extends \Sylius\Inventory\Model\InventoryUnit
     {
-        return $this->id;
-    }
-
-    public function getStockable(): ?StockableInterface
-    {
-        return $this->stockable;
-    }
-
-    public function setStockable(StockableInterface $stockable): void
-    {
-        $this->stockable = $stockable;
     }
 }

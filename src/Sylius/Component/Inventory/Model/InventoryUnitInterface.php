@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Inventory\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Inventory\Model\InventoryUnitInterface::class);
 
-interface InventoryUnitInterface extends ResourceInterface
-{
-    public function getStockable(): ?StockableInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Inventory\Model\InventoryUnitInterface" instead. */
+    interface InventoryUnitInterface extends \Sylius\Inventory\Model\InventoryUnitInterface
+    {
+    }
 }

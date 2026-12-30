@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Inventory\Model;
 
-interface StockableInterface
-{
-    public function getInventoryName(): ?string;
+interface_exists(\Sylius\Inventory\Model\StockableInterface::class);
 
-    public function isInStock(): bool;
-
-    public function getOnHold(): ?int;
-
-    public function setOnHold(?int $onHold): void;
-
-    public function getOnHand(): ?int;
-
-    public function setOnHand(?int $onHand): void;
-
-    public function isTracked(): bool;
-
-    public function setTracked(bool $tracked): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Inventory\Model\StockableInterface" instead. */
+    interface StockableInterface extends \Sylius\Inventory\Model\StockableInterface
+    {
+    }
 }

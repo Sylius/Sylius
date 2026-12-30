@@ -1,0 +1,5 @@
+Tests\Sylius\Abstraction\LegacyNames\Fixtures\Model\Thing:
+    attributes:
+        name:
+            groups: ['new']
+            serialized_name: new_name

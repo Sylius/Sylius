@@ -20,7 +20,7 @@ return [
     Sylius\Bundle\MailerBundle\SyliusMailerBundle::class => ['all' => true],
     Sylius\Bundle\PromotionBundle\SyliusPromotionBundle::class => ['all' => true],
     Sylius\Bundle\AddressingBundle\SyliusAddressingBundle::class => ['all' => true],
-    Sylius\Bundle\InventoryBundle\SyliusInventoryBundle::class => ['all' => true],
+    Sylius\Inventory\Symfony\SyliusInventoryBundle::class => ['all' => true],
     Sylius\Bundle\TaxonomyBundle\SyliusTaxonomyBundle::class => ['all' => true],
     Sylius\Bundle\UserBundle\SyliusUserBundle::class => ['all' => true],
     Sylius\Bundle\CustomerBundle\SyliusCustomerBundle::class => ['all' => true],
