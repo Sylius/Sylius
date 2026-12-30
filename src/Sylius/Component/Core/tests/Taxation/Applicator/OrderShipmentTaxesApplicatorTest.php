@@ -26,8 +26,8 @@ use Sylius\Component\Core\Model\TaxRateInterface;
 use Sylius\Component\Core\Taxation\Applicator\OrderShipmentTaxesApplicator;
 use Sylius\Component\Core\Taxation\Applicator\OrderTaxesApplicatorInterface;
 use Sylius\Component\Order\Factory\AdjustmentFactoryInterface;
-use Sylius\Component\Taxation\Calculator\CalculatorInterface;
-use Sylius\Component\Taxation\Resolver\TaxRateResolverInterface;
+use Sylius\Taxation\Calculator\CalculatorInterface;
+use Sylius\Taxation\Resolver\TaxRateResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderShipmentTaxesApplicatorTest extends TestCase

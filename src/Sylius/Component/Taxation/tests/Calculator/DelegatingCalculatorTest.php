@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Taxation\Calculator;
+namespace Tests\Sylius\Taxation\Calculator;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Registry\ServiceRegistryInterface;
-use Sylius\Component\Taxation\Calculator\CalculatorInterface;
-use Sylius\Component\Taxation\Calculator\DelegatingCalculator;
-use Sylius\Component\Taxation\Model\TaxRateInterface;
+use Sylius\Taxation\Calculator\CalculatorInterface;
+use Sylius\Taxation\Calculator\DelegatingCalculator;
+use Sylius\Taxation\Model\TaxRateInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class DelegatingCalculatorTest extends TestCase

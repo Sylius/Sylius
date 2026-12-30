@@ -13,16 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Calculator;
 
-use Sylius\Component\Taxation\Model\TaxRateInterface;
+class_exists(\Sylius\Taxation\Calculator\DecimalCalculator::class);
 
-final class DecimalCalculator implements CalculatorInterface
-{
-    public function calculate(float $base, TaxRateInterface $rate): float
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Calculator\DecimalCalculator" instead. */
+    final class DecimalCalculator extends \Sylius\Taxation\Calculator\DecimalCalculator
     {
-        if ($rate->isIncludedInPrice()) {
-            return $base - ($base / (1 + $rate->getAmount()));
-        }
-
-        return $base * $rate->getAmount();
     }
 }

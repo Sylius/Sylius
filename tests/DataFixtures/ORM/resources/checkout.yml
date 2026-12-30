@@ -168,7 +168,7 @@ Sylius\Component\Core\Model\Customer:
         emailCanonical: "oliver.queen@star-city.com"
         birthday: <(new \DateTime())>
 
-Sylius\Component\Taxation\Model\TaxCategory:
+Sylius\Taxation\Model\TaxCategory:
     taxable_goods:
         code: "TAXABLE_GOODS"
         name: "Taxable Goods"

@@ -19,7 +19,7 @@ use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Channel\Model\ChannelInterface as BaseChannelInterface;
 use Sylius\Component\Shipping\Model\ShippingMethod as BaseShippingMethod;
 use Sylius\Component\Shipping\Model\ShippingMethodTranslation;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
+use Sylius\Taxation\Model\TaxCategoryInterface;
 use Webmozart\Assert\Assert;
 
 class ShippingMethod extends BaseShippingMethod implements ShippingMethodInterface

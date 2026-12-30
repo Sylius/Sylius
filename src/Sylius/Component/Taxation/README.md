@@ -1,6 +1,8 @@
 Taxation Component
 ==================
 
+This package also provides its Symfony bundle, `Sylius\Taxation\Symfony\SyliusTaxationBundle`.
+
 Taxation needs to handle different type of items, zones and tax rates. Sylius
 component gives you basic models and system of calculators to easily handle
 and process taxes in your PHP projects.

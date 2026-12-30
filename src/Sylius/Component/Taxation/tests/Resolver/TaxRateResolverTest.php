@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Taxation\Resolver;
+namespace Tests\Sylius\Taxation\Resolver;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Taxation\Checker\TaxRateDateEligibilityCheckerInterface;
-use Sylius\Component\Taxation\Model\TaxableInterface;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
-use Sylius\Component\Taxation\Model\TaxRateInterface;
-use Sylius\Component\Taxation\Resolver\TaxRateResolver;
-use Sylius\Component\Taxation\Resolver\TaxRateResolverInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+use Sylius\Taxation\Checker\TaxRateDateEligibilityCheckerInterface;
+use Sylius\Taxation\Model\TaxableInterface;
+use Sylius\Taxation\Model\TaxCategoryInterface;
+use Sylius\Taxation\Model\TaxRateInterface;
+use Sylius\Taxation\Resolver\TaxRateResolver;
+use Sylius\Taxation\Resolver\TaxRateResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class TaxRateResolverTest extends TestCase

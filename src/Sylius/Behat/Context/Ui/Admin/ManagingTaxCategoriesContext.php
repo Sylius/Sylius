@@ -21,7 +21,7 @@ use Sylius\Behat\Element\Admin\TaxCategory\FormElementInterface;
 use Sylius\Behat\Page\Admin\Crud\CreatePageInterface;
 use Sylius\Behat\Page\Admin\Crud\IndexPageInterface;
 use Sylius\Behat\Page\Admin\Crud\UpdatePageInterface;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
+use Sylius\Taxation\Model\TaxCategoryInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingTaxCategoriesContext implements Context

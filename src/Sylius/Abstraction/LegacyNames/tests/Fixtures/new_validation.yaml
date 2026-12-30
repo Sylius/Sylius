@@ -1,0 +1,4 @@
+Tests\Sylius\Abstraction\LegacyNames\Fixtures\Model\Thing:
+    properties:
+        code:
+            - NotBlank: ~

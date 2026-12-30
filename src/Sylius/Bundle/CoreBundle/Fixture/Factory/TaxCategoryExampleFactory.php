@@ -16,8 +16,8 @@ namespace Sylius\Bundle\CoreBundle\Fixture\Factory;
 use Faker\Factory;
 use Faker\Generator;
 use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
+use Sylius\Taxation\Model\TaxCategoryInterface;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 

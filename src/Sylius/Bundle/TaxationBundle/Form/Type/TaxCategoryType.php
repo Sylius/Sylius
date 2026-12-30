@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\TaxationBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Taxation\Symfony\Form\Type\TaxCategoryType::class);
 
-final class TaxCategoryType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Symfony\Form\Type\TaxCategoryType" instead. */
+    final class TaxCategoryType extends \Sylius\Taxation\Symfony\Form\Type\TaxCategoryType
     {
-        $builder
-            ->add('name', TextType::class, [
-                'label' => 'sylius.form.tax_category.name',
-            ])
-            ->add('description', TextareaType::class, [
-                'required' => false,
-                'label' => 'sylius.form.tax_category.description',
-            ])
-            ->addEventSubscriber(new AddCodeFormSubscriber())
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_tax_category';
     }
 }

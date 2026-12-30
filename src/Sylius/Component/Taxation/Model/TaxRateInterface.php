@@ -13,41 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Model;
 
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
+interface_exists(\Sylius\Taxation\Model\TaxRateInterface::class);
 
-interface TaxRateInterface extends CodeAwareInterface, TimestampableInterface, ResourceInterface
-{
-    public function getCategory(): ?TaxCategoryInterface;
-
-    public function setCategory(?TaxCategoryInterface $category): void;
-
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
-    public function getAmount(): float;
-
-    public function getAmountAsPercentage(): float;
-
-    public function setAmount(?float $amount): void;
-
-    public function isIncludedInPrice(): bool;
-
-    public function setIncludedInPrice(?bool $includedInPrice): void;
-
-    public function getCalculator(): ?string;
-
-    public function setCalculator(?string $calculator): void;
-
-    public function getLabel(): ?string;
-
-    public function getStartDate(): ?\DateTimeInterface;
-
-    public function setStartDate(?\DateTimeInterface $startDate): void;
-
-    public function getEndDate(): ?\DateTimeInterface;
-
-    public function setEndDate(?\DateTimeInterface $endDate): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Model\TaxRateInterface" instead. */
+    interface TaxRateInterface extends \Sylius\Taxation\Model\TaxRateInterface
+    {
+    }
 }

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\TaxationBundle\Form\Type\TaxCategoryType as BaseTaxCategoryType;
+use Sylius\Taxation\Symfony\Form\Type\TaxCategoryType as BaseTaxCategoryType;
 use Symfony\Component\Form\AbstractType;
 
 final class TaxCategoryType extends AbstractType

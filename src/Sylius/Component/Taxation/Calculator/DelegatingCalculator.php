@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Calculator;
 
-use Sylius\Component\Registry\ServiceRegistryInterface;
-use Sylius\Component\Taxation\Model\TaxRateInterface;
+class_exists(\Sylius\Taxation\Calculator\DelegatingCalculator::class);
 
-final class DelegatingCalculator implements CalculatorInterface
-{
-    public function __construct(private ServiceRegistryInterface $calculatorsRegistry)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Calculator\DelegatingCalculator" instead. */
+    final class DelegatingCalculator extends \Sylius\Taxation\Calculator\DelegatingCalculator
     {
-    }
-
-    public function calculate(float $base, TaxRateInterface $rate): float
-    {
-        /** @var CalculatorInterface $calculator */
-        $calculator = $this->calculatorsRegistry->get($rate->getCalculator());
-
-        return $calculator->calculate($base, $rate);
     }
 }

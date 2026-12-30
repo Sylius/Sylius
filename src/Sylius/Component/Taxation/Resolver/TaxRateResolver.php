@@ -13,36 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Resolver;
 
-use Sylius\Component\Taxation\Checker\TaxRateDateEligibilityCheckerInterface;
-use Sylius\Component\Taxation\Model\TaxableInterface;
-use Sylius\Component\Taxation\Model\TaxRateInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+class_exists(\Sylius\Taxation\Resolver\TaxRateResolver::class);
 
-class TaxRateResolver implements TaxRateResolverInterface
-{
-    /** @param RepositoryInterface<TaxRateInterface> $taxRateRepository */
-    public function __construct(
-        protected RepositoryInterface $taxRateRepository,
-        protected TaxRateDateEligibilityCheckerInterface $taxRateDateChecker,
-    ) {
-    }
-
-    public function resolve(TaxableInterface $taxable, array $criteria = []): ?TaxRateInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Resolver\TaxRateResolver" instead. */
+    class TaxRateResolver extends \Sylius\Taxation\Resolver\TaxRateResolver
     {
-        if (null === $category = $taxable->getTaxCategory()) {
-            return null;
-        }
-
-        $criteria = array_merge(['category' => $category], $criteria);
-
-        $taxRates = $this->taxRateRepository->findBy($criteria);
-
-        foreach ($taxRates as $taxRate) {
-            if ($this->taxRateDateChecker->isEligible($taxRate)) {
-                return $taxRate;
-            }
-        }
-
-        return null;
     }
 }

@@ -13,16 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Calculator;
 
-use Sylius\Component\Taxation\Model\TaxRateInterface;
+class_exists(\Sylius\Taxation\Calculator\DefaultCalculator::class);
 
-final class DefaultCalculator implements CalculatorInterface
-{
-    public function calculate(float $base, TaxRateInterface $rate): float
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Calculator\DefaultCalculator" instead. */
+    final class DefaultCalculator extends \Sylius\Taxation\Calculator\DefaultCalculator
     {
-        if ($rate->isIncludedInPrice()) {
-            return round($base - ($base / (1 + $rate->getAmount())));
-        }
-
-        return round($base * $rate->getAmount());
     }
 }

@@ -13,18 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Repository;
 
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Taxation\Repository\TaxCategoryRepositoryInterface::class);
 
-/**
- * @template T of TaxCategoryInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface TaxCategoryRepositoryInterface extends RepositoryInterface
-{
+if (false) {
     /**
-     * @return array|TaxCategoryInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Taxation\Repository\TaxCategoryRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Taxation\Model\TaxCategoryInterface
+     *
+     * @extends \Sylius\Taxation\Repository\TaxCategoryRepositoryInterface<T>
      */
-    public function findByName(string $name): array;
+    interface TaxCategoryRepositoryInterface extends \Sylius\Taxation\Repository\TaxCategoryRepositoryInterface
+    {
+    }
 }

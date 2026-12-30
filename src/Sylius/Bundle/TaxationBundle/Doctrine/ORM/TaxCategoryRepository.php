@@ -13,19 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\TaxationBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
-use Sylius\Component\Taxation\Repository\TaxCategoryRepositoryInterface;
+class_exists(\Sylius\Taxation\Doctrine\ORM\TaxCategoryRepository::class);
 
-/**
- * @template T of TaxCategoryInterface
- *
- * @implements TaxCategoryRepositoryInterface<T>
- */
-class TaxCategoryRepository extends EntityRepository implements TaxCategoryRepositoryInterface
-{
-    public function findByName(string $name): array
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Taxation\Doctrine\ORM\TaxCategoryRepository" instead.
+     *
+     * @template T of \Sylius\Taxation\Model\TaxCategoryInterface
+     *
+     * @extends \Sylius\Taxation\Doctrine\ORM\TaxCategoryRepository<T>
+     */
+    class TaxCategoryRepository extends \Sylius\Taxation\Doctrine\ORM\TaxCategoryRepository
     {
-        return $this->findBy(['name' => $name]);
     }
 }

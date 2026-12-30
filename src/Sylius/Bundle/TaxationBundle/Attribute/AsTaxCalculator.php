@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\TaxationBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsTaxCalculator
-{
-    public const SERVICE_TAG = 'sylius.tax_calculator';
+class_exists(\Sylius\Taxation\Attribute\AsTaxCalculator::class);
 
-    public function __construct(
-        private string $calculator,
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getCalculator(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Attribute\AsTaxCalculator" instead. */
+    final class AsTaxCalculator extends \Sylius\Taxation\Attribute\AsTaxCalculator
     {
-        return $this->calculator;
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }
