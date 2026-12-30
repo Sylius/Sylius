@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Form\Type\AttributeType\Configuration;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\DatetimeAttributeConfigurationType::class);
 
-final class DatetimeAttributeConfigurationType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\DatetimeAttributeConfigurationType" instead. */
+    final class DatetimeAttributeConfigurationType extends \Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\DatetimeAttributeConfigurationType
     {
-        $builder
-            ->add('format', TextType::class, [
-                'label' => 'sylius.form.attribute_type_configuration.datetime.format',
-                'required' => false,
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_attribute_type_configuration_datetime';
     }
 }

@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+use Sylius\Attribute\AttributeType\SelectAttributeType;
+use Sylius\Attribute\Symfony\Form\Type\AttributeType\SelectAttributeType as SelectAttributeFormType;
 use Sylius\Bundle\AdminBundle\CommandHandler\CreateAdminUserHandler;
 use Sylius\Bundle\AdminBundle\Console\Command\ChangeAdminUserPasswordCommand;
 use Sylius\Bundle\AdminBundle\Console\Command\CreateAdminUserCommand;
@@ -26,8 +28,6 @@ use Sylius\Bundle\AdminBundle\Generator\TaxonSlugGeneratorInterface;
 use Sylius\Bundle\AdminBundle\Provider\LoggedInAdminUserProvider;
 use Sylius\Bundle\AdminBundle\Provider\LoggedInAdminUserProviderInterface;
 use Sylius\Bundle\AdminBundle\SectionResolver\AdminUriBasedSectionResolver;
-use Sylius\Bundle\AttributeBundle\Form\Type\AttributeType\SelectAttributeType as SelectAttributeFormType;
-use Sylius\Component\Attribute\AttributeType\SelectAttributeType;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpClient\Psr18Client;
 

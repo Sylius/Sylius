@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Serializer\Normalizer;
 
-use Sylius\Component\Attribute\AttributeType\DateAttributeType;
-use Sylius\Component\Attribute\AttributeType\DatetimeAttributeType;
-use Sylius\Component\Attribute\AttributeType\SelectAttributeType;
+use Sylius\Attribute\AttributeType\DateAttributeType;
+use Sylius\Attribute\AttributeType\DatetimeAttributeType;
+use Sylius\Attribute\AttributeType\SelectAttributeType;
 use Sylius\Component\Locale\Provider\LocaleProviderInterface;
 use Sylius\Component\Product\Model\ProductAttributeValueInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;

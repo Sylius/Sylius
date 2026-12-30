@@ -27,12 +27,26 @@
     "require": {
         "php": "^8.3",
         "doctrine/collections": "^2.6",
+        "ramsey/uuid": "^4.7",
+        "stof/doctrine-extensions-bundle": "^1.15",
+        "sylius/legacy-names-abstraction": "^2.4",
         "sylius/registry": "^1.6",
         "sylius/resource": "^1.14.2",
+        "sylius/resource-bundle": "^1.14.2",
+        "symfony/framework-bundle": "^6.4.1 || ^7.4 || ^8.0",
         "symfony/validator": "^6.4 || ^7.4 || ^8.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^12.5"
+        "doctrine/doctrine-bundle": "^2.18 || ^3.2",
+        "doctrine/orm": "^2.20 || ^3.6",
+        "matthiasnoback/symfony-dependency-injection-test": "^6.3",
+        "phpunit/phpunit": "^12.5",
+        "symfony/browser-kit": "^6.4 || ^7.4 || ^8.0",
+        "symfony/dependency-injection": "^6.4.1 || ^7.4 || ^8.0",
+        "symfony/form": "^6.4.1 || ^7.4 || ^8.0"
+    },
+    "conflict": {
+        "sylius/attribute-bundle": "<2.4"
     },
     "config": {
         "allow-plugins": {
@@ -49,13 +63,17 @@
     },
     "autoload": {
         "psr-4": {
-            "Sylius\\Component\\Attribute\\": ""
+            "Sylius\\Component\\Attribute\\": "",
+            "Sylius\\Attribute\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\Sylius\\Component\\Attribute\\": "tests/"
-        }
+            "Tests\\Sylius\\Attribute\\": "tests/"
+        },
+        "classmap": [
+            "test/app/AppKernel.php"
+        ]
     },
     "repositories": [
         {

@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Attribute\Symfony\Form\Type\AttributeTranslationType::class);
 
-abstract class AttributeTranslationType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Form\Type\AttributeTranslationType" instead. */
+    abstract class AttributeTranslationType extends \Sylius\Attribute\Symfony\Form\Type\AttributeTranslationType
     {
-        $builder
-            ->add('name', TextType::class, [
-                'label' => 'sylius.form.attribute.name',
-            ])
-        ;
     }
 }

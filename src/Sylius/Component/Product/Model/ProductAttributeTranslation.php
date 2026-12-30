@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Component\Attribute\Model\AttributeTranslation as BaseAttributeTranslation;
+use Sylius\Attribute\Model\AttributeTranslation as BaseAttributeTranslation;
 
 class ProductAttributeTranslation extends BaseAttributeTranslation implements ProductAttributeTranslationInterface
 {

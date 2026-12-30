@@ -13,77 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Form\Type\AttributeType\Configuration;
 
-use Ramsey\Uuid\Uuid;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\CollectionType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
+class_exists(\Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\SelectAttributeChoicesCollectionType::class);
 
-class SelectAttributeChoicesCollectionType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\SelectAttributeChoicesCollectionType" instead. */
+    class SelectAttributeChoicesCollectionType extends \Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\SelectAttributeChoicesCollectionType
     {
-        $builder->addEventListener(FormEvents::SUBMIT, function (FormEvent $event) {
-            $data = $event->getData();
-            $form = $event->getForm();
-
-            if (null !== $data) {
-                $fixedData = [];
-                foreach ($data as $key => $values) {
-                    if (!is_int($key)) {
-                        $fixedData[$key] = $this->resolveValues($values);
-
-                        continue;
-                    }
-
-                    $key = (string) $key;
-                    $newKey = $this->getUniqueKey();
-                    $fixedData[$newKey] = $this->resolveValues($values);
-
-                    if ($form->offsetExists($key)) {
-                        $type = $form->get($key)->getConfig()->getType()->getInnerType()::class;
-                        $options = $form->get($key)->getConfig()->getOptions();
-
-                        $form->remove($key);
-                        $form->add($newKey, $type, $options);
-                    }
-                }
-
-                $event->setData($fixedData);
-            }
-        });
-    }
-
-    public function getParent(): string
-    {
-        return CollectionType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_select_attribute_choices_collection';
-    }
-
-    private function getUniqueKey(): string
-    {
-        return Uuid::uuid1()->toString();
-    }
-
-    /**
-     * @param array<array-key, mixed|null> $values
-     *
-     * @return array<string, mixed>
-     */
-    private function resolveValues(array $values): array
-    {
-        $fixedValues = [];
-        foreach ($values as $locale => $value) {
-            if ('' !== $value && null !== $value) {
-                $fixedValues[$locale] = $value;
-            }
-        }
-
-        return $fixedValues;
     }
 }

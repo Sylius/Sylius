@@ -13,46 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Attribute\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Attribute\Model\AttributeValueInterface::class);
 
-interface AttributeValueInterface extends ResourceInterface
-{
-    public const STORAGE_BOOLEAN = 'boolean';
-
-    public const STORAGE_DATE = 'date';
-
-    public const STORAGE_DATETIME = 'datetime';
-
-    public const STORAGE_FLOAT = 'float';
-
-    public const STORAGE_INTEGER = 'integer';
-
-    public const STORAGE_JSON = 'json';
-
-    public const STORAGE_TEXT = 'text';
-
-    public function getSubject(): ?AttributeSubjectInterface;
-
-    public function setSubject(?AttributeSubjectInterface $subject): void;
-
-    public function getAttribute(): ?AttributeInterface;
-
-    public function setAttribute(?AttributeInterface $attribute): void;
-
-    public function getValue(): mixed;
-
-    public function setValue(mixed $value): void;
-
-    public function getCode(): ?string;
-
-    public function getName(): ?string;
-
-    public function getType(): ?string;
-
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function getLocaleCode(): ?string;
-
-    public function setLocaleCode(?string $localeCode): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Model\AttributeValueInterface" instead. */
+    interface AttributeValueInterface extends \Sylius\Attribute\Model\AttributeValueInterface
+    {
+    }
 }

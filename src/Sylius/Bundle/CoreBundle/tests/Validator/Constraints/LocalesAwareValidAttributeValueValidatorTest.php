@@ -15,12 +15,12 @@ namespace Tests\Sylius\Bundle\CoreBundle\Validator\Constraints;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\AttributeBundle\Validator\Constraints\ValidAttributeValue;
+use Sylius\Attribute\AttributeType\AttributeTypeInterface;
+use Sylius\Attribute\AttributeType\TextAttributeType;
+use Sylius\Attribute\Model\AttributeInterface;
+use Sylius\Attribute\Model\AttributeValueInterface;
+use Sylius\Attribute\Symfony\Validator\Constraints\ValidAttributeValue;
 use Sylius\Bundle\CoreBundle\Validator\Constraints\LocalesAwareValidAttributeValueValidator;
-use Sylius\Component\Attribute\AttributeType\AttributeTypeInterface;
-use Sylius\Component\Attribute\AttributeType\TextAttributeType;
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use Sylius\Component\Attribute\Model\AttributeValueInterface;
 use Sylius\Component\Registry\ServiceRegistryInterface;
 use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;

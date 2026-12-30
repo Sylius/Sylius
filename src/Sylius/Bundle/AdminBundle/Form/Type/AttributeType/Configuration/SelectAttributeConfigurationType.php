@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type\AttributeType\Configuration;
 
-use Sylius\Bundle\AttributeBundle\Form\Type\AttributeType\Configuration\SelectAttributeConfigurationType as BaseSelectAttributeConfigurationType;
-use Sylius\Bundle\AttributeBundle\Form\Type\AttributeType\Configuration\SelectAttributeValueTranslationsType;
+use Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\SelectAttributeConfigurationType as BaseSelectAttributeConfigurationType;
+use Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\SelectAttributeValueTranslationsType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 

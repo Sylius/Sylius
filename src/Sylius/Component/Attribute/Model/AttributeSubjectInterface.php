@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Attribute\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Attribute\Model\AttributeSubjectInterface::class);
 
-interface AttributeSubjectInterface
-{
-    /**
-     * @return Collection<array-key, AttributeValueInterface>
-     */
-    public function getAttributes(): Collection;
-
-    /**
-     * @return Collection<array-key, AttributeValueInterface>
-     */
-    public function getAttributesByLocale(
-        string $localeCode,
-        string $fallbackLocaleCode,
-        ?string $baseLocaleCode = null,
-    ): Collection;
-
-    public function addAttribute(AttributeValueInterface $attribute): void;
-
-    public function removeAttribute(AttributeValueInterface $attribute): void;
-
-    public function hasAttribute(AttributeValueInterface $attribute): bool;
-
-    public function hasAttributeByCodeAndLocale(string $attributeCode, ?string $localeCode = null): bool;
-
-    public function getAttributeByCodeAndLocale(string $attributeCode, ?string $localeCode = null): ?AttributeValueInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Model\AttributeSubjectInterface" instead. */
+    interface AttributeSubjectInterface extends \Sylius\Attribute\Model\AttributeSubjectInterface
+    {
+    }
 }

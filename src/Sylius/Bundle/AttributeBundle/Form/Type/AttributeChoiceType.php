@@ -13,47 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Form\Type;
 
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Bridge\Doctrine\Form\DataTransformer\CollectionToArrayTransformer;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Attribute\Symfony\Form\Type\AttributeChoiceType::class);
 
-abstract class AttributeChoiceType extends AbstractType
-{
-    /** @param RepositoryInterface<AttributeInterface> $attributeRepository */
-    public function __construct(protected RepositoryInterface $attributeRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Form\Type\AttributeChoiceType" instead. */
+    abstract class AttributeChoiceType extends \Sylius\Attribute\Symfony\Form\Type\AttributeChoiceType
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        if ($options['multiple']) {
-            $builder->addModelTransformer(new CollectionToArrayTransformer());
-        }
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setDefaults([
-                'choices' => $this->attributeRepository->findAll(),
-                'choice_value' => 'code',
-                'choice_label' => 'name',
-                'choice_translation_domain' => false,
-            ])
-        ;
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_attribute_choice';
     }
 }

@@ -13,58 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Validator\Constraints;
 
-use Sylius\Component\Attribute\AttributeType\SelectAttributeType;
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Attribute\Symfony\Validator\Constraints\ValidSelectAttributeConfigurationValidator::class);
 
-final class ValidSelectAttributeConfigurationValidator extends ConstraintValidator
-{
-    public function validate(mixed $value, Constraint $constraint): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Validator\Constraints\ValidSelectAttributeConfigurationValidator" instead. */
+    final class ValidSelectAttributeConfigurationValidator extends \Sylius\Attribute\Symfony\Validator\Constraints\ValidSelectAttributeConfigurationValidator
     {
-        /** @var AttributeInterface $value */
-        Assert::isInstanceOf($value, AttributeInterface::class);
-
-        /** @var ValidSelectAttributeConfiguration $constraint */
-        Assert::isInstanceOf($constraint, ValidSelectAttributeConfiguration::class);
-
-        if (SelectAttributeType::TYPE !== $value->getType()) {
-            return;
-        }
-
-        $configuration = $value->getConfiguration();
-
-        $min = null;
-        if (!empty($configuration['min'])) {
-            $min = $configuration['min'];
-        }
-
-        $max = null;
-        if (!empty($configuration['max'])) {
-            $max = $configuration['max'];
-        }
-
-        if (null === $min && null === $max) {
-            return;
-        }
-
-        $multiple = $value->getConfiguration()['multiple'] ?? false;
-        if (!$multiple) {
-            $this->context->addViolation($constraint->messageMultiple);
-
-            return;
-        }
-
-        if (null !== $min && null !== $max && $min > $max) {
-            $this->context->addViolation($constraint->messageMaxEntries);
-
-            return;
-        }
-
-        $numberOfChoices = count($value->getConfiguration()['choices']);
-        if (null !== $min && $min > $numberOfChoices) {
-            $this->context->addViolation($constraint->messageMinEntries);
-        }
     }
 }

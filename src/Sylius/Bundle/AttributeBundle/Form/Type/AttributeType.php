@@ -13,57 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Registry\FormTypeRegistryInterface;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Sylius\Bundle\ResourceBundle\Form\Type\ResourceTranslationsType;
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
+class_exists(\Sylius\Attribute\Symfony\Form\Type\AttributeType::class);
 
-abstract class AttributeType extends AbstractResourceType
-{
-    public function __construct(
-        string $dataClass,
-        array $validationGroups,
-        protected string $attributeTranslationType,
-        protected FormTypeRegistryInterface $formTypeRegistry,
-    ) {
-        parent::__construct($dataClass, $validationGroups);
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Form\Type\AttributeType" instead. */
+    abstract class AttributeType extends \Sylius\Attribute\Symfony\Form\Type\AttributeType
     {
-        $builder
-            ->addEventSubscriber(new AddCodeFormSubscriber())
-            ->add('translations', ResourceTranslationsType::class, [
-                'entry_type' => $this->attributeTranslationType,
-                'label' => 'sylius.form.attribute.translations',
-            ])
-            ->add('type', AttributeTypeChoiceType::class, [
-                'label' => 'sylius.form.attribute.type',
-                'disabled' => true,
-            ])
-            ->add('translatable', CheckboxType::class, ['label' => 'sylius.form.attribute.translatable'])
-        ;
-
-        $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event) {
-            $attribute = $event->getData();
-
-            if (!$attribute instanceof AttributeInterface) {
-                return;
-            }
-
-            if (!$this->formTypeRegistry->has($attribute->getType(), 'configuration')) {
-                return;
-            }
-
-            $event->getForm()->add('configuration', $this->formTypeRegistry->get($attribute->getType(), 'configuration'), [
-                'auto_initialize' => false,
-                'label' => 'sylius.form.attribute_type.configuration',
-            ]);
-        });
     }
 }

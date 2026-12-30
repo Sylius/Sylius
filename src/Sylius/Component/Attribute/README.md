@@ -1,6 +1,8 @@
 Attribute Component
 ===================
 
+This package also provides its Symfony bundle, `Sylius\Attribute\Symfony\SyliusAttributeBundle`.
+
 Attributes engine for PHP objects.
 
 Sylius

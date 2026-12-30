@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Attribute\AttributeType;
 
-use Sylius\Component\Attribute\Model\AttributeValueInterface;
-use Symfony\Component\Validator\Context\ExecutionContextInterface;
+class_exists(\Sylius\Attribute\AttributeType\DateAttributeType::class);
 
-final class DateAttributeType implements AttributeTypeInterface
-{
-    public const TYPE = 'date';
-
-    public function getStorageType(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\AttributeType\DateAttributeType" instead. */
+    final class DateAttributeType extends \Sylius\Attribute\AttributeType\DateAttributeType
     {
-        return AttributeValueInterface::STORAGE_DATE;
-    }
-
-    public function getType(): string
-    {
-        return self::TYPE;
-    }
-
-    public function validate(
-        AttributeValueInterface $attributeValue,
-        ExecutionContextInterface $context,
-        array $configuration,
-    ): void {
     }
 }

@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Validator\Constraints;
 
-use Sylius\Component\Attribute\AttributeType\AttributeTypeInterface;
-use Sylius\Component\Attribute\Model\AttributeValueInterface;
-use Sylius\Component\Registry\ServiceRegistryInterface;
-use Sylius\Resource\Exception\UnexpectedTypeException;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
+class_exists(\Sylius\Attribute\Symfony\Validator\Constraints\ValidAttributeValueValidator::class);
 
-final class ValidAttributeValueValidator extends ConstraintValidator
-{
-    public function __construct(private ServiceRegistryInterface $attributeTypeRegistry)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Validator\Constraints\ValidAttributeValueValidator" instead. */
+    final class ValidAttributeValueValidator extends \Sylius\Attribute\Symfony\Validator\Constraints\ValidAttributeValueValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (!$value instanceof AttributeValueInterface) {
-            throw new UnexpectedTypeException($value::class, AttributeValueInterface::class);
-        }
-
-        /** @var AttributeTypeInterface $attributeType */
-        $attributeType = $this->attributeTypeRegistry->get($value->getType());
-
-        $attributeType->validate($value, $this->context, $value->getAttribute()->getConfiguration());
     }
 }

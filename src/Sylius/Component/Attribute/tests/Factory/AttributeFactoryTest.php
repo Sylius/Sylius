@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Attribute\Factory;
+namespace Tests\Sylius\Attribute\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Attribute\AttributeType\AttributeTypeInterface;
-use Sylius\Component\Attribute\Factory\AttributeFactory;
-use Sylius\Component\Attribute\Factory\AttributeFactoryInterface;
-use Sylius\Component\Attribute\Model\Attribute;
+use Sylius\Attribute\AttributeType\AttributeTypeInterface;
+use Sylius\Attribute\Factory\AttributeFactory;
+use Sylius\Attribute\Factory\AttributeFactoryInterface;
+use Sylius\Attribute\Model\Attribute;
 use Sylius\Component\Registry\ServiceRegistryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 

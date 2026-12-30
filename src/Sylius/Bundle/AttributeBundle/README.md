@@ -1,6 +1,9 @@
 SyliusAttributeBundle
 =====================
 
+The classes of this bundle have moved to the `sylius/attribute` package, in the `Sylius\Attribute\Symfony` and `Sylius\Attribute` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Attributes system for entities in Symfony applications.
 
 Sylius

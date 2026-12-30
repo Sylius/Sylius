@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Attribute\Model;
 
-use Sylius\Resource\Model\AbstractTranslation;
+class_exists(\Sylius\Attribute\Model\AttributeTranslation::class);
 
-class AttributeTranslation extends AbstractTranslation implements AttributeTranslationInterface
-{
-    /** @var mixed */
-    protected $id;
-
-    /** @var string|null */
-    protected $name;
-
-    public function getId()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Model\AttributeTranslation" instead. */
+    class AttributeTranslation extends \Sylius\Attribute\Model\AttributeTranslation
     {
-        return $this->id;
-    }
-
-    public function getName(): ?string
-    {
-        return $this->name;
-    }
-
-    public function setName(?string $name): void
-    {
-        $this->name = $name;
     }
 }

@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Attribute\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TranslationInterface;
+interface_exists(\Sylius\Attribute\Model\AttributeTranslationInterface::class);
 
-interface AttributeTranslationInterface extends ResourceInterface, TranslationInterface
-{
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Model\AttributeTranslationInterface" instead. */
+    interface AttributeTranslationInterface extends \Sylius\Attribute\Model\AttributeTranslationInterface
+    {
+    }
 }

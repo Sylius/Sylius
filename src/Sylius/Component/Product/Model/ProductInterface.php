@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Product\Model;
 
 use Doctrine\Common\Collections\Collection;
-use Sylius\Component\Attribute\Model\AttributeSubjectInterface;
+use Sylius\Attribute\Model\AttributeSubjectInterface;
 use Sylius\Resource\Model\CodeAwareInterface;
 use Sylius\Resource\Model\ResourceInterface;
 use Sylius\Resource\Model\SlugAwareInterface;

@@ -13,6 +13,15 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Grid;
 
+use Sylius\Attribute\AttributeType\CheckboxAttributeType;
+use Sylius\Attribute\AttributeType\DateAttributeType;
+use Sylius\Attribute\AttributeType\DatetimeAttributeType;
+use Sylius\Attribute\AttributeType\FloatAttributeType;
+use Sylius\Attribute\AttributeType\IntegerAttributeType;
+use Sylius\Attribute\AttributeType\PercentAttributeType;
+use Sylius\Attribute\AttributeType\SelectAttributeType;
+use Sylius\Attribute\AttributeType\TextareaAttributeType;
+use Sylius\Attribute\AttributeType\TextAttributeType;
 use Sylius\Bundle\GridBundle\Builder\Action\Action;
 use Sylius\Bundle\GridBundle\Builder\Action\DeleteAction;
 use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
@@ -21,15 +30,6 @@ use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\Filter\SelectFilter;
 use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
-use Sylius\Component\Attribute\AttributeType\CheckboxAttributeType;
-use Sylius\Component\Attribute\AttributeType\DateAttributeType;
-use Sylius\Component\Attribute\AttributeType\DatetimeAttributeType;
-use Sylius\Component\Attribute\AttributeType\FloatAttributeType;
-use Sylius\Component\Attribute\AttributeType\IntegerAttributeType;
-use Sylius\Component\Attribute\AttributeType\PercentAttributeType;
-use Sylius\Component\Attribute\AttributeType\SelectAttributeType;
-use Sylius\Component\Attribute\AttributeType\TextareaAttributeType;
-use Sylius\Component\Attribute\AttributeType\TextAttributeType;
 use Sylius\Component\Grid\Attribute\AsGrid;
 
 #[AsGrid(resourceClass: '%sylius.model.product_attribute.class%', name: self::NAME)]

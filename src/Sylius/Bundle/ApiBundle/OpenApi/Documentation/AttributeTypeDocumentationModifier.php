@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\OpenApi\Documentation;
 
 use ApiPlatform\OpenApi\OpenApi;
-use Sylius\Component\Attribute\AttributeType\AttributeTypeInterface;
+use Sylius\Attribute\AttributeType\AttributeTypeInterface;
 use Sylius\Component\Registry\ServiceRegistryInterface;
 
 final class AttributeTypeDocumentationModifier implements DocumentationModifierInterface

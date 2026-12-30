@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Component\Attribute\Model\AttributeValue as BaseAttributeValue;
+use Sylius\Attribute\Model\AttributeValue as BaseAttributeValue;
 use Webmozart\Assert\Assert;
 
 class ProductAttributeValue extends BaseAttributeValue implements ProductAttributeValueInterface

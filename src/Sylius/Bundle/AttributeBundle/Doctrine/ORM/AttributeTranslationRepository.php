@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Attribute\Model\AttributeTranslationInterface;
-use Sylius\Component\Attribute\Repository\AttributeTranslationRepositoryInterface;
+class_exists(\Sylius\Attribute\Doctrine\ORM\AttributeTranslationRepository::class);
 
-/**
- * @implements AttributeTranslationRepositoryInterface<AttributeTranslationInterface>
- */
-class AttributeTranslationRepository extends EntityRepository implements AttributeTranslationRepositoryInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Doctrine\ORM\AttributeTranslationRepository" instead. */
+    class AttributeTranslationRepository extends \Sylius\Attribute\Doctrine\ORM\AttributeTranslationRepository
+    {
+    }
 }

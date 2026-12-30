@@ -13,40 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Validator\Constraints;
 
-use Sylius\Component\Attribute\AttributeType\TextAttributeType;
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Attribute\Symfony\Validator\Constraints\ValidTextAttributeConfigurationValidator::class);
 
-final class ValidTextAttributeConfigurationValidator extends ConstraintValidator
-{
-    public function validate(mixed $value, Constraint $constraint): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Validator\Constraints\ValidTextAttributeConfigurationValidator" instead. */
+    final class ValidTextAttributeConfigurationValidator extends \Sylius\Attribute\Symfony\Validator\Constraints\ValidTextAttributeConfigurationValidator
     {
-        /** @var AttributeInterface $value */
-        Assert::isInstanceOf($value, AttributeInterface::class);
-
-        /** @var ValidTextAttributeConfiguration $constraint */
-        Assert::isInstanceOf($constraint, ValidTextAttributeConfiguration::class);
-
-        if (TextAttributeType::TYPE !== $value->getType()) {
-            return;
-        }
-
-        $configuration = $value->getConfiguration();
-
-        $min = null;
-        if (!empty($configuration['min'])) {
-            $min = $configuration['min'];
-        }
-
-        $max = null;
-        if (!empty($configuration['max'])) {
-            $max = $configuration['max'];
-        }
-
-        if (null !== $min && null !== $max && $min > $max) {
-            $this->context->addViolation($constraint->message);
-        }
     }
 }
