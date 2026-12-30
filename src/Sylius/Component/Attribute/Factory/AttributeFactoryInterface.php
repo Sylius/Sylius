@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Attribute\Factory;
 
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Attribute\Factory\AttributeFactoryInterface::class);
 
-/**
- * @template T of AttributeInterface
- *
- * @extends FactoryInterface<T>
- */
-interface AttributeFactoryInterface extends FactoryInterface
-{
-    public function createTyped(string $type): AttributeInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Attribute\Factory\AttributeFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Attribute\Model\AttributeInterface
+     *
+     * @extends \Sylius\Attribute\Factory\AttributeFactoryInterface<T>
+     */
+    interface AttributeFactoryInterface extends \Sylius\Attribute\Factory\AttributeFactoryInterface
+    {
+    }
 }

@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Attribute\AttributeType;
 
-use Sylius\Component\Attribute\Model\AttributeValueInterface;
-use Symfony\Component\Validator\Context\ExecutionContextInterface;
+interface_exists(\Sylius\Attribute\AttributeType\AttributeTypeInterface::class);
 
-interface AttributeTypeInterface
-{
-    public function getStorageType(): string;
-
-    public function getType(): string;
-
-    /** @param array<string, mixed> $configuration */
-    public function validate(
-        AttributeValueInterface $attributeValue,
-        ExecutionContextInterface $context,
-        array $configuration,
-    ): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\AttributeType\AttributeTypeInterface" instead. */
+    interface AttributeTypeInterface extends \Sylius\Attribute\AttributeType\AttributeTypeInterface
+    {
+    }
 }

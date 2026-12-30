@@ -15,7 +15,7 @@ namespace Sylius\Bundle\CoreBundle\Fixture\Factory;
 
 use Faker\Factory;
 use Faker\Generator;
-use Sylius\Component\Attribute\Factory\AttributeFactoryInterface;
+use Sylius\Attribute\Factory\AttributeFactoryInterface;
 use Sylius\Component\Core\Formatter\StringInflector;
 use Sylius\Component\Locale\Model\LocaleInterface;
 use Sylius\Component\Product\Model\ProductAttributeInterface;

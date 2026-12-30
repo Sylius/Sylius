@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\AttributeBundle\Form\Type\AttributeValueType;
+use Sylius\Attribute\Symfony\Form\Type\AttributeValueType;
 
 final class ProductAttributeValueType extends AttributeValueType
 {

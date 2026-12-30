@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Attribute\Model;
+namespace Tests\Sylius\Attribute\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use Sylius\Component\Attribute\Model\AttributeSubjectInterface;
-use Sylius\Component\Attribute\Model\AttributeValue;
-use Sylius\Component\Attribute\Model\AttributeValueInterface;
+use Sylius\Attribute\Model\AttributeInterface;
+use Sylius\Attribute\Model\AttributeSubjectInterface;
+use Sylius\Attribute\Model\AttributeValue;
+use Sylius\Attribute\Model\AttributeValueInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 class AttributeValueTest extends TestCase

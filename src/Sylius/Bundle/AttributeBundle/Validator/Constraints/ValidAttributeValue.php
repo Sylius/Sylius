@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Validator\Constraints;
 
-use Symfony\Component\Validator\Constraint;
+class_exists(\Sylius\Attribute\Symfony\Validator\Constraints\ValidAttributeValue::class);
 
-#[\Attribute]
-class ValidAttributeValue extends Constraint
-{
-    public function getTargets(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Validator\Constraints\ValidAttributeValue" instead. */
+    class ValidAttributeValue extends \Sylius\Attribute\Symfony\Validator\Constraints\ValidAttributeValue
     {
-        return self::CLASS_CONSTRAINT;
-    }
-
-    public function validatedBy(): string
-    {
-        return 'sylius_valid_attribute_value_validator';
     }
 }

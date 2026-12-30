@@ -13,42 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Form\Type\AttributeType\Configuration;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\FixedCollectionType;
-use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\SelectAttributeValueTranslationsType::class);
 
-final class SelectAttributeValueTranslationsType extends AbstractType
-{
-    /** @var string[] */
-    private array $definedLocalesCodes;
-
-    private string $defaultLocaleCode;
-
-    public function __construct(TranslationLocaleProviderInterface $localeProvider)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\SelectAttributeValueTranslationsType" instead. */
+    final class SelectAttributeValueTranslationsType extends \Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\SelectAttributeValueTranslationsType
     {
-        $this->definedLocalesCodes = $localeProvider->getDefinedLocalesCodes();
-        $this->defaultLocaleCode = $localeProvider->getDefaultLocaleCode();
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'entries' => $this->definedLocalesCodes,
-            'entry_name' => fn (string $localeCode): string => $localeCode,
-            'entry_options' => fn (string $localeCode): array => [
-                'required' => $localeCode === $this->defaultLocaleCode,
-            ],
-        ]);
-    }
-
-    public function getParent(): string
-    {
-        return FixedCollectionType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_select_attribute_value_translations';
     }
 }

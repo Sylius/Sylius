@@ -63,15 +63,15 @@ sylius_grid:
                         multiple: true
                         autocomplete: true
                         choices:
-                            sylius.ui.checkbox: !php/const Sylius\Component\Attribute\AttributeType\CheckboxAttributeType::TYPE
-                            sylius.ui.date: !php/const Sylius\Component\Attribute\AttributeType\DateAttributeType::TYPE
-                            sylius.ui.datetime: !php/const Sylius\Component\Attribute\AttributeType\DatetimeAttributeType::TYPE
-                            sylius.ui.float: !php/const Sylius\Component\Attribute\AttributeType\FloatAttributeType::TYPE
-                            sylius.ui.integer: !php/const Sylius\Component\Attribute\AttributeType\IntegerAttributeType::TYPE
-                            sylius.ui.percent: !php/const Sylius\Component\Attribute\AttributeType\PercentAttributeType::TYPE
-                            sylius.ui.select: !php/const Sylius\Component\Attribute\AttributeType\SelectAttributeType::TYPE
-                            sylius.ui.text: !php/const Sylius\Component\Attribute\AttributeType\TextAttributeType::TYPE
-                            sylius.ui.textarea: !php/const Sylius\Component\Attribute\AttributeType\TextareaAttributeType::TYPE
+                            sylius.ui.checkbox: !php/const Sylius\Attribute\AttributeType\CheckboxAttributeType::TYPE
+                            sylius.ui.date: !php/const Sylius\Attribute\AttributeType\DateAttributeType::TYPE
+                            sylius.ui.datetime: !php/const Sylius\Attribute\AttributeType\DatetimeAttributeType::TYPE
+                            sylius.ui.float: !php/const Sylius\Attribute\AttributeType\FloatAttributeType::TYPE
+                            sylius.ui.integer: !php/const Sylius\Attribute\AttributeType\IntegerAttributeType::TYPE
+                            sylius.ui.percent: !php/const Sylius\Attribute\AttributeType\PercentAttributeType::TYPE
+                            sylius.ui.select: !php/const Sylius\Attribute\AttributeType\SelectAttributeType::TYPE
+                            sylius.ui.text: !php/const Sylius\Attribute\AttributeType\TextAttributeType::TYPE
+                            sylius.ui.textarea: !php/const Sylius\Attribute\AttributeType\TextareaAttributeType::TYPE
                 translatable:
                     type: boolean
                     label: sylius.ui.translatable

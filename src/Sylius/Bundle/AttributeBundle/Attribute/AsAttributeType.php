@@ -13,42 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsAttributeType
-{
-    public const SERVICE_TAG = 'sylius.attribute.type';
+class_exists(\Sylius\Attribute\Attribute\AsAttributeType::class);
 
-    public function __construct(
-        private string $type,
-        private string $label,
-        private string $formType,
-        private int $priority = 0,
-        private ?string $configurationFormType = null,
-    ) {
-    }
-
-    public function getType(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Attribute\AsAttributeType" instead. */
+    final class AsAttributeType extends \Sylius\Attribute\Attribute\AsAttributeType
     {
-        return $this->type;
-    }
-
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    public function getFormType(): string
-    {
-        return $this->formType;
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
-    }
-
-    public function getConfigurationFormType(): ?string
-    {
-        return $this->configurationFormType;
     }
 }

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Component\Attribute\Model\AttributeValueInterface as BaseAttributeValueInterface;
+use Sylius\Attribute\Model\AttributeValueInterface as BaseAttributeValueInterface;
 
 interface ProductAttributeValueInterface extends BaseAttributeValueInterface
 {

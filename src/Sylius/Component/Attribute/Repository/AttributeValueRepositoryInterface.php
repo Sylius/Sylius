@@ -13,14 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Attribute\Repository;
 
-use Sylius\Component\Attribute\Model\AttributeValueInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Attribute\Repository\AttributeValueRepositoryInterface::class);
 
-/**
- * @template T of AttributeValueInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface AttributeValueRepositoryInterface extends RepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Attribute\Repository\AttributeValueRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Attribute\Model\AttributeValueInterface
+     *
+     * @extends \Sylius\Attribute\Repository\AttributeValueRepositoryInterface<T>
+     */
+    interface AttributeValueRepositoryInterface extends \Sylius\Attribute\Repository\AttributeValueRepositoryInterface
+    {
+    }
 }

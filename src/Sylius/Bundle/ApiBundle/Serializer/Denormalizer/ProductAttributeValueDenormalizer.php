@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Serializer\Denormalizer;
 
 use ApiPlatform\Metadata\IriConverterInterface;
+use Sylius\Attribute\AttributeType\DateAttributeType;
+use Sylius\Attribute\AttributeType\DatetimeAttributeType;
+use Sylius\Attribute\Model\AttributeValueInterface;
 use Sylius\Bundle\ApiBundle\Exception\InvalidProductAttributeValueTypeException;
-use Sylius\Component\Attribute\AttributeType\DateAttributeType;
-use Sylius\Component\Attribute\AttributeType\DatetimeAttributeType;
-use Sylius\Component\Attribute\Model\AttributeValueInterface;
 use Sylius\Component\Product\Model\ProductAttributeInterface;
 use Sylius\Component\Product\Model\ProductAttributeValueInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;

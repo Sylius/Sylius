@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Attribute\Model;
+namespace Tests\Sylius\Attribute\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Attribute\Model\AttributeTranslation;
-use Sylius\Component\Attribute\Model\AttributeTranslationInterface;
+use Sylius\Attribute\Model\AttributeTranslation;
+use Sylius\Attribute\Model\AttributeTranslationInterface;
 
 class AttributeTranslationTest extends TestCase
 {

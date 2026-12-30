@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Attribute\AttributeType;
+namespace Tests\Sylius\Attribute\AttributeType;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Attribute\AttributeType\AttributeTypeInterface;
-use Sylius\Component\Attribute\AttributeType\TextAttributeType;
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use Sylius\Component\Attribute\Model\AttributeValueInterface;
+use Sylius\Attribute\AttributeType\AttributeTypeInterface;
+use Sylius\Attribute\AttributeType\TextAttributeType;
+use Sylius\Attribute\Model\AttributeInterface;
+use Sylius\Attribute\Model\AttributeValueInterface;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\ConstraintViolationInterface;

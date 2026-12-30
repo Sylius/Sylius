@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle;
 
-use Sylius\Bundle\AttributeBundle\DependencyInjection\Compiler\RegisterAttributeFactoryPass;
-use Sylius\Bundle\AttributeBundle\DependencyInjection\Compiler\RegisterAttributeTypePass;
-use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+class_exists(\Sylius\Attribute\Symfony\SyliusAttributeBundle::class);
 
-final class SyliusAttributeBundle extends AbstractResourceBundle
-{
-    /** @return string[] */
-    public function getSupportedDrivers(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\SyliusAttributeBundle" instead. */
+    final class SyliusAttributeBundle extends \Sylius\Attribute\Symfony\SyliusAttributeBundle
     {
-        return [
-            SyliusResourceBundle::DRIVER_DOCTRINE_ORM,
-        ];
-    }
-
-    public function build(ContainerBuilder $container): void
-    {
-        parent::build($container);
-
-        $container->addCompilerPass(new RegisterAttributeTypePass());
-        $container->addCompilerPass(new RegisterAttributeFactoryPass());
-    }
-
-    protected function getModelNamespace(): string
-    {
-        return 'Sylius\Component\Attribute\Model';
     }
 }

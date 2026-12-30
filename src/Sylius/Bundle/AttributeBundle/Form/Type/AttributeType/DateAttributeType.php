@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Form\Type\AttributeType;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\DateType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Attribute\Symfony\Form\Type\AttributeType\DateAttributeType::class);
 
-final class DateAttributeType extends AbstractType
-{
-    public function getParent(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Form\Type\AttributeType\DateAttributeType" instead. */
+    final class DateAttributeType extends \Sylius\Attribute\Symfony\Form\Type\AttributeType\DateAttributeType
     {
-        return DateType::class;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setDefaults([
-                'label' => false,
-                'widget' => 'single_text',
-            ])
-            ->setRequired('configuration')
-            ->setDefined('locale_code')
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_attribute_type_date';
     }
 }

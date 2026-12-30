@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Component\Attribute\Model\Attribute as BaseAttribute;
-use Sylius\Component\Attribute\Model\AttributeTranslationInterface;
+use Sylius\Attribute\Model\Attribute as BaseAttribute;
+use Sylius\Attribute\Model\AttributeTranslationInterface;
 
 class ProductAttribute extends BaseAttribute implements ProductAttributeInterface
 {

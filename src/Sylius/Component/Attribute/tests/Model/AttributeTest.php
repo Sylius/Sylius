@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Attribute\Model;
+namespace Tests\Sylius\Attribute\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Attribute\AttributeType\CheckboxAttributeType;
-use Sylius\Component\Attribute\AttributeType\TextAttributeType;
-use Sylius\Component\Attribute\Model\Attribute;
-use Sylius\Component\Attribute\Model\AttributeInterface;
+use Sylius\Attribute\AttributeType\CheckboxAttributeType;
+use Sylius\Attribute\AttributeType\TextAttributeType;
+use Sylius\Attribute\Model\Attribute;
+use Sylius\Attribute\Model\AttributeInterface;
 
 class AttributeTest extends TestCase
 {

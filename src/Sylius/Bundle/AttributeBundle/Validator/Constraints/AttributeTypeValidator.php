@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Validator\Constraints;
 
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use Sylius\Component\Registry\ServiceRegistryInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Attribute\Symfony\Validator\Constraints\AttributeTypeValidator::class);
 
-final class AttributeTypeValidator extends ConstraintValidator
-{
-    public function __construct(private ServiceRegistryInterface $attributeTypeRegistry)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Validator\Constraints\AttributeTypeValidator" instead. */
+    final class AttributeTypeValidator extends \Sylius\Attribute\Symfony\Validator\Constraints\AttributeTypeValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        /** @var mixed|AttributeInterface $value */
-        Assert::isInstanceOf($value, AttributeInterface::class);
-        /** @var Constraint|AttributeType $constraint */
-        Assert::isInstanceOf($constraint, AttributeType::class);
-
-        $type = $value->getType();
-        if (null === $type || $this->attributeTypeRegistry->has($type)) {
-            return;
-        }
-
-        $this->context
-            ->buildViolation($constraint->unregisteredAttributeTypeMessage, [
-                '%type%' => $type,
-                '%available_types%' => implode(', ', array_keys($this->attributeTypeRegistry->all())),
-            ])
-            ->atPath('type')
-            ->addViolation()
-        ;
     }
 }

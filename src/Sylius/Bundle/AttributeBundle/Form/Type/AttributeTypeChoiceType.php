@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Form\Type;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Attribute\Symfony\Form\Type\AttributeTypeChoiceType::class);
 
-final class AttributeTypeChoiceType extends AbstractType
-{
-    /** @param array<string, string> $attributeTypes */
-    public function __construct(private array $attributeTypes)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Symfony\Form\Type\AttributeTypeChoiceType" instead. */
+    final class AttributeTypeChoiceType extends \Sylius\Attribute\Symfony\Form\Type\AttributeTypeChoiceType
     {
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'choices' => array_flip($this->attributeTypes),
-            'choice_translation_domain' => false,
-        ]);
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_attribute_type_choice';
     }
 }

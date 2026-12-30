@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AttributeBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use Sylius\Component\Attribute\Repository\AttributeRepositoryInterface;
+class_exists(\Sylius\Attribute\Doctrine\ORM\AttributeRepository::class);
 
-/**
- * @implements AttributeRepositoryInterface<AttributeInterface>
- */
-class AttributeRepository extends EntityRepository implements AttributeRepositoryInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Attribute\Doctrine\ORM\AttributeRepository" instead. */
+    class AttributeRepository extends \Sylius\Attribute\Doctrine\ORM\AttributeRepository
+    {
+    }
 }

@@ -13,14 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Attribute\Repository;
 
-use Sylius\Component\Attribute\Model\AttributeTranslationInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Attribute\Repository\AttributeTranslationRepositoryInterface::class);
 
-/**
- * @template T of AttributeTranslationInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface AttributeTranslationRepositoryInterface extends RepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Attribute\Repository\AttributeTranslationRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Attribute\Model\AttributeTranslationInterface
+     *
+     * @extends \Sylius\Attribute\Repository\AttributeTranslationRepositoryInterface<T>
+     */
+    interface AttributeTranslationRepositoryInterface extends \Sylius\Attribute\Repository\AttributeTranslationRepositoryInterface
+    {
+    }
 }

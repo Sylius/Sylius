@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type\AttributeType\Configuration;
 
-use Sylius\Bundle\AttributeBundle\Form\Type\AttributeType\Configuration\SelectAttributeChoicesCollectionType as BaseSelectAttributeChoicesCollectionType;
+use Sylius\Attribute\Symfony\Form\Type\AttributeType\Configuration\SelectAttributeChoicesCollectionType as BaseSelectAttributeChoicesCollectionType;
 use Symfony\UX\LiveComponent\Form\Type\LiveCollectionType;
 
 class SelectAttributeChoicesCollectionType extends BaseSelectAttributeChoicesCollectionType
