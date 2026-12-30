@@ -27,7 +27,7 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ShopBillingDataInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Core\Test\Services\DefaultChannelFactoryInterface;
-use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Locale\Model\LocaleInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 final readonly class ChannelContext implements Context

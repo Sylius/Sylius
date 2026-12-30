@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\LocaleBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsLocaleContext
-{
-    public const SERVICE_TAG = 'sylius.context.locale';
+class_exists(\Sylius\Locale\Attribute\AsLocaleContext::class);
 
-    public function __construct(
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getPriority(): int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Attribute\AsLocaleContext" instead. */
+    final class AsLocaleContext extends \Sylius\Locale\Attribute\AsLocaleContext
     {
-        return $this->priority;
     }
 }

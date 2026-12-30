@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Provider;
 
-use Symfony\Contracts\Cache\CacheInterface;
+class_exists(\Sylius\Locale\Provider\CachedLocaleCollectionProvider::class);
 
-final class CachedLocaleCollectionProvider implements LocaleCollectionProviderInterface
-{
-    public const LOCALES_CACHE_KEY = 'sylius_locales';
-
-    public function __construct(private LocaleCollectionProviderInterface $decorated, private CacheInterface $cache)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Provider\CachedLocaleCollectionProvider" instead. */
+    final class CachedLocaleCollectionProvider extends \Sylius\Locale\Provider\CachedLocaleCollectionProvider
     {
-    }
-
-    public function getAll(): array
-    {
-        return $this->cache->get(self::LOCALES_CACHE_KEY, function () {
-            return $this->decorated->getAll();
-        });
     }
 }

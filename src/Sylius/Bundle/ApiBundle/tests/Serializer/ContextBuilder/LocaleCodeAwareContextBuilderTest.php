@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Attribute\LocaleCodeAware;
 use Sylius\Bundle\ApiBundle\Command\SendContactRequest;
 use Sylius\Bundle\ApiBundle\Serializer\ContextBuilder\LocaleCodeAwareContextBuilder;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Context\LocaleContextInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 

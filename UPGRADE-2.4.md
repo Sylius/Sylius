@@ -33,3 +33,18 @@ Class names compared as strings are not covered: check your code if it compares 
 
 - the API Platform files have to use the new name of the class in `<resource class="...">` and `<property resource="...">`;
 - the unit tests that extend `TypeTestCase` and preload a form type have to use its new name.
+
+### Locale
+
+| Before                                             | After                                         |
+|----------------------------------------------------|-----------------------------------------------|
+| `Sylius\Component\Locale\*`                        | `Sylius\Locale\*`                             |
+| `Sylius\Bundle\LocaleBundle\Attribute\*`           | `Sylius\Locale\Attribute\*`                   |
+| `Sylius\Bundle\LocaleBundle\Checker\*`             | `Sylius\Locale\Checker\*`                     |
+| `Sylius\Bundle\LocaleBundle\Context\*`             | `Sylius\Locale\Symfony\Context\*`             |
+| `Sylius\Bundle\LocaleBundle\DependencyInjection\*` | `Sylius\Locale\Symfony\DependencyInjection\*` |
+| `Sylius\Bundle\LocaleBundle\Doctrine\*`            | `Sylius\Locale\Doctrine\*`                    |
+| `Sylius\Bundle\LocaleBundle\Form\*`                | `Sylius\Locale\Symfony\Form\*`                |
+| `Sylius\Bundle\LocaleBundle\Listener\*`            | `Sylius\Locale\Symfony\Listener\*`            |
+| `Sylius\Bundle\LocaleBundle\SyliusLocaleBundle`    | `Sylius\Locale\Symfony\SyliusLocaleBundle`    |
+| `Sylius\Bundle\LocaleBundle\Twig\*`                | `Sylius\Locale\Twig\*`                        |

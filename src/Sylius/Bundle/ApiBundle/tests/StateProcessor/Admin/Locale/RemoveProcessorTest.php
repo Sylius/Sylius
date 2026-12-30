@@ -21,8 +21,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Exception\LocaleIsUsedException;
 use Sylius\Bundle\ApiBundle\StateProcessor\Admin\Locale\RemoveProcessor;
-use Sylius\Bundle\LocaleBundle\Checker\LocaleUsageCheckerInterface;
-use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Locale\Checker\LocaleUsageCheckerInterface;
+use Sylius\Locale\Model\LocaleInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class RemoveProcessorTest extends TestCase

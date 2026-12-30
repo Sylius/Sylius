@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Context;
 
 use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
+use Sylius\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Context\LocaleNotFoundException;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 final class AdminBasedLocaleContext implements LocaleContextInterface

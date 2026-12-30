@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Serializer\ContextBuilder;
 
 use ApiPlatform\State\SerializerContextBuilderInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Context\LocaleContextInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 final class LocaleCodeAwareContextBuilder extends AbstractInputContextBuilder

@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Twig\Component\Common;
 
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Provider\LocaleProviderInterface;
+use Sylius\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Provider\LocaleProviderInterface;
 use Sylius\TwigHooks\Twig\Component\HookableComponentTrait;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;

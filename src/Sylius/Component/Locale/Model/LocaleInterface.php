@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Model;
 
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
+interface_exists(\Sylius\Locale\Model\LocaleInterface::class);
 
-interface LocaleInterface extends ResourceInterface, CodeAwareInterface, TimestampableInterface
-{
-    public function getName(?string $locale = null): ?string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Model\LocaleInterface" instead. */
+    interface LocaleInterface extends \Sylius\Locale\Model\LocaleInterface
+    {
+    }
 }

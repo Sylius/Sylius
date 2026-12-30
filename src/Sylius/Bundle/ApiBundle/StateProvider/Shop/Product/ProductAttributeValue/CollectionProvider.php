@@ -20,10 +20,10 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Provider\LocaleProviderInterface;
 use Sylius\Component\Product\Model\ProductAttributeValueInterface;
 use Sylius\Component\Product\Repository\ProductAttributeValueRepositoryInterface;
+use Sylius\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Provider\LocaleProviderInterface;
 use Webmozart\Assert\Assert;
 
 /** @implements ProviderInterface<ProductAttributeValueInterface> */

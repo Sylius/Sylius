@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Locale;
 
 use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
+use Sylius\Locale\Context\LocaleNotFoundException;
 use Sylius\Resource\Storage\StorageInterface;
 
 final class LocaleStorage implements LocaleStorageInterface

@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Context;
 
-final class ImmutableLocaleContext implements LocaleContextInterface
-{
-    public function __construct(private string $localeCode)
-    {
-    }
+class_exists(\Sylius\Locale\Context\ImmutableLocaleContext::class);
 
-    public function getLocaleCode(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Context\ImmutableLocaleContext" instead. */
+    final class ImmutableLocaleContext extends \Sylius\Locale\Context\ImmutableLocaleContext
     {
-        return $this->localeCode;
     }
 }

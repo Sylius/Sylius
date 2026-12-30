@@ -1,4 +1,4 @@
-Sylius\Component\Locale\Model\Locale:
+Sylius\Locale\Model\Locale:
     locale_en:
         code: 'en_US'
     locale_pl:

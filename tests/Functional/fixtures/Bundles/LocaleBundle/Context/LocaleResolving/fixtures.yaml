@@ -15,7 +15,7 @@ Sylius\Component\Currency\Model\Currency:
     currency_euro:
         code: "EUR"
 
-Sylius\Component\Locale\Model\Locale:
+Sylius\Locale\Model\Locale:
     locale_en_US:
         code: "en_US"
     locale_pl_PL:

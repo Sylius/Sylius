@@ -17,8 +17,8 @@ use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductTranslationInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Model\LocaleInterface;
 
 final class ChannelBasedProductTranslationProvider implements ChannelBasedProductTranslationProviderInterface
 {

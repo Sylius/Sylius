@@ -17,8 +17,8 @@ use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use Sylius\Bundle\ApiBundle\Exception\LocaleIsUsedException;
-use Sylius\Bundle\LocaleBundle\Checker\LocaleUsageCheckerInterface;
-use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Locale\Checker\LocaleUsageCheckerInterface;
+use Sylius\Locale\Model\LocaleInterface;
 use Webmozart\Assert\Assert;
 
 /** @implements ProcessorInterface<LocaleInterface> */

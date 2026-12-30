@@ -19,9 +19,9 @@ use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Channel\Model\ChannelInterface as BaseChannelInterface;
 use Sylius\Component\Currency\Model\CurrenciesAwareInterface;
 use Sylius\Component\Currency\Model\CurrencyInterface;
-use Sylius\Component\Locale\Model\LocaleInterface;
-use Sylius\Component\Locale\Model\LocalesAwareInterface;
 use Sylius\Component\Taxonomy\Model\TaxonInterface;
+use Sylius\Locale\Model\LocaleInterface;
+use Sylius\Locale\Model\LocalesAwareInterface;
 
 interface ChannelInterface extends
     BaseChannelInterface,

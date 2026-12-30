@@ -22,7 +22,7 @@ Sylius\Component\Currency\Model\Currency:
     currency:
         code: "USD"
 
-Sylius\Component\Locale\Model\Locale:
+Sylius\Locale\Model\Locale:
     locale:
         code: "en_US"
 

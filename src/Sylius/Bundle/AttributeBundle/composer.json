@@ -42,6 +42,9 @@
         "symfony/dependency-injection": "^6.4.1 || ^7.4 || ^8.0",
         "symfony/form": "^6.4.1 || ^7.4 || ^8.0"
     },
+    "conflict": {
+        "sylius/locale": "<2.4"
+    },
     "config": {
         "allow-plugins": {
             "symfony/flex": true

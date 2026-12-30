@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Locale\Context;
+namespace Tests\Sylius\Locale\Context;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Locale\Context\ImmutableLocaleContext;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Context\ImmutableLocaleContext;
+use Sylius\Locale\Context\LocaleContextInterface;
 
 final class ImmutableLocaleContextTest extends TestCase
 {

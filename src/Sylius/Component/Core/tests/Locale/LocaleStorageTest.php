@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Core\Locale\LocaleStorage;
 use Sylius\Component\Core\Locale\LocaleStorageInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
+use Sylius\Locale\Context\LocaleNotFoundException;
 use Sylius\Resource\Storage\StorageInterface;
 
 #[AllowMockObjectsWithoutExpectations]

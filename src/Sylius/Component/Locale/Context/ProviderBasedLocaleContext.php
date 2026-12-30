@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Context;
 
-use Sylius\Component\Locale\Provider\LocaleProviderInterface;
+class_exists(\Sylius\Locale\Context\ProviderBasedLocaleContext::class);
 
-final class ProviderBasedLocaleContext implements LocaleContextInterface
-{
-    public function __construct(private LocaleProviderInterface $localeProvider)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Context\ProviderBasedLocaleContext" instead. */
+    final class ProviderBasedLocaleContext extends \Sylius\Locale\Context\ProviderBasedLocaleContext
     {
-    }
-
-    public function getLocaleCode(): string
-    {
-        $availableLocalesCodes = $this->localeProvider->getAvailableLocalesCodes();
-        $localeCode = $this->localeProvider->getDefaultLocaleCode();
-
-        if (!in_array($localeCode, $availableLocalesCodes, true)) {
-            throw LocaleNotFoundException::notAvailable($localeCode, $availableLocalesCodes);
-        }
-
-        return $localeCode;
     }
 }

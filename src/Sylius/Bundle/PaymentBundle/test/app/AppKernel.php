@@ -24,7 +24,7 @@ class AppKernel extends Kernel
             new BabDev\PagerfantaBundle\BabDevPagerfantaBundle(),
             new Doctrine\Bundle\DoctrineBundle\DoctrineBundle(),
             new Sylius\Bundle\PaymentBundle\SyliusPaymentBundle(),
-            new Sylius\Bundle\LocaleBundle\SyliusLocaleBundle(),
+            new Sylius\Locale\Symfony\SyliusLocaleBundle(),
             new Sylius\Bundle\ResourceBundle\SyliusResourceBundle(),
             new Sylius\Abstraction\StateMachine\SyliusStateMachineAbstractionBundle(),
             new Symfony\Bundle\TwigBundle\TwigBundle(),

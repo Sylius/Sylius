@@ -16,8 +16,8 @@ namespace Sylius\Behat\Context\Transform;
 use Behat\Behat\Context\Context;
 use Behat\Transformation\Transform;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Locale\Converter\LocaleConverterInterface;
-use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Locale\Converter\LocaleConverterInterface;
+use Sylius\Locale\Model\LocaleInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Webmozart\Assert\Assert;
 

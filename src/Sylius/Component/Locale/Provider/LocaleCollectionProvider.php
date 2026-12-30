@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Provider;
 
-use Sylius\Component\Locale\Model\LocaleInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+class_exists(\Sylius\Locale\Provider\LocaleCollectionProvider::class);
 
-final class LocaleCollectionProvider implements LocaleCollectionProviderInterface
-{
-    /** @param RepositoryInterface<LocaleInterface> $localeRepository */
-    public function __construct(private RepositoryInterface $localeRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Provider\LocaleCollectionProvider" instead. */
+    final class LocaleCollectionProvider extends \Sylius\Locale\Provider\LocaleCollectionProvider
     {
-    }
-
-    public function getAll(): array
-    {
-        $locales = [];
-
-        foreach ($this->localeRepository->findAll() as $locale) {
-            $locales[$locale->getCode()] = $locale;
-        }
-
-        return $locales;
     }
 }

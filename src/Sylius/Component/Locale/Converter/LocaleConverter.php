@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Converter;
 
-use Symfony\Component\Intl\Exception\MissingResourceException;
-use Symfony\Component\Intl\Locales;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Locale\Converter\LocaleConverter::class);
 
-final class LocaleConverter implements LocaleConverterInterface
-{
-    public function convertNameToCode(string $name, ?string $locale = null): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Converter\LocaleConverter" instead. */
+    final class LocaleConverter extends \Sylius\Locale\Converter\LocaleConverter
     {
-        $names = Locales::getNames($locale ?? 'en');
-        $code = array_search($name, $names, true);
-
-        Assert::string($code, sprintf('Cannot find code for "%s" locale name', $name));
-
-        return $code;
-    }
-
-    public function convertCodeToName(string $code, ?string $locale = null): string
-    {
-        try {
-            return Locales::getName($code, $locale ?? 'en');
-        } catch (MissingResourceException $e) {
-            throw new \InvalidArgumentException(sprintf('Cannot find name for "%s" locale code', $code), 0, $e);
-        }
     }
 }

@@ -59,7 +59,7 @@ Sylius\Component\Core\Model\ShopBillingData:
         city: 'Mobile Channel City'
         postcode: 'Mobile Channel Postcode'
 
-Sylius\Component\Locale\Model\Locale:
+Sylius\Locale\Model\Locale:
     locale_en:
         code: 'en_US'
     locale_pl:

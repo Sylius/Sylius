@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Locale\Provider;
+namespace Tests\Sylius\Locale\Provider;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Locale\Model\LocaleInterface;
-use Sylius\Component\Locale\Provider\LocaleCollectionProviderInterface;
-use Sylius\Component\Locale\Provider\LocaleProvider;
-use Sylius\Component\Locale\Provider\LocaleProviderInterface;
+use Sylius\Locale\Model\LocaleInterface;
+use Sylius\Locale\Provider\LocaleCollectionProviderInterface;
+use Sylius\Locale\Provider\LocaleProvider;
+use Sylius\Locale\Provider\LocaleProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class LocaleProviderTest extends TestCase

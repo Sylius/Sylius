@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\LocaleBundle\DependencyInjection\Compiler;
 
-use Sylius\Bundle\ResourceBundle\DependencyInjection\Compiler\PrioritizedCompositeServicePass;
+class_exists(\Sylius\Locale\Symfony\DependencyInjection\Compiler\CompositeLocaleContextPass::class);
 
-final class CompositeLocaleContextPass extends PrioritizedCompositeServicePass
-{
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Symfony\DependencyInjection\Compiler\CompositeLocaleContextPass" instead. */
+    final class CompositeLocaleContextPass extends \Sylius\Locale\Symfony\DependencyInjection\Compiler\CompositeLocaleContextPass
     {
-        parent::__construct(
-            'sylius.context.locale',
-            'sylius.context.locale.composite',
-            'sylius.context.locale',
-            'addContext',
-        );
     }
 }

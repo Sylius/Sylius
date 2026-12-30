@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Context;
 
-final class LocaleNotFoundException extends \RuntimeException
-{
-    public function __construct(?string $message = null, ?\Exception $previousException = null)
-    {
-        parent::__construct($message ?: 'Locale could not be found!', 0, $previousException);
-    }
+class_exists(\Sylius\Locale\Context\LocaleNotFoundException::class);
 
-    public static function notFound(string $localeCode): self
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Context\LocaleNotFoundException" instead. */
+    final class LocaleNotFoundException extends \Sylius\Locale\Context\LocaleNotFoundException
     {
-        return new self(sprintf('Locale "%s" cannot be found!', $localeCode));
-    }
-
-    /** @param array<string> $availableLocalesCodes */
-    public static function notAvailable(string $localeCode, array $availableLocalesCodes): self
-    {
-        return new self(sprintf(
-            'Locale "%s" is not available! The available ones are: "%s".',
-            $localeCode,
-            implode('", "', $availableLocalesCodes),
-        ));
     }
 }

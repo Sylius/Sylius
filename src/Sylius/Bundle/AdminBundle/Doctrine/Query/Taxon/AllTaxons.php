@@ -16,9 +16,9 @@ namespace Sylius\Bundle\AdminBundle\Doctrine\Query\Taxon;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
 use Sylius\Component\Resource\Translation\Provider\TranslationLocaleProviderInterface;
+use Sylius\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Context\LocaleNotFoundException;
 
 final class AllTaxons implements AllTaxonsInterface
 {

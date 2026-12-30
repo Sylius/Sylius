@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Sylius\Bundle\CoreBundle\Context\CustomerAndChannelBasedCartContext;
-use Sylius\Bundle\LocaleBundle\Context\RequestBasedLocaleContext;
 use Sylius\Component\Channel\Context\CachedPerRequestChannelContext;
 use Sylius\Component\Core\Cart\Context\ShopBasedCartContext;
 use Sylius\Component\Core\Context\ShopperContext;
@@ -24,7 +23,8 @@ use Sylius\Component\Core\Currency\Context\StorageBasedCurrencyContext;
 use Sylius\Component\Core\Currency\CurrencyStorage;
 use Sylius\Component\Core\Currency\CurrencyStorageInterface;
 use Sylius\Component\Core\Provider\ChannelBasedLocaleProvider;
-use Sylius\Component\Locale\Context\ProviderBasedLocaleContext;
+use Sylius\Locale\Context\ProviderBasedLocaleContext;
+use Sylius\Locale\Symfony\Context\RequestBasedLocaleContext;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

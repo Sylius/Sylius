@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Translation;
 
 use Sylius\Component\Core\Checker\CLIContextCheckerInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
+use Sylius\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Context\LocaleNotFoundException;
 use Sylius\Resource\Model\TranslatableInterface;
 use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
 use Sylius\Resource\Translation\TranslatableEntityLocaleAssignerInterface;

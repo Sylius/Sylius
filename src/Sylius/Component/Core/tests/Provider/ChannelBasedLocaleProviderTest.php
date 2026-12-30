@@ -21,8 +21,8 @@ use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Channel\Context\ChannelNotFoundException;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Provider\ChannelBasedLocaleProvider;
-use Sylius\Component\Locale\Model\LocaleInterface;
-use Sylius\Component\Locale\Provider\LocaleProviderInterface;
+use Sylius\Locale\Model\LocaleInterface;
+use Sylius\Locale\Provider\LocaleProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ChannelBasedLocaleProviderTest extends TestCase

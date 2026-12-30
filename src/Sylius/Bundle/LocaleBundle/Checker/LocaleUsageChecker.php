@@ -13,72 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\LocaleBundle\Checker;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\EntityRepository;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
-use Sylius\Component\Locale\Model\LocaleInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Sylius\Resource\Metadata\RegistryInterface;
-use Sylius\Resource\Model\TranslationInterface;
+class_exists(\Sylius\Locale\Checker\LocaleUsageChecker::class);
 
-final class LocaleUsageChecker implements LocaleUsageCheckerInterface
-{
-    /** @param RepositoryInterface<LocaleInterface> $localeRepository */
-    public function __construct(
-        private RepositoryInterface $localeRepository,
-        private RegistryInterface $resourceRegistry,
-        private EntityManagerInterface $entityManager,
-    ) {
-    }
-
-    /**
-     * @throws LocaleNotFoundException
-     */
-    public function isUsed(string $localeCode): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Checker\LocaleUsageChecker" instead. */
+    final class LocaleUsageChecker extends \Sylius\Locale\Checker\LocaleUsageChecker
     {
-        $locale = $this->localeRepository->findOneBy(['code' => $localeCode]);
-
-        if (null === $locale) {
-            throw new LocaleNotFoundException();
-        }
-
-        $translationEntityInterfaces = $this->getTranslationEntityInterfaces();
-
-        foreach ($translationEntityInterfaces as $entityInterface) {
-            if ($this->isLocaleUsedByTranslation($entityInterface, $localeCode)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
-     * @return array<int, class-string>
-     */
-    private function getTranslationEntityInterfaces(): array
-    {
-        $translationEntityInterfaces = [];
-
-        foreach ($this->resourceRegistry->getAll() as $resource) {
-            $resourceParameters = $resource->getParameters();
-
-            if (isset($resourceParameters['translation']['classes']['interface'])) {
-                $translationEntityInterfaces[] = $resourceParameters['translation']['classes']['interface'];
-            }
-        }
-
-        return $translationEntityInterfaces;
-    }
-
-    /**
-     * @param class-string<TranslationInterface> $translationEntityInterface
-     */
-    private function isLocaleUsedByTranslation(string $translationEntityInterface, string $localeCode): bool
-    {
-        /** @var EntityRepository<TranslationInterface> $repository */
-        $repository = $this->entityManager->getRepository($translationEntityInterface);
-
-        return $repository->count(['locale' => $localeCode]) > 0;
     }
 }
