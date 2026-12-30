@@ -25,7 +25,7 @@ use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Addressing\Model\CountryInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
+use Sylius\Customer\Model\CustomerGroupInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingCustomersContext implements Context

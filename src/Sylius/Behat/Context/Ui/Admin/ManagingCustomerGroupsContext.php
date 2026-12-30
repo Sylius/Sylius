@@ -20,7 +20,7 @@ use Sylius\Behat\Element\Admin\CustomerGroup\FormElementInterface;
 use Sylius\Behat\Page\Admin\Crud\CreatePageInterface;
 use Sylius\Behat\Page\Admin\Crud\IndexPageInterface;
 use Sylius\Behat\Page\Admin\Crud\UpdatePageInterface;
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
+use Sylius\Customer\Model\CustomerGroupInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingCustomerGroupsContext implements Context

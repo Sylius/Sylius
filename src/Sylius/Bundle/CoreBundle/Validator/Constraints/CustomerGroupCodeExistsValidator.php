@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
-use Sylius\Component\Customer\Repository\CustomerGroupRepositoryInterface;
+use Sylius\Customer\Model\CustomerGroupInterface;
+use Sylius\Customer\Repository\CustomerGroupRepositoryInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;

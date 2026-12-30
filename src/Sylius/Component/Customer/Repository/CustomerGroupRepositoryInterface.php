@@ -13,16 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Customer\Repository;
 
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Customer\Repository\CustomerGroupRepositoryInterface::class);
 
-/**
- * @template T of CustomerGroupInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface CustomerGroupRepositoryInterface extends RepositoryInterface
-{
-    /** @return iterable<T> */
-    public function findByPhrase(string $phrase, ?int $limit = null): iterable;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Customer\Repository\CustomerGroupRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Customer\Model\CustomerGroupInterface
+     *
+     * @extends \Sylius\Customer\Repository\CustomerGroupRepositoryInterface<T>
+     */
+    interface CustomerGroupRepositoryInterface extends \Sylius\Customer\Repository\CustomerGroupRepositoryInterface
+    {
+    }
 }

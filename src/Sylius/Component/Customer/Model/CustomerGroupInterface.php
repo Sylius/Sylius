@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Customer\Model;
 
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Customer\Model\CustomerGroupInterface::class);
 
-interface CustomerGroupInterface extends ResourceInterface, CodeAwareInterface
-{
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Customer\Model\CustomerGroupInterface" instead. */
+    interface CustomerGroupInterface extends \Sylius\Customer\Model\CustomerGroupInterface
+    {
+    }
 }

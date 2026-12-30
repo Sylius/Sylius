@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Type;
 
-use Sylius\Bundle\CustomerBundle\Form\Type\CustomerProfileType as BaseCustomerProfileType;
+use Sylius\Customer\Symfony\Form\Type\CustomerProfileType as BaseCustomerProfileType;
 use Symfony\Component\Form\AbstractType;
 
 final class CustomerProfileType extends AbstractType

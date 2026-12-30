@@ -13,32 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CustomerBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
-use Sylius\Component\Customer\Repository\CustomerGroupRepositoryInterface;
+class_exists(\Sylius\Customer\Doctrine\ORM\CustomerGroupRepository::class);
 
-/**
- * @template T of CustomerGroupInterface
- *
- * @implements CustomerGroupRepositoryInterface<T>
- */
-class CustomerGroupRepository extends EntityRepository implements CustomerGroupRepositoryInterface
-{
-    /** @return iterable<T> */
-    public function findByPhrase(string $phrase, ?int $limit = null): iterable
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Customer\Doctrine\ORM\CustomerGroupRepository" instead.
+     *
+     * @template T of \Sylius\Customer\Model\CustomerGroupInterface
+     *
+     * @extends \Sylius\Customer\Doctrine\ORM\CustomerGroupRepository<T>
+     */
+    class CustomerGroupRepository extends \Sylius\Customer\Doctrine\ORM\CustomerGroupRepository
     {
-        $expr = $this->getEntityManager()->getExpressionBuilder();
-
-        return $this->createQueryBuilder('o')
-            ->andWhere($expr->orX(
-                'o.code LIKE :phrase',
-                'o.name LIKE :phrase',
-            ))
-            ->setParameter('phrase', '%' . $phrase . '%')
-            ->addOrderBy('o.name', 'ASC')
-            ->setMaxResults($limit)
-            ->getQuery()
-            ->getResult()
-        ;
     }
 }

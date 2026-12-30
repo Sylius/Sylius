@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CustomerBundle\Form\Type;
 
-use Sylius\Component\Customer\Model\CustomerInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Customer\Symfony\Form\Type\GenderType::class);
 
-final class GenderType extends AbstractType
-{
-    public function configureOptions(OptionsResolver $resolver): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Customer\Symfony\Form\Type\GenderType" instead. */
+    final class GenderType extends \Sylius\Customer\Symfony\Form\Type\GenderType
     {
-        $resolver->setDefaults([
-            'choices' => [
-                'sylius.gender.unknown' => CustomerInterface::UNKNOWN_GENDER,
-                'sylius.gender.male' => CustomerInterface::MALE_GENDER,
-                'sylius.gender.female' => CustomerInterface::FEMALE_GENDER,
-            ],
-            'empty_data' => CustomerInterface::UNKNOWN_GENDER,
-        ]);
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_gender';
     }
 }

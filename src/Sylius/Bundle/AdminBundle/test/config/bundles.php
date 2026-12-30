@@ -34,7 +34,7 @@ return [
     Sylius\Bundle\InventoryBundle\SyliusInventoryBundle::class => ['all' => true],
     Sylius\Bundle\TaxonomyBundle\SyliusTaxonomyBundle::class => ['all' => true],
     Sylius\Bundle\UserBundle\SyliusUserBundle::class => ['all' => true],
-    Sylius\Bundle\CustomerBundle\SyliusCustomerBundle::class => ['all' => true],
+    Sylius\Customer\Symfony\SyliusCustomerBundle::class => ['all' => true],
     Sylius\Bundle\UiBundle\SyliusUiBundle::class => ['all' => true],
     Sylius\Bundle\ReviewBundle\SyliusReviewBundle::class => ['all' => true],
     Sylius\Bundle\CoreBundle\SyliusCoreBundle::class => ['all' => true],

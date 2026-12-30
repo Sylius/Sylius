@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CustomerBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Customer\Symfony\Form\Type\CustomerType::class);
 
-final class CustomerType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Customer\Symfony\Form\Type\CustomerType" instead. */
+    final class CustomerType extends \Sylius\Customer\Symfony\Form\Type\CustomerType
     {
-        $builder
-            ->add('group', CustomerGroupChoiceType::class, [
-                'required' => false,
-            ])
-        ;
-    }
-
-    public function getParent(): string
-    {
-        return CustomerProfileType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_customer';
     }
 }

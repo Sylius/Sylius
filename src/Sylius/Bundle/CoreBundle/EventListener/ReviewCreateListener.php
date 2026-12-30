@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
 use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Customer\Context\CustomerContextInterface;
 use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Customer\Context\CustomerContextInterface;
 use Symfony\Component\EventDispatcher\GenericEvent;
 use Webmozart\Assert\Assert;
 

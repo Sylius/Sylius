@@ -16,7 +16,7 @@ namespace Sylius\Bundle\ShopBundle\Twig\Component\Checkout\Address;
 use Sylius\Bundle\UiBundle\Twig\Component\TemplatePropTrait;
 use Sylius\Component\Core\Model\AddressInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Customer\Context\CustomerContextInterface;
+use Sylius\Customer\Context\CustomerContextInterface;
 use Sylius\TwigHooks\LiveComponent\HookableLiveComponentTrait;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;

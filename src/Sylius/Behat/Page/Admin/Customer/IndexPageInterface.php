@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Page\Admin\Customer;
 
 use Sylius\Behat\Page\Admin\Crud\IndexPageInterface as BaseIndexPageInterface;
-use Sylius\Component\Customer\Model\CustomerInterface;
+use Sylius\Customer\Model\CustomerInterface;
 
 interface IndexPageInterface extends BaseIndexPageInterface
 {

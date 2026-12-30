@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Customer\Model;
+namespace Tests\Sylius\Customer\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Customer\Model\Customer;
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
-use Sylius\Component\Customer\Model\CustomerInterface;
+use Sylius\Customer\Model\Customer;
+use Sylius\Customer\Model\CustomerGroupInterface;
+use Sylius\Customer\Model\CustomerInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CustomerTest extends TestCase

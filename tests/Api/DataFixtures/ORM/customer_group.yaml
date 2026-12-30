@@ -1,4 +1,4 @@
-Sylius\Component\Customer\Model\CustomerGroup:
+Sylius\Customer\Model\CustomerGroup:
     group_premium:
         code: 'premium'
         name: 'Premium'
