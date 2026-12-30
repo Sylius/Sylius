@@ -24,11 +24,11 @@ use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\OrderProcessing\OrderShipmentProcessor;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
-use Sylius\Component\Shipping\Exception\UnresolvedDefaultShippingMethodException;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
-use Sylius\Component\Shipping\Resolver\DefaultShippingMethodResolverInterface;
-use Sylius\Component\Shipping\Resolver\ShippingMethodsResolverInterface;
 use Sylius\Resource\Factory\FactoryInterface;
+use Sylius\Shipping\Exception\UnresolvedDefaultShippingMethodException;
+use Sylius\Shipping\Model\ShippingMethodInterface;
+use Sylius\Shipping\Resolver\DefaultShippingMethodResolverInterface;
+use Sylius\Shipping\Resolver\ShippingMethodsResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderShipmentProcessorTest extends TestCase

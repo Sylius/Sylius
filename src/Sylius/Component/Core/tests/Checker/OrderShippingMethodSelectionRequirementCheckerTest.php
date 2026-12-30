@@ -23,7 +23,7 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\Model\ShippingMethodInterface;
-use Sylius\Component\Shipping\Resolver\ShippingMethodsResolverInterface;
+use Sylius\Shipping\Resolver\ShippingMethodsResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderShippingMethodSelectionRequirementCheckerTest extends TestCase

@@ -13,53 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Model;
 
-use Sylius\Resource\Model\TimestampableTrait;
+class_exists(\Sylius\Shipping\Model\ShipmentUnit::class);
 
-class ShipmentUnit implements ShipmentUnitInterface, \Stringable
-{
-    use TimestampableTrait;
-
-    /** @var mixed */
-    protected $id;
-
-    /** @var ShipmentInterface|null */
-    protected $shipment;
-
-    /** @var ShippableInterface|null */
-    protected $shippable;
-
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Model\ShipmentUnit" instead. */
+    class ShipmentUnit extends \Sylius\Shipping\Model\ShipmentUnit
     {
-        $this->createdAt = new \DateTime();
-    }
-
-    public function __toString(): string
-    {
-        return (string) $this->getId();
-    }
-
-    public function getId()
-    {
-        return $this->id;
-    }
-
-    public function getShipment(): ?ShipmentInterface
-    {
-        return $this->shipment;
-    }
-
-    public function setShipment(?ShipmentInterface $shipment): void
-    {
-        $this->shipment = $shipment;
-    }
-
-    public function getShippable(): ?ShippableInterface
-    {
-        return $this->shippable;
-    }
-
-    public function setShippable(?ShippableInterface $shippable): void
-    {
-        $this->shippable = $shippable;
     }
 }

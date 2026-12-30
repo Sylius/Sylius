@@ -26,9 +26,9 @@ use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\Model\ShippingMethodInterface;
 use Sylius\Component\Core\Repository\ShippingMethodRepositoryInterface;
 use Sylius\Component\Core\Resolver\ZoneAndChannelBasedShippingMethodsResolver;
-use Sylius\Component\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface;
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
-use Sylius\Component\Shipping\Resolver\ShippingMethodsResolverInterface;
+use Sylius\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface;
+use Sylius\Shipping\Model\ShippingSubjectInterface;
+use Sylius\Shipping\Resolver\ShippingMethodsResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ZoneAndChannelBasedShippingMethodsResolverTest extends TestCase

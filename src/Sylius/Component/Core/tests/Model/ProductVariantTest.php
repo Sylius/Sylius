@@ -28,11 +28,11 @@ use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductVariant;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Product\Model\ProductVariant as BaseProductVariant;
-use Sylius\Component\Shipping\Model\ShippableInterface;
-use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
 use Sylius\Component\Taxation\Model\TaxableInterface;
 use Sylius\Component\Taxation\Model\TaxCategoryInterface;
 use Sylius\Resource\Model\VersionedInterface;
+use Sylius\Shipping\Model\ShippableInterface;
+use Sylius\Shipping\Model\ShippingCategoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductVariantTest extends TestCase

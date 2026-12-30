@@ -22,9 +22,9 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\OrderProcessing\ShippingChargesProcessor;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
-use Sylius\Component\Shipping\Calculator\DelegatingCalculatorInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
 use Sylius\Resource\Factory\FactoryInterface;
+use Sylius\Shipping\Calculator\DelegatingCalculatorInterface;
+use Sylius\Shipping\Model\ShippingMethodInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ShippingChargesProcessorTest extends TestCase

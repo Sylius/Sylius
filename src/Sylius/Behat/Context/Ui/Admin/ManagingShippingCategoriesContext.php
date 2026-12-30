@@ -21,7 +21,7 @@ use Sylius\Behat\Page\Admin\Crud\IndexPageInterface;
 use Sylius\Behat\Page\Admin\ShippingCategory\CreatePageInterface;
 use Sylius\Behat\Page\Admin\ShippingCategory\UpdatePageInterface;
 use Sylius\Behat\Page\SyliusPageInterface;
-use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
+use Sylius\Shipping\Model\ShippingCategoryInterface;
 use Webmozart\Assert\Assert;
 
 class ManagingShippingCategoriesContext implements Context

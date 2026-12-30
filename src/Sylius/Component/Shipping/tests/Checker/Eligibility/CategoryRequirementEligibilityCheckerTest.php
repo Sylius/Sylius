@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Shipping\Checker\Eligibility;
+namespace Tests\Sylius\Shipping\Checker\Eligibility;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Shipping\Checker\Eligibility\CategoryRequirementEligibilityChecker;
-use Sylius\Component\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface;
-use Sylius\Component\Shipping\Model\ShippableInterface;
-use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
+use Sylius\Shipping\Checker\Eligibility\CategoryRequirementEligibilityChecker;
+use Sylius\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface;
+use Sylius\Shipping\Model\ShippableInterface;
+use Sylius\Shipping\Model\ShippingCategoryInterface;
+use Sylius\Shipping\Model\ShippingMethodInterface;
+use Sylius\Shipping\Model\ShippingSubjectInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CategoryRequirementEligibilityCheckerTest extends TestCase

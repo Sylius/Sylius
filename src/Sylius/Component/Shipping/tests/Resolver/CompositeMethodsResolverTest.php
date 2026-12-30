@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Shipping\Resolver;
+namespace Tests\Sylius\Shipping\Resolver;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Registry\PrioritizedServiceRegistryInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
-use Sylius\Component\Shipping\Resolver\CompositeMethodsResolver;
-use Sylius\Component\Shipping\Resolver\ShippingMethodsResolverInterface;
+use Sylius\Shipping\Model\ShippingMethodInterface;
+use Sylius\Shipping\Model\ShippingSubjectInterface;
+use Sylius\Shipping\Resolver\CompositeMethodsResolver;
+use Sylius\Shipping\Resolver\ShippingMethodsResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CompositeMethodsResolverTest extends TestCase

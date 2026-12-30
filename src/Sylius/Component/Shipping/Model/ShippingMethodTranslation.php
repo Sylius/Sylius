@@ -13,46 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Model;
 
-use Sylius\Resource\Model\AbstractTranslation;
+class_exists(\Sylius\Shipping\Model\ShippingMethodTranslation::class);
 
-class ShippingMethodTranslation extends AbstractTranslation implements ShippingMethodTranslationInterface, \Stringable
-{
-    /** @var mixed */
-    protected $id;
-
-    /** @var string|null */
-    protected $name;
-
-    /** @var string|null */
-    protected $description;
-
-    public function __toString(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Model\ShippingMethodTranslation" instead. */
+    class ShippingMethodTranslation extends \Sylius\Shipping\Model\ShippingMethodTranslation
     {
-        return (string) $this->getName();
-    }
-
-    public function getId()
-    {
-        return $this->id;
-    }
-
-    public function getName(): ?string
-    {
-        return $this->name;
-    }
-
-    public function setName(?string $name): void
-    {
-        $this->name = $name;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): void
-    {
-        $this->description = $description;
     }
 }

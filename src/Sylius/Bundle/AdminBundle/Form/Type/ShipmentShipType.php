@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\ShippingBundle\Form\Type\ShipmentShipType as BaseShipmentShipType;
+use Sylius\Shipping\Symfony\Form\Type\ShipmentShipType as BaseShipmentShipType;
 use Symfony\Component\Form\AbstractType;
 
 final class ShipmentShipType extends AbstractType

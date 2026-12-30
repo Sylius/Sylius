@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
+interface_exists(\Sylius\Shipping\Model\ShipmentUnitInterface::class);
 
-interface ShipmentUnitInterface extends TimestampableInterface, ResourceInterface
-{
-    public function getShipment(): ?ShipmentInterface;
-
-    public function setShipment(?ShipmentInterface $shipment): void;
-
-    public function getShippable(): ?ShippableInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Model\ShipmentUnitInterface" instead. */
+    interface ShipmentUnitInterface extends \Sylius\Shipping\Model\ShipmentUnitInterface
+    {
+    }
 }

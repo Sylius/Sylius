@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Validator\GroupsGenerator;
 
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
-use Symfony\Component\Form\FormInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Shipping\Symfony\Validator\GroupsGenerator\ShippingMethodConfigurationGroupsGenerator::class);
 
-/** @internal */
-class ShippingMethodConfigurationGroupsGenerator
-{
-    /** @param array<string, array<string, string>> $validationGroups */
-    public function __construct(private array $validationGroups)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\Validator\GroupsGenerator\ShippingMethodConfigurationGroupsGenerator" instead. */
+    class ShippingMethodConfigurationGroupsGenerator extends \Sylius\Shipping\Symfony\Validator\GroupsGenerator\ShippingMethodConfigurationGroupsGenerator
     {
-    }
-
-    /**
-     * @param FormInterface|ShippingMethodInterface $object
-     *
-     * @return array<string>
-     */
-    public function __invoke($object): array
-    {
-        if ($object instanceof FormInterface) {
-            $object = $object->getData();
-        }
-
-        Assert::isInstanceOf($object, ShippingMethodInterface::class);
-
-        return $this->validationGroups[$object->getCalculator()] ?? ['sylius'];
     }
 }

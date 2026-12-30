@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Calculator;
 
-interface DefaultCalculators
-{
-    /**
-     * Flat rate per shipment calculator.
-     */
-    public const FLAT_RATE = 'flat_rate';
+interface_exists(\Sylius\Shipping\Calculator\DefaultCalculators::class);
 
-    /**
-     * Fixed price per unit calculator.
-     */
-    public const PER_UNIT_RATE = 'per_unit_rate';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Calculator\DefaultCalculators" instead. */
+    interface DefaultCalculators extends \Sylius\Shipping\Calculator\DefaultCalculators
+    {
+    }
 }

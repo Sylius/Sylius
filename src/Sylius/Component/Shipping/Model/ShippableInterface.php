@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Model;
 
-interface ShippableInterface
-{
-    public function getShippingWeight(): ?float;
+interface_exists(\Sylius\Shipping\Model\ShippableInterface::class);
 
-    public function getShippingVolume(): ?float;
-
-    public function getShippingWidth(): ?float;
-
-    public function getShippingHeight(): ?float;
-
-    public function getShippingDepth(): ?float;
-
-    public function getShippingCategory(): ?ShippingCategoryInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Model\ShippableInterface" instead. */
+    interface ShippableInterface extends \Sylius\Shipping\Model\ShippableInterface
+    {
+    }
 }

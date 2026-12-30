@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Sylius\Component\Shipping\Model\ShipmentInterface;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Shipping\Symfony\Form\Type\ShipmentType::class);
 
-final class ShipmentType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\Form\Type\ShipmentType" instead. */
+    final class ShipmentType extends \Sylius\Shipping\Symfony\Form\Type\ShipmentType
     {
-        $builder
-            ->add('state', ChoiceType::class, [
-                'choices' => [
-                    'sylius.form.shipment.states.cart' => ShipmentInterface::STATE_CART,
-                    'sylius.form.shipment.states.ready' => ShipmentInterface::STATE_READY,
-                    'sylius.form.shipment.states.shipped' => ShipmentInterface::STATE_SHIPPED,
-                    'sylius.form.shipment.states.cancelled' => ShipmentInterface::STATE_CANCELLED,
-                ],
-                'label' => 'sylius.form.shipment.state',
-            ])
-            ->add('tracking', TextType::class, [
-                'label' => 'sylius.form.shipment.tracking_code',
-                'required' => false,
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_shipment';
     }
 }

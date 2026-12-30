@@ -28,7 +28,7 @@ use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\Model\ShippingMethodInterface;
 use Sylius\Component\Customer\Model\CustomerInterface;
-use Sylius\Component\Shipping\ShipmentTransitions;
+use Sylius\Shipping\ShipmentTransitions;
 use Symfony\Component\HttpFoundation\Request as HttpRequest;
 use Webmozart\Assert\Assert;
 

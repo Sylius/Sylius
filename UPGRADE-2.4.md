@@ -33,3 +33,17 @@ Class names compared as strings are not covered: check your code if it compares 
 
 - the API Platform files have to use the new name of the class in `<resource class="...">` and `<property resource="...">`;
 - the unit tests that extend `TypeTestCase` and preload a form type have to use its new name.
+
+### Shipping
+
+| Before                                                                | After                                                    |
+|-----------------------------------------------------------------------|----------------------------------------------------------|
+| `Sylius\Component\Shipping\*`                                         | `Sylius\Shipping\*`                                      |
+| `Sylius\Bundle\ShippingBundle\Assigner\ShippingDateAssigner`          | `Sylius\Shipping\Symfony\Assigner\ShippingDateAssigner`  |
+| `Sylius\Bundle\ShippingBundle\Assigner\ShippingDateAssignerInterface` | `Sylius\Shipping\Assigner\ShippingDateAssignerInterface` |
+| `Sylius\Bundle\ShippingBundle\Attribute\*`                            | `Sylius\Shipping\Attribute\*`                            |
+| `Sylius\Bundle\ShippingBundle\DependencyInjection\*`                  | `Sylius\Shipping\Symfony\DependencyInjection\*`          |
+| `Sylius\Bundle\ShippingBundle\Doctrine\*`                             | `Sylius\Shipping\Doctrine\*`                             |
+| `Sylius\Bundle\ShippingBundle\Form\*`                                 | `Sylius\Shipping\Symfony\Form\*`                         |
+| `Sylius\Bundle\ShippingBundle\SyliusShippingBundle`                   | `Sylius\Shipping\Symfony\SyliusShippingBundle`           |
+| `Sylius\Bundle\ShippingBundle\Validator\*`                            | `Sylius\Shipping\Symfony\Validator\*`                    |

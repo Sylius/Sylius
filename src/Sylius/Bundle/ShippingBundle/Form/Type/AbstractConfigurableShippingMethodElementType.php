@@ -13,85 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Registry\FormTypeRegistryInterface;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Sylius\Component\Shipping\Model\ConfigurableShippingMethodElementInterface;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
-use Symfony\Component\Form\FormInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Shipping\Symfony\Form\Type\AbstractConfigurableShippingMethodElementType::class);
 
-abstract class AbstractConfigurableShippingMethodElementType extends AbstractResourceType
-{
-    public function __construct(
-        string $dataClass,
-        array $validationGroups,
-        private FormTypeRegistryInterface $formTypeRegistry,
-    ) {
-        parent::__construct($dataClass, $validationGroups);
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\Form\Type\AbstractConfigurableShippingMethodElementType" instead. */
+    abstract class AbstractConfigurableShippingMethodElementType extends \Sylius\Shipping\Symfony\Form\Type\AbstractConfigurableShippingMethodElementType
     {
-        parent::buildForm($builder, $options);
-
-        $builder
-            ->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event): void {
-                $type = $this->getRegistryIdentifier($event->getForm(), $event->getData());
-                if (null === $type) {
-                    return;
-                }
-
-                $this->addConfigurationFields($event->getForm(), $this->formTypeRegistry->get($type, 'default'));
-            })
-            ->addEventListener(FormEvents::POST_SET_DATA, function (FormEvent $event) {
-                $type = $this->getRegistryIdentifier($event->getForm(), $event->getData());
-                if (null === $type) {
-                    return;
-                }
-
-                $event->getForm()->get('type')->setData($type);
-            })
-            ->addEventListener(FormEvents::PRE_SUBMIT, function (FormEvent $event): void {
-                $data = $event->getData();
-
-                if (!isset($data['type']) || $data['type'] === '') {
-                    return;
-                }
-
-                $this->addConfigurationFields($event->getForm(), $this->formTypeRegistry->get($data['type'], 'default'));
-            })
-        ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        parent::configureOptions($resolver);
-
-        $resolver
-            ->setDefault('configuration_type', null)
-            ->setAllowedTypes('configuration_type', ['string', 'null'])
-        ;
-    }
-
-    protected function addConfigurationFields(FormInterface $form, string $configurationType): void
-    {
-        $form->add('configuration', $configurationType, [
-            'label' => false,
-        ]);
-    }
-
-    protected function getRegistryIdentifier(FormInterface $form, mixed $data = null): ?string
-    {
-        if ($data instanceof ConfigurableShippingMethodElementInterface && null !== $data->getType()) {
-            return $data->getType();
-        }
-
-        if ($form->getConfig()->hasOption('configuration_type')) {
-            return $form->getConfig()->getOption('configuration_type');
-        }
-
-        return null;
     }
 }

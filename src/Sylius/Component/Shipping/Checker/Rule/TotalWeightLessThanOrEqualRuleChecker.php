@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Checker\Rule;
 
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
+class_exists(\Sylius\Shipping\Checker\Rule\TotalWeightLessThanOrEqualRuleChecker::class);
 
-final class TotalWeightLessThanOrEqualRuleChecker implements RuleCheckerInterface
-{
-    public const TYPE = 'total_weight_less_than_or_equal';
-
-    public function isEligible(ShippingSubjectInterface $subject, array $configuration): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Checker\Rule\TotalWeightLessThanOrEqualRuleChecker" instead. */
+    final class TotalWeightLessThanOrEqualRuleChecker extends \Sylius\Shipping\Checker\Rule\TotalWeightLessThanOrEqualRuleChecker
     {
-        return $subject->getShippingWeight() <= $configuration['weight'];
     }
 }

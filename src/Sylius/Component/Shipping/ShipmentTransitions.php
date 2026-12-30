@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping;
 
-interface ShipmentTransitions
-{
-    public const GRAPH = 'sylius_shipment';
+interface_exists(\Sylius\Shipping\ShipmentTransitions::class);
 
-    public const TRANSITION_CREATE = 'create';
-
-    public const TRANSITION_SHIP = 'ship';
-
-    public const TRANSITION_CANCEL = 'cancel';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\ShipmentTransitions" instead. */
+    interface ShipmentTransitions extends \Sylius\Shipping\ShipmentTransitions
+    {
+    }
 }

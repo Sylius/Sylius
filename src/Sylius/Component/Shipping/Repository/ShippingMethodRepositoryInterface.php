@@ -13,23 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Repository;
 
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Shipping\Repository\ShippingMethodRepositoryInterface::class);
 
-/**
- * @template T of ShippingMethodInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ShippingMethodRepositoryInterface extends RepositoryInterface
-{
+if (false) {
     /**
-     * @return ShippingMethodInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Shipping\Repository\ShippingMethodRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Shipping\Model\ShippingMethodInterface
+     *
+     * @extends \Sylius\Shipping\Repository\ShippingMethodRepositoryInterface<T>
      */
-    public function findByName(string $name, string $locale): array;
-
-    /**
-     * @return ShippingMethodInterface[]
-     */
-    public function findEnabledWithRules(): array;
+    interface ShippingMethodRepositoryInterface extends \Sylius\Shipping\Repository\ShippingMethodRepositoryInterface
+    {
+    }
 }

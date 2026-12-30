@@ -17,8 +17,8 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Order\Model\AdjustmentInterface as BaseAdjustmentInterface;
 use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
-use Sylius\Component\Shipping\Model\Shipment as BaseShipment;
-use Sylius\Component\Shipping\Model\ShipmentUnitInterface;
+use Sylius\Shipping\Model\Shipment as BaseShipment;
+use Sylius\Shipping\Model\ShipmentUnitInterface;
 use Webmozart\Assert\Assert;
 
 class Shipment extends BaseShipment implements ShipmentInterface

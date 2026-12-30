@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Assigner;
 
-use Sylius\Component\Shipping\Model\ShipmentInterface;
+interface_exists(\Sylius\Shipping\Assigner\ShippingDateAssignerInterface::class);
 
-interface ShippingDateAssignerInterface
-{
-    public function assign(ShipmentInterface $shipment): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Assigner\ShippingDateAssignerInterface" instead. */
+    interface ShippingDateAssignerInterface extends \Sylius\Shipping\Assigner\ShippingDateAssignerInterface
+    {
+    }
 }

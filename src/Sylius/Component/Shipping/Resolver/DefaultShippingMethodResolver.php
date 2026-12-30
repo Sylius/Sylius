@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Resolver;
 
-use Sylius\Component\Shipping\Exception\UnresolvedDefaultShippingMethodException;
-use Sylius\Component\Shipping\Model\ShipmentInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
-use Sylius\Component\Shipping\Repository\ShippingMethodRepositoryInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Shipping\Resolver\DefaultShippingMethodResolver::class);
 
-final class DefaultShippingMethodResolver implements DefaultShippingMethodResolverInterface
-{
-    public function __construct(private ShippingMethodRepositoryInterface $shippingMethodRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Resolver\DefaultShippingMethodResolver" instead. */
+    final class DefaultShippingMethodResolver extends \Sylius\Shipping\Resolver\DefaultShippingMethodResolver
     {
-    }
-
-    public function getDefaultShippingMethod(ShipmentInterface $shipment): ShippingMethodInterface
-    {
-        $shippingMethods = $this->shippingMethodRepository->findBy(['enabled' => true]);
-        if (empty($shippingMethods)) {
-            throw new UnresolvedDefaultShippingMethodException();
-        }
-        $shippingMethod = $shippingMethods[0];
-        Assert::isInstanceOf($shippingMethod, ShippingMethodInterface::class);
-
-        return $shippingMethod;
     }
 }

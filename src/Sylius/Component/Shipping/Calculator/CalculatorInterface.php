@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Calculator;
 
-use Sylius\Component\Shipping\Model\ShipmentInterface;
+interface_exists(\Sylius\Shipping\Calculator\CalculatorInterface::class);
 
-interface CalculatorInterface
-{
-    /** @param array<string, mixed> $configuration */
-    public function calculate(ShipmentInterface $subject, array $configuration): int;
-
-    public function getType(): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Calculator\CalculatorInterface" instead. */
+    interface CalculatorInterface extends \Sylius\Shipping\Calculator\CalculatorInterface
+    {
+    }
 }

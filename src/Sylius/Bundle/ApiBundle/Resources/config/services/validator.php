@@ -43,7 +43,7 @@ use Sylius\Bundle\ApiBundle\Validator\Constraints\UniqueReviewerEmailValidator;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\UniqueShopUserEmailValidator;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\UpdateCartEmailNotAllowedValidator;
 use Sylius\Bundle\PaymentBundle\Validator\GroupsGenerator\PaymentMethodGroupsGenerator;
-use Sylius\Bundle\ShippingBundle\Validator\GroupsGenerator\ShippingMethodConfigurationGroupsGenerator;
+use Sylius\Shipping\Symfony\Validator\GroupsGenerator\ShippingMethodConfigurationGroupsGenerator;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

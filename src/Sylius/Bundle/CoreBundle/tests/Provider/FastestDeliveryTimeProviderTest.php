@@ -20,7 +20,7 @@ use Sylius\Bundle\CoreBundle\Provider\FastestDeliveryTimeProvider;
 use Sylius\Component\Channel\Model\ChannelInterface as BaseChannelInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Repository\ShippingMethodRepositoryInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
+use Sylius\Shipping\Model\ShippingMethodInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class FastestDeliveryTimeProviderTest extends TestCase

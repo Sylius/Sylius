@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Exception;
 
-final class UnresolvedDefaultShippingMethodException extends \Exception
-{
-    public function __construct()
+class_exists(\Sylius\Shipping\Exception\UnresolvedDefaultShippingMethodException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Exception\UnresolvedDefaultShippingMethodException" instead. */
+    final class UnresolvedDefaultShippingMethodException extends \Sylius\Shipping\Exception\UnresolvedDefaultShippingMethodException
     {
-        parent::__construct('Default shipping method could not be resolved!');
     }
 }

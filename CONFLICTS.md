@@ -23,7 +23,7 @@ This document explains why certain conflicts were added to `composer.json` and r
 - `doctrine/orm:>=3.7`:
 
   3.7.0 extends `SchemaValidator` with a check verifying that the inverse side of an association points back at the
-  owning side entity. `Sylius\Component\Shipping\Model\ShipmentUnit` is a mapped superclass with no table that
+  owning side entity. `Sylius\Shipping\Model\ShipmentUnit` is a mapped superclass with no table that
   nothing in the Core stack extends, and its `shipment` association names `Shipment#units` as the inverse side,
   while in that stack the inverse side belongs to `Sylius\Component\Core\Model\OrderItemUnit`. Since that release
   every project running `doctrine:schema:validate` on Sylius gets a mapping error, even though nothing is broken at

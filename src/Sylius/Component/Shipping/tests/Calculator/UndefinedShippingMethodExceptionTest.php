@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Shipping\Calculator;
+namespace Tests\Sylius\Shipping\Calculator;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Shipping\Calculator\UndefinedShippingMethodException;
+use Sylius\Shipping\Calculator\UndefinedShippingMethodException;
 
 final class UndefinedShippingMethodExceptionTest extends TestCase
 {

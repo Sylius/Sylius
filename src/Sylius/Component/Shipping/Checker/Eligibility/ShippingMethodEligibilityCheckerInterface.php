@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Checker\Eligibility;
 
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
+interface_exists(\Sylius\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface::class);
 
-interface ShippingMethodEligibilityCheckerInterface
-{
-    public function isEligible(ShippingSubjectInterface $shippingSubject, ShippingMethodInterface $shippingMethod): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface" instead. */
+    interface ShippingMethodEligibilityCheckerInterface extends \Sylius\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface
+    {
+    }
 }

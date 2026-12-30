@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Shipping\Checker\Rule;
 
 use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Shipping\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
+use Sylius\Shipping\Checker\Rule\RuleCheckerInterface;
+use Sylius\Shipping\Model\ShippingSubjectInterface;
 
 abstract class OrderTotalRuleChecker implements RuleCheckerInterface
 {

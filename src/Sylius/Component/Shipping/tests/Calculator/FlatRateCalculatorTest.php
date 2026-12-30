@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Shipping\Calculator;
+namespace Tests\Sylius\Shipping\Calculator;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Shipping\Calculator\CalculatorInterface;
-use Sylius\Component\Shipping\Calculator\FlatRateCalculator;
-use Sylius\Component\Shipping\Model\ShipmentInterface;
+use Sylius\Shipping\Calculator\CalculatorInterface;
+use Sylius\Shipping\Calculator\FlatRateCalculator;
+use Sylius\Shipping\Model\ShipmentInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class FlatRateCalculatorTest extends TestCase

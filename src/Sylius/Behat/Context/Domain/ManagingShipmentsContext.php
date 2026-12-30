@@ -16,7 +16,7 @@ namespace Sylius\Behat\Context\Domain;
 use Behat\Behat\Context\Context;
 use Behat\Step\Then;
 use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
+use Sylius\Shipping\Model\ShippingMethodInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingShipmentsContext implements Context

@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Checker\Eligibility;
 
-use Sylius\Component\Registry\ServiceRegistryInterface;
-use Sylius\Component\Shipping\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
-use Sylius\Component\Shipping\Model\ShippingMethodRuleInterface;
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
+class_exists(\Sylius\Shipping\Checker\Eligibility\ShippingMethodRulesEligibilityChecker::class);
 
-final class ShippingMethodRulesEligibilityChecker implements ShippingMethodEligibilityCheckerInterface
-{
-    public function __construct(private ServiceRegistryInterface $ruleRegistry)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Checker\Eligibility\ShippingMethodRulesEligibilityChecker" instead. */
+    final class ShippingMethodRulesEligibilityChecker extends \Sylius\Shipping\Checker\Eligibility\ShippingMethodRulesEligibilityChecker
     {
-    }
-
-    public function isEligible(ShippingSubjectInterface $shippingSubject, ShippingMethodInterface $shippingMethod): bool
-    {
-        if (!$shippingMethod->hasRules()) {
-            return true;
-        }
-
-        foreach ($shippingMethod->getRules() as $rule) {
-            if (!$this->isEligibleToRule($shippingSubject, $rule)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    private function isEligibleToRule(ShippingSubjectInterface $subject, ShippingMethodRuleInterface $rule): bool
-    {
-        /** @var RuleCheckerInterface $checker */
-        $checker = $this->ruleRegistry->get($rule->getType());
-
-        return $checker->isEligible($subject, $rule->getConfiguration());
     }
 }

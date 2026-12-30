@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Shipping\Exception;
+namespace Tests\Sylius\Shipping\Exception;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Shipping\Exception\UnresolvedDefaultShippingMethodException;
+use Sylius\Shipping\Exception\UnresolvedDefaultShippingMethodException;
 
 final class UnresolvedDefaultShippingMethodExceptionTest extends TestCase
 {

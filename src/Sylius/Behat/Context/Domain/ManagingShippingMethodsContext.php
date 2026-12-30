@@ -17,8 +17,8 @@ use Behat\Behat\Context\Context;
 use Behat\Step\Then;
 use Behat\Step\When;
 use Doctrine\Persistence\ObjectManager;
-use Sylius\Component\Shipping\Model\ShippingMethodInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+use Sylius\Shipping\Model\ShippingMethodInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingShippingMethodsContext implements Context

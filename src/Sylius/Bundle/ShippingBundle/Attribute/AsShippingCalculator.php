@@ -13,36 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsShippingCalculator
-{
-    public const SERVICE_TAG = 'sylius.shipping_calculator';
+class_exists(\Sylius\Shipping\Attribute\AsShippingCalculator::class);
 
-    public function __construct(
-        private string $calculator,
-        private string $label,
-        private string $formType,
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getCalculator(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Attribute\AsShippingCalculator" instead. */
+    final class AsShippingCalculator extends \Sylius\Shipping\Attribute\AsShippingCalculator
     {
-        return $this->calculator;
-    }
-
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    public function getFormType(): string
-    {
-        return $this->formType;
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

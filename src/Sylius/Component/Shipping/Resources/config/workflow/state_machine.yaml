@@ -1,0 +1,25 @@
+framework:
+    workflows:
+        !php/const Sylius\Shipping\ShipmentTransitions::GRAPH:
+            type: state_machine
+            marking_store:
+                type: method
+                property: shippingState
+            supports:
+                - Sylius\Shipping\Model\ShipmentInterface
+            initial_marking: !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_CART
+            places:
+                - !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_CART
+                - !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_READY
+                - !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_SHIPPED
+                - !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_CANCELLED
+            transitions:
+                !php/const Sylius\Shipping\ShipmentTransitions::TRANSITION_CREATE:
+                    from: !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_CART
+                    to: !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_READY
+                !php/const Sylius\Shipping\ShipmentTransitions::TRANSITION_SHIP:
+                    from: !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_READY
+                    to: !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_SHIPPED
+                !php/const Sylius\Shipping\ShipmentTransitions::TRANSITION_CANCEL:
+                    from: !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_READY
+                    to: !php/const Sylius\Shipping\Model\ShipmentInterface::STATE_CANCELLED

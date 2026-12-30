@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\Form\Type;
 
-use Sylius\Bundle\ShippingBundle\Form\Type\Core\AbstractConfigurationCollectionType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Shipping\Symfony\Form\Type\ShippingMethodRuleCollectionType::class);
 
-final class ShippingMethodRuleCollectionType extends AbstractConfigurationCollectionType
-{
-    public function configureOptions(OptionsResolver $resolver): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\Form\Type\ShippingMethodRuleCollectionType" instead. */
+    final class ShippingMethodRuleCollectionType extends \Sylius\Shipping\Symfony\Form\Type\ShippingMethodRuleCollectionType
     {
-        parent::configureOptions($resolver);
-
-        $resolver->setDefault('entry_type', ShippingMethodRuleType::class);
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_shipping_method_rule_collection';
     }
 }

@@ -13,39 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShippingBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
+class_exists(\Sylius\Shipping\Symfony\DependencyInjection\Compiler\RegisterCalculatorsPass::class);
 
-final class RegisterCalculatorsPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Symfony\DependencyInjection\Compiler\RegisterCalculatorsPass" instead. */
+    final class RegisterCalculatorsPass extends \Sylius\Shipping\Symfony\DependencyInjection\Compiler\RegisterCalculatorsPass
     {
-        if (!$container->hasDefinition('sylius.registry.shipping_calculator') || !$container->hasDefinition('sylius.form_registry.shipping_calculator')) {
-            return;
-        }
-
-        $registry = $container->getDefinition('sylius.registry.shipping_calculator');
-        $formTypeRegistry = $container->getDefinition('sylius.form_registry.shipping_calculator');
-        $calculators = [];
-
-        foreach ($container->findTaggedServiceIds('sylius.shipping_calculator') as $id => $attributes) {
-            foreach ($attributes as $attribute) {
-                if (!isset($attribute['calculator'], $attribute['label'])) {
-                    throw new \InvalidArgumentException('Tagged shipping calculators needs to have `calculator` and `label` attributes.');
-                }
-
-                $name = $attribute['calculator'];
-                $calculators[$name] = $attribute['label'];
-
-                $registry->addMethodCall('register', [$name, new Reference($id)]);
-
-                if (isset($attribute['form_type'])) {
-                    $formTypeRegistry->addMethodCall('add', [$name, 'default', $attribute['form_type']]);
-                }
-            }
-        }
-
-        $container->setParameter('sylius.shipping_calculators', $calculators);
     }
 }

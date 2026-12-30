@@ -1,4 +1,4 @@
-Sylius\Component\Shipping\Model\ShippingCategory:
+Sylius\Shipping\Model\ShippingCategory:
     shipping_category_default:
         code: 'default'
         name: 'Default'

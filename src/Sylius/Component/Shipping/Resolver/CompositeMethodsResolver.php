@@ -13,36 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Shipping\Resolver;
 
-use Sylius\Component\Registry\PrioritizedServiceRegistryInterface;
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
+class_exists(\Sylius\Shipping\Resolver\CompositeMethodsResolver::class);
 
-final class CompositeMethodsResolver implements ShippingMethodsResolverInterface
-{
-    public function __construct(private PrioritizedServiceRegistryInterface $resolversRegistry)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Shipping\Resolver\CompositeMethodsResolver" instead. */
+    final class CompositeMethodsResolver extends \Sylius\Shipping\Resolver\CompositeMethodsResolver
     {
-    }
-
-    public function getSupportedMethods(ShippingSubjectInterface $subject): array
-    {
-        /** @var ShippingMethodsResolverInterface $resolver */
-        foreach ($this->resolversRegistry->all() as $resolver) {
-            if ($resolver->supports($subject)) {
-                return $resolver->getSupportedMethods($subject);
-            }
-        }
-
-        return [];
-    }
-
-    public function supports(ShippingSubjectInterface $subject): bool
-    {
-        /** @var ShippingMethodsResolverInterface $resolver */
-        foreach ($this->resolversRegistry->all() as $resolver) {
-            if ($resolver->supports($subject)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }
