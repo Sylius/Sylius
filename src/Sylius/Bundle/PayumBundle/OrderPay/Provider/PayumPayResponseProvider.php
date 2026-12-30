@@ -15,12 +15,12 @@ namespace Sylius\Bundle\PayumBundle\OrderPay\Provider;
 
 use Payum\Core\Payum;
 use Payum\Core\Security\TokenInterface;
-use Sylius\Bundle\CoreBundle\OrderPay\Provider\PayResponseProviderInterface;
-use Sylius\Bundle\CoreBundle\OrderPay\Resolver\PaymentToPayResolverInterface;
 use Sylius\Bundle\PayumBundle\Model\GatewayConfigInterface as PayumGatewayConfigInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Payment\Model\GatewayConfigInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\OrderPay\Resolver\PaymentToPayResolverInterface;
+use Sylius\Core\Symfony\OrderPay\Provider\PayResponseProviderInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

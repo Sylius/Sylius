@@ -19,12 +19,12 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Checkout\CompleteOrder;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\OrderProductEligibility;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\OrderProductEligibilityValidator;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 final class OrderProductEligibilityValidatorTest extends TestCase

@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Shipping\Calculator;
 
-use Sylius\Component\Core\Exception\MissingChannelConfigurationException;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Shipping\Calculator\CalculatorInterface;
-use Sylius\Component\Shipping\Model\ShipmentInterface as BaseShipmentInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Shipping\Calculator\PerUnitRateCalculator::class);
 
-final class PerUnitRateCalculator implements CalculatorInterface
-{
-    /** @throws MissingChannelConfigurationException */
-    public function calculate(BaseShipmentInterface $subject, array $configuration): int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Shipping\Calculator\PerUnitRateCalculator" instead. */
+    final class PerUnitRateCalculator extends \Sylius\Core\Shipping\Calculator\PerUnitRateCalculator
     {
-        /** @var ShipmentInterface $subject */
-        Assert::isInstanceOf($subject, ShipmentInterface::class);
-
-        $channelCode = $subject->getOrder()->getChannel()->getCode();
-
-        if (!isset($configuration[$channelCode])) {
-            throw new MissingChannelConfigurationException(sprintf(
-                'Channel %s has no amount defined for shipping method %s',
-                $subject->getOrder()->getChannel()->getName(),
-                $subject->getMethod()->getName(),
-            ));
-        }
-
-        return (int) ($configuration[$channelCode]['amount'] * $subject->getShippingUnitCount());
-    }
-
-    public function getType(): string
-    {
-        return 'per_unit_rate';
     }
 }

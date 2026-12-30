@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Payment;
 
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Payment\Model\PaymentInterface;
+class_exists(\Sylius\Core\Payment\IdBasedInvoiceNumberGenerator::class);
 
-final class IdBasedInvoiceNumberGenerator implements InvoiceNumberGeneratorInterface
-{
-    public function generate(OrderInterface $order, PaymentInterface $payment): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Payment\IdBasedInvoiceNumberGenerator" instead. */
+    final class IdBasedInvoiceNumberGenerator extends \Sylius\Core\Payment\IdBasedInvoiceNumberGenerator
     {
-        return $order->getId() . '-' . $payment->getId();
     }
 }

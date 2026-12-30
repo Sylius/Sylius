@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Core\Model\ProductTaxonInterface::class);
 
-interface ProductTaxonInterface extends ResourceInterface, PositionAwareInterface
-{
-    public function getProduct(): ?ProductInterface;
-
-    public function setProduct(?ProductInterface $product): void;
-
-    public function getTaxon(): ?TaxonInterface;
-
-    public function setTaxon(?TaxonInterface $taxon): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ProductTaxonInterface" instead. */
+    interface ProductTaxonInterface extends \Sylius\Core\Model\ProductTaxonInterface
+    {
+    }
 }

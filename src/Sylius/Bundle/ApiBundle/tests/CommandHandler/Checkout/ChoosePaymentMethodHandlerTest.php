@@ -22,14 +22,14 @@ use Sylius\Bundle\ApiBundle\Changer\PaymentMethodChangerInterface;
 use Sylius\Bundle\ApiBundle\Command\Checkout\ChoosePaymentMethod;
 use Sylius\Bundle\ApiBundle\CommandHandler\Checkout\ChoosePaymentMethodHandler;
 use Sylius\Bundle\ApiBundle\Exception\PaymentMethodCannotBeChangedException;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Core\OrderCheckoutStates;
-use Sylius\Component\Core\OrderCheckoutTransitions;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
-use Sylius\Component\Core\Repository\PaymentRepositoryInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
+use Sylius\Core\OrderCheckoutStates;
+use Sylius\Core\OrderCheckoutTransitions;
+use Sylius\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Repository\PaymentMethodRepositoryInterface;
+use Sylius\Core\Repository\PaymentRepositoryInterface;
 use Tests\Sylius\Bundle\ApiBundle\CommandHandler\MessageHandlerAttributeTrait;
 
 #[AllowMockObjectsWithoutExpectations]

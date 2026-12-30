@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\EntityObserver;
 
-use Sylius\Bundle\CoreBundle\PriceHistory\Logger\PriceChangeLoggerInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\PriceHistory\EntityObserver\CreateLogEntryOnPriceChangeObserver::class);
 
-final class CreateLogEntryOnPriceChangeObserver implements EntityObserverInterface
-{
-    public function __construct(private PriceChangeLoggerInterface $priceChangeLogger)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\PriceHistory\EntityObserver\CreateLogEntryOnPriceChangeObserver" instead. */
+    final class CreateLogEntryOnPriceChangeObserver extends \Sylius\Core\PriceHistory\EntityObserver\CreateLogEntryOnPriceChangeObserver
     {
-    }
-
-    public function onChange(object $entity): void
-    {
-        Assert::isInstanceOf($entity, ChannelPricingInterface::class);
-
-        $this->priceChangeLogger->log($entity);
-    }
-
-    public function supports(object $entity): bool
-    {
-        return $entity instanceof ChannelPricingInterface && null !== $entity->getPrice();
-    }
-
-    public function observedFields(): array
-    {
-        return ['price', 'originalPrice'];
     }
 }

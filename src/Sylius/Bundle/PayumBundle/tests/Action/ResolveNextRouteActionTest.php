@@ -19,8 +19,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\PayumBundle\Action\ResolveNextRouteAction;
 use Sylius\Bundle\PayumBundle\Request\ResolveNextRoute;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ResolveNextRouteActionTest extends TestCase

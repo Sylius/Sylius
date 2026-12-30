@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Customer\Statistics;
 
-use Sylius\Component\Core\Model\CustomerInterface;
+interface_exists(\Sylius\Core\Customer\Statistics\CustomerStatisticsProviderInterface::class);
 
-interface CustomerStatisticsProviderInterface
-{
-    public function getCustomerStatistics(CustomerInterface $customer): CustomerStatistics;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Customer\Statistics\CustomerStatisticsProviderInterface" instead. */
+    interface CustomerStatisticsProviderInterface extends \Sylius\Core\Customer\Statistics\CustomerStatisticsProviderInterface
+    {
+    }
 }

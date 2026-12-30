@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\OrderPay\Provider\Offline;
 
-use Sylius\Bundle\CoreBundle\OrderPay\Provider\FinalUrlProviderInterface;
-use Sylius\Bundle\PaymentBundle\Provider\HttpResponseProviderInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
+class_exists(\Sylius\Core\Symfony\OrderPay\Provider\Offline\StatusHttpResponseProvider::class);
 
-final class StatusHttpResponseProvider implements HttpResponseProviderInterface
-{
-    public function __construct(private FinalUrlProviderInterface $finalUrlProvider)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\OrderPay\Provider\Offline\StatusHttpResponseProvider" instead. */
+    final class StatusHttpResponseProvider extends \Sylius\Core\Symfony\OrderPay\Provider\Offline\StatusHttpResponseProvider
     {
-    }
-
-    public function supports(
-        Request $request,
-        PaymentRequestInterface $paymentRequest,
-    ): bool {
-        return $paymentRequest->getAction() === PaymentRequestInterface::ACTION_STATUS;
-    }
-
-    public function getResponse(
-        Request $request,
-        PaymentRequestInterface $paymentRequest,
-    ): Response {
-        // Force null payment to go to the thank you page
-        return new RedirectResponse($this->finalUrlProvider->getUrl(null));
     }
 }

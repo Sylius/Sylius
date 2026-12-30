@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
+class_exists(\Sylius\Core\Symfony\DependencyInjection\Compiler\RegisterTaxCalculationStrategiesPass::class);
 
-final class RegisterTaxCalculationStrategiesPass implements CompilerPassInterface
-{
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\DependencyInjection\Compiler\RegisterTaxCalculationStrategiesPass" instead. */
+    final class RegisterTaxCalculationStrategiesPass extends \Sylius\Core\Symfony\DependencyInjection\Compiler\RegisterTaxCalculationStrategiesPass
     {
-        if (!$container->hasDefinition('sylius.registry.tax_calculation_strategy')) {
-            return;
-        }
-
-        $registry = $container->findDefinition('sylius.registry.tax_calculation_strategy');
-        $strategies = [];
-
-        foreach ($container->findTaggedServiceIds('sylius.taxation.calculation_strategy') as $id => $attributes) {
-            foreach ($attributes as $attribute) {
-                if (!isset($attribute['type'], $attribute['label'])) {
-                    throw new \InvalidArgumentException('Tagged tax calculation strategies need to have `type` and `label` attributes.');
-                }
-
-                $priority = (int) ($attribute['priority'] ?? 0);
-
-                $strategies[$attribute['type']] = $attribute['label'];
-
-                $registry->addMethodCall('register', [new Reference($id), $priority]);
-            }
-        }
-
-        $container->setParameter('sylius.tax_calculation_strategies', $strategies);
     }
 }

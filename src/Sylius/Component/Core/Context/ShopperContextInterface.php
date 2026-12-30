@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Context;
 
-use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Currency\Context\CurrencyContextInterface;
-use Sylius\Component\Customer\Context\CustomerContextInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
+interface_exists(\Sylius\Core\Context\ShopperContextInterface::class);
 
-interface ShopperContextInterface extends
-    ChannelContextInterface,
-    CurrencyContextInterface,
-    LocaleContextInterface,
-    CustomerContextInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Context\ShopperContextInterface" instead. */
+    interface ShopperContextInterface extends \Sylius\Core\Context\ShopperContextInterface
+    {
+    }
 }

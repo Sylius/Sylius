@@ -29,10 +29,10 @@ use Sylius\Behat\Page\Admin\Channel\UpdatePageInterface;
 use Sylius\Behat\Page\SyliusPageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
 use Sylius\Behat\Service\Resolver\CurrentPageResolverInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Currency\Model\CurrencyInterface;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\TaxonInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingChannelsContext implements Context

@@ -19,8 +19,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 use Sylius\Bundle\AdminBundle\EventListener\ShipmentShipListener;
-use Sylius\Bundle\CoreBundle\Mailer\ShipmentEmailManagerInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
+use Sylius\Core\Mailer\ShipmentEmailManagerInterface;
+use Sylius\Core\Model\ShipmentInterface;
 use Symfony\Component\EventDispatcher\GenericEvent;
 
 #[AllowMockObjectsWithoutExpectations]

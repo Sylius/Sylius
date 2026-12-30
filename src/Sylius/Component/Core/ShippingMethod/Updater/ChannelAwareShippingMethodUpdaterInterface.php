@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\ShippingMethod\Updater;
 
-interface ChannelAwareShippingMethodUpdaterInterface
-{
-    public function removeChannelConfigurationFromShippingMethods(string $channelCode): void;
+interface_exists(\Sylius\Core\ShippingMethod\Updater\ChannelAwareShippingMethodUpdaterInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\ShippingMethod\Updater\ChannelAwareShippingMethodUpdaterInterface" instead. */
+    interface ChannelAwareShippingMethodUpdaterInterface extends \Sylius\Core\ShippingMethod\Updater\ChannelAwareShippingMethodUpdaterInterface
+    {
+    }
 }

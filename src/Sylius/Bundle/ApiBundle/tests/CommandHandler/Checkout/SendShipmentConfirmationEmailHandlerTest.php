@@ -18,12 +18,12 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Checkout\SendShipmentConfirmationEmail;
 use Sylius\Bundle\ApiBundle\CommandHandler\Checkout\SendShipmentConfirmationEmailHandler;
-use Sylius\Bundle\CoreBundle\Mailer\ShipmentEmailManagerInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\Mailer\ShipmentEmailManagerInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\Repository\ShipmentRepositoryInterface;
 use Tests\Sylius\Bundle\ApiBundle\CommandHandler\MessageHandlerAttributeTrait;
 
 #[AllowMockObjectsWithoutExpectations]

@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Sylius\Component\Core\Model\ImagesAwareInterface;
-use Sylius\Component\Core\Uploader\ImageUploaderInterface;
-use Symfony\Component\EventDispatcher\GenericEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\ImagesUploadListener::class);
 
-final class ImagesUploadListener
-{
-    public function __construct(private ImageUploaderInterface $uploader)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\ImagesUploadListener" instead. */
+    final class ImagesUploadListener extends \Sylius\Core\Symfony\EventListener\ImagesUploadListener
     {
-    }
-
-    public function uploadImages(GenericEvent $event): void
-    {
-        $subject = $event->getSubject();
-        Assert::isInstanceOf($subject, ImagesAwareInterface::class);
-
-        $this->uploadSubjectImages($subject);
-    }
-
-    private function uploadSubjectImages(ImagesAwareInterface $subject): void
-    {
-        $images = $subject->getImages();
-        foreach ($images as $image) {
-            if ($image->hasFile()) {
-                $this->uploader->upload($image);
-            }
-
-            // Upload failed? Let's remove that image.
-            if (null === $image->getPath()) {
-                $images->removeElement($image);
-            }
-        }
     }
 }

@@ -13,55 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\Remover;
 
-use Doctrine\Persistence\ObjectManager;
-use Sylius\Bundle\CoreBundle\PriceHistory\Event\OldChannelPricingLogEntriesEvents;
-use Sylius\Component\Core\Repository\ChannelPricingLogEntryRepositoryInterface;
-use Symfony\Component\Clock\ClockInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
-use Symfony\Component\EventDispatcher\GenericEvent;
+class_exists(\Sylius\Core\Symfony\PriceHistory\Remover\ChannelPricingLogEntriesRemover::class);
 
-final class ChannelPricingLogEntriesRemover implements ChannelPricingLogEntriesRemoverInterface
-{
-    public function __construct(
-        private ChannelPricingLogEntryRepositoryInterface $channelPricingLogEntriesRepository,
-        private ObjectManager $channelPricingLogEntriesManager,
-        private ClockInterface $clock,
-        private EventDispatcherInterface $eventDispatcher,
-        private int $batchSize = 100,
-    ) {
-    }
-
-    public function remove(int $fromDays): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\PriceHistory\Remover\ChannelPricingLogEntriesRemover" instead. */
+    final class ChannelPricingLogEntriesRemover extends \Sylius\Core\Symfony\PriceHistory\Remover\ChannelPricingLogEntriesRemover
     {
-        $fromDate = $this->getFromDate($fromDays);
-        while ([] !== $oldChannelPricingLogEntries = $this->getBatch($fromDate)) {
-            foreach ($oldChannelPricingLogEntries as $oldChannelPricingLogEntry) {
-                $this->channelPricingLogEntriesManager->remove($oldChannelPricingLogEntry);
-            }
-
-            $this->processDeletion($oldChannelPricingLogEntries);
-        }
-    }
-
-    /** @return array<mixed> */
-    private function getBatch(\DateTimeInterface $fromDate): array
-    {
-        return $this->channelPricingLogEntriesRepository->findOlderThan($fromDate, $this->batchSize);
-    }
-
-    /** @param array<mixed> $deletedChannelPricingLogEntries */
-    private function processDeletion(array $deletedChannelPricingLogEntries): void
-    {
-        $this->eventDispatcher->dispatch(new GenericEvent($deletedChannelPricingLogEntries), OldChannelPricingLogEntriesEvents::PRE_REMOVE);
-        $this->channelPricingLogEntriesManager->flush();
-        $this->eventDispatcher->dispatch(new GenericEvent($deletedChannelPricingLogEntries), OldChannelPricingLogEntriesEvents::POST_REMOVE);
-        $this->channelPricingLogEntriesManager->clear();
-    }
-
-    private function getFromDate(int $fromDays): \DateTimeInterface
-    {
-        $now = $this->clock->now();
-
-        return $now->modify(sprintf('-%d days', $fromDays));
     }
 }

@@ -19,9 +19,9 @@ use Sylius\Behat\Element\Admin\Product\ChannelPricingsFormElementInterface;
 use Sylius\Behat\Element\Admin\Product\TaxonomyFormElementInterface;
 use Sylius\Behat\Element\Admin\Product\TranslationsFormElementInterface;
 use Sylius\Behat\Page\Admin\Product\CreateSimpleProductPageInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\TaxonInterface;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
 final readonly class ProductCreationContext implements Context

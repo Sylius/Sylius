@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Payment;
+namespace Tests\Sylius\Core\Payment;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Payment\InvoiceNumberGeneratorInterface;
-use Sylius\Component\Core\Payment\RandomInvoiceNumberGenerator;
+use Sylius\Core\Payment\InvoiceNumberGeneratorInterface;
+use Sylius\Core\Payment\RandomInvoiceNumberGenerator;
 
 final class RandomInvoiceNumberGeneratorTest extends TestCase
 {

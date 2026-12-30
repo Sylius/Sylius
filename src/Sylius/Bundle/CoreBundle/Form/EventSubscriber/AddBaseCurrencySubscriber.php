@@ -13,48 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\EventSubscriber;
 
-use Sylius\Bundle\CurrencyBundle\Form\Type\CurrencyChoiceType;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Resource\Exception\UnexpectedTypeException;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
+class_exists(\Sylius\Core\Symfony\Form\EventSubscriber\AddBaseCurrencySubscriber::class);
 
-final class AddBaseCurrencySubscriber implements EventSubscriberInterface
-{
-    public static function getSubscribedEvents(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\EventSubscriber\AddBaseCurrencySubscriber" instead. */
+    final class AddBaseCurrencySubscriber extends \Sylius\Core\Symfony\Form\EventSubscriber\AddBaseCurrencySubscriber
     {
-        return [
-            FormEvents::PRE_SET_DATA => 'preSetData',
-        ];
-    }
-
-    public function preSetData(FormEvent $event): void
-    {
-        $resource = $event->getData();
-        $disabled = $this->getDisabledOption($resource);
-
-        $form = $event->getForm();
-        $form->add('baseCurrency', CurrencyChoiceType::class, [
-            'label' => 'sylius.form.channel.currency_base',
-            'required' => true,
-            'disabled' => $disabled,
-        ]);
-    }
-
-    /**
-     * @throws UnexpectedTypeException
-     */
-    private function getDisabledOption(mixed $resource): bool
-    {
-        if ($resource instanceof ChannelInterface) {
-            return null !== $resource->getId() && null !== $resource->getBaseCurrency();
-        }
-
-        if (null === $resource) {
-            return false;
-        }
-
-        throw new UnexpectedTypeException($resource, ChannelInterface::class);
     }
 }

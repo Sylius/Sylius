@@ -1,6 +1,8 @@
 Core Component
 ==============
 
+This package also provides its Symfony bundle, `Sylius\Core\Symfony\SyliusCoreBundle`.
+
 Sylius core - it integrates all other components into an eCommerce framework for PHP.
 
 Sylius

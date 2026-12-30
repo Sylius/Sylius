@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Inventory\Exception;
 
-final class NotEnoughUnitsOnHoldException extends \RuntimeException
-{
-    public function __construct(string $variantName)
+class_exists(\Sylius\Core\Inventory\Exception\NotEnoughUnitsOnHoldException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Inventory\Exception\NotEnoughUnitsOnHoldException" instead. */
+    final class NotEnoughUnitsOnHoldException extends \Sylius\Core\Inventory\Exception\NotEnoughUnitsOnHoldException
     {
-        parent::__construct(sprintf(
-            'Not enough units to decrease on hold quantity from the inventory of a variant "%s".',
-            $variantName,
-        ));
     }
 }

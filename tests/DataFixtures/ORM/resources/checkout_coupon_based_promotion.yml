@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Promotion:
+Sylius\Core\Model\Promotion:
     holiday_promotion:
         code: "HOLIDAY_PROMOTION"
         name: "Holiday promotion"
@@ -14,7 +14,7 @@ Sylius\Component\Promotion\Model\PromotionAction:
         configuration:
             percentage: 0.1
 
-Sylius\Component\Core\Model\PromotionCoupon:
+Sylius\Core\Model\PromotionCoupon:
     some_coupon:
         code: "BANANAS"
         promotion: "@holiday_promotion"

@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\Shipment;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Order\StateResolver\StateResolverInterface;
-use Symfony\Component\Workflow\Event\CompletedEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\Shipment\ResolveOrderShipmentStateListener::class);
 
-final class ResolveOrderShipmentStateListener
-{
-    public function __construct(private StateResolverInterface $orderStateResolver)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\Shipment\ResolveOrderShipmentStateListener" instead. */
+    final class ResolveOrderShipmentStateListener extends \Sylius\Core\Symfony\EventListener\Workflow\Shipment\ResolveOrderShipmentStateListener
     {
-    }
-
-    public function __invoke(CompletedEvent $event): void
-    {
-        $shipment = $event->getSubject();
-        Assert::isInstanceOf($shipment, ShipmentInterface::class);
-
-        $order = $shipment->getOrder();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $this->orderStateResolver->resolve($order);
     }
 }

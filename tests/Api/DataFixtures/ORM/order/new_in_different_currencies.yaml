@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     new_order_in_channel_web_in_polish_currency:
         channel: "@channel_web"
         currencyCode: "PLN"
@@ -39,7 +39,7 @@ Sylius\Component\Core\Model\Order:
         billingAddress: "@euro_currency_order_billing_address"
         shippingAddress: "@euro_currency_order_shipping_address"
 
-Sylius\Component\Core\Model\Address:
+Sylius\Core\Model\Address:
     polish_currency_first_order_billing_address:
         customer: "@customer_tony"
         firstName: "Andrzej"

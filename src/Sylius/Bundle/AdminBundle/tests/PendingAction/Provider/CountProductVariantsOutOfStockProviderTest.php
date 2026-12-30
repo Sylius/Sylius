@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\AdminBundle\PendingAction\Provider\CountProductVariantsOutOfStockProvider;
-use Sylius\Component\Core\Repository\ProductVariantRepositoryInterface;
+use Sylius\Core\Repository\ProductVariantRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CountProductVariantsOutOfStockProviderTest extends TestCase

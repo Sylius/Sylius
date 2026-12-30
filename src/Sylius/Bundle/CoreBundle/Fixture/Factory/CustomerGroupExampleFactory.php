@@ -13,47 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Fixture\Factory;
 
-use Faker\Factory;
-use Faker\Generator;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
-use Sylius\Resource\Factory\FactoryInterface;
-use Symfony\Component\OptionsResolver\Options;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Fixture\Factory\CustomerGroupExampleFactory::class);
 
-/** @implements ExampleFactoryInterface<CustomerGroupInterface> */
-class CustomerGroupExampleFactory extends AbstractExampleFactory implements ExampleFactoryInterface
-{
-    protected Generator $faker;
-
-    protected OptionsResolver $optionsResolver;
-
-    /** @param FactoryInterface<CustomerGroupInterface> $customerGroupFactory */
-    public function __construct(protected readonly FactoryInterface $customerGroupFactory)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Fixture\Factory\CustomerGroupExampleFactory" instead. */
+    class CustomerGroupExampleFactory extends \Sylius\Core\Symfony\Fixture\Factory\CustomerGroupExampleFactory
     {
-        $this->faker = Factory::create();
-        $this->optionsResolver = new OptionsResolver();
-
-        $this->configureOptions($this->optionsResolver);
-    }
-
-    public function create(array $options = []): CustomerGroupInterface
-    {
-        $options = $this->optionsResolver->resolve($options);
-
-        /** @var CustomerGroupInterface $customerGroup */
-        $customerGroup = $this->customerGroupFactory->createNew();
-        $customerGroup->setCode($options['code']);
-        $customerGroup->setName($options['name']);
-
-        return $customerGroup;
-    }
-
-    protected function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setDefault('name', fn (Options $options): string => $this->faker->words(3, true))
-            ->setDefault('code', fn (Options $options): string => StringInflector::nameToCode($options['name']))
-        ;
     }
 }

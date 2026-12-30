@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\PayumBundle\Request\GetStatus;
-use Sylius\Component\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PaymentInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class GetStatusTest extends TestCase

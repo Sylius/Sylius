@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Page\Shop\Account\AddressBook;
 
 use Sylius\Behat\Page\SyliusPageInterface;
-use Sylius\Component\Core\Model\AddressInterface;
+use Sylius\Core\Model\AddressInterface;
 
 interface CreatePageInterface extends SyliusPageInterface
 {

@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\ZoneCodeExistsValidator::class);
 
-final class ZoneCodeExistsValidator extends ConstraintValidator
-{
-    /** @param RepositoryInterface<ZoneInterface> $zoneRepository */
-    public function __construct(private RepositoryInterface $zoneRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\ZoneCodeExistsValidator" instead. */
+    final class ZoneCodeExistsValidator extends \Sylius\Core\Symfony\Validator\Constraints\ZoneCodeExistsValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (!$constraint instanceof ZoneCodeExists) {
-            throw new UnexpectedTypeException($constraint, ZoneCodeExists::class);
-        }
-
-        if (empty($value)) {
-            return;
-        }
-
-        if ($this->zoneRepository->findOneBy(['code' => $value]) === null) {
-            $this->context->buildViolation($constraint->message)
-                ->setParameter('{{ code }}', $value)
-                ->addViolation()
-            ;
-        }
     }
 }

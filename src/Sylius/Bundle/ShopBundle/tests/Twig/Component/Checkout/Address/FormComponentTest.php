@@ -18,13 +18,13 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ShopBundle\Modifier\DefaultAddressFormValuesModifier;
 use Sylius\Bundle\ShopBundle\Twig\Component\Checkout\Address\FormComponent;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Repository\AddressRepositoryInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
 use Sylius\Component\Customer\Context\CustomerContextInterface;
 use Sylius\Component\User\Repository\UserRepositoryInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Repository\AddressRepositoryInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 
 final class FormComponentTest extends TestCase

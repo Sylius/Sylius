@@ -16,8 +16,8 @@ namespace Tests\Sylius\Behat\Service\Generator;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Behat\Service\Generator\UploadedImagePathGenerator;
-use Sylius\Component\Core\Generator\ImagePathGeneratorInterface;
-use Sylius\Component\Core\Model\ImageInterface;
+use Sylius\Core\Generator\ImagePathGeneratorInterface;
+use Sylius\Core\Model\ImageInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 final class UploadedImagePathGeneratorTest extends TestCase

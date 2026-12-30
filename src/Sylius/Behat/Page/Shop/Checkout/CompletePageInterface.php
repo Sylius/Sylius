@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Behat\Page\Shop\Checkout;
 
 use Sylius\Behat\Page\SyliusPageInterface;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
 
 interface CompletePageInterface extends SyliusPageInterface
 {

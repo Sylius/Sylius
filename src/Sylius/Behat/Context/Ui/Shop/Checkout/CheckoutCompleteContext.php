@@ -26,15 +26,15 @@ use Sylius\Behat\Page\Shop\Checkout\CompletePageInterface;
 use Sylius\Behat\Page\Shop\Order\ThankYouPageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
 use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\PromotionInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class CheckoutCompleteContext implements Context

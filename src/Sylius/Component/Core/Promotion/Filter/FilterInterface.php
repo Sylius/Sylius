@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Filter;
 
-use Sylius\Component\Core\Model\OrderItemInterface;
+interface_exists(\Sylius\Core\Promotion\Filter\FilterInterface::class);
 
-interface FilterInterface
-{
-    /**
-     * @param OrderItemInterface[] $items
-     * @param array<string, mixed> $configuration
-     *
-     * @return OrderItemInterface[]
-     */
-    public function filter(array $items, array $configuration): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Filter\FilterInterface" instead. */
+    interface FilterInterface extends \Sylius\Core\Promotion\Filter\FilterInterface
+    {
+    }
 }

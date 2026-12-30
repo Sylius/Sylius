@@ -13,6 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Fixture\OptionsResolver;
 
-final class ResourceNotFoundException extends \RuntimeException
-{
+class_exists(\Sylius\Core\Fixture\OptionsResolver\ResourceNotFoundException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Fixture\OptionsResolver\ResourceNotFoundException" instead. */
+    final class ResourceNotFoundException extends \Sylius\Core\Fixture\OptionsResolver\ResourceNotFoundException
+    {
+    }
 }

@@ -1,0 +1,14 @@
+# This file is part of the Sylius package.
+# (c) Sylius Sp. z o.o.
+
+sylius_payment:
+    resources:
+        payment:
+            classes:
+                model: Sylius\Core\Model\Payment
+                repository: Sylius\Core\Doctrine\ORM\PaymentRepository
+        payment_method:
+            classes:
+                model: Sylius\Core\Model\PaymentMethod
+                repository: Sylius\Core\Doctrine\ORM\PaymentMethodRepository
+                controller: Sylius\Core\Symfony\Controller\PaymentMethodController

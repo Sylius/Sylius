@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\User;
 
-use Sylius\Bundle\CoreBundle\Form\Type\ImageType;
-use Symfony\Component\Form\Extension\Core\Type\FileType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Type\User\AvatarImageType::class);
 
-final class AvatarImageType extends ImageType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\User\AvatarImageType" instead. */
+    final class AvatarImageType extends \Sylius\Core\Symfony\Form\Type\User\AvatarImageType
     {
-        $builder
-            ->remove('type')
-            ->add('file', FileType::class, [
-                'label' => 'sylius.form.image.file',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_avatar_image';
     }
 }

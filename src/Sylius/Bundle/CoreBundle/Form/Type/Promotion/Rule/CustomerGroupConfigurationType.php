@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Promotion\Rule;
 
-use Sylius\Bundle\CustomerBundle\Form\Type\CustomerGroupCodeChoiceType;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\Validator\Constraints\Type;
+class_exists(\Sylius\Core\Symfony\Form\Type\Promotion\Rule\CustomerGroupConfigurationType::class);
 
-final class CustomerGroupConfigurationType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Promotion\Rule\CustomerGroupConfigurationType" instead. */
+    final class CustomerGroupConfigurationType extends \Sylius\Core\Symfony\Form\Type\Promotion\Rule\CustomerGroupConfigurationType
     {
-        $builder
-            ->add('group_code', CustomerGroupCodeChoiceType::class, [
-                'label' => 'sylius.form.promotion_rule.customer_group.group',
-                'constraints' => [
-                    new NotBlank(groups: ['sylius']),
-                    new Type(type: 'string', groups: ['sylius']),
-                ],
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_rule_customer_group_configuration';
     }
 }

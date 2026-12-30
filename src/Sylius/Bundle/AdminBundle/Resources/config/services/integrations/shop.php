@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Sylius\Bundle\AdminBundle\Controller\ImpersonateUserController;
-use Sylius\Bundle\CoreBundle\Security\UserImpersonator;
-use Sylius\Bundle\CoreBundle\Security\UserImpersonatorInterface;
+use Sylius\Core\Symfony\Security\UserImpersonator;
+use Sylius\Core\Symfony\Security\UserImpersonatorInterface;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

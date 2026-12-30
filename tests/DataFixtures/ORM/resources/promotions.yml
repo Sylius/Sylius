@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Promotion:
+Sylius\Core\Model\Promotion:
     promotion1:
         code: Sunday
         name: Sunday promotion

@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Factory;
+namespace Tests\Sylius\Core\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Factory\PromotionActionFactory;
-use Sylius\Component\Core\Factory\PromotionActionFactoryInterface;
-use Sylius\Component\Core\Promotion\Action\FixedDiscountPromotionActionCommand;
-use Sylius\Component\Core\Promotion\Action\PercentageDiscountPromotionActionCommand;
-use Sylius\Component\Core\Promotion\Action\ShippingPercentageDiscountPromotionActionCommand;
-use Sylius\Component\Core\Promotion\Action\UnitFixedDiscountPromotionActionCommand;
-use Sylius\Component\Core\Promotion\Action\UnitPercentageDiscountPromotionActionCommand;
 use Sylius\Component\Promotion\Model\PromotionActionInterface;
+use Sylius\Core\Factory\PromotionActionFactory;
+use Sylius\Core\Factory\PromotionActionFactoryInterface;
+use Sylius\Core\Promotion\Action\FixedDiscountPromotionActionCommand;
+use Sylius\Core\Promotion\Action\PercentageDiscountPromotionActionCommand;
+use Sylius\Core\Promotion\Action\ShippingPercentageDiscountPromotionActionCommand;
+use Sylius\Core\Promotion\Action\UnitFixedDiscountPromotionActionCommand;
+use Sylius\Core\Promotion\Action\UnitPercentageDiscountPromotionActionCommand;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\Constraints\Range;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\CartItemQuantityRange::class);
 
-final class CartItemQuantityRange extends Range
-{
-    public function validatedBy(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\CartItemQuantityRange" instead. */
+    final class CartItemQuantityRange extends \Sylius\Core\Symfony\Validator\Constraints\CartItemQuantityRange
     {
-        return 'sylius_cart_item_quantity_range';
-    }
-
-    public function getTargets(): string
-    {
-        return Constraint::PROPERTY_CONSTRAINT;
     }
 }

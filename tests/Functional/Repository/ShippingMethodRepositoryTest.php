@@ -16,8 +16,8 @@ namespace Sylius\Tests\Functional\Repository;
 use Fidry\AliceDataFixtures\LoaderInterface;
 use Fidry\AliceDataFixtures\Persistence\PurgeMode;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
-use Sylius\Component\Core\Repository\ShippingMethodRepositoryInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
+use Sylius\Core\Repository\ShippingMethodRepositoryInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class ShippingMethodRepositoryTest extends KernelTestCase

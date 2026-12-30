@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\TokenAssigner;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\TokenAssigner\OrderTokenAssignerInterface::class);
 
-interface OrderTokenAssignerInterface
-{
-    public function assignTokenValue(OrderInterface $order): void;
-
-    public function assignTokenValueIfNotSet(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\TokenAssigner\OrderTokenAssignerInterface" instead. */
+    interface OrderTokenAssignerInterface extends \Sylius\Core\TokenAssigner\OrderTokenAssignerInterface
+    {
+    }
 }

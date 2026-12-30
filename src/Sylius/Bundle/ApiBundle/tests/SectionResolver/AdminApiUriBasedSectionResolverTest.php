@@ -17,8 +17,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiUriBasedSectionResolver;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionCannotBeResolvedException;
-use Sylius\Bundle\CoreBundle\SectionResolver\UriBasedSectionResolverInterface;
+use Sylius\Core\SectionResolver\SectionCannotBeResolvedException;
+use Sylius\Core\SectionResolver\UriBasedSectionResolverInterface;
 
 final class AdminApiUriBasedSectionResolverTest extends TestCase
 {

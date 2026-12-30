@@ -13,52 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Statistics\Provider\OrdersCount;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
+class_exists(\Sylius\Core\Statistics\Provider\OrdersCount\YearBasedOrdersCountProvider::class);
 
-final class YearBasedOrdersCountProvider implements OrdersCountProviderInterface
-{
-    /** @param OrderRepositoryInterface<OrderInterface> $orderRepository */
-    public function __construct(private OrderRepositoryInterface $orderRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Statistics\Provider\OrdersCount\YearBasedOrdersCountProvider" instead. */
+    final class YearBasedOrdersCountProvider extends \Sylius\Core\Statistics\Provider\OrdersCount\YearBasedOrdersCountProvider
     {
-    }
-
-    /** @return array<array-key, array{period: \DateTimeInterface, paidOrdersCount: int}> */
-    public function provideForPeriodInChannel(\DatePeriod $period, ChannelInterface $channel): array
-    {
-        /** @var array<array{paid_orders_count: string|int, year: int}> $amounts */
-        $amounts = $this->orderRepository->countGroupedPaidForChannelInPeriod(
-            $channel,
-            $period->getStartDate(),
-            $period->getEndDate(),
-            [
-                'year' => 'YEAR(o.checkoutCompletedAt) AS year',
-            ],
-        );
-
-        $result = [];
-        foreach ($period as $date) {
-            $result[] = [
-                'period' => $date,
-                'paidOrdersCount' => $this->getAmountForDate($amounts, $date),
-            ];
-        }
-
-        return $result;
-    }
-
-    /** @param array<array{paid_orders_count: string|int, year: int}> $amounts */
-    private function getAmountForDate(array $amounts, \DateTimeInterface $date): int
-    {
-        $formattedPeriodDate = $date->format('Y');
-
-        foreach ($amounts as $entry) {
-            if ($formattedPeriodDate === (string) $entry['year']) {
-                return (int) $entry['paid_orders_count'];
-            }
-        }
-
-        return 0;
     }
 }

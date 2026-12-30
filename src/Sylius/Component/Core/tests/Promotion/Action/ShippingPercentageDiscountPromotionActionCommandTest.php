@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Promotion\Action;
+namespace Tests\Sylius\Core\Promotion\Action;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\Promotion\Action\ShippingPercentageDiscountPromotionActionCommand;
 use Sylius\Component\Promotion\Action\PromotionActionCommandInterface;
 use Sylius\Component\Promotion\Model\PromotionInterface;
 use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\Promotion\Action\ShippingPercentageDiscountPromotionActionCommand;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

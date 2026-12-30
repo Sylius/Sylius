@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CommandDispatcher;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\CommandDispatcher\ResendOrderConfirmationEmailDispatcherInterface::class);
 
-interface ResendOrderConfirmationEmailDispatcherInterface
-{
-    public function dispatch(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CommandDispatcher\ResendOrderConfirmationEmailDispatcherInterface" instead. */
+    interface ResendOrderConfirmationEmailDispatcherInterface extends \Sylius\Core\CommandDispatcher\ResendOrderConfirmationEmailDispatcherInterface
+    {
+    }
 }

@@ -22,7 +22,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\StateProcessor\Admin\Country\PersistProcessor;
 use Sylius\Component\Addressing\Checker\CountryProvincesDeletionCheckerInterface;
 use Sylius\Component\Addressing\Model\CountryInterface;
-use Sylius\Component\Core\Exception\ResourceDeleteException;
+use Sylius\Core\Exception\ResourceDeleteException;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PersistProcessorTest extends TestCase

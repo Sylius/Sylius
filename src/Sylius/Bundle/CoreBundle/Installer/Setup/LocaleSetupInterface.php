@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Installer\Setup;
 
-use Sylius\Component\Locale\Model\LocaleInterface;
-use Symfony\Component\Console\Helper\QuestionHelper;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
+interface_exists(\Sylius\Core\Symfony\Installer\Setup\LocaleSetupInterface::class);
 
-interface LocaleSetupInterface
-{
-    public function setup(InputInterface $input, OutputInterface $output, QuestionHelper $questionHelper): LocaleInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Installer\Setup\LocaleSetupInterface" instead. */
+    interface LocaleSetupInterface extends \Sylius\Core\Symfony\Installer\Setup\LocaleSetupInterface
+    {
+    }
 }

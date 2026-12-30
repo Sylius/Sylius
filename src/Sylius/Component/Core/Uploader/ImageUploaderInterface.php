@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Uploader;
 
-use Sylius\Component\Core\Model\ImageInterface;
+interface_exists(\Sylius\Core\Uploader\ImageUploaderInterface::class);
 
-interface ImageUploaderInterface
-{
-    public function upload(ImageInterface $image): void;
-
-    public function remove(string $path): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Uploader\ImageUploaderInterface" instead. */
+    interface ImageUploaderInterface extends \Sylius\Core\Uploader\ImageUploaderInterface
+    {
+    }
 }

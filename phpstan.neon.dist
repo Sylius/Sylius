@@ -18,12 +18,60 @@ parameters:
         - '**/Bundle/*/test/src/**.php'
         - '**/Bundle/*/tests/**.php'
         - '**/Bundle/*/Tests/**.php'
+        - '**/Component/*/test/**.php'
         - '**/Component/*/tests/**.php'
         - 'src/Sylius/Behat/**.php'
 
         # Vendor files in subpackages
         - '**/Bundle/*/vendor/**.php'
         - '**/Component/*/vendor/**.php'
+
+        # Stubs of the former names, that will be removed in Sylius 3.0 (one block per package that has moved)
+        - 'src/Sylius/Bundle/CoreBundle'
+        - 'src/Sylius/Component/Core/Calculator'
+        - 'src/Sylius/Component/Core/Cart'
+        - 'src/Sylius/Component/Core/Checker'
+        - 'src/Sylius/Component/Core/Context'
+        - 'src/Sylius/Component/Core/Currency'
+        - 'src/Sylius/Component/Core/Customer'
+        - 'src/Sylius/Component/Core/Distributor'
+        - 'src/Sylius/Component/Core/Event'
+        - 'src/Sylius/Component/Core/Exception'
+        - 'src/Sylius/Component/Core/Factory'
+        - 'src/Sylius/Component/Core/Filesystem'
+        - 'src/Sylius/Component/Core/Formatter'
+        - 'src/Sylius/Component/Core/Generator'
+        - 'src/Sylius/Component/Core/Grid'
+        - 'src/Sylius/Component/Core/Inventory'
+        - 'src/Sylius/Component/Core/Locale'
+        - 'src/Sylius/Component/Core/Model'
+        - 'src/Sylius/Component/Core/Order'
+        - 'src/Sylius/Component/Core/OrderCheckoutStates.php'
+        - 'src/Sylius/Component/Core/OrderCheckoutTransitions.php'
+        - 'src/Sylius/Component/Core/OrderPaymentStates.php'
+        - 'src/Sylius/Component/Core/OrderPaymentTransitions.php'
+        - 'src/Sylius/Component/Core/OrderProcessing'
+        - 'src/Sylius/Component/Core/OrderShippingStates.php'
+        - 'src/Sylius/Component/Core/OrderShippingTransitions.php'
+        - 'src/Sylius/Component/Core/Payment'
+        - 'src/Sylius/Component/Core/Positioner'
+        - 'src/Sylius/Component/Core/ProductReviewTransitions.php'
+        - 'src/Sylius/Component/Core/Promotion'
+        - 'src/Sylius/Component/Core/Provider'
+        - 'src/Sylius/Component/Core/Repository'
+        - 'src/Sylius/Component/Core/Resolver'
+        - 'src/Sylius/Component/Core/Shipping'
+        - 'src/Sylius/Component/Core/ShippingMethod'
+        - 'src/Sylius/Component/Core/StateResolver'
+        - 'src/Sylius/Component/Core/Statistics'
+        - 'src/Sylius/Component/Core/Storage'
+        - 'src/Sylius/Component/Core/SyliusLocaleEvents.php'
+        - 'src/Sylius/Component/Core/Taxation'
+        - 'src/Sylius/Component/Core/Test'
+        - 'src/Sylius/Component/Core/TokenAssigner'
+        - 'src/Sylius/Component/Core/Translation'
+        - 'src/Sylius/Component/Core/Updater'
+        - 'src/Sylius/Component/Core/Uploader'
 
         # Temporary exclusion during upgrade to API Platform 3
         - 'src/Sylius/Bundle/ApiBundle/**.php'
@@ -40,10 +88,10 @@ parameters:
             path: src/Sylius/Bundle/AdminBundle/Notification/HubNotificationProvider.php
 
         -
-            message: '/Property Sylius\\Bundle\\CoreBundle\\Doctrine\\ORM\\Promotion\\Modifier\\AtomicOrderPromotionsUsageModifier::\$decoratedModifier is never read, only written\./'
+            message: '/Property Sylius\\Core\\Doctrine\\ORM\\Promotion\\Modifier\\AtomicOrderPromotionsUsageModifier::\$decoratedModifier is never read, only written\./'
             identifier: property.onlyWritten
             count: 1
-            path: src/Sylius/Bundle/CoreBundle/Doctrine/ORM/Promotion/Modifier/AtomicOrderPromotionsUsageModifier.php
+            path: src/Sylius/Component/Core/src/Doctrine/ORM/Promotion/Modifier/AtomicOrderPromotionsUsageModifier.php
 
         - identifier: missingType.generics # This need to be fixed, too many classes are using generics without PHPDoc type
         # Symfony 7.4 introduced generics on NodeBuilder which phpstan-symfony does not handle correctly yet
@@ -53,9 +101,13 @@ parameters:
             identifier: class.notFound
         - '/(Interface|Class) [a-zA-Z\\]+Repository[a-zA-Z\\]* specifies template type (\w+) of interface [a-zA-Z\\]+ as [a-zA-Z\\]+ (of [a-zA-Z\\]+ )?but it''s already specified as/' # turns off a weird generics check behavior for repositories
         - '/Method Sylius\\Bundle\\(Admin|Shop)Bundle\\Twig\\Component\\[a-zA-Z\\]+\:\:getDataModelValue\(\) is unused./'
-        - '/Method Sylius\\Component\\(\w+)\\Model\\(\w+)\:\:getId\(\) has no return type specified./'
+        - '/Method Sylius\\(Component\\)?(\w+)\\Model\\(\w+)\:\:getId\(\) has no return type specified./'
         - '/Unable to resolve the template type T in call to method Doctrine\\Persistence\\ObjectManager\:\:getRepository\(\)/' # Doctrine's ObjectManager is not generic-aware
-        - '/Trait Sylius\\Bundle\\CoreBundle\\Application\\SyliusPluginTrait is used zero times and is not analysed\./' # Exposed for plugins' usage
+        - '/Trait Sylius\\Core\\Symfony\\Application\\SyliusPluginTrait is used zero times and is not analysed\./' # Exposed for plugins' usage
+        # Guards of the aliases of the former names, that will be removed in Sylius 3.0
+        -
+            message: '#^Call to function (class|interface|trait)_exists\(\) with ''Sylius\\\\(Bundle|Component)\\\\[^'']+'' and false will always evaluate to false\.$#'
+            identifier: function.impossibleType
         # Intentional overrides
         - '/PHPDoc type string of property Sylius\\Bundle\\PayumBundle\\Request\\GetStatus\:\:\$status is not covariant with PHPDoc type int of overridden property Payum\\Core\\Request\\BaseGetStatus\:\:\$status\./'
         - '/Method Sylius\\Bundle\\UserBundle\\Controller\\UserController\:\:getUser\(\) overrides @final method Sylius\\Bundle\\ResourceBundle\\Controller\\ResourceController\:\:getUser\(\)\./'
@@ -66,9 +118,19 @@ parameters:
           count: 1
           path: src/Sylius/Bundle/ShopBundle/Router/LocaleStrippingRouter.php
 
+        # Removed in symfony/dependency-injection 8.0
+        - message: '#^Call to an undefined method Symfony\\Component\\DependencyInjection\\ContainerBuilder::getAutoconfiguredAttributes\(\)\.$#'
+          identifier: method.notFound
+          path: src/Sylius/Abstraction/LegacyNames/src/DependencyInjection/Compiler/LegacyAttributesPass.php
+
+        # Added in symfony/dependency-injection 7.3
+        - message: '#^Call to function method_exists\(\) with Symfony\\Component\\DependencyInjection\\ContainerBuilder and ''getAttributeAutocon…'' will always evaluate to true\.$#'
+          identifier: function.alreadyNarrowedType
+          path: src/Sylius/Abstraction/LegacyNames/src/DependencyInjection/Compiler/LegacyAttributesPass.php
+
         # DBAL 3.x/4.x compatibility - getSchemaManager() removed in DBAL 4.x
         -
             message: '/Call to an undefined method Doctrine\\DBAL\\Connection::getSchemaManager\(\)\./'
             identifier: method.notFound
             paths:
-                - src/Sylius/Bundle/CoreBundle/Migrations/
+                - src/Sylius/Component/Core/Migrations/

@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Fixture\Factory;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Core\Fixture\Factory\ExampleFactoryInterface::class);
 
-/** @template T of ResourceInterface */
-interface ExampleFactoryInterface
-{
+if (false) {
     /**
-     * @param array<string, mixed> $options
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Fixture\Factory\ExampleFactoryInterface" instead.
      *
-     * @return T
+     * @template T of \Sylius\Resource\Model\ResourceInterface
+     *
+     * @extends \Sylius\Core\Fixture\Factory\ExampleFactoryInterface<T>
      */
-    public function create(array $options = []);
+    interface ExampleFactoryInterface extends \Sylius\Core\Fixture\Factory\ExampleFactoryInterface
+    {
+    }
 }

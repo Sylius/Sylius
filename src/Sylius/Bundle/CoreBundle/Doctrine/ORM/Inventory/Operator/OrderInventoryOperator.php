@@ -13,65 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM\Inventory\Operator;
 
-use Doctrine\DBAL\LockMode;
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\OptimisticLockException;
-use Sylius\Component\Core\Inventory\Operator\OrderInventoryOperatorInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\Inventory\Operator\OrderInventoryOperator::class);
 
-final class OrderInventoryOperator implements OrderInventoryOperatorInterface
-{
-    public function __construct(
-        private OrderInventoryOperatorInterface $decoratedOperator,
-        private EntityManagerInterface $productVariantManager,
-    ) {
-    }
-
-    /**
-     * @throws OptimisticLockException
-     */
-    public function cancel(OrderInterface $order): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\Inventory\Operator\OrderInventoryOperator" instead. */
+    final class OrderInventoryOperator extends \Sylius\Core\Doctrine\ORM\Inventory\Operator\OrderInventoryOperator
     {
-        $this->lockProductVariants($order);
-
-        $this->decoratedOperator->cancel($order);
-    }
-
-    /**
-     * @throws OptimisticLockException
-     */
-    public function hold(OrderInterface $order): void
-    {
-        $this->lockProductVariants($order);
-
-        $this->decoratedOperator->hold($order);
-    }
-
-    /**
-     * @throws OptimisticLockException
-     */
-    public function sell(OrderInterface $order): void
-    {
-        $this->lockProductVariants($order);
-
-        $this->decoratedOperator->sell($order);
-    }
-
-    /**
-     * @throws OptimisticLockException
-     */
-    private function lockProductVariants(OrderInterface $order): void
-    {
-        /** @var OrderItemInterface $orderItem */
-        foreach ($order->getItems() as $orderItem) {
-            $variant = $orderItem->getVariant();
-
-            if (!$variant->isTracked()) {
-                continue;
-            }
-
-            $this->productVariantManager->lock($variant, LockMode::OPTIMISTIC, $variant->getVersion());
-        }
     }
 }

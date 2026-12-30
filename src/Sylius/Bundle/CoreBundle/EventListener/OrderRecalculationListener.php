@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
-use Symfony\Component\EventDispatcher\GenericEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\OrderRecalculationListener::class);
 
-final class OrderRecalculationListener
-{
-    public function __construct(private OrderProcessorInterface $orderProcessor)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\OrderRecalculationListener" instead. */
+    final class OrderRecalculationListener extends \Sylius\Core\Symfony\EventListener\OrderRecalculationListener
     {
-    }
-
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function recalculateOrder(GenericEvent $event): void
-    {
-        $order = $event->getSubject();
-
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $this->orderProcessor->process($order);
     }
 }

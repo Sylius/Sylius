@@ -15,9 +15,9 @@ namespace Sylius\Tests\Api\Admin;
 
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\ApiBundle\Serializer\Normalizer\ImageNormalizer;
-use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\Core\Model\AvatarImageInterface;
-use Sylius\Component\Core\Repository\AvatarImageRepositoryInterface;
+use Sylius\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\AvatarImageInterface;
+use Sylius\Core\Repository\AvatarImageRepositoryInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Sylius\Tests\Api\Utils\AdminUserLoginTrait;
 use Symfony\Component\HttpFoundation\Response;

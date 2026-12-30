@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Command;
 
 use Sylius\Bundle\ApiBundle\Attribute\OrderTokenValueAware;
-use Sylius\Bundle\CoreBundle\Command\ResendOrderConfirmationEmail as BaseResendOrderConfirmationEmail;
+use Sylius\Core\Command\ResendOrderConfirmationEmail as BaseResendOrderConfirmationEmail;
 
 #[OrderTokenValueAware]
 class ResendOrderConfirmationEmail extends BaseResendOrderConfirmationEmail

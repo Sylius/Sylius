@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Taxation\Applicator;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Taxation\Applicator\OrderTaxesApplicatorInterface::class);
 
-interface OrderTaxesApplicatorInterface
-{
-    public function apply(OrderInterface $order, ZoneInterface $zone): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Taxation\Applicator\OrderTaxesApplicatorInterface" instead. */
+    interface OrderTaxesApplicatorInterface extends \Sylius\Core\Taxation\Applicator\OrderTaxesApplicatorInterface
+    {
+    }
 }

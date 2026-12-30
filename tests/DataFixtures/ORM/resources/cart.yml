@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     order_001:
         channel: "@channel_web"
         currencyCode: "USD"
@@ -6,7 +6,7 @@ Sylius\Component\Core\Model\Order:
         state: "cart"
         customer: "@customer_oliver"
 
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     channel_web:
         code: "WEB"
         name: "Web Channel"
@@ -26,7 +26,7 @@ Sylius\Component\Locale\Model\Locale:
     locale:
         code: "en_US"
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer_oliver:
         firstName: "Oliver"
         lastName: "Queen"
@@ -34,7 +34,7 @@ Sylius\Component\Core\Model\Customer:
         emailCanonical: "oliver.queen@star-city.com"
         birthday: "<(new \\DateTime())>"
 
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     mug:
         code: "MUG"
         channels: ["@channel_web"]
@@ -43,7 +43,7 @@ Sylius\Component\Core\Model\Product:
             en_US: "@mug_translation"
         options: ["@mug-size"]
 
-Sylius\Component\Core\Model\ProductTranslation:
+Sylius\Core\Model\ProductTranslation:
     mug_translation:
         slug: "mug"
         locale: "en_US"
@@ -51,7 +51,7 @@ Sylius\Component\Core\Model\ProductTranslation:
         description: "<paragraph(2)>"
         translatable: "@mug"
 
-Sylius\Component\Core\Model\ProductVariant:
+Sylius\Core\Model\ProductVariant:
     mug_sw:
         code: "MUG_SW"
         product: "@mug"
@@ -85,7 +85,7 @@ Sylius\Component\Product\Model\ProductVariantTranslation:
         name: "Breaking bad mug"
         translatable: "@hard_available_mug"
 
-Sylius\Component\Core\Model\ChannelPricing:
+Sylius\Core\Model\ChannelPricing:
     sw_mug_web_channel_pricing:
         channelCode: "WEB"
         price: 20

@@ -24,10 +24,10 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Shop\Order\StateBasedExtension;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShopUserInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Sylius\Resource\Model\ResourceInterface;
 
 #[AllowMockObjectsWithoutExpectations]

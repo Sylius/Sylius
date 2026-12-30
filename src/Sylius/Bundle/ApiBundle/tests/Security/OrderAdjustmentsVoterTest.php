@@ -19,9 +19,9 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Provider\AdjustmentOrderProviderInterface;
 use Sylius\Bundle\ApiBundle\Security\OrderAdjustmentsVoter;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShopUser;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShopUser;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
 

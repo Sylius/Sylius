@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Payment;
 
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Payment\Model\PaymentInterface;
+interface_exists(\Sylius\Core\Payment\InvoiceNumberGeneratorInterface::class);
 
-interface InvoiceNumberGeneratorInterface
-{
-    public function generate(OrderInterface $order, PaymentInterface $payment): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Payment\InvoiceNumberGeneratorInterface" instead. */
+    interface InvoiceNumberGeneratorInterface extends \Sylius\Core\Payment\InvoiceNumberGeneratorInterface
+    {
+    }
 }

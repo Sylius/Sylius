@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     gb_web_channel:
         code: "WEB_GB"
         name: "Great Britain Channel"
@@ -77,7 +77,7 @@ Sylius\Component\Taxonomy\Model\TaxonTranslation:
         name: "Smartphone Accessories"
         translatable: "@smartphone_accessories_taxon"
 
-Sylius\Component\Core\Model\Taxon:
+Sylius\Core\Model\Taxon:
     category_taxon:
         code: "CATEGORY"
         currentLocale: "en_US"

@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Announcer;
 
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Command\DisableCatalogPromotion;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Command\RemoveCatalogPromotion;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Command\UpdateCatalogPromotionState;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Symfony\Component\Messenger\MessageBusInterface;
+class_exists(\Sylius\Core\Symfony\CatalogPromotion\Announcer\CatalogPromotionRemovalAnnouncer::class);
 
-final class CatalogPromotionRemovalAnnouncer implements CatalogPromotionRemovalAnnouncerInterface
-{
-    public function __construct(private MessageBusInterface $commandBus)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\CatalogPromotion\Announcer\CatalogPromotionRemovalAnnouncer" instead. */
+    final class CatalogPromotionRemovalAnnouncer extends \Sylius\Core\Symfony\CatalogPromotion\Announcer\CatalogPromotionRemovalAnnouncer
     {
-    }
-
-    public function dispatchCatalogPromotionRemoval(CatalogPromotionInterface $catalogPromotion): void
-    {
-        $this->commandBus->dispatch(new UpdateCatalogPromotionState($catalogPromotion->getCode()));
-
-        if ($catalogPromotion->isEnabled()) {
-            $this->commandBus->dispatch(new DisableCatalogPromotion($catalogPromotion->getCode()));
-        }
-
-        $this->commandBus->dispatch(new RemoveCatalogPromotion($catalogPromotion->getCode()));
     }
 }

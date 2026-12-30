@@ -18,7 +18,7 @@ use Behat\Step\Then;
 use Behat\Step\When;
 use Sylius\Behat\Client\ApiClientInterface;
 use Sylius\Behat\Client\ResponseCheckerInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Webmozart\Assert\Assert;
 

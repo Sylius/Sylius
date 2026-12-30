@@ -13,6 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\Migrations;
 
-interface MigrationSkipInterface
-{
+interface_exists(\Sylius\Core\Doctrine\Migrations\MigrationSkipInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\Migrations\MigrationSkipInterface" instead. */
+    interface MigrationSkipInterface extends \Sylius\Core\Doctrine\Migrations\MigrationSkipInterface
+    {
+    }
 }

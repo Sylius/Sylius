@@ -15,8 +15,8 @@ namespace Tests\Sylius\Bundle\ApiBundle\Stub;
 
 use Sylius\Bundle\ApiBundle\Attribute\AsPaymentConfigurationProvider;
 use Sylius\Bundle\ApiBundle\Payment\PaymentConfigurationProviderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 
 #[AsPaymentConfigurationProvider(priority: 5)]
 final class PaymentConfigurationProviderStub implements PaymentConfigurationProviderInterface

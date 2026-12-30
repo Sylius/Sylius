@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Core\Model\ImagesAwareInterface::class);
 
-interface ImagesAwareInterface
-{
-    /**
-     * @return Collection<array-key, ImageInterface>
-     */
-    public function getImages(): Collection;
-
-    /**
-     * @return Collection<array-key, ImageInterface>
-     */
-    public function getImagesByType(string $type): Collection;
-
-    public function hasImages(): bool;
-
-    public function hasImage(ImageInterface $image): bool;
-
-    public function addImage(ImageInterface $image): void;
-
-    public function removeImage(ImageInterface $image): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ImagesAwareInterface" instead. */
+    interface ImagesAwareInterface extends \Sylius\Core\Model\ImagesAwareInterface
+    {
+    }
 }

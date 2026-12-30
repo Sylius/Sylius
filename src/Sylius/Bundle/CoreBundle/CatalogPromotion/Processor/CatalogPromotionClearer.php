@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Processor;
 
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+class_exists(\Sylius\Core\CatalogPromotion\Processor\CatalogPromotionClearer::class);
 
-final class CatalogPromotionClearer implements CatalogPromotionClearerInterface
-{
-    public function clearVariant(ProductVariantInterface $variant): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Processor\CatalogPromotionClearer" instead. */
+    final class CatalogPromotionClearer extends \Sylius\Core\CatalogPromotion\Processor\CatalogPromotionClearer
     {
-        foreach ($variant->getChannelPricings() as $channelPricing) {
-            $this->clearChannelPricing($channelPricing);
-        }
-    }
-
-    private function clearChannelPricing(ChannelPricingInterface $channelPricing): void
-    {
-        if ($channelPricing->getAppliedPromotions()->isEmpty()) {
-            return;
-        }
-
-        if ($channelPricing->getOriginalPrice() !== null) {
-            $channelPricing->setPrice($channelPricing->getOriginalPrice());
-        }
-        $channelPricing->clearAppliedPromotions();
     }
 }

@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Fixture;
 
-use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
+class_exists(\Sylius\Core\Symfony\Fixture\TaxRateFixture::class);
 
-class TaxRateFixture extends AbstractResourceFixture
-{
-    public function getName(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Fixture\TaxRateFixture" instead. */
+    class TaxRateFixture extends \Sylius\Core\Symfony\Fixture\TaxRateFixture
     {
-        return 'tax_rate';
-    }
-
-    protected function configureResourceNode(ArrayNodeDefinition $resourceNode): void
-    {
-        $resourceNode
-            ->children()
-                ->scalarNode('code')->cannotBeEmpty()->end()
-                ->scalarNode('name')->cannotBeEmpty()->end()
-                ->scalarNode('zone')->cannotBeEmpty()->end()
-                ->scalarNode('category')->cannotBeEmpty()->end()
-                ->floatNode('amount')->end()
-                ->booleanNode('included_in_price')->end()
-                ->scalarNode('calculator')->cannotBeEmpty()->end()
-        ;
     }
 }

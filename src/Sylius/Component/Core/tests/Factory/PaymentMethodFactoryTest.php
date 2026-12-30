@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Factory;
+namespace Tests\Sylius\Core\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Factory\PaymentMethodFactory;
-use Sylius\Component\Core\Factory\PaymentMethodFactoryInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Payment\Model\GatewayConfigInterface;
+use Sylius\Core\Factory\PaymentMethodFactory;
+use Sylius\Core\Factory\PaymentMethodFactoryInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

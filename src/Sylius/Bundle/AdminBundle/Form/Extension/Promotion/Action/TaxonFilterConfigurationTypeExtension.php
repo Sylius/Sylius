@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Form\Extension\Promotion\Action;
 
 use Sylius\Bundle\AdminBundle\Form\Type\TaxonAutocompleteType;
-use Sylius\Bundle\CoreBundle\Form\Type\Promotion\Filter\TaxonFilterConfigurationType;
-use Sylius\Component\Core\Model\TaxonInterface;
+use Sylius\Core\Model\TaxonInterface;
+use Sylius\Core\Symfony\Form\Type\Promotion\Filter\TaxonFilterConfigurationType;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\FormBuilderInterface;

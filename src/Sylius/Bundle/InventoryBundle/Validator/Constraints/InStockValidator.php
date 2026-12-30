@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\InventoryBundle\Validator\Constraints;
 
-use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Inventory\Checker\AvailabilityCheckerInterface;
+use Sylius\Core\Model\OrderItemInterface;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyAccessor;
 use Symfony\Component\Validator\Constraint;

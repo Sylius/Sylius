@@ -24,17 +24,17 @@ use Sylius\Bundle\ApiBundle\Exception\PaymentMethodNotFoundException;
 use Sylius\Bundle\ApiBundle\Exception\PaymentNotFoundException;
 use Sylius\Bundle\PaymentBundle\Provider\DefaultActionProviderInterface;
 use Sylius\Bundle\PaymentBundle\Provider\DefaultPayloadProviderInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
-use Sylius\Component\Core\Repository\PaymentRepositoryInterface;
 use Sylius\Component\Payment\Factory\PaymentRequestFactoryInterface;
 use Sylius\Component\Payment\Model\PaymentRequestInterface;
 use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
 use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Model\ShopUserInterface;
+use Sylius\Core\Repository\PaymentMethodRepositoryInterface;
+use Sylius\Core\Repository\PaymentRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class AddPaymentRequestHandlerTest extends TestCase

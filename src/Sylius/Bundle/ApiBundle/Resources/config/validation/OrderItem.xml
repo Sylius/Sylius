@@ -15,7 +15,7 @@
                     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                     xsi:schemaLocation="http://symfony.com/schema/dic/constraint-mapping http://symfony.com/schema/dic/services/constraint-mapping-1.0.xsd">
 
-    <class name="Sylius\Component\Core\Model\OrderItem">
+    <class name="Sylius\Core\Model\OrderItem">
         <property name="variant">
             <constraint name="NotNull" />
         </property>

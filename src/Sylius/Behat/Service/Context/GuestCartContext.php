@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Behat\Service\Context;
 
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
 use Sylius\Component\Order\Context\CartContextInterface;
 use Sylius\Component\Order\Context\CartNotFoundException;
 use Sylius\Component\Order\Model\OrderInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
 
 final readonly class GuestCartContext implements CartContextInterface
 {

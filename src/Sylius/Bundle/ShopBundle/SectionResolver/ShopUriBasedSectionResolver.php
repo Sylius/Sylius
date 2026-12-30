@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\SectionResolver;
 
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionInterface;
-use Sylius\Bundle\CoreBundle\SectionResolver\UriBasedSectionResolverInterface;
+use Sylius\Core\SectionResolver\SectionInterface;
+use Sylius\Core\SectionResolver\UriBasedSectionResolverInterface;
 
 final class ShopUriBasedSectionResolver implements UriBasedSectionResolverInterface
 {

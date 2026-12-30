@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\OrderProcessing;
+namespace Tests\Sylius\Core\OrderProcessing;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\OrderProcessing\OrderPricesRecalculator;
 use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
+use Sylius\Core\Calculator\ProductVariantPricesCalculatorInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\OrderProcessing\OrderPricesRecalculator;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPricesRecalculatorTest extends TestCase

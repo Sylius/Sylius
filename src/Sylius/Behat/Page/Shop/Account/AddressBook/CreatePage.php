@@ -17,7 +17,7 @@ use Behat\Mink\Exception\DriverException;
 use FriendsOfBehat\PageObjectExtension\Page\UnexpectedPageException;
 use Sylius\Behat\Page\SyliusPage;
 use Sylius\Behat\Service\DriverHelper;
-use Sylius\Component\Core\Model\AddressInterface;
+use Sylius\Core\Model\AddressInterface;
 
 class CreatePage extends SyliusPage implements CreatePageInterface
 {

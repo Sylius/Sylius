@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\Order;
 
-use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Shipping\ShipmentTransitions;
-use Symfony\Component\Workflow\Event\CompletedEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\Order\CreateShipmentListener::class);
 
-final class CreateShipmentListener
-{
-    public function __construct(private StateMachineInterface $compositeStateMachine)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\Order\CreateShipmentListener" instead. */
+    final class CreateShipmentListener extends \Sylius\Core\Symfony\EventListener\Workflow\Order\CreateShipmentListener
     {
-    }
-
-    public function __invoke(CompletedEvent $event): void
-    {
-        /** @var OrderInterface $order */
-        $order = $event->getSubject();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $shipments = $order->getShipments();
-
-        foreach ($shipments as $shipment) {
-            if ($this->compositeStateMachine->can($shipment, ShipmentTransitions::GRAPH, ShipmentTransitions::TRANSITION_CREATE)) {
-                $this->compositeStateMachine->apply($shipment, ShipmentTransitions::GRAPH, ShipmentTransitions::TRANSITION_CREATE);
-            }
-        }
     }
 }

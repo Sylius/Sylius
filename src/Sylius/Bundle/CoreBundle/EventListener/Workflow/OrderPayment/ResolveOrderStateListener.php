@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\OrderPayment;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Order\StateResolver\StateResolverInterface;
-use Symfony\Component\Workflow\Event\CompletedEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\OrderPayment\ResolveOrderStateListener::class);
 
-final class ResolveOrderStateListener
-{
-    public function __construct(private StateResolverInterface $orderStateResolver)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\OrderPayment\ResolveOrderStateListener" instead. */
+    final class ResolveOrderStateListener extends \Sylius\Core\Symfony\EventListener\Workflow\OrderPayment\ResolveOrderStateListener
     {
-    }
-
-    public function __invoke(CompletedEvent $event): void
-    {
-        $order = $event->getSubject();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $this->orderStateResolver->resolve($order);
     }
 }

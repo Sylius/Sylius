@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Twig;
 
-use Sylius\Component\Core\Checker\OrderPaymentMethodSelectionRequirementCheckerInterface;
-use Sylius\Component\Core\Checker\OrderShippingMethodSelectionRequirementCheckerInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+class_exists(\Sylius\Core\Twig\CheckoutStepsExtension::class);
 
-final class CheckoutStepsExtension extends AbstractExtension
-{
-    public function __construct(
-        private readonly OrderPaymentMethodSelectionRequirementCheckerInterface $orderPaymentMethodSelectionRequirementChecker,
-        private readonly OrderShippingMethodSelectionRequirementCheckerInterface $orderShippingMethodSelectionRequirementChecker,
-    ) {
-    }
-
-    public function getFunctions(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Twig\CheckoutStepsExtension" instead. */
+    final class CheckoutStepsExtension extends \Sylius\Core\Twig\CheckoutStepsExtension
     {
-        return [
-            new TwigFunction('sylius_is_shipping_required', [$this->orderShippingMethodSelectionRequirementChecker, 'isShippingMethodSelectionRequired']),
-            new TwigFunction('sylius_is_payment_required', [$this->orderPaymentMethodSelectionRequirementChecker, 'isPaymentMethodSelectionRequired']),
-        ];
     }
 }

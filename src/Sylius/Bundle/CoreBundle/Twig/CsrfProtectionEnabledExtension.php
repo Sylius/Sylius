@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Twig;
 
-use Symfony\Component\DependencyInjection\ContainerInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+class_exists(\Sylius\Core\Twig\CsrfProtectionEnabledExtension::class);
 
-final class CsrfProtectionEnabledExtension extends AbstractExtension
-{
-    public function __construct(
-        private readonly ContainerInterface $container,
-    ) {
-    }
-
-    public function getFunctions(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Twig\CsrfProtectionEnabledExtension" instead. */
+    final class CsrfProtectionEnabledExtension extends \Sylius\Core\Twig\CsrfProtectionEnabledExtension
     {
-        return [
-            new TwigFunction('sylius_csrf_protection_enabled', [$this, 'isCsrfProtectionEnabled']),
-        ];
-    }
-
-    public function isCsrfProtectionEnabled(): bool
-    {
-        return $this->container->has('security.csrf.token_manager');
     }
 }

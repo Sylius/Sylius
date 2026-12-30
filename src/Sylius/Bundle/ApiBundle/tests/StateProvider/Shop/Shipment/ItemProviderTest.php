@@ -23,12 +23,12 @@ use Sylius\Bundle\ApiBundle\Context\UserContextInterface;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\ApiBundle\StateProvider\Shop\Shipment\ItemProvider;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\Model\ShopUserInterface;
+use Sylius\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ItemProviderTest extends TestCase

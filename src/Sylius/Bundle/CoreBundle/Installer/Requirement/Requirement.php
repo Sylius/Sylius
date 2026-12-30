@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Installer\Requirement;
 
-final class Requirement
-{
-    public function __construct(private string $label, private bool $fulfilled, private bool $required = true, private ?string $help = null)
-    {
-    }
+class_exists(\Sylius\Core\Installer\Requirement\Requirement::class);
 
-    public function getLabel(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Installer\Requirement\Requirement" instead. */
+    final class Requirement extends \Sylius\Core\Installer\Requirement\Requirement
     {
-        return $this->label;
-    }
-
-    public function isFulfilled(): bool
-    {
-        return $this->fulfilled;
-    }
-
-    public function isRequired(): bool
-    {
-        return $this->required;
-    }
-
-    public function getHelp(): ?string
-    {
-        return $this->help;
     }
 }

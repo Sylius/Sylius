@@ -19,10 +19,10 @@ use Doctrine\ORM\EntityManagerInterface;
 use Fidry\AliceDataFixtures\LoaderInterface;
 use Fidry\AliceDataFixtures\Persistence\PurgeMode;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
-use Sylius\Component\Core\Promotion\Exception\PromotionUsageLimitReachedException;
-use Sylius\Component\Core\Promotion\Modifier\OrderPromotionsUsageModifierInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Promotion\Exception\PromotionUsageLimitReachedException;
+use Sylius\Core\Promotion\Modifier\OrderPromotionsUsageModifierInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class OrderPromotionsUsageModifierConcurrencyTest extends KernelTestCase

@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\OrderPay\Provider;
 
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
+interface_exists(\Sylius\Core\Symfony\OrderPay\Provider\AfterPayResponseProviderInterface::class);
 
-interface AfterPayResponseProviderInterface
-{
-    public function getResponse(Request $request): Response;
-
-    public function supports(Request $request): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\OrderPay\Provider\AfterPayResponseProviderInterface" instead. */
+    interface AfterPayResponseProviderInterface extends \Sylius\Core\Symfony\OrderPay\Provider\AfterPayResponseProviderInterface
+    {
+    }
 }

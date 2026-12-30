@@ -1,0 +1,25 @@
+# This file is part of the Sylius package.
+# (c) Sylius Sp. z o.o.
+
+sylius_user:
+    resources:
+        admin:
+            user:
+                classes:
+                    model: Sylius\Core\Model\AdminUser
+                    interface: Sylius\Core\Model\AdminUserInterface
+                    repository: Sylius\Bundle\UserBundle\Doctrine\ORM\UserRepository
+                    form: Sylius\Core\Symfony\Form\Type\User\AdminUserType
+        shop:
+            user:
+                classes:
+                    model: Sylius\Core\Model\ShopUser
+                    interface: Sylius\Core\Model\ShopUserInterface
+                    repository: Sylius\Core\Doctrine\ORM\UserRepository
+                    form: Sylius\Core\Symfony\Form\Type\User\ShopUserType
+        oauth:
+            user:
+                classes:
+                    model: Sylius\Component\User\Model\UserOAuth
+                    interface: Sylius\Component\User\Model\UserOAuthInterface
+                    controller: Sylius\Bundle\ResourceBundle\Controller\ResourceController

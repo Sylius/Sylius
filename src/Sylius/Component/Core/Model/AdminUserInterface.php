@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\User\Model\UserInterface as BaseUserInterface;
+interface_exists(\Sylius\Core\Model\AdminUserInterface::class);
 
-interface AdminUserInterface extends BaseUserInterface, ImageAwareInterface
-{
-    public const DEFAULT_ADMIN_ROLE = 'ROLE_ADMINISTRATION_ACCESS';
-
-    public const API_ACCESS_ROLE = 'ROLE_API_ACCESS';
-
-    public function getFirstName(): ?string;
-
-    public function setFirstName(?string $firstName): void;
-
-    public function getLastName(): ?string;
-
-    public function setLastName(?string $lastName): void;
-
-    public function getLocaleCode(): ?string;
-
-    public function setLocaleCode(?string $code): void;
-
-    public function getAvatar(): ?ImageInterface;
-
-    public function setAvatar(?ImageInterface $avatar): void;
-
-    public function hasAdministrationAccess(): bool;
-
-    public function setAdministrationAccess(bool $administrationAccess): void;
-
-    public function hasApiAccess(): bool;
-
-    public function setApiAccess(bool $apiAccess): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\AdminUserInterface" instead. */
+    interface AdminUserInterface extends \Sylius\Core\Model\AdminUserInterface
+    {
+    }
 }

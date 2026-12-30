@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Taxon:
+Sylius\Core\Model\Taxon:
     taxon:
         code: 'CATEGORY'
         currentLocale: 'en_US'
@@ -7,7 +7,7 @@ Sylius\Component\Core\Model\Taxon:
         code: 'MUG'
         currentLocale: 'en_US'
 
-Sylius\Component\Core\Model\TaxonImage:
+Sylius\Core\Model\TaxonImage:
     taxon_thumbnail:
         type: 'thumbnail'
         path: 'uo/thumbnail.jpg'

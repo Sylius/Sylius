@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Sylius\Bundle\AddressingBundle\Form\Type\ZoneChoiceType;
-use Sylius\Bundle\TaxationBundle\Form\Type\TaxRateType;
-use Sylius\Component\Core\Model\Scope;
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Extension\TaxRateTypeExtension::class);
 
-final class TaxRateTypeExtension extends AbstractTypeExtension
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Extension\TaxRateTypeExtension" instead. */
+    final class TaxRateTypeExtension extends \Sylius\Core\Symfony\Form\Extension\TaxRateTypeExtension
     {
-        $builder->add('zone', ZoneChoiceType::class, ['zone_scope' => Scope::TAX]);
-    }
-
-    public static function getExtendedTypes(): iterable
-    {
-        return [TaxRateType::class];
     }
 }

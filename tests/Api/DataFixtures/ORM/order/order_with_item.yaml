@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     order:
         channel: "@channel_web"
         currencyCode: "USD"
@@ -10,7 +10,7 @@ Sylius\Component\Core\Model\Order:
         shippingAddress: "@shipping_address"
         items: ['@order_item']
 
-Sylius\Component\Core\Model\Address:
+Sylius\Core\Model\Address:
     billing_address:
         customer: "@customer_tony"
         firstName: "Andrzej"
@@ -35,18 +35,18 @@ Sylius\Component\Core\Model\Address:
         phoneNumber: "111999222"
         provinceName: "kujawsko-pomorskie"
         
-Sylius\Component\Core\Model\OrderItem:
+Sylius\Core\Model\OrderItem:
     order_item:
         variant: "@product_variant"
         order: "@order"
         
-Sylius\Component\Core\Model\OrderItemUnit:
+Sylius\Core\Model\OrderItemUnit:
     order_item_unit:
         __construct: ['@order_item']
         createdAt: "<(new \\DateTime())>"
         updatedAt: "<(new \\DateTime())>"
     
-Sylius\Component\Core\Model\Adjustment:
+Sylius\Core\Model\Adjustment:
     adjustment_1:
         type: promotion
         label: Promotion

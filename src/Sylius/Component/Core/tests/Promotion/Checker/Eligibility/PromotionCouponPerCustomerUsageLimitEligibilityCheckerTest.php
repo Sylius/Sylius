@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Promotion\Checker\Eligibility;
+namespace Tests\Sylius\Core\Promotion\Checker\Eligibility;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface as CorePromotionCouponInterface;
-use Sylius\Component\Core\Promotion\Checker\Eligibility\PromotionCouponPerCustomerUsageLimitEligibilityChecker;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
 use Sylius\Component\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
 use Sylius\Component\Promotion\Model\PromotionCouponInterface;
 use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PromotionCouponInterface as CorePromotionCouponInterface;
+use Sylius\Core\Promotion\Checker\Eligibility\PromotionCouponPerCustomerUsageLimitEligibilityChecker;
+use Sylius\Core\Repository\OrderRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PromotionCouponPerCustomerUsageLimitEligibilityCheckerTest extends TestCase

@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Statistics\Provider;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Statistics\ValueObject\Statistics;
+class_exists(\Sylius\Core\Statistics\Provider\StatisticsProvider::class);
 
-class StatisticsProvider implements StatisticsProviderInterface
-{
-    public function __construct(
-        private SalesStatisticsProviderInterface $salesProvider,
-        private BusinessActivitySummaryProviderInterface $businessActivitySummaryProvider,
-    ) {
-    }
-
-    public function provide(string $intervalType, \DatePeriod $datePeriod, ChannelInterface $channel): Statistics
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Statistics\Provider\StatisticsProvider" instead. */
+    class StatisticsProvider extends \Sylius\Core\Statistics\Provider\StatisticsProvider
     {
-        $sales = $this->salesProvider->provide($intervalType, $datePeriod, $channel);
-        $businessActivitySummary = $this->businessActivitySummaryProvider->provide($datePeriod, $channel);
-
-        return new Statistics($sales, $businessActivitySummary);
     }
 }

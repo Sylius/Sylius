@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Sylius\Component\Core\Exception\ResourceDeleteException;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Repository\ProductVariantRepositoryInterface;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
+class_exists(\Sylius\Core\Doctrine\EventListener\ProductOptionValueDeletionListener::class);
 
-final class ProductOptionValueDeletionListener
-{
-    /**
-     * @param ProductVariantRepositoryInterface<ProductVariantInterface> $productVariantRepository
-     */
-    public function __construct(
-        private ProductVariantRepositoryInterface $productVariantRepository,
-    ) {
-    }
-
-    public function preRemove(ProductOptionValueInterface $optionValue): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\EventListener\ProductOptionValueDeletionListener" instead. */
+    final class ProductOptionValueDeletionListener extends \Sylius\Core\Doctrine\EventListener\ProductOptionValueDeletionListener
     {
-        if ($this->productVariantRepository->countByProductOptionValueId($optionValue->getId()) > 0) {
-            throw new ResourceDeleteException('product option value');
-        }
     }
 }

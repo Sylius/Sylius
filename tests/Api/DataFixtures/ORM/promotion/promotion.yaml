@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Promotion:
+Sylius\Core\Model\Promotion:
     promotion_50_off:
         code: '50_off'
         name: '50% Off on your first order'
@@ -47,7 +47,7 @@ Sylius\Component\Promotion\Model\PromotionTranslation:
         label: 'Back to school sale!'
         translatable: '@promotion_back_to_school'
 
-Sylius\Component\Core\Model\PromotionCoupon:
+Sylius\Core\Model\PromotionCoupon:
     promotion_1_off_coupon_1:
         code: 'XYZ1'
         usageLimit: 2

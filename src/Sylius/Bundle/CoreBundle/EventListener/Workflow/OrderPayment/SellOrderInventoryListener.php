@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\OrderPayment;
 
-use Sylius\Component\Core\Inventory\Operator\OrderInventoryOperatorInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Symfony\Component\Workflow\Event\CompletedEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\OrderPayment\SellOrderInventoryListener::class);
 
-final class SellOrderInventoryListener
-{
-    public function __construct(private OrderInventoryOperatorInterface $orderInventoryOperator)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\OrderPayment\SellOrderInventoryListener" instead. */
+    final class SellOrderInventoryListener extends \Sylius\Core\Symfony\EventListener\Workflow\OrderPayment\SellOrderInventoryListener
     {
-    }
-
-    public function __invoke(CompletedEvent $event): void
-    {
-        $order = $event->getSubject();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $this->orderInventoryOperator->sell($order);
     }
 }

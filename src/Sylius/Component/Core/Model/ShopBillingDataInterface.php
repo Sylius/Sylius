@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Core\Model\ShopBillingDataInterface::class);
 
-interface ShopBillingDataInterface extends ResourceInterface
-{
-    public function getTaxId(): ?string;
-
-    public function setTaxId(?string $taxId): void;
-
-    public function getCompany(): ?string;
-
-    public function setCompany(?string $company): void;
-
-    public function getCountryCode(): ?string;
-
-    public function setCountryCode(?string $countryCode): void;
-
-    public function getStreet(): ?string;
-
-    public function setStreet(?string $street): void;
-
-    public function getCity(): ?string;
-
-    public function setCity(?string $city): void;
-
-    public function getPostcode(): ?string;
-
-    public function setPostcode(?string $postcode): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ShopBillingDataInterface" instead. */
+    interface ShopBillingDataInterface extends \Sylius\Core\Model\ShopBillingDataInterface
+    {
+    }
 }

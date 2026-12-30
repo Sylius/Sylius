@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Component\Core\Model\AdminUserInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
-use Symfony\Component\Validator\Exception\UnexpectedValueException;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\AtLeastOneAccessLevelValidator::class);
 
-final class AtLeastOneAccessLevelValidator extends ConstraintValidator
-{
-    public function validate(mixed $value, Constraint $constraint): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\AtLeastOneAccessLevelValidator" instead. */
+    final class AtLeastOneAccessLevelValidator extends \Sylius\Core\Symfony\Validator\Constraints\AtLeastOneAccessLevelValidator
     {
-        if (!$constraint instanceof AtLeastOneAccessLevel) {
-            throw new UnexpectedTypeException($constraint, AtLeastOneAccessLevel::class);
-        }
-
-        if (null === $value) {
-            return;
-        }
-
-        if (!$value instanceof AdminUserInterface) {
-            throw new UnexpectedValueException($value, AdminUserInterface::class);
-        }
-
-        if ($value->hasAdministrationAccess() || $value->hasApiAccess()) {
-            return;
-        }
-
-        $this->context->buildViolation($constraint->message)
-            ->atPath('administrationAccess')
-            ->addViolation()
-        ;
     }
 }

@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\OrderPay\Handler;
 
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
+class_exists(\Sylius\Core\Symfony\OrderPay\Handler\PaymentStateFlashHandler::class);
 
-final class PaymentStateFlashHandler implements PaymentStateFlashHandlerInterface
-{
-    public function __construct(private string $format = 'sylius.payment.%s')
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\OrderPay\Handler\PaymentStateFlashHandler" instead. */
+    final class PaymentStateFlashHandler extends \Sylius\Core\Symfony\OrderPay\Handler\PaymentStateFlashHandler
     {
-    }
-
-    public function handle(Request $request, string $state): void
-    {
-        if (!$request->hasSession()) {
-            return;
-        }
-
-        /** @var FlashBagAwareSessionInterface $session */
-        $session = $request->getSession();
-        if (PaymentInterface::STATE_NEW !== $state) {
-            $session->getFlashBag()->add('info', sprintf($this->format, $state));
-        }
     }
 }

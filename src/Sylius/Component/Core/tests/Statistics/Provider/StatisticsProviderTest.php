@@ -13,18 +13,18 @@ declare(strict_types=1);
 
 namespace Statistics\Provider;
 
-namespace Tests\Sylius\Component\Core\Statistics\Provider;
+namespace Tests\Sylius\Core\Statistics\Provider;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Statistics\Provider\BusinessActivitySummaryProviderInterface;
-use Sylius\Component\Core\Statistics\Provider\SalesStatisticsProviderInterface;
-use Sylius\Component\Core\Statistics\Provider\StatisticsProvider;
-use Sylius\Component\Core\Statistics\Provider\StatisticsProviderInterface;
-use Sylius\Component\Core\Statistics\ValueObject\BusinessActivitySummary;
-use Sylius\Component\Core\Statistics\ValueObject\Statistics;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Statistics\Provider\BusinessActivitySummaryProviderInterface;
+use Sylius\Core\Statistics\Provider\SalesStatisticsProviderInterface;
+use Sylius\Core\Statistics\Provider\StatisticsProvider;
+use Sylius\Core\Statistics\Provider\StatisticsProviderInterface;
+use Sylius\Core\Statistics\ValueObject\BusinessActivitySummary;
+use Sylius\Core\Statistics\ValueObject\Statistics;
 
 #[AllowMockObjectsWithoutExpectations]
 final class StatisticsProviderTest extends TestCase

@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Command;
 
-class ResendOrderConfirmationEmail
-{
-    public function __construct(
-        public readonly string $orderTokenValue,
-    ) {
+class_exists(\Sylius\Core\Command\ResendOrderConfirmationEmail::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Command\ResendOrderConfirmationEmail" instead. */
+    class ResendOrderConfirmationEmail extends \Sylius\Core\Command\ResendOrderConfirmationEmail
+    {
     }
 }

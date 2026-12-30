@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\StateResolver;
+namespace Tests\Sylius\Core\StateResolver;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\OrderShippingStates;
-use Sylius\Component\Core\OrderShippingTransitions;
-use Sylius\Component\Core\StateResolver\OrderShippingStateResolver;
 use Sylius\Component\Order\StateResolver\StateResolverInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\OrderShippingStates;
+use Sylius\Core\OrderShippingTransitions;
+use Sylius\Core\StateResolver\OrderShippingStateResolver;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderShippingStateResolverTest extends TestCase

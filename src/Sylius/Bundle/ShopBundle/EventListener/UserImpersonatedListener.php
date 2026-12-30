@@ -15,11 +15,11 @@ namespace Sylius\Bundle\ShopBundle\EventListener;
 
 use Sylius\Bundle\UserBundle\Event\UserEvent;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Core\Storage\CartStorageInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\ShopUserInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Storage\CartStorageInterface;
 use Webmozart\Assert\Assert;
 
 final class UserImpersonatedListener

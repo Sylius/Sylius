@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Core\Model\ProductTaxonsAwareInterface::class);
 
-interface ProductTaxonsAwareInterface
-{
-    /**
-     * @return Collection<array-key, ProductTaxonInterface>
-     */
-    public function getProductTaxons(): Collection;
-
-    public function hasProductTaxon(ProductTaxonInterface $productTaxon): bool;
-
-    public function addProductTaxon(ProductTaxonInterface $productTaxon): void;
-
-    public function removeProductTaxon(ProductTaxonInterface $productTaxon): void;
-
-    /**
-     * @return Collection<array-key, TaxonInterface>
-     */
-    public function getTaxons(): Collection;
-
-    public function hasTaxon(TaxonInterface $taxon): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ProductTaxonsAwareInterface" instead. */
+    interface ProductTaxonsAwareInterface extends \Sylius\Core\Model\ProductTaxonsAwareInterface
+    {
+    }
 }

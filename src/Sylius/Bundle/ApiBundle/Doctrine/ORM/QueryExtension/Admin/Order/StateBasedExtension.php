@@ -20,8 +20,8 @@ use ApiPlatform\Metadata\Operation;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\QueryBuilder;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 
 final readonly class StateBasedExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
 {

@@ -2,8 +2,8 @@
 
 {% set order = hookable_metadata.context.resource %}
 
-{% set order_promotion_adjustment = constant('Sylius\\Component\\Core\\Model\\AdjustmentInterface::ORDER_PROMOTION_ADJUSTMENT') %}
-{% set unit_promotion_adjustment = constant('Sylius\\Component\\Core\\Model\\AdjustmentInterface::ORDER_UNIT_PROMOTION_ADJUSTMENT') %}
+{% set order_promotion_adjustment = constant('Sylius\\Core\\Model\\AdjustmentInterface::ORDER_PROMOTION_ADJUSTMENT') %}
+{% set unit_promotion_adjustment = constant('Sylius\\Core\\Model\\AdjustmentInterface::ORDER_UNIT_PROMOTION_ADJUSTMENT') %}
 
 {% set order_promotion_adjustments = sylius_aggregate_adjustments(order.getAdjustmentsRecursively(order_promotion_adjustment)) %}
 {% set unit_promotion_adjustments = sylius_aggregate_adjustments(order.getAdjustmentsRecursively(unit_promotion_adjustment)) %}

@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\Order;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\TokenAssigner\OrderTokenAssignerInterface;
-use Symfony\Component\Workflow\Event\TransitionEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\Order\AssignOrderTokenListener::class);
 
-final class AssignOrderTokenListener
-{
-    public function __construct(private OrderTokenAssignerInterface $orderTokenAssigner)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\Order\AssignOrderTokenListener" instead. */
+    final class AssignOrderTokenListener extends \Sylius\Core\Symfony\EventListener\Workflow\Order\AssignOrderTokenListener
     {
-    }
-
-    public function __invoke(TransitionEvent $event): void
-    {
-        /** @var OrderInterface $order */
-        $order = $event->getSubject();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $this->orderTokenAssigner->assignTokenValueIfNotSet($order);
     }
 }

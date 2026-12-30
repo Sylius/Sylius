@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Doctrine\Migrations\DependencyFactory;
-use Doctrine\Migrations\Event\MigrationsVersionEventArgs;
-use Doctrine\Migrations\Version\Direction;
-use Sylius\Bundle\CoreBundle\Doctrine\Migrations\MigrationSkipInterface;
+class_exists(\Sylius\Core\Doctrine\EventListener\MigrationSkipListener::class);
 
-final class MigrationSkipListener
-{
-    public function __construct(private readonly DependencyFactory $dependencyFactory)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\EventListener\MigrationSkipListener" instead. */
+    final class MigrationSkipListener extends \Sylius\Core\Doctrine\EventListener\MigrationSkipListener
     {
-    }
-
-    public function onMigrationsVersionSkipped(MigrationsVersionEventArgs $event): void
-    {
-        $plan = $event->getPlan();
-        $result = $plan->getResult();
-
-        if (
-            $plan->getDirection() === Direction::UP &&
-            $plan->getMigration() instanceof MigrationSkipInterface &&
-            $result->isSkipped()
-        ) {
-            $metadataStorage = $this->dependencyFactory->getMetadataStorage();
-            $metadataStorage->complete($result);
-        }
     }
 }

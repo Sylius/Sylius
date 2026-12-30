@@ -11,26 +11,26 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Taxation\Applicator;
+namespace Tests\Sylius\Core\Taxation\Applicator;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Core\Distributor\IntegerDistributorInterface;
-use Sylius\Component\Core\Distributor\ProportionalIntegerDistributorInterface;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\OrderItemUnitInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\TaxRateInterface;
-use Sylius\Component\Core\Taxation\Applicator\OrderItemsTaxesApplicator;
-use Sylius\Component\Core\Taxation\Applicator\OrderTaxesApplicatorInterface;
 use Sylius\Component\Order\Factory\AdjustmentFactoryInterface;
 use Sylius\Component\Taxation\Calculator\CalculatorInterface;
 use Sylius\Component\Taxation\Resolver\TaxRateResolverInterface;
+use Sylius\Core\Distributor\IntegerDistributorInterface;
+use Sylius\Core\Distributor\ProportionalIntegerDistributorInterface;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\OrderItemUnitInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\TaxRateInterface;
+use Sylius\Core\Taxation\Applicator\OrderItemsTaxesApplicator;
+use Sylius\Core\Taxation\Applicator\OrderTaxesApplicatorInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderItemsTaxesApplicatorTest extends TestCase

@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Taxation\Applicator;
+namespace Tests\Sylius\Core\Taxation\Applicator;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
-use Sylius\Component\Core\Model\TaxRateInterface;
-use Sylius\Component\Core\Taxation\Applicator\OrderShipmentTaxesApplicator;
-use Sylius\Component\Core\Taxation\Applicator\OrderTaxesApplicatorInterface;
 use Sylius\Component\Order\Factory\AdjustmentFactoryInterface;
 use Sylius\Component\Taxation\Calculator\CalculatorInterface;
 use Sylius\Component\Taxation\Resolver\TaxRateResolverInterface;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
+use Sylius\Core\Model\TaxRateInterface;
+use Sylius\Core\Taxation\Applicator\OrderShipmentTaxesApplicator;
+use Sylius\Core\Taxation\Applicator\OrderTaxesApplicatorInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderShipmentTaxesApplicatorTest extends TestCase

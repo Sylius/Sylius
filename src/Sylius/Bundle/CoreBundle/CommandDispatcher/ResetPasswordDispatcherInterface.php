@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CommandDispatcher;
 
-interface ResetPasswordDispatcherInterface
-{
-    public function dispatch(string $token, string $password): void;
+interface_exists(\Sylius\Core\CommandDispatcher\ResetPasswordDispatcherInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CommandDispatcher\ResetPasswordDispatcherInterface" instead. */
+    interface ResetPasswordDispatcherInterface extends \Sylius\Core\CommandDispatcher\ResetPasswordDispatcherInterface
+    {
+    }
 }

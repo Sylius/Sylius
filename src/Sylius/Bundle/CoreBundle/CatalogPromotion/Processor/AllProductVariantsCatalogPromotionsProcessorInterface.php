@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Processor;
 
-interface AllProductVariantsCatalogPromotionsProcessorInterface
-{
-    public function process(): void;
+interface_exists(\Sylius\Core\CatalogPromotion\Processor\AllProductVariantsCatalogPromotionsProcessorInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Processor\AllProductVariantsCatalogPromotionsProcessorInterface" instead. */
+    interface AllProductVariantsCatalogPromotionsProcessorInterface extends \Sylius\Core\CatalogPromotion\Processor\AllProductVariantsCatalogPromotionsProcessorInterface
+    {
+    }
 }

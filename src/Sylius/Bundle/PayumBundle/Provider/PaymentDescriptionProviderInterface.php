@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PayumBundle\Provider;
 
-use Sylius\Component\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PaymentInterface;
 
 interface PaymentDescriptionProviderInterface
 {

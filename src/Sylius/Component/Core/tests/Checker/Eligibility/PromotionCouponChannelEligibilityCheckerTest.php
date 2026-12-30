@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Checker\Eligibility;
+namespace Tests\Sylius\Core\Checker\Eligibility;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Core\Checker\Eligibility\PromotionCouponChannelEligibilityChecker;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
 use Sylius\Component\Promotion\Checker\Eligibility\PromotionCouponEligibilityCheckerInterface;
 use Sylius\Component\Promotion\Model\Promotion;
 use Sylius\Component\Promotion\Model\PromotionCouponInterface;
 use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+use Sylius\Core\Checker\Eligibility\PromotionCouponChannelEligibilityChecker;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PromotionInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PromotionCouponChannelEligibilityCheckerTest extends TestCase

@@ -23,17 +23,17 @@ use Sylius\Behat\Context\Api\Admin\Helper\ValidationTrait;
 use Sylius\Behat\Context\Api\Resources;
 use Sylius\Behat\Service\Converter\IriConverterInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator\FixedDiscountPriceCalculator;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator\PercentageDiscountPriceCalculator;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\InForProductScopeVariantChecker;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\InForTaxonsScopeVariantChecker;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\InForVariantsScopeVariantChecker;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
+use Sylius\Core\CatalogPromotion\Calculator\FixedDiscountPriceCalculator;
+use Sylius\Core\CatalogPromotion\Calculator\PercentageDiscountPriceCalculator;
+use Sylius\Core\CatalogPromotion\Checker\InForProductScopeVariantChecker;
+use Sylius\Core\CatalogPromotion\Checker\InForTaxonsScopeVariantChecker;
+use Sylius\Core\CatalogPromotion\Checker\InForVariantsScopeVariantChecker;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\TaxonInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingCatalogPromotionsContext implements Context

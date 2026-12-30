@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Customer;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Customer\OrderAddressesSaverInterface::class);
 
-interface OrderAddressesSaverInterface
-{
-    public function saveAddresses(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Customer\OrderAddressesSaverInterface" instead. */
+    interface OrderAddressesSaverInterface extends \Sylius\Core\Customer\OrderAddressesSaverInterface
+    {
+    }
 }

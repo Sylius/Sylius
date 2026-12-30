@@ -13,40 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Resource\StateMachine\Controller;
 
-use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Bundle\ResourceBundle\Controller\RequestConfiguration;
-use Sylius\Bundle\ResourceBundle\Controller\StateMachineInterface as ResourceStateMachineInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Resource\StateMachine\Controller\CompositeStateMachine::class);
 
-final class CompositeStateMachine implements ResourceStateMachineInterface
-{
-    public function __construct(
-        private readonly StateMachineInterface $compositeStateMachine,
-    ) {
-    }
-
-    public function can(RequestConfiguration $configuration, ResourceInterface $resource): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Resource\StateMachine\Controller\CompositeStateMachine" instead. */
+    final class CompositeStateMachine extends \Sylius\Core\Resource\StateMachine\Controller\CompositeStateMachine
     {
-        Assert::true($configuration->hasStateMachine(), 'State machine must be configured to apply transition, check your routing.');
-
-        $graph = $configuration->getStateMachineGraph();
-
-        /** @var string $transitionName */
-        $transitionName = $configuration->getStateMachineTransition();
-
-        return $this->compositeStateMachine->can($resource, $graph, $transitionName);
-    }
-
-    public function apply(RequestConfiguration $configuration, ResourceInterface $resource): void
-    {
-        Assert::true($configuration->hasStateMachine(), 'State machine must be configured to apply transition, check your routing.');
-
-        $graph = $configuration->getStateMachineGraph();
-
-        /** @var string $transitionName */
-        $transitionName = $configuration->getStateMachineTransition();
-
-        $this->compositeStateMachine->apply($resource, $graph, $transitionName);
     }
 }

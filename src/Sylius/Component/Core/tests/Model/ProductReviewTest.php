@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ProductReview;
 use Sylius\Component\Review\Model\Review;
+use Sylius\Core\Model\ProductReview;
 
 final class ProductReviewTest extends TestCase
 {

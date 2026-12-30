@@ -13,34 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Mapping\ClassMetadata;
-use Sylius\Bundle\ProductBundle\Doctrine\ORM\ProductOptionRepository as BaseProductOptionRepository;
-use Sylius\Component\Product\Model\ProductOptionInterface;
-use SyliusLabs\AssociationHydrator\AssociationHydrator;
+class_exists(\Sylius\Core\Doctrine\ORM\ProductOptionRepository::class);
 
-/**
- * @template T of ProductOptionInterface
- *
- * @extends BaseProductOptionRepository<T>
- */
-class ProductOptionRepository extends BaseProductOptionRepository
-{
-    protected AssociationHydrator $associationHydrator;
-
-    public function __construct(EntityManagerInterface $entityManager, ClassMetadata $class)
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\ProductOptionRepository" instead.
+     *
+     * @template T of \Sylius\Component\Product\Model\ProductOptionInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\ProductOptionRepository<T>
+     */
+    class ProductOptionRepository extends \Sylius\Core\Doctrine\ORM\ProductOptionRepository
     {
-        parent::__construct($entityManager, $class);
-
-        $this->associationHydrator = new AssociationHydrator($entityManager, $class);
-    }
-
-    public function findAll(): array
-    {
-        $productOptions = parent::findAll();
-
-        $this->associationHydrator->hydrateAssociation($productOptions, 'translations');
-
-        return $productOptions;
     }
 }

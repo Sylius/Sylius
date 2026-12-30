@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\SectionResolver;
 
-use Symfony\Component\HttpFoundation\RequestStack;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\SectionResolver\UriBasedSectionProvider::class);
 
-final class UriBasedSectionProvider implements SectionProviderInterface
-{
-    /** @var iterable<UriBasedSectionResolverInterface> */
-    private iterable $resolvers;
-
-    /** @param iterable<UriBasedSectionResolverInterface> $resolvers */
-    public function __construct(private RequestStack $requestStack, iterable $resolvers)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\SectionResolver\UriBasedSectionProvider" instead. */
+    final class UriBasedSectionProvider extends \Sylius\Core\Symfony\SectionResolver\UriBasedSectionProvider
     {
-        Assert::allIsInstanceOf($resolvers, UriBasedSectionResolverInterface::class);
-        $this->resolvers = $resolvers;
-    }
-
-    public function getSection(): ?SectionInterface
-    {
-        $request = $this->requestStack->getMainRequest();
-        if (null === $request) {
-            return null;
-        }
-
-        $uri = rawurldecode($request->getPathInfo());
-
-        foreach ($this->resolvers as $resolver) {
-            try {
-                return $resolver->getSection($uri);
-            } catch (SectionCannotBeResolvedException) {
-            }
-        }
-
-        return null;
     }
 }

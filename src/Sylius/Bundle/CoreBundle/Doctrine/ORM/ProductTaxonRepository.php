@@ -13,41 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Doctrine\ORM\Query\Expr\Join;
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Core\Model\ProductTaxonInterface;
-use Sylius\Component\Core\Repository\ProductTaxonRepositoryInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\ProductTaxonRepository::class);
 
-/**
- * @template T of ProductTaxonInterface
- *
- * @implements ProductTaxonRepositoryInterface<T>
- */
-class ProductTaxonRepository extends EntityRepository implements ProductTaxonRepositoryInterface
-{
-    public function createListQueryBuilderForTaxon(string $locale, int|string $taxonId): QueryBuilder
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\ProductTaxonRepository" instead.
+     *
+     * @template T of \Sylius\Core\Model\ProductTaxonInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\ProductTaxonRepository<T>
+     */
+    class ProductTaxonRepository extends \Sylius\Core\Doctrine\ORM\ProductTaxonRepository
     {
-        return $this->createQueryBuilder('o')
-            ->innerJoin('o.product', 'product')
-            ->leftJoin('product.translations', 'translations', Join::WITH, 'translations.locale = :locale')
-            ->andWhere('o.taxon = :taxonId')
-            ->setParameter('taxonId', $taxonId)
-            ->setParameter('locale', $locale)
-        ;
-    }
-
-    public function findOneByProductCodeAndTaxonCode(string $productCode, string $taxonCode): ?ProductTaxonInterface
-    {
-        return $this->createQueryBuilder('o')
-            ->innerJoin('o.product', 'product')
-            ->andWhere('product.code = :productCode')
-            ->setParameter('productCode', $productCode)
-            ->innerJoin('o.taxon', 'taxon')
-            ->andWhere('taxon.code = :taxonCode')
-            ->setParameter('taxonCode', $taxonCode)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
     }
 }

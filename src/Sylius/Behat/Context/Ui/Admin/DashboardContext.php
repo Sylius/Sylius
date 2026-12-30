@@ -19,8 +19,8 @@ use Behat\Step\Then;
 use Behat\Step\When;
 use FriendsOfBehat\PageObjectExtension\Page\UnexpectedPageException;
 use Sylius\Behat\Page\Admin\DashboardPageInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ProductInterface;
 use Webmozart\Assert\Assert;
 
 final class DashboardContext implements Context

@@ -13,55 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM\Handler;
 
-use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Exception\ORMException;
-use Sylius\Bundle\ResourceBundle\Controller\ResourceDeleteHandlerInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Sylius\Resource\Exception\DeleteHandlingException;
-use Sylius\Resource\Model\ResourceInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\Handler\ResourceDeleteHandler::class);
 
-final class ResourceDeleteHandler implements ResourceDeleteHandlerInterface
-{
-    public function __construct(
-        private ResourceDeleteHandlerInterface $decoratedHandler,
-        private EntityManagerInterface $entityManager,
-    ) {
-    }
-
-    /**
-     * @param RepositoryInterface<ResourceInterface> $repository
-     *
-     * @throws DeleteHandlingException
-     */
-    public function handle(ResourceInterface $resource, RepositoryInterface $repository): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\Handler\ResourceDeleteHandler" instead. */
+    final class ResourceDeleteHandler extends \Sylius\Core\Doctrine\ORM\Handler\ResourceDeleteHandler
     {
-        $this->entityManager->beginTransaction();
-
-        try {
-            $this->decoratedHandler->handle($resource, $repository);
-
-            $this->entityManager->commit();
-        } catch (ForeignKeyConstraintViolationException $exception) {
-            $this->entityManager->rollback();
-
-            throw new DeleteHandlingException(
-                'Cannot delete, the resource is in use.',
-                'delete_error',
-                409,
-                0,
-                $exception,
-            );
-        } catch (ORMException $exception) {
-            $this->entityManager->rollback();
-
-            throw new DeleteHandlingException(
-                'Ups, something went wrong during deleting a resource, please try again.',
-                'something_went_wrong_error',
-                500,
-                0,
-                $exception,
-            );
-        }
     }
 }

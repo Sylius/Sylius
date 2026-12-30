@@ -13,41 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Checkout;
 
-use Sylius\Component\Core\Model\PaymentInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\CollectionType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
+class_exists(\Sylius\Core\Symfony\Form\Type\Checkout\ChangePaymentMethodType::class);
 
-final class ChangePaymentMethodType extends AbstractType
-{
-    /** @param array<string> $allowedPaymentStates */
-    public function __construct(private readonly array $allowedPaymentStates = [PaymentInterface::STATE_NEW, PaymentInterface::STATE_CART])
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Checkout\ChangePaymentMethodType" instead. */
+    final class ChangePaymentMethodType extends \Sylius\Core\Symfony\Form\Type\Checkout\ChangePaymentMethodType
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        $builder->addEventListener(FormEvents::POST_SET_DATA, function (FormEvent $event): void {
-            $payments = $event->getData();
-            $form = $event->getForm();
-
-            foreach ($payments as $key => $payment) {
-                if (!in_array($payment->getState(), $this->allowedPaymentStates, true)) {
-                    $form->remove((string) $key);
-                }
-            }
-        });
-    }
-
-    public function getParent(): string
-    {
-        return CollectionType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_change_payment_method';
     }
 }

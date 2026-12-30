@@ -18,9 +18,9 @@ use Behat\Mink\Session;
 use Sylius\Behat\Page\SyliusPage;
 use Sylius\Behat\Service\Accessor\TableAccessorInterface;
 use Sylius\Behat\Service\DriverHelper;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
 use Symfony\Component\Intl\Countries;
 use Symfony\Component\Routing\RouterInterface;
 

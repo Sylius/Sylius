@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\User;
 
-use Sylius\Bundle\UserBundle\Form\Type\UserType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Type\User\ShopUserType::class);
 
-final class ShopUserType extends UserType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\User\ShopUserType" instead. */
+    final class ShopUserType extends \Sylius\Core\Symfony\Form\Type\User\ShopUserType
     {
-        parent::buildForm($builder, $options);
-
-        $builder
-            ->remove('username')
-            ->remove('email')
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_shop_user';
     }
 }

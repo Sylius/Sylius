@@ -11,29 +11,29 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\Order;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\OrderShippingStates;
 use Sylius\Component\Order\Model\Order as BaseOrder;
 use Sylius\Component\Order\Model\OrderInterface;
 use Sylius\Component\Promotion\Model\PromotionCouponInterface;
 use Sylius\Component\Shipping\Model\ShipmentUnitInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\Order;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\PromotionInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\OrderShippingStates;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderTest extends TestCase

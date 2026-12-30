@@ -18,10 +18,10 @@ use Behat\Step\Given;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Sylius\Behat\Service\SecurityServiceInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Bundle\CoreBundle\Fixture\Factory\ExampleFactoryInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
 use Sylius\Component\User\Model\UserInterface;
 use Sylius\Component\User\Repository\UserRepositoryInterface;
+use Sylius\Core\Fixture\Factory\ExampleFactoryInterface;
+use Sylius\Core\Model\ShopUserInterface;
 
 final readonly class ShopSecurityContext implements Context
 {

@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\Image;
-use Sylius\Component\Core\Model\ProductImage;
-use Sylius\Component\Core\Model\ProductImageInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\Image;
+use Sylius\Core\Model\ProductImage;
+use Sylius\Core\Model\ProductImageInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductImageTest extends TestCase

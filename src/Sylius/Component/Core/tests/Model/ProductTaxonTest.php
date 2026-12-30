@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductTaxon;
-use Sylius\Component\Core\Model\ProductTaxonInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductTaxon;
+use Sylius\Core\Model\ProductTaxonInterface;
+use Sylius\Core\Model\TaxonInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductTaxonTest extends TestCase

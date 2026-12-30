@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Statistics\Provider;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Statistics\ValueObject\BusinessActivitySummary;
+interface_exists(\Sylius\Core\Statistics\Provider\BusinessActivitySummaryProviderInterface::class);
 
-interface BusinessActivitySummaryProviderInterface
-{
-    public function provide(\DatePeriod $datePeriod, ChannelInterface $channel): BusinessActivitySummary;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Statistics\Provider\BusinessActivitySummaryProviderInterface" instead. */
+    interface BusinessActivitySummaryProviderInterface extends \Sylius\Core\Statistics\Provider\BusinessActivitySummaryProviderInterface
+    {
+    }
 }

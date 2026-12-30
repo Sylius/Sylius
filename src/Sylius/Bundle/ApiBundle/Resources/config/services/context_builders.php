@@ -38,12 +38,12 @@ use Sylius\Bundle\ApiBundle\Serializer\ContextBuilder\LoggedInShopUserIdAwareCon
 use Sylius\Bundle\ApiBundle\Serializer\ContextBuilder\PaymentRequestActionAwareContextBuilder;
 use Sylius\Bundle\ApiBundle\Serializer\ContextBuilder\ResendVerificationEmailContextBuilder;
 use Sylius\Bundle\ApiBundle\Serializer\ContextBuilder\UriVariablesAwareContextBuilder;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PromotionInterface;
+use Sylius\Core\Model\ShipmentInterface;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

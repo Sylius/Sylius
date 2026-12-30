@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\ShopUser:
+Sylius\Core\Model\ShopUser:
     default_shop_user:
         plainPassword: "sylius"
         roles: [ROLE_USER]
@@ -14,7 +14,7 @@ Sylius\Component\Core\Model\ShopUser:
         username: "<current()>\\@doe.com"
         usernameCanonical: "<current()>\\@doe.com"
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     default_customer:
         firstName: "John"
         lastName: "Doe"

@@ -17,7 +17,7 @@ use Behat\Behat\Context\Context;
 use Behat\Hook\BeforeScenario;
 use Doctrine\Common\DataFixtures\Purger\ORMPurger;
 use Doctrine\ORM\EntityManagerInterface;
-use Sylius\Bundle\CoreBundle\Doctrine\Platform\PlatformHelper;
+use Sylius\Core\Doctrine\Platform\PlatformHelper;
 
 final class DoctrineORMContext implements Context
 {

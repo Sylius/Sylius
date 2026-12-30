@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Provider;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductTranslationInterface;
+interface_exists(\Sylius\Core\Provider\ChannelBasedProductTranslationProviderInterface::class);
 
-interface ChannelBasedProductTranslationProviderInterface
-{
-    public function provide(ProductInterface $product, ChannelInterface $channel): ?ProductTranslationInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\ChannelBasedProductTranslationProviderInterface" instead. */
+    interface ChannelBasedProductTranslationProviderInterface extends \Sylius\Core\Provider\ChannelBasedProductTranslationProviderInterface
+    {
+    }
 }

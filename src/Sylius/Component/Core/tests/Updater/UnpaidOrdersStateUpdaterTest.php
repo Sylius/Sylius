@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Updater;
+namespace Tests\Sylius\Core\Updater;
 
 use Doctrine\Persistence\ObjectManager;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
@@ -20,11 +20,11 @@ use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use Sylius\Abstraction\StateMachine\Exception\StateMachineExecutionException;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Core\Updater\UnpaidOrdersStateUpdater;
-use Sylius\Component\Core\Updater\UnpaidOrdersStateUpdaterInterface;
 use Sylius\Component\Order\OrderTransitions;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Updater\UnpaidOrdersStateUpdater;
+use Sylius\Core\Updater\UnpaidOrdersStateUpdaterInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class UnpaidOrdersStateUpdaterTest extends TestCase

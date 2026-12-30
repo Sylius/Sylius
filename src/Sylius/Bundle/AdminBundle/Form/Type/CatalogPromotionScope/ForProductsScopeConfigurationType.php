@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Form\Type\CatalogPromotionScope;
 
 use Sylius\Bundle\AdminBundle\Form\Type\ProductAutocompleteType;
-use Sylius\Bundle\CoreBundle\Form\Type\CatalogPromotionScope\ForProductsScopeConfigurationType as BaseForProductsScopeConfigurationType;
-use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Symfony\Form\Type\CatalogPromotionScope\ForProductsScopeConfigurationType as BaseForProductsScopeConfigurationType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\FormBuilderInterface;

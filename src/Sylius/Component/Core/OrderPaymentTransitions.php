@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core;
 
-interface OrderPaymentTransitions
-{
-    public const GRAPH = 'sylius_order_payment';
+interface_exists(\Sylius\Core\OrderPaymentTransitions::class);
 
-    public const TRANSITION_REQUEST_PAYMENT = 'request_payment';
-
-    public const TRANSITION_PARTIALLY_AUTHORIZE = 'partially_authorize';
-
-    public const TRANSITION_AUTHORIZE = 'authorize';
-
-    public const TRANSITION_PARTIALLY_PAY = 'partially_pay';
-
-    public const TRANSITION_CANCEL = 'cancel';
-
-    public const TRANSITION_PAY = 'pay';
-
-    public const TRANSITION_PARTIALLY_REFUND = 'partially_refund';
-
-    public const TRANSITION_REFUND = 'refund';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\OrderPaymentTransitions" instead. */
+    interface OrderPaymentTransitions extends \Sylius\Core\OrderPaymentTransitions
+    {
+    }
 }

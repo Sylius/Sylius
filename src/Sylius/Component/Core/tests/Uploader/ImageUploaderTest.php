@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Uploader;
+namespace Tests\Sylius\Core\Uploader;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Filesystem\Adapter\FilesystemAdapterInterface;
-use Sylius\Component\Core\Filesystem\Exception\FileNotFoundException;
-use Sylius\Component\Core\Generator\ImagePathGeneratorInterface;
-use Sylius\Component\Core\Model\ImageInterface;
-use Sylius\Component\Core\Uploader\ImageUploader;
-use Sylius\Component\Core\Uploader\ImageUploaderInterface;
+use Sylius\Core\Filesystem\Adapter\FilesystemAdapterInterface;
+use Sylius\Core\Filesystem\Exception\FileNotFoundException;
+use Sylius\Core\Generator\ImagePathGeneratorInterface;
+use Sylius\Core\Model\ImageInterface;
+use Sylius\Core\Uploader\ImageUploader;
+use Sylius\Core\Uploader\ImageUploaderInterface;
 use Symfony\Component\HttpFoundation\File\File;
 
 #[AllowMockObjectsWithoutExpectations]

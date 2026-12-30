@@ -20,8 +20,8 @@ use Sylius\Behat\Client\ApiClientInterface;
 use Sylius\Behat\Client\ResponseCheckerInterface;
 use Sylius\Behat\Service\Converter\IriConverterInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\TaxonInterface;
 use Sylius\Resource\Model\ResourceInterface;
 use Webmozart\Assert\Assert;
 

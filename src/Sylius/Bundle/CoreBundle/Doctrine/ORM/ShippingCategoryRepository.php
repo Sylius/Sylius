@@ -13,20 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Core\Repository\ShippingCategoryRepositoryInterface;
-use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\ShippingCategoryRepository::class);
 
-/**
- * @template T of ShippingCategoryInterface
- *
- * @implements ShippingCategoryRepositoryInterface<T>
- */
-class ShippingCategoryRepository extends EntityRepository implements ShippingCategoryRepositoryInterface
-{
-    public function createListQueryBuilder(): QueryBuilder
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\ShippingCategoryRepository" instead.
+     *
+     * @template T of \Sylius\Component\Shipping\Model\ShippingCategoryInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\ShippingCategoryRepository<T>
+     */
+    class ShippingCategoryRepository extends \Sylius\Core\Doctrine\ORM\ShippingCategoryRepository
     {
-        return $this->createQueryBuilder('o');
     }
 }

@@ -18,8 +18,8 @@ use Behat\Step\Given;
 use Sylius\Behat\Exception\SharedStorageElementNotFoundException;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Bundle\ApiBundle\Command\Checkout\ChooseShippingMethod;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 final readonly class ShippingContext implements Context

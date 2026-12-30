@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Promotion\Modifier;
+namespace Tests\Sylius\Core\Promotion\Modifier;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Core\Promotion\Modifier\OrderPromotionsUsageModifier;
-use Sylius\Component\Core\Promotion\Modifier\OrderPromotionsUsageModifierInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Model\PromotionInterface;
+use Sylius\Core\Promotion\Modifier\OrderPromotionsUsageModifier;
+use Sylius\Core\Promotion\Modifier\OrderPromotionsUsageModifierInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPromotionsUsageModifierTest extends TestCase

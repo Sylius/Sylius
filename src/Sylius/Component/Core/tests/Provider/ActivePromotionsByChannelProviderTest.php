@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Provider;
+namespace Tests\Sylius\Core\Provider;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Core\Provider\ActivePromotionsByChannelProvider;
-use Sylius\Component\Core\Repository\PromotionRepositoryInterface;
 use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
 use Sylius\Component\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Model\PromotionInterface;
+use Sylius\Core\Provider\ActivePromotionsByChannelProvider;
+use Sylius\Core\Repository\PromotionRepositoryInterface;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 
 #[AllowMockObjectsWithoutExpectations]

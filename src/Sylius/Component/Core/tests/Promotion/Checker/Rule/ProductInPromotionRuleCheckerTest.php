@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Promotion\Checker\Rule;
+namespace Tests\Sylius\Core\Promotion\Checker\Rule;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Promotion\Checker\ProductInPromotionRuleChecker;
-use Sylius\Component\Core\Promotion\Checker\ProductInPromotionRuleCheckerInterface;
 use Sylius\Component\Promotion\Model\PromotionRuleInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Promotion\Checker\ProductInPromotionRuleChecker;
+use Sylius\Core\Promotion\Checker\ProductInPromotionRuleCheckerInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

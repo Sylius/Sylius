@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Form\Extension\Promotion\Rule;
 
 use Sylius\Bundle\AdminBundle\Form\Type\TaxonAutocompleteType;
-use Sylius\Bundle\CoreBundle\Form\Type\Promotion\Rule\TotalOfItemsFromTaxonConfigurationType;
 use Sylius\Bundle\ResourceBundle\Form\DataTransformer\ResourceToIdentifierTransformer;
-use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
+use Sylius\Core\Model\TaxonInterface;
+use Sylius\Core\Symfony\Form\Type\Promotion\Rule\TotalOfItemsFromTaxonConfigurationType;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\ReversedTransformer;

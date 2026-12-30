@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Resolver;
 
-use Sylius\Bundle\CoreBundle\Provider\CustomerProviderInterface;
-use Sylius\Component\Core\Exception\CustomerNotFoundException;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+class_exists(\Sylius\Core\Resolver\CustomerResolver::class);
 
-final class CustomerResolver implements CustomerResolverInterface
-{
-    /** @param FactoryInterface<CustomerInterface> $customerFactory */
-    public function __construct(
-        private FactoryInterface $customerFactory,
-        private CustomerProviderInterface $customerProvider,
-    ) {
-    }
-
-    public function resolve(string $email): CustomerInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Resolver\CustomerResolver" instead. */
+    final class CustomerResolver extends \Sylius\Core\Resolver\CustomerResolver
     {
-        try {
-            return $this->customerProvider->provide($email);
-        } catch (CustomerNotFoundException) {
-            /** @var CustomerInterface $customer */
-            $customer = $this->customerFactory->createNew();
-            $customer->setEmail($email);
-
-            return $customer;
-        }
     }
 }

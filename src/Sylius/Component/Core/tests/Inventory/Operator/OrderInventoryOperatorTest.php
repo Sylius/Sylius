@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Inventory\Operator;
+namespace Tests\Sylius\Core\Inventory\Operator;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Inventory\Exception\NotEnoughUnitsOnHandException;
-use Sylius\Component\Core\Inventory\Exception\NotEnoughUnitsOnHoldException;
-use Sylius\Component\Core\Inventory\Operator\OrderInventoryOperator;
-use Sylius\Component\Core\Inventory\Operator\OrderInventoryOperatorInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\OrderPaymentStates;
+use Sylius\Core\Inventory\Exception\NotEnoughUnitsOnHandException;
+use Sylius\Core\Inventory\Exception\NotEnoughUnitsOnHoldException;
+use Sylius\Core\Inventory\Operator\OrderInventoryOperator;
+use Sylius\Core\Inventory\Operator\OrderInventoryOperatorInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\OrderPaymentStates;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderInventoryOperatorTest extends TestCase

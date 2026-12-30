@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Sylius\Component\Customer\Model\CustomerGroupInterface;
-use Sylius\Component\Customer\Repository\CustomerGroupRepositoryInterface;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\CustomerGroupCodeExistsValidator::class);
 
-final class CustomerGroupCodeExistsValidator extends ConstraintValidator
-{
-    /** @param CustomerGroupRepositoryInterface<CustomerGroupInterface> $customerGroupRepository */
-    public function __construct(private CustomerGroupRepositoryInterface $customerGroupRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\CustomerGroupCodeExistsValidator" instead. */
+    final class CustomerGroupCodeExistsValidator extends \Sylius\Core\Symfony\Validator\Constraints\CustomerGroupCodeExistsValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (!$constraint instanceof CustomerGroupCodeExists) {
-            throw new UnexpectedTypeException($constraint, CustomerGroupCodeExists::class);
-        }
-
-        if (empty($value)) {
-            return;
-        }
-
-        if ($this->customerGroupRepository->findOneBy(['code' => $value]) === null) {
-            $this->context->buildViolation($constraint->message)
-                ->setParameter('{{ code }}', $value)
-                ->addViolation()
-            ;
-        }
     }
 }

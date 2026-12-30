@@ -18,7 +18,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Account\ResetPassword;
 use Sylius\Bundle\ApiBundle\CommandHandler\Account\ResetPasswordHandler;
-use Sylius\Bundle\CoreBundle\Security\UserPasswordResetterInterface;
+use Sylius\Core\Security\UserPasswordResetterInterface;
 use Tests\Sylius\Bundle\ApiBundle\CommandHandler\MessageHandlerAttributeTrait;
 
 #[AllowMockObjectsWithoutExpectations]

@@ -16,9 +16,9 @@ namespace Sylius\Behat\Context\Ui\Admin;
 use Behat\Behat\Context\Context;
 use Behat\Step\When;
 use Sylius\Behat\Page\Admin\Crud\CreatePageInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ProductInterface;
 
 final class ProductVariantsCreationContext implements Context
 {

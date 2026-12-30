@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Currency;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Context\CurrencyNotFoundException;
+interface_exists(\Sylius\Core\Currency\CurrencyStorageInterface::class);
 
-interface CurrencyStorageInterface
-{
-    public function set(ChannelInterface $channel, string $currencyCode): void;
-
-    /**
-     * @throws CurrencyNotFoundException
-     */
-    public function get(ChannelInterface $channel): ?string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Currency\CurrencyStorageInterface" instead. */
+    interface CurrencyStorageInterface extends \Sylius\Core\Currency\CurrencyStorageInterface
+    {
+    }
 }

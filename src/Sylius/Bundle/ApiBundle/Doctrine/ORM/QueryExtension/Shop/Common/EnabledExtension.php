@@ -19,7 +19,7 @@ use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
 use Doctrine\ORM\QueryBuilder;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Sylius\Resource\Model\ToggleableInterface;
 
 final readonly class EnabledExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface

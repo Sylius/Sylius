@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\CommandDispatcher;
 
-interface ApplyCatalogPromotionsOnVariantsCommandDispatcherInterface
-{
-    /** @param array<string> $variantsCodes */
-    public function updateVariants(array $variantsCodes): void;
+interface_exists(\Sylius\Core\CatalogPromotion\CommandDispatcher\ApplyCatalogPromotionsOnVariantsCommandDispatcherInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\CommandDispatcher\ApplyCatalogPromotionsOnVariantsCommandDispatcherInterface" instead. */
+    interface ApplyCatalogPromotionsOnVariantsCommandDispatcherInterface extends \Sylius\Core\CatalogPromotion\CommandDispatcher\ApplyCatalogPromotionsOnVariantsCommandDispatcherInterface
+    {
+    }
 }

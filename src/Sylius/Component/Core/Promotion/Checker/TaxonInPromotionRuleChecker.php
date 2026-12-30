@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Checker;
 
-use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Core\Promotion\Checker\Rule\TotalOfItemsFromTaxonRuleChecker;
-use Sylius\Component\Promotion\Model\PromotionRuleInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+class_exists(\Sylius\Core\Promotion\Checker\TaxonInPromotionRuleChecker::class);
 
-final class TaxonInPromotionRuleChecker implements TaxonInPromotionRuleCheckerInterface
-{
-    /** @param RepositoryInterface<PromotionRuleInterface> $promotionRuleRepository */
-    public function __construct(private RepositoryInterface $promotionRuleRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Checker\TaxonInPromotionRuleChecker" instead. */
+    final class TaxonInPromotionRuleChecker extends \Sylius\Core\Promotion\Checker\TaxonInPromotionRuleChecker
     {
-    }
-
-    public function isInUse(TaxonInterface $taxon): bool
-    {
-        $promotionRules = $this->promotionRuleRepository->findBy(['type' => TotalOfItemsFromTaxonRuleChecker::TYPE]);
-
-        /** @var PromotionRuleInterface $promotionRule */
-        foreach ($promotionRules as $promotionRule) {
-            $configuration = $promotionRule->getConfiguration();
-
-            foreach ($configuration as $key => $value) {
-                if (isset($value['taxon']) && $taxon->getCode() === $value['taxon']) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
     }
 }

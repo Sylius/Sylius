@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Payment;
 
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 
 interface PaymentConfigurationProviderInterface
 {

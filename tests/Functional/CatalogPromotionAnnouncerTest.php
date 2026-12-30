@@ -16,9 +16,9 @@ namespace Sylius\Tests\Functional;
 use Fidry\AliceDataFixtures\LoaderInterface;
 use Fidry\AliceDataFixtures\Persistence\PurgeMode;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Announcer\CatalogPromotionAnnouncer;
-use Sylius\Component\Core\Model\CatalogPromotion;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\Model\CatalogPromotion;
+use Sylius\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\Symfony\CatalogPromotion\Announcer\CatalogPromotionAnnouncer;
 
 final class CatalogPromotionAnnouncerTest extends AbstractWebTestCase
 {

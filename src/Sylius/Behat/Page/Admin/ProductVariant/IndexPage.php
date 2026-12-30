@@ -16,7 +16,7 @@ namespace Sylius\Behat\Page\Admin\ProductVariant;
 use Behat\Mink\Element\NodeElement;
 use Behat\Mink\Exception\ElementNotFoundException;
 use Sylius\Behat\Page\Admin\Crud\IndexPage as BaseIndexPage;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 use Webmozart\Assert\Assert;
 
 class IndexPage extends BaseIndexPage implements IndexPageInterface

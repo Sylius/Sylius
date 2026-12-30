@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Sylius\Bundle\CoreBundle\Mailer\ShipmentEmailManager;
+use Sylius\Core\Mailer\ShipmentEmailManager;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

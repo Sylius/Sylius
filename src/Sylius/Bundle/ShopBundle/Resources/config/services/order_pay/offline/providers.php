@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Sylius\Bundle\CoreBundle\OrderPay\Provider\Offline\StatusHttpResponseProvider;
+use Sylius\Core\Symfony\OrderPay\Provider\Offline\StatusHttpResponseProvider;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

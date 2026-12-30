@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\StateProcessor\Admin\Zone\RemoveProcessor;
 use Sylius\Component\Addressing\Checker\ZoneDeletionCheckerInterface;
 use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Core\Exception\ResourceDeleteException;
+use Sylius\Core\Exception\ResourceDeleteException;
 
 #[AllowMockObjectsWithoutExpectations]
 final class RemoveProcessorTest extends TestCase

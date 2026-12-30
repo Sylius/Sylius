@@ -24,8 +24,8 @@ use Sylius\Behat\Page\Admin\PaymentMethod\IndexPageInterface;
 use Sylius\Behat\Page\Admin\PaymentMethod\UpdatePageInterface;
 use Sylius\Behat\Page\SyliusPageInterface;
 use Sylius\Behat\Service\Resolver\CurrentPageResolverInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
 use Sylius\Component\Payment\Model\PaymentMethodInterface;
+use Sylius\Core\Formatter\StringInflector;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingPaymentMethodsContext implements Context

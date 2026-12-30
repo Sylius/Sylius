@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Checker;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Checker\OrderPaymentMethodSelectionAvailabilityCheckerInterface::class);
 
-interface OrderPaymentMethodSelectionAvailabilityCheckerInterface
-{
-    public function isPaymentMethodSelectionAvailable(OrderInterface $order): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Checker\OrderPaymentMethodSelectionAvailabilityCheckerInterface" instead. */
+    interface OrderPaymentMethodSelectionAvailabilityCheckerInterface extends \Sylius\Core\Checker\OrderPaymentMethodSelectionAvailabilityCheckerInterface
+    {
+    }
 }

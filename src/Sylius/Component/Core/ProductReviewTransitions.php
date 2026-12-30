@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core;
 
-interface ProductReviewTransitions
-{
-    public const GRAPH = 'sylius_product_review';
+interface_exists(\Sylius\Core\ProductReviewTransitions::class);
 
-    public const TRANSITION_ACCEPT = 'accept';
-
-    public const TRANSITION_REJECT = 'reject';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\ProductReviewTransitions" instead. */
+    interface ProductReviewTransitions extends \Sylius\Core\ProductReviewTransitions
+    {
+    }
 }

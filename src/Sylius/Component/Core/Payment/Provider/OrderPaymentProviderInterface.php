@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Payment\Provider;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
+interface_exists(\Sylius\Core\Payment\Provider\OrderPaymentProviderInterface::class);
 
-interface OrderPaymentProviderInterface
-{
-    public function provideOrderPayment(OrderInterface $order, string $targetState): ?PaymentInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Payment\Provider\OrderPaymentProviderInterface" instead. */
+    interface OrderPaymentProviderInterface extends \Sylius\Core\Payment\Provider\OrderPaymentProviderInterface
+    {
+    }
 }

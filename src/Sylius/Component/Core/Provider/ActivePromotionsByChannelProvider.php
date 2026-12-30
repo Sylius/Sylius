@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Provider;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Repository\PromotionRepositoryInterface;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
-use Sylius\Component\Promotion\Provider\PreQualifiedPromotionsProviderInterface;
-use Sylius\Resource\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Core\Provider\ActivePromotionsByChannelProvider::class);
 
-final class ActivePromotionsByChannelProvider implements PreQualifiedPromotionsProviderInterface
-{
-    public function __construct(private PromotionRepositoryInterface $promotionRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\ActivePromotionsByChannelProvider" instead. */
+    final class ActivePromotionsByChannelProvider extends \Sylius\Core\Provider\ActivePromotionsByChannelProvider
     {
-    }
-
-    public function getPromotions(PromotionSubjectInterface $subject): array
-    {
-        if (!$subject instanceof OrderInterface) {
-            throw new UnexpectedTypeException($subject, OrderInterface::class);
-        }
-
-        $channel = $subject->getChannel();
-        if (null === $channel) {
-            throw new \InvalidArgumentException('Order has no channel, but it should.');
-        }
-
-        if (null === $subject->getPromotionCoupon()) {
-            return $this->promotionRepository->findActiveNonCouponBasedByChannel($channel);
-        }
-
-        return $this->promotionRepository->findActiveByChannel($channel);
     }
 }

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\SectionResolver;
 
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionInterface;
+use Sylius\Core\SectionResolver\SectionInterface;
 
 class AdminApiSection implements SectionInterface
 {

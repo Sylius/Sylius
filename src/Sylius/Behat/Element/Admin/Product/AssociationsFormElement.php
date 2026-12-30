@@ -17,8 +17,8 @@ use Behat\Mink\Session;
 use Sylius\Behat\Element\Admin\Crud\FormElement as BaseFormElement;
 use Sylius\Behat\Service\DriverHelper;
 use Sylius\Behat\Service\Helper\AutocompleteHelperInterface;
-use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
+use Sylius\Core\Model\ProductInterface;
 
 class AssociationsFormElement extends BaseFormElement implements AssociationsFormElementInterface
 {

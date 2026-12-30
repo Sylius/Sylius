@@ -22,7 +22,7 @@ use Sylius\Behat\Client\RequestInterface;
 use Sylius\Behat\Client\ResponseCheckerInterface;
 use Sylius\Behat\Context\Ui\Admin\Helper\SecurePasswordTrait;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\AdminUserInterface;
 use Symfony\Component\HttpFoundation\Request as HTTPRequest;
 use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;

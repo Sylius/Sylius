@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\OrderCheckout;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Symfony\Component\Workflow\Event\CompletedEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\OrderCheckout\SaveCheckoutCompletionDateListener::class);
 
-final class SaveCheckoutCompletionDateListener
-{
-    public function __invoke(CompletedEvent $event): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\OrderCheckout\SaveCheckoutCompletionDateListener" instead. */
+    final class SaveCheckoutCompletionDateListener extends \Sylius\Core\Symfony\EventListener\Workflow\OrderCheckout\SaveCheckoutCompletionDateListener
     {
-        /** @var OrderInterface $order */
-        $order = $event->getSubject();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $order->completeCheckout();
     }
 }

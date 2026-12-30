@@ -25,7 +25,7 @@ sylius_api:
                 operations:
                     sylius_api_shop_product_get_collection: ~
     order_states_to_filter_out:
-        - !php/const Sylius\Component\Core\Model\OrderInterface::STATE_CART
+        - !php/const Sylius\Core\Model\OrderInterface::STATE_CART
 
 api_platform:
     serializer:
@@ -67,9 +67,9 @@ api_platform:
         Sylius\Bundle\ApiBundle\Exception\TranslationLocaleMismatchException: 422
         Sylius\Bundle\ApiBundle\Exception\CannotRemoveMenuTaxonException: 409
         Sylius\Bundle\UserBundle\Exception\UserNotFoundException: 404
-        Sylius\Component\Core\Exception\ResourceDeleteException: 422
-        Sylius\Component\Core\Inventory\Exception\NotEnoughUnitsOnHandException: 422
-        Sylius\Component\Core\Inventory\Exception\NotEnoughUnitsOnHoldException: 422
+        Sylius\Core\Exception\ResourceDeleteException: 422
+        Sylius\Core\Inventory\Exception\NotEnoughUnitsOnHandException: 422
+        Sylius\Core\Inventory\Exception\NotEnoughUnitsOnHoldException: 422
         Sylius\Component\Payment\Exception\InvalidPaymentRequestPayloadException: 422
         Sylius\Component\Promotion\Exception\FailedGenerationException: 422
         Symfony\Component\Serializer\Exception\UnexpectedValueException: 400

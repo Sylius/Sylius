@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\PromotionCoupon;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Model\PromotionCoupon;
+use Sylius\Core\Model\PromotionCouponInterface;
 use Sylius\Resource\Model\VersionedInterface;
 
 final class PromotionCouponTest extends TestCase

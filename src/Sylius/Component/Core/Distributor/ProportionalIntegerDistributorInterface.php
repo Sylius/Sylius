@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Distributor;
 
-interface ProportionalIntegerDistributorInterface
-{
-    /**
-     * @param array<array-key, int> $integers
-     *
-     * @return array<array-key, int>
-     */
-    public function distribute(array $integers, int $amount): array;
+interface_exists(\Sylius\Core\Distributor\ProportionalIntegerDistributorInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Distributor\ProportionalIntegerDistributorInterface" instead. */
+    interface ProportionalIntegerDistributorInterface extends \Sylius\Core\Distributor\ProportionalIntegerDistributorInterface
+    {
+    }
 }

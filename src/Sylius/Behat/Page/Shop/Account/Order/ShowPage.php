@@ -16,7 +16,7 @@ namespace Sylius\Behat\Page\Shop\Account\Order;
 use Behat\Mink\Session;
 use Sylius\Behat\Page\SyliusPage;
 use Sylius\Behat\Service\Accessor\TableAccessorInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 use Symfony\Component\Routing\RouterInterface;
 
 class ShowPage extends SyliusPage implements ShowPageInterface

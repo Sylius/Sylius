@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
-use Sylius\Bundle\ChannelBundle\Form\Type\ChannelChoiceType;
-use Sylius\Bundle\PromotionBundle\Form\Type\PromotionType;
-use Symfony\Component\Form\AbstractTypeExtension;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Extension\PromotionTypeExtension::class);
 
-final class PromotionTypeExtension extends AbstractTypeExtension
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Extension\PromotionTypeExtension" instead. */
+    final class PromotionTypeExtension extends \Sylius\Core\Symfony\Form\Extension\PromotionTypeExtension
     {
-        $builder
-            ->add('channels', ChannelChoiceType::class, [
-                'multiple' => true,
-                'expanded' => true,
-                'label' => 'sylius.form.promotion.channels',
-            ])
-        ;
-    }
-
-    public static function getExtendedTypes(): iterable
-    {
-        return [PromotionType::class];
     }
 }

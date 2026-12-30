@@ -17,9 +17,9 @@ use Behat\Behat\Context\Context;
 use Behat\Transformation\Transform;
 use Sylius\Behat\Exception\SharedStorageElementNotFoundException;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\OrderCheckoutStates;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\OrderCheckoutStates;
+use Sylius\Core\Repository\OrderRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class CartContext implements Context

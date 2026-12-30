@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\EventSubscriber;
 
 use ApiPlatform\Symfony\EventListener\EventPriorities;
-use Sylius\Component\Core\Exception\ResourceDeleteException;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Promotion\Checker\ProductInPromotionRuleCheckerInterface;
+use Sylius\Core\Exception\ResourceDeleteException;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Promotion\Checker\ProductInPromotionRuleCheckerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\ViewEvent;
 use Symfony\Component\HttpKernel\KernelEvents;

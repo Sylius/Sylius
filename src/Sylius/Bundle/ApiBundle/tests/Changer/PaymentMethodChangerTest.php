@@ -18,12 +18,12 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Changer\PaymentMethodChanger;
 use Sylius\Bundle\ApiBundle\Exception\PaymentMethodCannotBeChangedException;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
-use Sylius\Component\Core\Repository\PaymentRepositoryInterface;
 use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Repository\PaymentMethodRepositoryInterface;
+use Sylius\Core\Repository\PaymentRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PaymentMethodChangerTest extends TestCase

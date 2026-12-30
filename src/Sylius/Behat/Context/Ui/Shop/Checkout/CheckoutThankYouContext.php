@@ -19,8 +19,8 @@ use Behat\Step\When;
 use Sylius\Behat\Page\Shop\Account\Order\ShowPageInterface;
 use Sylius\Behat\Page\Shop\Order\ShowPageInterface as OrderDetailsPage;
 use Sylius\Behat\Page\Shop\Order\ThankYouPageInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final class CheckoutThankYouContext implements Context

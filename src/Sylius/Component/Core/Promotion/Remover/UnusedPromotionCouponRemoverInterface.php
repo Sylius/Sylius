@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Remover;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Promotion\Remover\UnusedPromotionCouponRemoverInterface::class);
 
-interface UnusedPromotionCouponRemoverInterface
-{
-    public function remove(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Remover\UnusedPromotionCouponRemoverInterface" instead. */
+    interface UnusedPromotionCouponRemoverInterface extends \Sylius\Core\Promotion\Remover\UnusedPromotionCouponRemoverInterface
+    {
+    }
 }

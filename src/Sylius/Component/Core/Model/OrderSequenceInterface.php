@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\OrderSequenceInterface as BaseOrderSequenceInterface;
-use Sylius\Resource\Model\VersionedInterface;
+interface_exists(\Sylius\Core\Model\OrderSequenceInterface::class);
 
-interface OrderSequenceInterface extends BaseOrderSequenceInterface, VersionedInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\OrderSequenceInterface" instead. */
+    interface OrderSequenceInterface extends \Sylius\Core\Model\OrderSequenceInterface
+    {
+    }
 }

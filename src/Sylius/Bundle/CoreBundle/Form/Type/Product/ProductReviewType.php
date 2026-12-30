@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Product;
 
-use Sylius\Bundle\CoreBundle\Form\Type\Customer\CustomerGuestType;
-use Sylius\Bundle\ReviewBundle\Form\Type\ReviewType;
-use Sylius\Component\Review\Model\ReviewInterface;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
-use Symfony\Component\Validator\Constraints\Valid;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\Form\Type\Product\ProductReviewType::class);
 
-final class ProductReviewType extends ReviewType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Product\ProductReviewType" instead. */
+    final class ProductReviewType extends \Sylius\Core\Symfony\Form\Type\Product\ProductReviewType
     {
-        parent::buildForm($builder, $options);
-
-        $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event): void {
-            $form = $event->getForm();
-            $review = $event->getData();
-
-            Assert::isInstanceOf($review, ReviewInterface::class);
-
-            if (null === $review->getAuthor()) {
-                $form->add('author', CustomerGuestType::class, ['constraints' => [new Valid()]]);
-            }
-        });
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_review';
     }
 }

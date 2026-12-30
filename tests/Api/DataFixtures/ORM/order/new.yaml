@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     new_order_in_channel_web:
         channel: "@channel_web"
         currencyCode: "USD"
@@ -36,7 +36,7 @@ Sylius\Component\Core\Model\Order:
         tokenValue: "cartToken"
         customer: "@customer_dave"
 
-Sylius\Component\Core\Model\Address:
+Sylius\Core\Model\Address:
     first_order_billing_address:
         customer: "@customer_tony"
         firstName: "Andrzej"

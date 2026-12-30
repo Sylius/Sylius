@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\OrderItemInterface as BaseOrderItemInterface;
-use Sylius\Resource\Model\VersionedInterface;
+interface_exists(\Sylius\Core\Model\OrderItemInterface::class);
 
-interface OrderItemInterface extends BaseOrderItemInterface, VersionedInterface
-{
-    public function getProduct(): ?ProductInterface;
-
-    public function getVariant(): ?ProductVariantInterface;
-
-    public function setVariant(?ProductVariantInterface $variant): void;
-
-    public function getProductName(): ?string;
-
-    public function setProductName(?string $productName): void;
-
-    public function getVariantName(): ?string;
-
-    public function setVariantName(?string $variantName): void;
-
-    public function getTaxTotal(): int;
-
-    public function getDiscountedUnitPrice(): int;
-
-    public function getSubtotal(): int;
-
-    public function getFullDiscountedUnitPrice(): int;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\OrderItemInterface" instead. */
+    interface OrderItemInterface extends \Sylius\Core\Model\OrderItemInterface
+    {
+    }
 }

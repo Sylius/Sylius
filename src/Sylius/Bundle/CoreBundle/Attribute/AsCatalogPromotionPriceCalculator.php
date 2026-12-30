@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsCatalogPromotionPriceCalculator
-{
-    public const SERVICE_TAG = 'sylius.catalog_promotion.price_calculator';
+class_exists(\Sylius\Core\Attribute\AsCatalogPromotionPriceCalculator::class);
 
-    public function __construct(
-        private string $type,
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getType(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Attribute\AsCatalogPromotionPriceCalculator" instead. */
+    final class AsCatalogPromotionPriceCalculator extends \Sylius\Core\Attribute\AsCatalogPromotionPriceCalculator
     {
-        return $this->type;
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

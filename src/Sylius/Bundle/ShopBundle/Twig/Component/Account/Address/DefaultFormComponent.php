@@ -15,7 +15,7 @@ namespace Sylius\Bundle\ShopBundle\Twig\Component\Account\Address;
 
 use Sylius\Bundle\UiBundle\Twig\Component\ResourceFormComponentTrait;
 use Sylius\Bundle\UiBundle\Twig\Component\TemplatePropTrait;
-use Sylius\Component\Core\Model\CustomerInterface;
+use Sylius\Core\Model\CustomerInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 

@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Provider;
 
-use Sylius\Component\Core\Exception\CustomerNotFoundException;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Repository\CustomerRepositoryInterface;
-use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;
+class_exists(\Sylius\Core\Provider\CustomerProvider::class);
 
-final class CustomerProvider implements CustomerProviderInterface
-{
-    public function __construct(
-        private CustomerRepositoryInterface $customerRepository,
-        private CanonicalizerInterface $canonicalizer,
-    ) {
-    }
-
-    public function provide(string $email): CustomerInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\CustomerProvider" instead. */
+    final class CustomerProvider extends \Sylius\Core\Provider\CustomerProvider
     {
-        $emailCanonical = $this->canonicalizer->canonicalize($email);
-
-        /** @var CustomerInterface|null $customer */
-        $customer = $this->customerRepository->findOneBy(['emailCanonical' => $emailCanonical]);
-
-        if ($customer === null) {
-            throw CustomerNotFoundException::withEmail($email);
-        }
-
-        return $customer;
     }
 }

@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Resolver;
 
-use Sylius\Component\Core\Model\CustomerInterface;
+interface_exists(\Sylius\Core\Resolver\CustomerResolverInterface::class);
 
-interface CustomerResolverInterface
-{
-    public function resolve(string $email): CustomerInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Resolver\CustomerResolverInterface" instead. */
+    interface CustomerResolverInterface extends \Sylius\Core\Resolver\CustomerResolverInterface
+    {
+    }
 }

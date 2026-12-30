@@ -15,7 +15,7 @@ namespace Sylius\Behat\Page\Shop\Account;
 
 use Behat\Mink\Exception\ElementNotFoundException;
 use Sylius\Behat\Page\SyliusPage;
-use Sylius\Component\Core\Formatter\StringInflector;
+use Sylius\Core\Formatter\StringInflector;
 
 class RegisterPage extends SyliusPage implements RegisterPageInterface
 {

@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Inventory\Model\InventoryUnitInterface;
-use Sylius\Component\Order\Model\OrderItemUnitInterface as BaseOrderItemUnitInterface;
-use Sylius\Component\Shipping\Model\ShipmentUnitInterface;
+interface_exists(\Sylius\Core\Model\OrderItemUnitInterface::class);
 
-interface OrderItemUnitInterface extends BaseOrderItemUnitInterface, InventoryUnitInterface, ShipmentUnitInterface
-{
-    public function getTaxTotal(): int;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\OrderItemUnitInterface" instead. */
+    interface OrderItemUnitInterface extends \Sylius\Core\Model\OrderItemUnitInterface
+    {
+    }
 }

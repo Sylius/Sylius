@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\Logger;
 
-use Sylius\Component\Core\Model\ChannelPricingInterface;
+interface_exists(\Sylius\Core\PriceHistory\Logger\PriceChangeLoggerInterface::class);
 
-interface PriceChangeLoggerInterface
-{
-    public function log(ChannelPricingInterface $channelPricing): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\PriceHistory\Logger\PriceChangeLoggerInterface" instead. */
+    interface PriceChangeLoggerInterface extends \Sylius\Core\PriceHistory\Logger\PriceChangeLoggerInterface
+    {
+    }
 }

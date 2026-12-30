@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -19,19 +19,19 @@ use Doctrine\Common\Comparable;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ProductImageInterface;
-use Sylius\Component\Core\Model\ProductImagesAwareInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariant;
-use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Product\Model\ProductVariant as BaseProductVariant;
 use Sylius\Component\Shipping\Model\ShippableInterface;
 use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
 use Sylius\Component\Taxation\Model\TaxableInterface;
 use Sylius\Component\Taxation\Model\TaxCategoryInterface;
+use Sylius\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelPricingInterface;
+use Sylius\Core\Model\ProductImageInterface;
+use Sylius\Core\Model\ProductImagesAwareInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductVariant;
+use Sylius\Core\Model\ProductVariantInterface;
 use Sylius\Resource\Model\VersionedInterface;
 
 #[AllowMockObjectsWithoutExpectations]

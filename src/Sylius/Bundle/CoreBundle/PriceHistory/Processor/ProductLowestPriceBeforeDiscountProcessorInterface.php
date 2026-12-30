@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\Processor;
 
-use Sylius\Component\Core\Model\ChannelPricingInterface;
+interface_exists(\Sylius\Core\PriceHistory\Processor\ProductLowestPriceBeforeDiscountProcessorInterface::class);
 
-interface ProductLowestPriceBeforeDiscountProcessorInterface
-{
-    public function process(ChannelPricingInterface $channelPricing): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\PriceHistory\Processor\ProductLowestPriceBeforeDiscountProcessorInterface" instead. */
+    interface ProductLowestPriceBeforeDiscountProcessorInterface extends \Sylius\Core\PriceHistory\Processor\ProductLowestPriceBeforeDiscountProcessorInterface
+    {
+    }
 }

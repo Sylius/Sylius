@@ -13,51 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type;
 
-use Sylius\Bundle\AddressingBundle\Form\Type\CountryCodeChoiceType;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Form\Type\ShopBillingDataType::class);
 
-final class ShopBillingDataType extends AbstractType
-{
-    public function __construct(private string $dataClass)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\ShopBillingDataType" instead. */
+    final class ShopBillingDataType extends \Sylius\Core\Symfony\Form\Type\ShopBillingDataType
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        $builder
-            ->add('taxId', TextType::class, [
-                'label' => 'sylius.form.channel.billing_data.tax_id',
-                'required' => false,
-            ])
-            ->add('company', TextType::class, [
-                'required' => false,
-                'label' => 'sylius.form.channel.billing_data.company',
-            ])
-            ->add('countryCode', CountryCodeChoiceType::class, [
-                'label' => 'sylius.form.channel.billing_data.country',
-                'enabled' => true,
-                'required' => false,
-            ])
-            ->add('street', TextType::class, [
-                'label' => 'sylius.form.channel.billing_data.street',
-                'required' => false,
-            ])
-            ->add('city', TextType::class, [
-                'label' => 'sylius.form.channel.billing_data.city',
-                'required' => false,
-            ])
-            ->add('postcode', TextType::class, [
-                'label' => 'sylius.form.channel.billing_data.postcode',
-                'required' => false,
-            ])
-        ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefault('data_class', $this->dataClass);
     }
 }

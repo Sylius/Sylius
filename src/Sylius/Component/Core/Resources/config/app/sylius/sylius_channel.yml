@@ -1,0 +1,8 @@
+# This file is part of the Sylius package.
+# (c) Sylius Sp. z o.o.
+
+sylius_channel:
+    resources:
+        channel:
+            classes:
+                model: Sylius\Core\Model\Channel

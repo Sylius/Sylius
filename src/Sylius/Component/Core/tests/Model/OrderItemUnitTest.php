@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\OrderItemUnit;
-use Sylius\Component\Core\Model\OrderItemUnitInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Inventory\Model\InventoryUnitInterface;
 use Sylius\Component\Order\Model\OrderItemUnit as BaseOrderItemUnit;
 use Sylius\Component\Shipping\Model\ShipmentUnitInterface;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\OrderItemUnit;
+use Sylius\Core\Model\OrderItemUnitInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\ShipmentInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderItemUnitTest extends TestCase

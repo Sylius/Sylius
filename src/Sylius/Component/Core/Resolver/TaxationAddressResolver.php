@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Resolver;
 
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+class_exists(\Sylius\Core\Resolver\TaxationAddressResolver::class);
 
-final class TaxationAddressResolver implements TaxationAddressResolverInterface
-{
-    public function __construct(private bool $shippingAddressBasedTaxation)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Resolver\TaxationAddressResolver" instead. */
+    final class TaxationAddressResolver extends \Sylius\Core\Resolver\TaxationAddressResolver
     {
-    }
-
-    public function getTaxationAddressFromOrder(OrderInterface $order): ?AddressInterface
-    {
-        if ($this->shippingAddressBasedTaxation) {
-            return $order->getShippingAddress();
-        }
-
-        return $order->getBillingAddress();
     }
 }

@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsOrderItemUnitsTaxesApplicator
-{
-    public const SERVICE_TAG = 'sylius.taxation.item_units.applicator';
+class_exists(\Sylius\Core\Attribute\AsOrderItemUnitsTaxesApplicator::class);
 
-    public function __construct(
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getPriority(): int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Attribute\AsOrderItemUnitsTaxesApplicator" instead. */
+    final class AsOrderItemUnitsTaxesApplicator extends \Sylius\Core\Attribute\AsOrderItemUnitsTaxesApplicator
     {
-        return $this->priority;
     }
 }

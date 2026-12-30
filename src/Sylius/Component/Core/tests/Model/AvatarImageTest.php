@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\AvatarImage;
-use Sylius\Component\Core\Model\Image;
+use Sylius\Core\Model\AvatarImage;
+use Sylius\Core\Model\Image;
 
 final class AvatarImageTest extends TestCase
 {

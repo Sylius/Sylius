@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\SectionResolver;
 
-interface SectionProviderInterface
-{
-    public function getSection(): ?SectionInterface;
+interface_exists(\Sylius\Core\SectionResolver\SectionProviderInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\SectionResolver\SectionProviderInterface" instead. */
+    interface SectionProviderInterface extends \Sylius\Core\SectionResolver\SectionProviderInterface
+    {
+    }
 }

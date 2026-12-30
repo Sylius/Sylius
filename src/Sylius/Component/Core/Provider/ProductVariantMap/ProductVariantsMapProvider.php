@@ -13,43 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Provider\ProductVariantMap;
 
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+class_exists(\Sylius\Core\Provider\ProductVariantMap\ProductVariantsMapProvider::class);
 
-final class ProductVariantsMapProvider implements ProductVariantsMapProviderInterface
-{
-    /** @param iterable<ProductVariantMapProviderInterface> $dataMapProviders */
-    public function __construct(private iterable $dataMapProviders)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\ProductVariantMap\ProductVariantsMapProvider" instead. */
+    final class ProductVariantsMapProvider extends \Sylius\Core\Provider\ProductVariantMap\ProductVariantsMapProvider
     {
-    }
-
-    public function provide(ProductInterface $product, array $context): array
-    {
-        $variantsMap = [];
-
-        /** @var ProductVariantInterface $variant */
-        foreach ($product->getEnabledVariants() as $variant) {
-            $variantsMap[] = $this->getMapForVariant($variant, $context);
-        }
-
-        return $variantsMap;
-    }
-
-    /**
-     * @param array<string, mixed> $context
-     *
-     * @return array<array-key, mixed>
-     */
-    private function getMapForVariant(ProductVariantInterface $variant, array $context): array
-    {
-        $data = [];
-
-        foreach ($this->dataMapProviders as $dataMapProvider) {
-            if ($dataMapProvider->supports($variant, $context)) {
-                $data += $dataMapProvider->provide($variant, $context);
-            }
-        }
-
-        return $data;
     }
 }

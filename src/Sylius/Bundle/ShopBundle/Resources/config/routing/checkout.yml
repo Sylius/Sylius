@@ -86,4 +86,4 @@ sylius_shop_checkout_complete:
                 parameters:
                     tokenValue: resource.tokenValue
             form:
-                type: Sylius\Bundle\CoreBundle\Form\Type\Checkout\CompleteType
+                type: Sylius\Core\Symfony\Form\Type\Checkout\CompleteType

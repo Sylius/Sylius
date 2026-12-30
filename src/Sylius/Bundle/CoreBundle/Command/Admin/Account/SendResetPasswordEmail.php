@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Command\Admin\Account;
 
-class SendResetPasswordEmail
-{
-    public function __construct(public string $email, public string $localeCode)
+class_exists(\Sylius\Core\Command\Admin\Account\SendResetPasswordEmail::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Command\Admin\Account\SendResetPasswordEmail" instead. */
+    class SendResetPasswordEmail extends \Sylius\Core\Command\Admin\Account\SendResetPasswordEmail
     {
     }
 }

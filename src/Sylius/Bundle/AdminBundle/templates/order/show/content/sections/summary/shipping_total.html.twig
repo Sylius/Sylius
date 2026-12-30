@@ -1,8 +1,8 @@
 {% import '@SyliusAdmin/shared/helper/money.html.twig' as money %}
 
-{% set order_shipping_promotion_adjustment = constant('Sylius\\Component\\Core\\Model\\AdjustmentInterface::ORDER_SHIPPING_PROMOTION_ADJUSTMENT') %}
-{% set shipping_adjustment = constant('Sylius\\Component\\Core\\Model\\AdjustmentInterface::SHIPPING_ADJUSTMENT') %}
-{% set tax_adjustment = constant('Sylius\\Component\\Core\\Model\\AdjustmentInterface::TAX_ADJUSTMENT') %}
+{% set order_shipping_promotion_adjustment = constant('Sylius\\Core\\Model\\AdjustmentInterface::ORDER_SHIPPING_PROMOTION_ADJUSTMENT') %}
+{% set shipping_adjustment = constant('Sylius\\Core\\Model\\AdjustmentInterface::SHIPPING_ADJUSTMENT') %}
+{% set tax_adjustment = constant('Sylius\\Core\\Model\\AdjustmentInterface::TAX_ADJUSTMENT') %}
 
 {% set order = hookable_metadata.context.resource %}
 {% set order_shipping_promotions = sylius_aggregate_adjustments(order.getAdjustmentsRecursively(order_shipping_promotion_adjustment)) %}

@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Serializer\Denormalizer;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPriceHistoryConfigInterface;
-use Sylius\Component\Core\Model\ShopBillingDataInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelPriceHistoryConfigInterface;
+use Sylius\Core\Model\ShopBillingDataInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;

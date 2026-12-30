@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Provider\ProductVariantMap;
 
-use Sylius\Component\Core\Model\ProductInterface;
+interface_exists(\Sylius\Core\Provider\ProductVariantMap\ProductVariantsMapProviderInterface::class);
 
-interface ProductVariantsMapProviderInterface
-{
-    /**
-     * @param array<string, mixed> $context
-     *
-     * @return array<array-key, mixed>
-     */
-    public function provide(ProductInterface $product, array $context): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\ProductVariantMap\ProductVariantsMapProviderInterface" instead. */
+    interface ProductVariantsMapProviderInterface extends \Sylius\Core\Provider\ProductVariantMap\ProductVariantsMapProviderInterface
+    {
+    }
 }

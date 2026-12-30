@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CommandHandler\Admin\Account;
 
-use Sylius\Bundle\CoreBundle\Command\Admin\Account\ResetPassword;
-use Sylius\Bundle\CoreBundle\Security\UserPasswordResetterInterface;
-use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+class_exists(\Sylius\Core\Symfony\CommandHandler\Admin\Account\ResetPasswordHandler::class);
 
-#[AsMessageHandler]
-final class ResetPasswordHandler
-{
-    public function __construct(private UserPasswordResetterInterface $userPasswordResetter)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\CommandHandler\Admin\Account\ResetPasswordHandler" instead. */
+    final class ResetPasswordHandler extends \Sylius\Core\Symfony\CommandHandler\Admin\Account\ResetPasswordHandler
     {
-    }
-
-    public function __invoke(ResetPassword $command): void
-    {
-        $this->userPasswordResetter->reset($command->token, $command->newPassword);
     }
 }

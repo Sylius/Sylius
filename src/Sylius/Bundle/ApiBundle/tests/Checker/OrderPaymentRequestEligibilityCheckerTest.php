@@ -17,8 +17,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Checker\OrderPaymentRequestEligibilityChecker;
 use Sylius\Bundle\ApiBundle\Checker\OrderPaymentRequestEligibilityCheckerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\OrderCheckoutStates;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\OrderCheckoutStates;
 
 final class OrderPaymentRequestEligibilityCheckerTest extends TestCase
 {

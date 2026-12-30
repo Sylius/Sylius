@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Checker;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Checker\OrderShippingMethodSelectionRequirementCheckerInterface::class);
 
-interface OrderShippingMethodSelectionRequirementCheckerInterface
-{
-    public function isShippingMethodSelectionRequired(OrderInterface $order): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Checker\OrderShippingMethodSelectionRequirementCheckerInterface" instead. */
+    interface OrderShippingMethodSelectionRequirementCheckerInterface extends \Sylius\Core\Checker\OrderShippingMethodSelectionRequirementCheckerInterface
+    {
+    }
 }

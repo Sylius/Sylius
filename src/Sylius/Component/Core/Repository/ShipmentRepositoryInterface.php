@@ -13,33 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Core\Repository\ShipmentRepositoryInterface::class);
 
-/**
- * @template T of ShipmentInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ShipmentRepositoryInterface extends RepositoryInterface
-{
-    public function createListQueryBuilder(): QueryBuilder;
-
-    public function findOneByOrderId(mixed $shipmentId, mixed $orderId): ?ShipmentInterface;
-
-    public function findOneByOrderTokenAndChannel(mixed $shipmentId, string $tokenValue, ChannelInterface $channel): ?ShipmentInterface;
-
-    public function findOneByCustomer(mixed $id, CustomerInterface $customer): ?ShipmentInterface;
-
-    public function findOneByCustomerAndOrderToken(mixed $id, CustomerInterface $customer, string $token): ?ShipmentInterface;
-
+if (false) {
     /**
-     * @return array|ShipmentInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\ShipmentRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\ShipmentInterface
+     *
+     * @extends \Sylius\Core\Repository\ShipmentRepositoryInterface<T>
      */
-    public function findByName(string $name, string $locale): array;
-
-    public function countReadyByChannel(ChannelInterface $channel): int;
+    interface ShipmentRepositoryInterface extends \Sylius\Core\Repository\ShipmentRepositoryInterface
+    {
+    }
 }

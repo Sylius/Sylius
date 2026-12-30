@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\OrderPay\Handler;
 
-use Symfony\Component\HttpFoundation\Request;
+interface_exists(\Sylius\Core\Symfony\OrderPay\Handler\PaymentStateFlashHandlerInterface::class);
 
-interface PaymentStateFlashHandlerInterface
-{
-    public function handle(Request $request, string $state): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\OrderPay\Handler\PaymentStateFlashHandlerInterface" instead. */
+    interface PaymentStateFlashHandlerInterface extends \Sylius\Core\Symfony\OrderPay\Handler\PaymentStateFlashHandlerInterface
+    {
+    }
 }

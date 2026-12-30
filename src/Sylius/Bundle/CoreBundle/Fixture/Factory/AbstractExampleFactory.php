@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Fixture\Factory;
 
-use Sylius\Resource\Model\ResourceInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Fixture\Factory\AbstractExampleFactory::class);
 
-/** @implements ExampleFactoryInterface<ResourceInterface> */
-abstract class AbstractExampleFactory implements ExampleFactoryInterface
-{
-    abstract protected function configureOptions(OptionsResolver $resolver): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Fixture\Factory\AbstractExampleFactory" instead. */
+    abstract class AbstractExampleFactory extends \Sylius\Core\Symfony\Fixture\Factory\AbstractExampleFactory
+    {
+    }
 }

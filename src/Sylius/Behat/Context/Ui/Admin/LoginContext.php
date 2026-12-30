@@ -19,7 +19,7 @@ use Behat\Step\Then;
 use Behat\Step\When;
 use Sylius\Behat\Page\Admin\Account\LoginPageInterface;
 use Sylius\Behat\Page\Admin\DashboardPageInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\AdminUserInterface;
 use Webmozart\Assert\Assert;
 
 final class LoginContext implements Context

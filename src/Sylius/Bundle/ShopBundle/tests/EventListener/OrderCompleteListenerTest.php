@@ -16,9 +16,9 @@ namespace Tests\Sylius\Bundle\ShopBundle\EventListener;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\CoreBundle\Mailer\OrderEmailManagerInterface;
 use Sylius\Bundle\ShopBundle\EventListener\OrderCompleteListener;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Mailer\OrderEmailManagerInterface;
+use Sylius\Core\Model\OrderInterface;
 use Symfony\Component\EventDispatcher\GenericEvent;
 
 #[AllowMockObjectsWithoutExpectations]

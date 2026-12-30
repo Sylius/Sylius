@@ -13,6 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-class TaxonImage extends Image implements TaxonImageInterface
-{
+class_exists(\Sylius\Core\Model\TaxonImage::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\TaxonImage" instead. */
+    class TaxonImage extends \Sylius\Core\Model\TaxonImage
+    {
+    }
 }

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Type\Checkout;
 
-use Sylius\Bundle\CoreBundle\Form\Type\Checkout\SelectPaymentType as BaseSelectPaymentType;
+use Sylius\Core\Symfony\Form\Type\Checkout\SelectPaymentType as BaseSelectPaymentType;
 use Symfony\Component\Form\AbstractType;
 
 final class SelectPaymentType extends AbstractType

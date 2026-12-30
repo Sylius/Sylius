@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Model;
+namespace Tests\Sylius\Core\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ShopBillingData;
-use Sylius\Component\Core\Model\ShopBillingDataInterface;
+use Sylius\Core\Model\ShopBillingData;
+use Sylius\Core\Model\ShopBillingDataInterface;
 
 final class ShopBillingDataTest extends TestCase
 {

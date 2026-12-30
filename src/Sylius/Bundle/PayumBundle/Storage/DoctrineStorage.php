@@ -14,10 +14,26 @@ declare(strict_types=1);
 namespace Sylius\Bundle\PayumBundle\Storage;
 
 use Payum\Core\Bridge\Doctrine\Storage\DoctrineStorage as BaseDoctrineStorage;
+use Payum\Core\Model\Identity;
+use Payum\Core\Storage\IdentityInterface;
 use Sylius\Bundle\PayumBundle\Model\GatewayConfigInterface;
 
 class DoctrineStorage extends BaseDoctrineStorage
 {
+    /** @param mixed $id */
+    public function find($id): ?object
+    {
+        // The tokens store the name of the class, which may be a former one
+        if ($id instanceof IdentityInterface && class_exists($id->getClass())) {
+            $id = new Identity($id->getId(), (new \ReflectionClass($id->getClass()))->getName());
+        }
+
+        /** @var object|null $resource */
+        $resource = parent::find($id);
+
+        return $resource;
+    }
+
     protected function doFind($id): ?object
     {
         /** @var object|null $resource */

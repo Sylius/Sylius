@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Cart\Resolver;
 
-interface CreatedByGuestFlagResolverInterface
-{
-    public function resolveFlag(): bool;
+interface_exists(\Sylius\Core\Cart\Resolver\CreatedByGuestFlagResolverInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Cart\Resolver\CreatedByGuestFlagResolverInterface" instead. */
+    interface CreatedByGuestFlagResolverInterface extends \Sylius\Core\Cart\Resolver\CreatedByGuestFlagResolverInterface
+    {
+    }
 }

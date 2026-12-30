@@ -17,7 +17,7 @@ use Behat\Behat\Context\Context;
 use Behat\Step\Then;
 use Behat\Step\When;
 use Sylius\Behat\Page\Admin\ChannelPricingLogEntry\IndexPageInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 use Webmozart\Assert\Assert;
 
 final class ChannelPricingLogEntryContext implements Context

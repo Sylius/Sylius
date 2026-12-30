@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Provider\ProductVariantMap;
 
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+class_exists(\Sylius\Core\Provider\ProductVariantMap\ProductVariantAppliedPromotionsMapProvider::class);
 
-final class ProductVariantAppliedPromotionsMapProvider implements ProductVariantMapProviderInterface
-{
-    public function provide(ProductVariantInterface $variant, array $context): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\ProductVariantMap\ProductVariantAppliedPromotionsMapProvider" instead. */
+    final class ProductVariantAppliedPromotionsMapProvider extends \Sylius\Core\Provider\ProductVariantMap\ProductVariantAppliedPromotionsMapProvider
     {
-        return [
-            'applied_promotions' => $variant->getAppliedPromotionsForChannel($context['channel'])->toArray(),
-        ];
-    }
-
-    /** @param array<string, mixed> $context */
-    public function supports(ProductVariantInterface $variant, array $context): bool
-    {
-        return
-            isset($context['channel']) &&
-            $context['channel'] instanceof ChannelInterface &&
-            !$variant->getAppliedPromotionsForChannel($context['channel'])->isEmpty()
-        ;
     }
 }

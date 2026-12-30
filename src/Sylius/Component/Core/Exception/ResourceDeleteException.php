@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Exception;
 
-class ResourceDeleteException extends \RuntimeException
-{
-    public function __construct(
-        private ?string $resourceName = null,
-        string $message = '',
-        int $code = 0,
-        ?\Throwable $previous = null,
-    ) {
-        if (empty($message)) {
-            $message = sprintf('Cannot delete, the %s is in use.', $resourceName);
-        }
+class_exists(\Sylius\Core\Exception\ResourceDeleteException::class);
 
-        parent::__construct($message, $code, $previous);
-    }
-
-    public function getResourceName(): ?string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Exception\ResourceDeleteException" instead. */
+    class ResourceDeleteException extends \Sylius\Core\Exception\ResourceDeleteException
     {
-        return $this->resourceName;
     }
 }

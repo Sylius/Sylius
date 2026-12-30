@@ -19,8 +19,8 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\StateProcessor\Admin\AdminUser\RemoveProcessor;
-use Sylius\Component\Core\Exception\ResourceDeleteException;
-use Sylius\Component\Core\Model\AdminUserInterface;
+use Sylius\Core\Exception\ResourceDeleteException;
+use Sylius\Core\Model\AdminUserInterface;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 

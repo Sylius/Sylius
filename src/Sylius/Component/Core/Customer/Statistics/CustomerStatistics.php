@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Customer\Statistics;
 
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Customer\Statistics\CustomerStatistics::class);
 
-final class CustomerStatistics
-{
-    /** @var array|PerChannelCustomerStatistics[] */
-    private $perChannelsStatistics;
-
-    /**
-     * @param array|PerChannelCustomerStatistics[] $perChannelStatistics
-     */
-    public function __construct(array $perChannelStatistics)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Customer\Statistics\CustomerStatistics" instead. */
+    final class CustomerStatistics extends \Sylius\Core\Customer\Statistics\CustomerStatistics
     {
-        Assert::allIsInstanceOf($perChannelStatistics, PerChannelCustomerStatistics::class);
-
-        $this->perChannelsStatistics = $perChannelStatistics;
-    }
-
-    public function getAllOrdersCount(): int
-    {
-        return array_sum(array_map(function (PerChannelCustomerStatistics $statistics) {
-            return $statistics->getOrdersCount();
-        }, $this->perChannelsStatistics));
-    }
-
-    /**
-     * @return array|PerChannelCustomerStatistics[]
-     */
-    public function getPerChannelsStatistics(): array
-    {
-        return $this->perChannelsStatistics;
     }
 }

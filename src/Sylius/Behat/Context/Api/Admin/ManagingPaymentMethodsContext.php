@@ -23,10 +23,10 @@ use Sylius\Behat\Context\Api\Admin\Helper\ValidationTrait;
 use Sylius\Behat\Context\Api\Resources;
 use Sylius\Behat\Service\Converter\IriConverterInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingPaymentMethodsContext implements Context

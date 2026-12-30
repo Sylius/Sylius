@@ -19,11 +19,11 @@ use Behat\Step\When;
 use Doctrine\Persistence\ObjectManager;
 use Sylius\Behat\Context\Ui\Admin\Helper\SecurePasswordTrait;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Bundle\CoreBundle\Fixture\Factory\ExampleFactoryInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\Core\Model\AvatarImageInterface;
-use Sylius\Component\Core\Uploader\ImageUploaderInterface;
 use Sylius\Component\User\Repository\UserRepositoryInterface;
+use Sylius\Core\Fixture\Factory\ExampleFactoryInterface;
+use Sylius\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\AvatarImageInterface;
+use Sylius\Core\Uploader\ImageUploaderInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 

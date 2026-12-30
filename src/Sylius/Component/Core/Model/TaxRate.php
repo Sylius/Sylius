@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Taxation\Model\TaxRate as BaseTaxRate;
+class_exists(\Sylius\Core\Model\TaxRate::class);
 
-class TaxRate extends BaseTaxRate implements TaxRateInterface
-{
-    /** @var ZoneInterface|null */
-    protected $zone;
-
-    public function getZone(): ?ZoneInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\TaxRate" instead. */
+    class TaxRate extends \Sylius\Core\Model\TaxRate
     {
-        return $this->zone;
-    }
-
-    public function setZone(?ZoneInterface $zone): void
-    {
-        $this->zone = $zone;
     }
 }

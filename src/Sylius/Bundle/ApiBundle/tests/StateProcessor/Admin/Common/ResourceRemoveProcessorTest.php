@@ -20,9 +20,9 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\StateProcessor\Admin\Common\ResourceRemoveProcessor;
-use Sylius\Component\Core\Exception\ResourceDeleteException;
-use Sylius\Component\Core\Model\Promotion;
-use Sylius\Component\Core\Model\ShippingMethod;
+use Sylius\Core\Exception\ResourceDeleteException;
+use Sylius\Core\Model\Promotion;
+use Sylius\Core\Model\ShippingMethod;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ResourceRemoveProcessorTest extends TestCase

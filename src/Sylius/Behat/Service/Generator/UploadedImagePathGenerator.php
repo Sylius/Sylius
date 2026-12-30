@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Behat\Service\Generator;
 
-use Sylius\Component\Core\Generator\ImagePathGeneratorInterface;
-use Sylius\Component\Core\Model\ImageInterface;
+use Sylius\Core\Generator\ImagePathGeneratorInterface;
+use Sylius\Core\Model\ImageInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 final class UploadedImagePathGenerator implements ImagePathGeneratorInterface

@@ -16,7 +16,7 @@ namespace Sylius\Behat\Context\Transform;
 use Behat\Behat\Context\Context;
 use Behat\Transformation\Transform;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
+use Sylius\Core\Formatter\StringInflector;
 
 final class SharedStorageContext implements Context
 {

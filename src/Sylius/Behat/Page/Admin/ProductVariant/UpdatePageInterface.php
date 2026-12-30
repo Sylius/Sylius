@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Behat\Page\Admin\ProductVariant;
 
 use Sylius\Behat\Page\Admin\Crud\UpdatePageInterface as BaseUpdatePageInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Currency\Model\CurrencyInterface;
+use Sylius\Core\Model\ChannelInterface;
 
 interface UpdatePageInterface extends BaseUpdatePageInterface
 {

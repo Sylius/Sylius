@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Review\Model\ReviewerInterface;
+interface_exists(\Sylius\Core\Model\ProductReviewerInterface::class);
 
-interface ProductReviewerInterface extends ReviewerInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ProductReviewerInterface" instead. */
+    interface ProductReviewerInterface extends \Sylius\Core\Model\ProductReviewerInterface
+    {
+    }
 }

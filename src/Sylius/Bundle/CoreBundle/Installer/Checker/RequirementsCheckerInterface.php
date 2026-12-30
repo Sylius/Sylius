@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Installer\Checker;
 
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
+interface_exists(\Sylius\Core\Symfony\Installer\Checker\RequirementsCheckerInterface::class);
 
-interface RequirementsCheckerInterface
-{
-    public function check(InputInterface $input, OutputInterface $output): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Installer\Checker\RequirementsCheckerInterface" instead. */
+    interface RequirementsCheckerInterface extends \Sylius\Core\Symfony\Installer\Checker\RequirementsCheckerInterface
+    {
+    }
 }

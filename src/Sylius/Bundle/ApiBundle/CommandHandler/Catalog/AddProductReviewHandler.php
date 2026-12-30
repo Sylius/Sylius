@@ -15,11 +15,11 @@ namespace Sylius\Bundle\ApiBundle\CommandHandler\Catalog;
 
 use Sylius\Bundle\ApiBundle\Command\Catalog\AddProductReview;
 use Sylius\Bundle\ApiBundle\Exception\ProductNotFoundException;
-use Sylius\Bundle\CoreBundle\Resolver\CustomerResolverInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductReviewInterface;
-use Sylius\Component\Core\Repository\ProductRepositoryInterface;
 use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductReviewInterface;
+use Sylius\Core\Repository\ProductRepositoryInterface;
+use Sylius\Core\Resolver\CustomerResolverInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\HttpFoundation\Response;

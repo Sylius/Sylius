@@ -13,56 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Filter;
 
-use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Promotion\Filter\PriceRangeFilter::class);
 
-final class PriceRangeFilter implements FilterInterface
-{
-    public function __construct(private ProductVariantPricesCalculatorInterface $productVariantPricesCalculator)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Filter\PriceRangeFilter" instead. */
+    final class PriceRangeFilter extends \Sylius\Core\Promotion\Filter\PriceRangeFilter
     {
-    }
-
-    public function filter(array $items, array $configuration): array
-    {
-        if (!$this->isConfigured($configuration)) {
-            return $items;
-        }
-
-        Assert::keyExists($configuration, 'channel');
-
-        $filteredItems = [];
-        foreach ($items as $item) {
-            if ($this->isItemVariantInPriceRange($item->getVariant(), $configuration)) {
-                $filteredItems[] = $item;
-            }
-        }
-
-        return $filteredItems;
-    }
-
-    /** @param array<string, mixed> $configuration */
-    private function isItemVariantInPriceRange(ProductVariantInterface $variant, array $configuration): bool
-    {
-        $price = $this->productVariantPricesCalculator->calculate($variant, ['channel' => $configuration['channel']]);
-
-        $priceRange = $configuration['filters']['price_range_filter'];
-        if (isset($priceRange['min'], $priceRange['max'])) {
-            return $priceRange['min'] <= $price && $priceRange['max'] >= $price;
-        }
-
-        return
-            (!isset($priceRange['min']) && $priceRange['max'] >= $price) ||
-            (!isset($priceRange['max']) && $priceRange['min'] <= $price)
-        ;
-    }
-
-    /** @param array<string, mixed> $configuration */
-    private function isConfigured(array $configuration): bool
-    {
-        return
-            isset($configuration['filters']['price_range_filter']['min']) ||
-            isset($configuration['filters']['price_range_filter']['max'])
-        ;
     }
 }

@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsEntityObserver
-{
-    public const SERVICE_TAG = 'sylius.entity_observer';
+class_exists(\Sylius\Core\Attribute\AsEntityObserver::class);
 
-    public function __construct(
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getPriority(): int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Attribute\AsEntityObserver" instead. */
+    final class AsEntityObserver extends \Sylius\Core\Attribute\AsEntityObserver
     {
-        return $this->priority;
     }
 }

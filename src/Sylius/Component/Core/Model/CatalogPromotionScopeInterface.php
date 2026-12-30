@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Promotion\Model\CatalogPromotionScopeInterface as BaseCatalogPromotionScopeInterface;
+interface_exists(\Sylius\Core\Model\CatalogPromotionScopeInterface::class);
 
-interface CatalogPromotionScopeInterface extends BaseCatalogPromotionScopeInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\CatalogPromotionScopeInterface" instead. */
+    interface CatalogPromotionScopeInterface extends \Sylius\Core\Model\CatalogPromotionScopeInterface
+    {
+    }
 }

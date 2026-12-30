@@ -20,8 +20,8 @@ use ApiPlatform\Metadata\Operation;
 use Doctrine\ORM\QueryBuilder;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\ApiBundle\Serializer\ContextKeys;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ChannelBasedExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface

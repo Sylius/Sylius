@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Sylius\Component\Addressing\Model\AddressInterface as BaseAddressInterface;
-use Sylius\Component\Addressing\Repository\AddressRepositoryInterface as BaseAddressRepositoryInterface;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
+interface_exists(\Sylius\Core\Repository\AddressRepositoryInterface::class);
 
-/**
- * @extends BaseAddressRepositoryInterface<BaseAddressInterface>
- */
-interface AddressRepositoryInterface extends BaseAddressRepositoryInterface
-{
-    /**
-     * @return array|AddressInterface[]
-     */
-    public function findByCustomer(CustomerInterface $customer): array;
-
-    public function findOneByCustomer(string $id, CustomerInterface $customer): ?AddressInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\AddressRepositoryInterface" instead. */
+    interface AddressRepositoryInterface extends \Sylius\Core\Repository\AddressRepositoryInterface
+    {
+    }
 }

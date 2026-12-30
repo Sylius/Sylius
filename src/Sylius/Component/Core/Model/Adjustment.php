@@ -13,44 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\Adjustment as BaseAdjustment;
+class_exists(\Sylius\Core\Model\Adjustment::class);
 
-class Adjustment extends BaseAdjustment implements AdjustmentInterface
-{
-    /** @var ShipmentInterface|null */
-    protected $shipment;
-
-    public function getShipment(): ?ShipmentInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\Adjustment" instead. */
+    class Adjustment extends \Sylius\Core\Model\Adjustment
     {
-        return $this->shipment;
-    }
-
-    public function setShipment(?ShipmentInterface $shipment): void
-    {
-        if ($this->shipment === $shipment) {
-            return;
-        }
-
-        if ($this->shipment !== null) {
-            $this->shipment->removeAdjustment($this);
-        }
-
-        $this->shipment = $shipment;
-
-        if ($shipment !== null) {
-            $this->setAdjustable($this->shipment->getOrder());
-        }
-    }
-
-    public static function getAdjustmentTypeChoices(): array
-    {
-        return [
-            self::ORDER_ITEM_PROMOTION_ADJUSTMENT,
-            self::ORDER_PROMOTION_ADJUSTMENT,
-            self::ORDER_SHIPPING_PROMOTION_ADJUSTMENT,
-            self::ORDER_UNIT_PROMOTION_ADJUSTMENT,
-            self::SHIPPING_ADJUSTMENT,
-            self::TAX_ADJUSTMENT,
-        ];
     }
 }

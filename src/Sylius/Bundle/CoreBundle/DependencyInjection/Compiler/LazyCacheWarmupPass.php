@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Exception\InvalidArgumentException;
+class_exists(\Sylius\Core\Symfony\DependencyInjection\Compiler\LazyCacheWarmupPass::class);
 
-final class LazyCacheWarmupPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\DependencyInjection\Compiler\LazyCacheWarmupPass" instead. */
+    final class LazyCacheWarmupPass extends \Sylius\Core\Symfony\DependencyInjection\Compiler\LazyCacheWarmupPass
     {
-        $this->markServiceAsLazy($container, 'cmf_core.templating.helper');
-        $this->markServiceAsLazy($container, 'cmf_create.rdf_type_factory');
-
-        if ($container->has('fos_oauth_server.server')) {
-            $this->markServiceAsLazy($container, 'fos_oauth_server.server');
-        }
-    }
-
-    private function markServiceAsLazy(ContainerBuilder $container, string $id): void
-    {
-        try {
-            $definition = $container->findDefinition($id);
-            $definition->setLazy(true);
-        } catch (InvalidArgumentException) {
-            // intentionally left blank
-        }
     }
 }

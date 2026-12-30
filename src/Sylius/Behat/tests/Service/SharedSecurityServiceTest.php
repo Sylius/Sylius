@@ -19,8 +19,8 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Behat\Service\SecurityServiceInterface;
 use Sylius\Behat\Service\SharedSecurityService;
 use Sylius\Behat\Service\SharedSecurityServiceInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
 use Sylius\Component\Order\Model\OrderInterface;
+use Sylius\Core\Model\AdminUserInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\TokenNotFoundException;
 

@@ -18,8 +18,8 @@ use Behat\Step\Given;
 use Sylius\Behat\Exception\SharedStorageElementNotFoundException;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Bundle\ApiBundle\Command\Checkout\ChoosePaymentMethod;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 final readonly class PaymentContext implements Context

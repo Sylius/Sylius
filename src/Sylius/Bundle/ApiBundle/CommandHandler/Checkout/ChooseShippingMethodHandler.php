@@ -15,13 +15,13 @@ namespace Sylius\Bundle\ApiBundle\CommandHandler\Checkout;
 
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\ApiBundle\Command\Checkout\ChooseShippingMethod;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
-use Sylius\Component\Core\OrderCheckoutTransitions;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
-use Sylius\Component\Core\Repository\ShippingMethodRepositoryInterface;
 use Sylius\Component\Shipping\Checker\Eligibility\ShippingMethodEligibilityCheckerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
+use Sylius\Core\OrderCheckoutTransitions;
+use Sylius\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\Repository\ShippingMethodRepositoryInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Webmozart\Assert\Assert;
 

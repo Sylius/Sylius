@@ -13,55 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Checker;
 
-use Sylius\Bundle\TaxonomyBundle\Repository\TaxonTreeRepositoryInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionScopeInterface;
-use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\CatalogPromotion\Checker\InForTaxonsScopeVariantChecker::class);
 
-final class InForTaxonsScopeVariantChecker implements VariantInScopeCheckerInterface
-{
-    public const TYPE = 'for_taxons';
-
-    public function __construct(
-        private TaxonRepositoryInterface $taxonRepository,
-        private TaxonTreeRepositoryInterface $taxonTreeRepository,
-    ) {
-    }
-
-    public function inScope(CatalogPromotionScopeInterface $scope, ProductVariantInterface $productVariant): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Checker\InForTaxonsScopeVariantChecker" instead. */
+    final class InForTaxonsScopeVariantChecker extends \Sylius\Core\CatalogPromotion\Checker\InForTaxonsScopeVariantChecker
     {
-        $configuration = $scope->getConfiguration();
-        Assert::keyExists($configuration, 'taxons', 'This rule should have configured taxons');
-
-        /** @var ProductInterface $product */
-        $product = $productVariant->getProduct();
-
-        $promotionTaxons = $configuration['taxons'];
-        foreach ($scope->getConfiguration()['taxons'] as $taxonCode) {
-            /** @var TaxonInterface $taxon */
-            $taxon = $this->taxonRepository->findOneBy(['code' => $taxonCode]);
-            Assert::notNull($taxon, sprintf('Taxon with code "%s" does not exist', $taxonCode));
-
-            $promotionTaxons = array_merge($promotionTaxons, $this->getTaxonChildrenCodes($taxon));
-        }
-
-        return $product->getTaxons()->exists(
-            fn ($key, TaxonInterface $taxon): bool => \in_array($taxon->getCode(), $promotionTaxons, true),
-        );
-    }
-
-    /** @return array<string> */
-    private function getTaxonChildrenCodes(TaxonInterface $taxon): array
-    {
-        $childrenCodes = [];
-
-        foreach ($this->taxonTreeRepository->children($taxon) as $taxonChild) {
-            $childrenCodes[] = $taxonChild->getCode();
-        }
-
-        return $childrenCodes;
     }
 }

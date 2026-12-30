@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Twig;
 
-use Sylius\Component\Core\Model\OrderItem;
+use Sylius\Core\Model\OrderItem;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 

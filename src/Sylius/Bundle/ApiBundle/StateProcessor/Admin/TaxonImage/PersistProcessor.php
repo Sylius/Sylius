@@ -18,7 +18,7 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
 use ApiPlatform\Validator\Exception\ValidationException;
 use Sylius\Bundle\ApiBundle\Creator\ImageCreatorInterface;
-use Sylius\Component\Core\Model\TaxonImageInterface;
+use Sylius\Core\Model\TaxonImageInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Webmozart\Assert\Assert;
 

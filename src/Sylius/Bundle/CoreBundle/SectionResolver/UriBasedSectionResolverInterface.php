@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\SectionResolver;
 
-interface UriBasedSectionResolverInterface
-{
-    /**
-     * @throws SectionCannotBeResolvedException
-     */
-    public function getSection(string $uri): SectionInterface;
+interface_exists(\Sylius\Core\SectionResolver\UriBasedSectionResolverInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\SectionResolver\UriBasedSectionResolverInterface" instead. */
+    interface UriBasedSectionResolverInterface extends \Sylius\Core\SectionResolver\UriBasedSectionResolverInterface
+    {
+    }
 }

@@ -22,13 +22,13 @@ use Sylius\Behat\Context\Api\Resources;
 use Sylius\Behat\Service\Converter\IriConverterInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\Model\ShippingMethodInterface;
 use Sylius\Component\Customer\Model\CustomerInterface;
 use Sylius\Component\Shipping\ShipmentTransitions;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
 use Symfony\Component\HttpFoundation\Request as HttpRequest;
 use Webmozart\Assert\Assert;
 

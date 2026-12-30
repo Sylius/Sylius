@@ -13,50 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderItemUnitInterface;
-use Sylius\Component\Core\Repository\OrderItemUnitRepositoryInterface;
-use Sylius\Component\Order\Model\OrderItemUnitInterface as BaseOrderItemUnitInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\OrderItemUnitRepository::class);
 
-/**
- * @template T of OrderItemUnitInterface
- *
- * @implements OrderItemUnitRepositoryInterface<T>
- */
-class OrderItemUnitRepository extends EntityRepository implements OrderItemUnitRepositoryInterface
-{
-    public function findOneByCustomer(mixed $id, CustomerInterface $customer): ?OrderItemUnitInterface
-    {
-        return $this->createQueryBuilder('o')
-            ->innerJoin('o.orderItem', 'orderItem')
-            ->innerJoin('orderItem.order', 'ord')
-            ->innerJoin('ord.customer', 'customer')
-            ->andWhere('o.id = :id')
-            ->andWhere('customer = :customer')
-            ->setParameter('id', $id)
-            ->setParameter('customer', $customer)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
-    }
-
+if (false) {
     /**
-     * @param BaseOrderItemUnitInterface[] $orderItemUnits
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\OrderItemUnitRepository" instead.
+     *
+     * @template T of \Sylius\Core\Model\OrderItemUnitInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\OrderItemUnitRepository<T>
      */
-    public function preloadAdjustments(array $orderItemUnits): void
+    class OrderItemUnitRepository extends \Sylius\Core\Doctrine\ORM\OrderItemUnitRepository
     {
-        if ([] === $orderItemUnits) {
-            return;
-        }
-
-        $this->createQueryBuilder('o')
-            ->addSelect('adjustment')
-            ->leftJoin('o.adjustments', 'adjustment')
-            ->andWhere('o IN (:orderItemUnits)')
-            ->setParameter('orderItemUnits', $orderItemUnits)
-            ->getQuery()
-            ->getResult()
-        ;
     }
 }

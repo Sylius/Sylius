@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Customer\Statistics;
+namespace Tests\Sylius\Core\Customer\Statistics;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Customer\Statistics\CustomerStatistics;
-use Sylius\Component\Core\Customer\Statistics\CustomerStatisticsProvider;
-use Sylius\Component\Core\Customer\Statistics\CustomerStatisticsProviderInterface;
-use Sylius\Component\Core\Customer\Statistics\PerChannelCustomerStatistics;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Repository\OrderRepositoryInterface;
+use Sylius\Core\Customer\Statistics\CustomerStatistics;
+use Sylius\Core\Customer\Statistics\CustomerStatisticsProvider;
+use Sylius\Core\Customer\Statistics\CustomerStatisticsProviderInterface;
+use Sylius\Core\Customer\Statistics\PerChannelCustomerStatistics;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Repository\OrderRepositoryInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

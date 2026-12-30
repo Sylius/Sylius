@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Twig;
 
-use Sylius\Component\Product\Resolver\ProductVariantResolverInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFilter;
+class_exists(\Sylius\Core\Twig\VariantResolverExtension::class);
 
-final class VariantResolverExtension extends AbstractExtension
-{
-    public function __construct(private readonly ProductVariantResolverInterface $productVariantResolver)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Twig\VariantResolverExtension" instead. */
+    final class VariantResolverExtension extends \Sylius\Core\Twig\VariantResolverExtension
     {
-    }
-
-    public function getFilters(): array
-    {
-        return [
-            new TwigFilter('sylius_resolve_variant', [$this->productVariantResolver, 'getVariant']),
-        ];
     }
 }

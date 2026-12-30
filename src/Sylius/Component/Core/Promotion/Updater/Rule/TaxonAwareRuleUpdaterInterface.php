@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Updater\Rule;
 
-use Sylius\Component\Core\Model\TaxonInterface;
+interface_exists(\Sylius\Core\Promotion\Updater\Rule\TaxonAwareRuleUpdaterInterface::class);
 
-interface TaxonAwareRuleUpdaterInterface
-{
-    /** @return array<array-key, string> */
-    public function updateAfterDeletingTaxon(TaxonInterface $taxon): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Updater\Rule\TaxonAwareRuleUpdaterInterface" instead. */
+    interface TaxonAwareRuleUpdaterInterface extends \Sylius\Core\Promotion\Updater\Rule\TaxonAwareRuleUpdaterInterface
+    {
+    }
 }

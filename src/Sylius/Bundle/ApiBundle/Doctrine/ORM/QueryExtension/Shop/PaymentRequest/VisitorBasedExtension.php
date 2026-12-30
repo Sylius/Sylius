@@ -19,8 +19,8 @@ use ApiPlatform\Metadata\Operation;
 use Doctrine\ORM\QueryBuilder;
 use Sylius\Bundle\ApiBundle\Context\UserContextInterface;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 
 final readonly class VisitorBasedExtension implements QueryItemExtensionInterface
 {

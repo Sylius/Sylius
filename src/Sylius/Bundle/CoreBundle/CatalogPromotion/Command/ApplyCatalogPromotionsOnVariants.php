@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Command;
 
-final class ApplyCatalogPromotionsOnVariants
-{
-    /** @param array<string> $variantsCodes */
-    public function __construct(public array $variantsCodes)
+class_exists(\Sylius\Core\CatalogPromotion\Command\ApplyCatalogPromotionsOnVariants::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Command\ApplyCatalogPromotionsOnVariants" instead. */
+    final class ApplyCatalogPromotionsOnVariants extends \Sylius\Core\CatalogPromotion\Command\ApplyCatalogPromotionsOnVariants
     {
     }
 }

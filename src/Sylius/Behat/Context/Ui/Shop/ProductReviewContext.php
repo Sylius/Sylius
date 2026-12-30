@@ -20,8 +20,8 @@ use Sylius\Behat\NotificationType;
 use Sylius\Behat\Page\Shop\ProductReview\CreatePageInterface;
 use Sylius\Behat\Page\Shop\ProductReview\IndexPageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
-use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Core\Model\ProductInterface;
 use Webmozart\Assert\Assert;
 
 final class ProductReviewContext implements Context

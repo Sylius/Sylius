@@ -13,75 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Fixture\Factory;
 
-use Faker\Factory;
-use Faker\Generator;
-use Sylius\Bundle\CoreBundle\Fixture\OptionsResolver\LazyOption;
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\TaxRateInterface;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Sylius\Resource\Factory\FactoryInterface;
-use Symfony\Component\OptionsResolver\Options;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Fixture\Factory\TaxRateExampleFactory::class);
 
-/** @implements ExampleFactoryInterface<TaxRateInterface> */
-class TaxRateExampleFactory extends AbstractExampleFactory implements ExampleFactoryInterface
-{
-    protected Generator $faker;
-
-    protected OptionsResolver $optionsResolver;
-
-    /**
-     * @param FactoryInterface<TaxRateInterface> $taxRateFactory
-     * @param RepositoryInterface<ZoneInterface> $zoneRepository
-     * @param RepositoryInterface<TaxCategoryInterface> $taxCategoryRepository
-     */
-    public function __construct(
-        protected readonly FactoryInterface $taxRateFactory,
-        protected readonly RepositoryInterface $zoneRepository,
-        protected readonly RepositoryInterface $taxCategoryRepository,
-    ) {
-        $this->faker = Factory::create();
-        $this->optionsResolver = new OptionsResolver();
-
-        $this->configureOptions($this->optionsResolver);
-    }
-
-    public function create(array $options = []): TaxRateInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Fixture\Factory\TaxRateExampleFactory" instead. */
+    class TaxRateExampleFactory extends \Sylius\Core\Symfony\Fixture\Factory\TaxRateExampleFactory
     {
-        $options = $this->optionsResolver->resolve($options);
-
-        /** @var TaxRateInterface $taxRate */
-        $taxRate = $this->taxRateFactory->createNew();
-
-        $taxRate->setCode($options['code']);
-        $taxRate->setName($options['name']);
-        $taxRate->setAmount($options['amount']);
-        $taxRate->setIncludedInPrice($options['included_in_price']);
-        $taxRate->setCalculator($options['calculator']);
-        $taxRate->setZone($options['zone']);
-        $taxRate->setCategory($options['category']);
-
-        return $taxRate;
-    }
-
-    protected function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setDefault('code', fn (Options $options): string => StringInflector::nameToCode($options['name']))
-            ->setDefault('name', fn (Options $options): string => $this->faker->words(3, true))
-            ->setDefault('amount', fn (Options $options): float => $this->faker->randomFloat(2, 0, 0.4))
-            ->setAllowedTypes('amount', 'float')
-            ->setDefault('included_in_price', fn (Options $options): bool => $this->faker->boolean())
-            ->setAllowedTypes('included_in_price', 'bool')
-            ->setDefault('calculator', 'default')
-            ->setDefault('zone', LazyOption::randomOne($this->zoneRepository))
-            ->setAllowedTypes('zone', ['null', 'string', ZoneInterface::class])
-            ->setNormalizer('zone', LazyOption::getOneBy($this->zoneRepository, 'code'))
-            ->setDefault('category', LazyOption::randomOne($this->taxCategoryRepository))
-            ->setAllowedTypes('category', ['null', 'string', TaxCategoryInterface::class])
-            ->setNormalizer('category', LazyOption::getOneBy($this->taxCategoryRepository, 'code'))
-        ;
     }
 }

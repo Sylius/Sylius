@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\OrderAwareInterface;
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
-use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
+interface_exists(\Sylius\Core\Model\PaymentInterface::class);
 
-interface PaymentInterface extends BasePaymentInterface, OrderAwareInterface
-{
-    /**
-     * @return OrderInterface|null
-     */
-    public function getOrder(): ?BaseOrderInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\PaymentInterface" instead. */
+    interface PaymentInterface extends \Sylius\Core\Model\PaymentInterface
+    {
+    }
 }

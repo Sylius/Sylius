@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Initializer;
 
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;
-use Symfony\Component\Validator\ObjectInitializerInterface;
+class_exists(\Sylius\Core\Symfony\Validator\Initializer\CustomerInitializer::class);
 
-final class CustomerInitializer implements ObjectInitializerInterface
-{
-    public function __construct(private CanonicalizerInterface $canonicalizer)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Initializer\CustomerInitializer" instead. */
+    final class CustomerInitializer extends \Sylius\Core\Symfony\Validator\Initializer\CustomerInitializer
     {
-    }
-
-    public function initialize(mixed $object): void
-    {
-        if ($object instanceof CustomerInterface) {
-            $emailCanonical = $this->canonicalizer->canonicalize($object->getEmail());
-            $object->setEmailCanonical($emailCanonical);
-        }
     }
 }

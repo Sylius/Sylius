@@ -15,8 +15,8 @@ namespace Sylius\Bundle\PayumBundle\PaymentRequest\Resolver;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\Proxy;
-use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Core\Model\PaymentInterface;
 
 final class DoctrineProxyObjectResolver implements DoctrineProxyObjectResolverInterface
 {

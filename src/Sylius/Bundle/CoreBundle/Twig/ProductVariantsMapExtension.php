@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Twig;
 
-use Sylius\Component\Core\Provider\ProductVariantMap\ProductVariantsMapProviderInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+class_exists(\Sylius\Core\Twig\ProductVariantsMapExtension::class);
 
-final class ProductVariantsMapExtension extends AbstractExtension
-{
-    public function __construct(private ProductVariantsMapProviderInterface $productVariantsMapProvider)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Twig\ProductVariantsMapExtension" instead. */
+    final class ProductVariantsMapExtension extends \Sylius\Core\Twig\ProductVariantsMapExtension
     {
-    }
-
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('sylius_product_variants_map', [$this->productVariantsMapProvider, 'provide']),
-        ];
     }
 }

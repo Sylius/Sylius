@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Generator;
 
-use Sylius\Component\Core\Model\ImageInterface;
+interface_exists(\Sylius\Core\Generator\ImagePathGeneratorInterface::class);
 
-interface ImagePathGeneratorInterface
-{
-    /**
-     * It needs to return a different value on each call, so that consumers don't end up in an infinite loop.
-     */
-    public function generate(ImageInterface $image): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Generator\ImagePathGeneratorInterface" instead. */
+    interface ImagePathGeneratorInterface extends \Sylius\Core\Generator\ImagePathGeneratorInterface
+    {
+    }
 }

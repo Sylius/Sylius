@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\OrderPay\Resolver;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentInterface;
+interface_exists(\Sylius\Core\OrderPay\Resolver\PaymentToPayResolverInterface::class);
 
-interface PaymentToPayResolverInterface
-{
-    public function getPayment(OrderInterface $order): ?PaymentInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\OrderPay\Resolver\PaymentToPayResolverInterface" instead. */
+    interface PaymentToPayResolverInterface extends \Sylius\Core\OrderPay\Resolver\PaymentToPayResolverInterface
+    {
+    }
 }

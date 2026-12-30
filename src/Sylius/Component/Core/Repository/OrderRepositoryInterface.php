@@ -13,127 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
-use Sylius\Component\Order\Repository\OrderRepositoryInterface as BaseOrderRepositoryInterface;
+interface_exists(\Sylius\Core\Repository\OrderRepositoryInterface::class);
 
-/**
- * @template T of OrderInterface
- *
- * @extends BaseOrderRepositoryInterface<T>
- */
-interface OrderRepositoryInterface extends BaseOrderRepositoryInterface
-{
-    public function createListQueryBuilder(): QueryBuilder;
-
+if (false) {
     /**
-     * @param array<string, mixed>|null $criteria
-     */
-    public function createCriteriaAwareSearchListQueryBuilder(?array $criteria): QueryBuilder;
-
-    /**
-     * @param array<string, mixed>|null $criteria
-     */
-    public function createByCustomerIdCriteriaAwareQueryBuilder(?array $criteria, string $customerId): QueryBuilder;
-
-    public function createByCustomerAndChannelIdQueryBuilder(mixed $customerId, mixed $channelId): QueryBuilder;
-
-    /** @deprecated since Sylius 2.3 and will be removed in Sylius 3.0. Use countByCustomerAndCouponSince() instead. */
-    public function countByCustomerAndCoupon(CustomerInterface $customer, PromotionCouponInterface $coupon): int;
-
-    public function countByCustomerAndCouponSince(
-        CustomerInterface $customer,
-        PromotionCouponInterface $coupon,
-        ?\DateTimeInterface $since,
-    ): int;
-
-    public function countByCustomer(CustomerInterface $customer): int;
-
-    public function findOrderById(mixed $id): ?OrderInterface;
-
-    /**
-     * @return array|OrderInterface[]
-     */
-    public function findByCustomer(CustomerInterface $customer): array;
-
-    /**
-     * @return array|OrderInterface[]
-     */
-    public function findForCustomerStatistics(CustomerInterface $customer): array;
-
-    public function findOneForPayment(mixed $id): ?OrderInterface;
-
-    public function findOneByNumberAndCustomer(string $number, CustomerInterface $customer): ?OrderInterface;
-
-    public function findCartByChannel(mixed $id, ChannelInterface $channel): ?OrderInterface;
-
-    public function findLatestCartByChannelAndCustomer(ChannelInterface $channel, CustomerInterface $customer): ?OrderInterface;
-
-    public function findLatestNotEmptyCartByChannelAndCustomer(ChannelInterface $channel, CustomerInterface $customer): ?OrderInterface;
-
-    public function getTotalSalesForChannel(ChannelInterface $channel): int;
-
-    public function getTotalPaidSalesForChannel(ChannelInterface $channel): int;
-
-    public function getTotalPaidSalesForChannelInPeriod(ChannelInterface $channel, \DateTimeInterface $startDate, \DateTimeInterface $endDate): int;
-
-    public function countFulfilledByChannel(ChannelInterface $channel): int;
-
-    public function countPaidByChannel(ChannelInterface $channel): int;
-
-    public function countPaidForChannelInPeriod(ChannelInterface $channel, \DateTimeInterface $startDate, \DateTimeInterface $endDate): int;
-
-    /**
-     * @return array|OrderInterface[]
-     */
-    public function findLatestInChannel(int $count, ChannelInterface $channel): array;
-
-    /**
-     * @return array|OrderInterface[]
-     */
-    public function findOrdersUnpaidSince(\DateTimeInterface $terminalDate, ?int $limit = null): array;
-
-    public function findCartForSummary(mixed $id): ?OrderInterface;
-
-    public function findCartForAddressing(mixed $id): ?OrderInterface;
-
-    public function findCartForSelectingShipping(mixed $id): ?OrderInterface;
-
-    public function findCartForSelectingPayment(mixed $id): ?OrderInterface;
-
-    public function findCartByTokenValue(string $tokenValue): ?BaseOrderInterface;
-
-    public function findCartByTokenValueAndChannel(string $tokenValue, ChannelInterface $channel): ?BaseOrderInterface;
-
-    /**
-     * @param array<string, string> $groupBy
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\OrderRepositoryInterface" instead.
      *
-     * @return array<array{total: int, year: int, month: int, day: int}>
-     */
-    public function getGroupedTotalPaidSalesForChannelInPeriod(
-        ChannelInterface $channel,
-        \DateTimeInterface $startDate,
-        \DateTimeInterface $endDate,
-        array $groupBy,
-    ): array;
-
-    /**
-     * @param array<string, string> $groupBy
+     * @template T of \Sylius\Core\Model\OrderInterface
      *
-     * @return array<array{paid_orders_count: int, year: int, month: int, day: int}>
+     * @extends \Sylius\Core\Repository\OrderRepositoryInterface<T>
      */
-    public function countGroupedPaidForChannelInPeriod(
-        ChannelInterface $channel,
-        \DateTimeInterface $startDate,
-        \DateTimeInterface $endDate,
-        array $groupBy,
-    ): array;
-
-    public function findOneWithCompletedCheckout(string $tokenValue): ?OrderInterface;
-
-    public function countNewByChannel(ChannelInterface $channel): int;
+    interface OrderRepositoryInterface extends \Sylius\Core\Repository\OrderRepositoryInterface
+    {
+    }
 }

@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\OrderProcessing;
+namespace Tests\Sylius\Core\OrderProcessing;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
@@ -19,19 +19,19 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Addressing\Matcher\ZoneMatcherInterface;
 use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\Scope;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\OrderProcessing\OrderTaxesProcessor;
-use Sylius\Component\Core\Provider\ZoneProviderInterface;
-use Sylius\Component\Core\Resolver\TaxationAddressResolverInterface;
-use Sylius\Component\Core\Taxation\Exception\UnsupportedTaxCalculationStrategyException;
-use Sylius\Component\Core\Taxation\Strategy\TaxCalculationStrategyInterface;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
 use Sylius\Component\Registry\PrioritizedServiceRegistryInterface;
+use Sylius\Core\Model\AddressInterface;
+use Sylius\Core\Model\AdjustmentInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\Scope;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\OrderProcessing\OrderTaxesProcessor;
+use Sylius\Core\Provider\ZoneProviderInterface;
+use Sylius\Core\Resolver\TaxationAddressResolverInterface;
+use Sylius\Core\Taxation\Exception\UnsupportedTaxCalculationStrategyException;
+use Sylius\Core\Taxation\Strategy\TaxCalculationStrategyInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderTaxesProcessorTest extends TestCase

@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Statistics\Provider;
+namespace Tests\Sylius\Core\Statistics\Provider;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Statistics\Provider\OrdersTotals\OrdersTotalsProviderInterface;
-use Sylius\Component\Core\Statistics\Provider\SalesProviderInterface;
-use Sylius\Component\Core\Statistics\Provider\SalesStatisticsProvider;
-use Sylius\Component\Core\Statistics\Registry\OrdersTotalsProviderRegistryInterface;
-use Sylius\Component\Core\Statistics\Registry\StatisticsProviderRegistryInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Statistics\Provider\OrdersTotals\OrdersTotalsProviderInterface;
+use Sylius\Core\Statistics\Provider\SalesProviderInterface;
+use Sylius\Core\Statistics\Provider\SalesStatisticsProvider;
+use Sylius\Core\Statistics\Registry\OrdersTotalsProviderRegistryInterface;
+use Sylius\Core\Statistics\Registry\StatisticsProviderRegistryInterface;
 use Symfony\Contracts\Cache\CacheInterface;
 
 #[AllowMockObjectsWithoutExpectations]

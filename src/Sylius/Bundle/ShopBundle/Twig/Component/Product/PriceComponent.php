@@ -15,13 +15,13 @@ namespace Sylius\Bundle\ShopBundle\Twig\Component\Product;
 
 use Sylius\Bundle\MoneyBundle\Formatter\MoneyFormatterInterface;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Core\Calculator\CatalogPricesCalculatorInterface;
-use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Currency\Context\CurrencyContextInterface;
 use Sylius\Component\Currency\Converter\CurrencyConverterInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
+use Sylius\Core\Calculator\CatalogPricesCalculatorInterface;
+use Sylius\Core\Calculator\ProductVariantPricesCalculatorInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 use Sylius\TwigHooks\Twig\Component\HookableComponentTrait;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;

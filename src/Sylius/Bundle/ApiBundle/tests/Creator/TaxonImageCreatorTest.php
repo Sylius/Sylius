@@ -20,10 +20,10 @@ use SplFileInfo;
 use Sylius\Bundle\ApiBundle\Creator\TaxonImageCreator;
 use Sylius\Bundle\ApiBundle\Exception\NoFileUploadedException;
 use Sylius\Bundle\ApiBundle\Exception\TaxonNotFoundException;
-use Sylius\Component\Core\Model\TaxonImageInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Core\Uploader\ImageUploaderInterface;
 use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
+use Sylius\Core\Model\TaxonImageInterface;
+use Sylius\Core\Model\TaxonInterface;
+use Sylius\Core\Uploader\ImageUploaderInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

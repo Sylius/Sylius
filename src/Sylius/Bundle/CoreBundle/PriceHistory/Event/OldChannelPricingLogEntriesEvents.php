@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\Event;
 
-interface OldChannelPricingLogEntriesEvents
-{
-    public const PRE_REMOVE = 'sylius.old_channel_pricing_log_entries.pre_remove';
+interface_exists(\Sylius\Core\PriceHistory\Event\OldChannelPricingLogEntriesEvents::class);
 
-    public const POST_REMOVE = 'sylius.old_channel_pricing_log_entries.post_remove';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\PriceHistory\Event\OldChannelPricingLogEntriesEvents" instead. */
+    interface OldChannelPricingLogEntriesEvents extends \Sylius\Core\PriceHistory\Event\OldChannelPricingLogEntriesEvents
+    {
+    }
 }

@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     order_001:
         channel: "@channel"
         currencyCode: USD
@@ -21,7 +21,7 @@ Sylius\Component\Core\Model\Order:
         state: new
         checkoutState: new
 
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     channel:
         code: "CHANNEL"
         name: "Channel"
@@ -42,7 +42,7 @@ Sylius\Component\Locale\Model\Locale:
     locale:
         code: en_US
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer_oliver:
         firstName: "Oliver"
         lastName: "Queen"

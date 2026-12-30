@@ -13,49 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Factory;
 
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ChannelPricingLogEntryInterface;
-use Sylius\Resource\Exception\UnsupportedMethodException;
+class_exists(\Sylius\Core\Factory\ChannelPricingLogEntryFactory::class);
 
-/**
- * @template T of ChannelPricingLogEntryInterface
- *
- * @implements ChannelPricingLogEntryFactoryInterface<T>
- */
-final class ChannelPricingLogEntryFactory implements ChannelPricingLogEntryFactoryInterface
-{
-    public function __construct(private string $className)
-    {
-        if (!is_a($className, ChannelPricingLogEntryInterface::class, true)) {
-            throw new \DomainException(sprintf(
-                'This factory requires %s or its descend to be used as resource',
-                ChannelPricingLogEntryInterface::class,
-            ));
-        }
-    }
-
+if (false) {
     /**
-     * @throws UnsupportedMethodException
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Factory\ChannelPricingLogEntryFactory" instead.
+     *
+     * @template T of \Sylius\Core\Model\ChannelPricingLogEntryInterface
+     *
+     * @extends \Sylius\Core\Factory\ChannelPricingLogEntryFactory<T>
      */
-    public function createNew(): object
+    final class ChannelPricingLogEntryFactory extends \Sylius\Core\Factory\ChannelPricingLogEntryFactory
     {
-        throw new UnsupportedMethodException('createNew');
-    }
-
-    public function create(
-        ChannelPricingInterface $channelPricing,
-        \DateTimeInterface $loggedAt,
-        int $price,
-        ?int $originalPrice = null,
-    ): ChannelPricingLogEntryInterface {
-        /** @var ChannelPricingLogEntryInterface $channelPricingLogEntry */
-        $channelPricingLogEntry = new $this->className(
-            $channelPricing,
-            $loggedAt,
-            $price,
-            $originalPrice,
-        );
-
-        return $channelPricingLogEntry;
     }
 }

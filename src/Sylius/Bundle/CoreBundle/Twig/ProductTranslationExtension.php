@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Twig;
 
-use Sylius\Bundle\CoreBundle\Provider\ChannelBasedProductTranslationProviderInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+class_exists(\Sylius\Core\Twig\ProductTranslationExtension::class);
 
-final class ProductTranslationExtension extends AbstractExtension
-{
-    public function __construct(
-        private ChannelBasedProductTranslationProviderInterface $channelBasedProductTranslationProvider,
-    ) {
-    }
-
-    public function getFunctions(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Twig\ProductTranslationExtension" instead. */
+    final class ProductTranslationExtension extends \Sylius\Core\Twig\ProductTranslationExtension
     {
-        return [
-            new TwigFunction('sylius_product_translation', [$this->channelBasedProductTranslationProvider, 'provide']),
-        ];
     }
 }

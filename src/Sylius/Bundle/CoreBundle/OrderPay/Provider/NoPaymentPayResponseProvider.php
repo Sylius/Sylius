@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\OrderPay\Provider;
 
-use Sylius\Bundle\CoreBundle\OrderPay\Resolver\PaymentToPayResolverInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
+class_exists(\Sylius\Core\Symfony\OrderPay\Provider\NoPaymentPayResponseProvider::class);
 
-final class NoPaymentPayResponseProvider implements PayResponseProviderInterface
-{
-    public function __construct(
-        private PaymentToPayResolverInterface $paymentToPayResolver,
-        private FinalUrlProviderInterface $orderPayFinalUrlProvider,
-    ) {
-    }
-
-    public function getResponse(Request $request, OrderInterface $order): Response
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\OrderPay\Provider\NoPaymentPayResponseProvider" instead. */
+    final class NoPaymentPayResponseProvider extends \Sylius\Core\Symfony\OrderPay\Provider\NoPaymentPayResponseProvider
     {
-        return new RedirectResponse($this->orderPayFinalUrlProvider->getUrl(null));
-    }
-
-    public function supports(Request $request, OrderInterface $order): bool
-    {
-        return null === $this->paymentToPayResolver->getPayment($order);
     }
 }

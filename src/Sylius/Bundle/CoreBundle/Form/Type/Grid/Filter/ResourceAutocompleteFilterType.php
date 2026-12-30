@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Grid\Filter;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\ResourceAutocompleteChoiceType;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Form\FormView;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Form\Type\Grid\Filter\ResourceAutocompleteFilterType::class);
 
-/** @experimental */
-final class ResourceAutocompleteFilterType extends AbstractType
-{
-    public function configureOptions(OptionsResolver $resolver): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Grid\Filter\ResourceAutocompleteFilterType" instead. */
+    final class ResourceAutocompleteFilterType extends \Sylius\Core\Symfony\Form\Type\Grid\Filter\ResourceAutocompleteFilterType
     {
-        $resolver
-            ->setRequired([
-                'remote_path',
-                'load_edit_path',
-            ])
-        ;
-    }
-
-    public function buildView(FormView $view, FormInterface $form, array $options): void
-    {
-        $view->vars['remote_criteria_type'] = 'contains';
-        $view->vars['remote_criteria_name'] = 'phrase';
-    }
-
-    public function getParent(): string
-    {
-        return ResourceAutocompleteChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_grid_filter_resource_autocomplete';
     }
 }

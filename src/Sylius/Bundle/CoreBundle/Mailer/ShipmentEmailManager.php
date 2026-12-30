@@ -13,53 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Mailer;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Mailer\Sender\SenderInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Mailer\ShipmentEmailManager::class);
 
-final class ShipmentEmailManager implements ShipmentEmailManagerInterface
-{
-    public function __construct(private SenderInterface $emailSender)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Mailer\ShipmentEmailManager" instead. */
+    final class ShipmentEmailManager extends \Sylius\Core\Mailer\ShipmentEmailManager
     {
-    }
-
-    public function sendConfirmationEmail(ShipmentInterface $shipment): void
-    {
-        /** @var OrderInterface $order */
-        $order = $shipment->getOrder();
-        $email = $order->getCustomer()->getEmail();
-        Assert::notNull($email);
-
-        $this->emailSender->send(
-            Emails::SHIPMENT_CONFIRMATION,
-            [$email],
-            [
-                'shipment' => $shipment,
-                'order' => $order,
-                'channel' => $order->getChannel(),
-                'localeCode' => $order->getLocaleCode(),
-            ],
-        );
-    }
-
-    public function resendConfirmationEmail(ShipmentInterface $shipment): void
-    {
-        /** @var OrderInterface $order */
-        $order = $shipment->getOrder();
-        Assert::notNull($order);
-        $email = $order->getCustomer()->getEmail();
-        Assert::notNull($email);
-
-        $this->emailSender->send(
-            Emails::SHIPMENT_CONFIRMATION_RESENT,
-            [$email],
-            [
-                'shipment' => $shipment,
-                'order' => $order,
-                'channel' => $order->getChannel(),
-                'localeCode' => $order->getLocaleCode(),
-            ],
-        );
     }
 }

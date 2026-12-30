@@ -18,11 +18,11 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Query\GetCustomerStatistics;
 use Sylius\Bundle\ApiBundle\QueryHandler\GetCustomerStatisticsHandler;
-use Sylius\Component\Core\Customer\Statistics\CustomerStatistics;
-use Sylius\Component\Core\Customer\Statistics\CustomerStatisticsProviderInterface;
-use Sylius\Component\Core\Exception\CustomerNotFoundException;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Repository\CustomerRepositoryInterface;
+use Sylius\Core\Customer\Statistics\CustomerStatistics;
+use Sylius\Core\Customer\Statistics\CustomerStatisticsProviderInterface;
+use Sylius\Core\Exception\CustomerNotFoundException;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Repository\CustomerRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class GetCustomerStatisticsHandlerTest extends TestCase

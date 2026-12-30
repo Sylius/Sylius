@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Twig\Component\Product\Trait;
 
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Repository\ProductVariantRepositoryInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Repository\ProductVariantRepositoryInterface;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 
 trait ProductVariantLivePropTrait

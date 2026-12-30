@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Checker;
 
-use Sylius\Bundle\PromotionBundle\Criteria\CriteriaInterface;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
+class_exists(\Sylius\Core\CatalogPromotion\Checker\CatalogPromotionEligibilityChecker::class);
 
-final class CatalogPromotionEligibilityChecker implements CatalogPromotionEligibilityCheckerInterface
-{
-    /** @param iterable<CriteriaInterface> $defaultCriteria */
-    public function __construct(private iterable $defaultCriteria = [])
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Checker\CatalogPromotionEligibilityChecker" instead. */
+    final class CatalogPromotionEligibilityChecker extends \Sylius\Core\CatalogPromotion\Checker\CatalogPromotionEligibilityChecker
     {
-    }
-
-    public function isCatalogPromotionEligible(CatalogPromotionInterface $catalogPromotion): bool
-    {
-        foreach ($this->defaultCriteria as $criterion) {
-            if (!$criterion->verify($catalogPromotion)) {
-                return false;
-            }
-        }
-
-        return true;
     }
 }

@@ -13,16 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Calculator;
 
-/**
- * Calculates prices for catalog display purposes (product listings, detail pages, API responses).
- *
- * This is intentionally distinct from ProductVariantPricesCalculatorInterface used in cart/order
- * processing, allowing independent customization of display pricing (e.g., B2B list prices,
- * EU Omnibus Directive compliance, geo-pricing, OSS VAT destination-based rules).
- *
- * Decorate this interface to customize catalog display pricing without any risk of side effects
- * on cart totals, order processing, or promotion engines.
- */
-interface CatalogPricesCalculatorInterface extends ProductVariantPricesCalculatorInterface
-{
+interface_exists(\Sylius\Core\Calculator\CatalogPricesCalculatorInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Calculator\CatalogPricesCalculatorInterface" instead. */
+    interface CatalogPricesCalculatorInterface extends \Sylius\Core\Calculator\CatalogPricesCalculatorInterface
+    {
+    }
 }

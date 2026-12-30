@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Exception;
 
-class CustomerNotFoundException extends \RuntimeException
-{
-    public function __construct(?string $message = null, ?\Exception $previousException = null)
-    {
-        parent::__construct($message ?: 'Customer could not be found.', 0, $previousException);
-    }
+class_exists(\Sylius\Core\Exception\CustomerNotFoundException::class);
 
-    public static function withEmail(string $email): self
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Exception\CustomerNotFoundException" instead. */
+    class CustomerNotFoundException extends \Sylius\Core\Exception\CustomerNotFoundException
     {
-        return new self(sprintf('Customer with email "%s" does not exist.', $email));
     }
 }

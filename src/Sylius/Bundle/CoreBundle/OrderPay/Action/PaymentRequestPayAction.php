@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\OrderPay\Action;
 
-use Sylius\Bundle\CoreBundle\OrderPay\Provider\UrlProviderInterface;
-use Sylius\Bundle\PaymentBundle\Processor\HttpResponseProcessorInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+class_exists(\Sylius\Core\Symfony\OrderPay\Action\PaymentRequestPayAction::class);
 
-final class PaymentRequestPayAction
-{
-    /**
-     * @param PaymentRequestRepositoryInterface<PaymentRequestInterface> $paymentRequestRepository
-     */
-    public function __construct(
-        private PaymentRequestRepositoryInterface $paymentRequestRepository,
-        private HttpResponseProcessorInterface $httpResponseProcessor,
-        private UrlProviderInterface $afterPayUrlProvider,
-    ) {
-    }
-
-    public function __invoke(Request $request, string $hash): Response
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\OrderPay\Action\PaymentRequestPayAction" instead. */
+    final class PaymentRequestPayAction extends \Sylius\Core\Symfony\OrderPay\Action\PaymentRequestPayAction
     {
-        $paymentRequest = $this->paymentRequestRepository->find($hash);
-
-        if (null === $paymentRequest) {
-            throw new NotFoundHttpException(sprintf('No payment request found with hash "%s".', $hash));
-        }
-
-        $response = $this->httpResponseProcessor->process($request, $paymentRequest);
-
-        return $response ?? new RedirectResponse($this->afterPayUrlProvider->getUrl($paymentRequest));
     }
 }

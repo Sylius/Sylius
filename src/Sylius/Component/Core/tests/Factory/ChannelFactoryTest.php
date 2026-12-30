@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Factory;
+namespace Tests\Sylius\Core\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Factory\ChannelFactoryInterface;
-use Sylius\Component\Core\Factory\ChannelFactory;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPriceHistoryConfigInterface;
+use Sylius\Core\Factory\ChannelFactory;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelPriceHistoryConfigInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

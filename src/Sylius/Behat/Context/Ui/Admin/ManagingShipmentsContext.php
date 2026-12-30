@@ -21,9 +21,9 @@ use Sylius\Behat\Page\Admin\Order\ShowPageInterface as OrderShowPageInterface;
 use Sylius\Behat\Page\Admin\Shipment\IndexPageInterface;
 use Sylius\Behat\Page\Admin\Shipment\ShowPageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
-use Sylius\Component\Core\Model\Channel;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Model\Channel;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\OrderInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingShipmentsContext implements Context

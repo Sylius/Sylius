@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
-use Sylius\Component\Payment\Model\Payment as BasePayment;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Model\Payment::class);
 
-class Payment extends BasePayment implements PaymentInterface
-{
-    /** @var BaseOrderInterface */
-    protected $order;
-
-    public function getOrder(): ?BaseOrderInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\Payment" instead. */
+    class Payment extends \Sylius\Core\Model\Payment
     {
-        Assert::isInstanceOf($this->order, OrderInterface::class);
-
-        return $this->order;
-    }
-
-    public function setOrder(?BaseOrderInterface $order): void
-    {
-        $this->order = $order;
     }
 }

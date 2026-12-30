@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Order\Checker;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PromotionInterface;
+interface_exists(\Sylius\Core\Order\Checker\OrderPromotionsIntegrityCheckerInterface::class);
 
-interface OrderPromotionsIntegrityCheckerInterface
-{
-    public function check(OrderInterface $order): ?PromotionInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Order\Checker\OrderPromotionsIntegrityCheckerInterface" instead. */
+    interface OrderPromotionsIntegrityCheckerInterface extends \Sylius\Core\Order\Checker\OrderPromotionsIntegrityCheckerInterface
+    {
+    }
 }

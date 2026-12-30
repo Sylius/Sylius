@@ -15,8 +15,8 @@ namespace Sylius\Bundle\ApiBundle\EventListener;
 
 use ApiPlatform\Metadata\IriConverterInterface;
 use Lexik\Bundle\JWTAuthenticationBundle\Event\AuthenticationSuccessEvent;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
+use Sylius\Core\Model\CustomerInterface;
+use Sylius\Core\Model\ShopUserInterface;
 
 final readonly class AuthenticationSuccessListener
 {

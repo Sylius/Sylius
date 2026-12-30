@@ -15,11 +15,11 @@ namespace Sylius\Bundle\AdminBundle\Form\Type;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Sylius\Bundle\AdminBundle\Form\DataTransformer\ResourceToIdentifierTransformer;
-use Sylius\Bundle\CoreBundle\Form\Type\ChannelPriceHistoryConfigType as BaseChannelPriceHistoryConfigType;
 use Sylius\Bundle\ResourceBundle\Form\DataTransformer\RecursiveTransformer;
-use Sylius\Component\Core\Model\ChannelPriceHistoryConfigInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
+use Sylius\Core\Model\ChannelPriceHistoryConfigInterface;
+use Sylius\Core\Model\TaxonInterface;
+use Sylius\Core\Symfony\Form\Type\ChannelPriceHistoryConfigType as BaseChannelPriceHistoryConfigType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\DataMapperInterface;
 use Symfony\Component\Form\FormBuilderInterface;

@@ -17,7 +17,7 @@ use Behat\Behat\Context\Context;
 use Behat\Step\When;
 use Sylius\Behat\Page\Admin\Administrator\UpdatePageInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\AdminUserInterface;
 
 final class ManagingAdministratorLocalesContext implements Context
 {

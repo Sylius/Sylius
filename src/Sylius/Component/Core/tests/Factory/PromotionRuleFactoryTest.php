@@ -11,20 +11,20 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Factory;
+namespace Tests\Sylius\Core\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Factory\PromotionRuleFactory;
-use Sylius\Component\Core\Factory\PromotionRuleFactoryInterface;
-use Sylius\Component\Core\Promotion\Checker\Rule\CartQuantityRuleChecker;
-use Sylius\Component\Core\Promotion\Checker\Rule\ContainsProductRuleChecker;
-use Sylius\Component\Core\Promotion\Checker\Rule\HasTaxonRuleChecker;
-use Sylius\Component\Core\Promotion\Checker\Rule\ItemTotalRuleChecker;
-use Sylius\Component\Core\Promotion\Checker\Rule\NthOrderRuleChecker;
-use Sylius\Component\Core\Promotion\Checker\Rule\TotalOfItemsFromTaxonRuleChecker;
 use Sylius\Component\Promotion\Model\PromotionRuleInterface;
+use Sylius\Core\Factory\PromotionRuleFactory;
+use Sylius\Core\Factory\PromotionRuleFactoryInterface;
+use Sylius\Core\Promotion\Checker\Rule\CartQuantityRuleChecker;
+use Sylius\Core\Promotion\Checker\Rule\ContainsProductRuleChecker;
+use Sylius\Core\Promotion\Checker\Rule\HasTaxonRuleChecker;
+use Sylius\Core\Promotion\Checker\Rule\ItemTotalRuleChecker;
+use Sylius\Core\Promotion\Checker\Rule\NthOrderRuleChecker;
+use Sylius\Core\Promotion\Checker\Rule\TotalOfItemsFromTaxonRuleChecker;
 use Sylius\Resource\Factory\FactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]

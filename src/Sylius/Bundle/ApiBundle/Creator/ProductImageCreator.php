@@ -16,12 +16,12 @@ namespace Sylius\Bundle\ApiBundle\Creator;
 use ApiPlatform\Metadata\IriConverterInterface;
 use Sylius\Bundle\ApiBundle\Exception\NoFileUploadedException;
 use Sylius\Bundle\ApiBundle\Exception\ProductNotFoundException;
-use Sylius\Component\Core\Model\ImageInterface;
-use Sylius\Component\Core\Model\ProductImageInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Repository\ProductRepositoryInterface;
-use Sylius\Component\Core\Uploader\ImageUploaderInterface;
+use Sylius\Core\Model\ImageInterface;
+use Sylius\Core\Model\ProductImageInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Repository\ProductRepositoryInterface;
+use Sylius\Core\Uploader\ImageUploaderInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Webmozart\Assert\Assert;
 

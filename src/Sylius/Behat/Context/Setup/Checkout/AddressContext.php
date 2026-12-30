@@ -19,8 +19,8 @@ use Sylius\Behat\Service\Factory\AddressFactoryInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Bundle\ApiBundle\Command\Checkout\UpdateCart;
 use Sylius\Component\Addressing\Converter\CountryNameConverterInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\AddressInterface;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\AddressInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 
 final readonly class AddressContext implements Context

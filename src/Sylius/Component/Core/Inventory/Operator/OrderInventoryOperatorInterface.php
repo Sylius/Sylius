@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Inventory\Operator;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Inventory\Operator\OrderInventoryOperatorInterface::class);
 
-interface OrderInventoryOperatorInterface
-{
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function cancel(OrderInterface $order): void;
-
-    public function hold(OrderInterface $order): void;
-
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function sell(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Inventory\Operator\OrderInventoryOperatorInterface" instead. */
+    interface OrderInventoryOperatorInterface extends \Sylius\Core\Inventory\Operator\OrderInventoryOperatorInterface
+    {
+    }
 }

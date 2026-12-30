@@ -40,6 +40,9 @@
         "symfony/dependency-injection": "^6.4.1 || ^7.4 || ^8.0",
         "twig/twig": "^3.21"
     },
+    "conflict": {
+        "sylius/core": "<2.4"
+    },
     "config": {
         "allow-plugins": {
             "symfony/flex": true

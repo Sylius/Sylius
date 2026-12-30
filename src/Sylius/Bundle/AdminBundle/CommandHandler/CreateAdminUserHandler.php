@@ -15,9 +15,9 @@ namespace Sylius\Bundle\AdminBundle\CommandHandler;
 
 use Sylius\Bundle\AdminBundle\Command\CreateAdminUser;
 use Sylius\Bundle\AdminBundle\Exception\CreateAdminUserFailedException;
-use Sylius\Component\Core\Model\AdminUserInterface;
 use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;
 use Sylius\Component\User\Repository\UserRepositoryInterface;
+use Sylius\Core\Model\AdminUserInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Validator\ConstraintViolationListInterface;

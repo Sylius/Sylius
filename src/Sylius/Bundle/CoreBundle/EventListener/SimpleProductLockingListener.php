@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Doctrine\DBAL\LockMode;
-use Doctrine\ORM\EntityManagerInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Symfony\Component\EventDispatcher\GenericEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\SimpleProductLockingListener::class);
 
-final class SimpleProductLockingListener
-{
-    public function __construct(private EntityManagerInterface $manager)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\SimpleProductLockingListener" instead. */
+    final class SimpleProductLockingListener extends \Sylius\Core\Symfony\EventListener\SimpleProductLockingListener
     {
-    }
-
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function lock(GenericEvent $event): void
-    {
-        $product = $event->getSubject();
-
-        Assert::isInstanceOf($product, ProductInterface::class);
-
-        if ($product->isSimple()) {
-            /** @var ProductVariantInterface $productVariant */
-            $productVariant = $product->getVariants()->first();
-            $this->manager->lock($productVariant, LockMode::OPTIMISTIC, $productVariant->getVersion());
-        }
     }
 }

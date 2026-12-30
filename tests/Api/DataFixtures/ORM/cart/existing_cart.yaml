@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     existing_cart:
         channel: "@channel_web"
         currencyCode: "USD"
@@ -11,7 +11,7 @@ Sylius\Component\Core\Model\Order:
         __calls:
             - setCustomerWithAuthorization: ["@default_customer"]
 
-Sylius\Component\Core\Model\OrderItem:
+Sylius\Core\Model\OrderItem:
     existing_cart_order_item:
         variant: "@product_variant_mug_blue"
         order: "@existing_cart"

@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Serializer\Denormalizer\NumericToStringDenormalizer;
-use Sylius\Component\Core\Model\TaxRateInterface;
+use Sylius\Core\Model\TaxRateInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 #[AllowMockObjectsWithoutExpectations]
@@ -28,7 +28,7 @@ final class NumericToStringDenormalizerTest extends TestCase
     private NumericToStringDenormalizer $numericToStringDenormalizer;
 
     public const ALREADY_CALLED =
-        'sylius_numeric_to_string_denormalizer_already_called_for_Sylius\Component\Core\Model\TaxRateInterface';
+        'sylius_numeric_to_string_denormalizer_already_called_for_Sylius\Core\Model\TaxRateInterface';
 
     protected function setUp(): void
     {

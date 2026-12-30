@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Filesystem\Adapter;
 
-interface FilesystemAdapterInterface
-{
-    public function has(string $location): bool;
+interface_exists(\Sylius\Core\Filesystem\Adapter\FilesystemAdapterInterface::class);
 
-    public function write(string $location, string $content): void;
-
-    public function delete(string $location): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Filesystem\Adapter\FilesystemAdapterInterface" instead. */
+    interface FilesystemAdapterInterface extends \Sylius\Core\Filesystem\Adapter\FilesystemAdapterInterface
+    {
+    }
 }

@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\Validator\Constraints;
 
 use Sylius\Bundle\ApiBundle\Command\Checkout\ShipShipment;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\OrderShippingStates;
-use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\OrderShippingStates;
+use Sylius\Core\Repository\ShipmentRepositoryInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Webmozart\Assert\Assert;

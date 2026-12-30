@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Promotion:
+Sylius\Core\Model\Promotion:
     holiday_promotion:
         code: "HOLIDAY_PROMOTION"
         name: "Holiday promotion"

@@ -18,9 +18,9 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\PayumBundle\Provider\PaymentDescriptionProvider;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItem;
-use Sylius\Component\Core\Model\PaymentInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItem;
+use Sylius\Core\Model\PaymentInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[AllowMockObjectsWithoutExpectations]

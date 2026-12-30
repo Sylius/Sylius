@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\SectionResolver;
 
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionCannotBeResolvedException;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionInterface;
-use Sylius\Bundle\CoreBundle\SectionResolver\UriBasedSectionResolverInterface;
+use Sylius\Core\SectionResolver\SectionCannotBeResolvedException;
+use Sylius\Core\SectionResolver\SectionInterface;
+use Sylius\Core\SectionResolver\UriBasedSectionResolverInterface;
 
 final class ShopApiUriBasedSectionResolver implements UriBasedSectionResolverInterface
 {

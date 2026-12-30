@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Page\Admin\Order;
 
 use Sylius\Behat\Page\SyliusPageInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderInterface;
 
 interface ShowPageInterface extends SyliusPageInterface
 {

@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Channel\Model\ChannelsAwareInterface;
-use Sylius\Component\Promotion\Model\PromotionInterface as BasePromotionInterface;
-use Sylius\Resource\Model\VersionedInterface;
+interface_exists(\Sylius\Core\Model\PromotionInterface::class);
 
-interface PromotionInterface extends BasePromotionInterface, ChannelsAwareInterface, VersionedInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\PromotionInterface" instead. */
+    interface PromotionInterface extends \Sylius\Core\Model\PromotionInterface
+    {
+    }
 }

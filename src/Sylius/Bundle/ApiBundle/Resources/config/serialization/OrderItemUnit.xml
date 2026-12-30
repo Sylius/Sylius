@@ -15,7 +15,7 @@
             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:schemaLocation="http://symfony.com/schema/dic/serializer-mapping https://symfony.com/schema/dic/serializer-mapping/serializer-mapping-1.0.xsd"
 >
-    <class name="Sylius\Component\Core\Model\OrderItemUnit">
+    <class name="Sylius\Core\Model\OrderItemUnit">
         <attribute name="id">
             <group>sylius:admin:order_item_unit:show</group>
         </attribute>

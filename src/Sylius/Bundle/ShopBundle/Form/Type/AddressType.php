@@ -17,7 +17,7 @@ use Sylius\Bundle\AddressingBundle\Form\Type\AddressType as BaseAddressType;
 use Sylius\Bundle\AddressingBundle\Form\Type\ProvinceCodeChoiceType;
 use Sylius\Component\Addressing\Model\CountryInterface;
 use Sylius\Component\Addressing\Repository\CountryRepositoryInterface;
-use Sylius\Component\Core\Model\AddressInterface;
+use Sylius\Core\Model\AddressInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;

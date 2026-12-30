@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsOrdersTotalsProvider
-{
-    public const SERVICE_TAG = 'sylius.statistics.orders_totals_provider';
+class_exists(\Sylius\Core\Attribute\AsOrdersTotalsProvider::class);
 
-    /**
-     * @example #[AsOrdersTotalsProvider('week')]
-     */
-    public function __construct(
-        private string $type,
-    ) {
-    }
-
-    public function getType(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Attribute\AsOrdersTotalsProvider" instead. */
+    final class AsOrdersTotalsProvider extends \Sylius\Core\Attribute\AsOrdersTotalsProvider
     {
-        return $this->type;
     }
 }

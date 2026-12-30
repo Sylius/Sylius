@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Element\Admin\Product;
 
 use Sylius\Behat\Element\Admin\Crud\FormElementInterface as BaseFormElementInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelInterface;
 
 interface ChannelPricingsFormElementInterface extends BaseFormElementInterface
 {

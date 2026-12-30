@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Filter;
 
-use Sylius\Component\Core\Model\ProductInterface;
+class_exists(\Sylius\Core\Promotion\Filter\TaxonFilter::class);
 
-final class TaxonFilter implements FilterInterface
-{
-    public function filter(array $items, array $configuration): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Filter\TaxonFilter" instead. */
+    final class TaxonFilter extends \Sylius\Core\Promotion\Filter\TaxonFilter
     {
-        if (empty($configuration['filters']['taxons_filter']['taxons'])) {
-            return $items;
-        }
-
-        $filteredItems = [];
-        foreach ($items as $item) {
-            if ($this->hasProductValidTaxon($item->getProduct(), $configuration['filters']['taxons_filter']['taxons'])) {
-                $filteredItems[] = $item;
-            }
-        }
-
-        return $filteredItems;
-    }
-
-    /** @param string[] $taxonCodes */
-    private function hasProductValidTaxon(ProductInterface $product, array $taxonCodes): bool
-    {
-        foreach ($product->getTaxons() as $taxon) {
-            if (in_array($taxon->getCode(), $taxonCodes, true)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

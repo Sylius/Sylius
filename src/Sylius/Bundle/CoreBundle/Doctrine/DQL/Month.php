@@ -13,44 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\DQL;
 
-use Doctrine\ORM\Query\AST\Functions\FunctionNode;
-use Doctrine\ORM\Query\AST\Node;
-use Doctrine\ORM\Query\Parser;
-use Doctrine\ORM\Query\SqlWalker;
-use Doctrine\ORM\Query\TokenType;
-use Sylius\Bundle\CoreBundle\Doctrine\Platform\PlatformHelper;
+class_exists(\Sylius\Core\Doctrine\DQL\Month::class);
 
-final class Month extends FunctionNode
-{
-    /** @var Node|string|null */
-    public $date;
-
-    public function parse(Parser $parser): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\DQL\Month" instead. */
+    final class Month extends \Sylius\Core\Doctrine\DQL\Month
     {
-        $parser->match(TokenType::T_IDENTIFIER);
-        $parser->match(TokenType::T_OPEN_PARENTHESIS);
-
-        $this->date = $parser->ArithmeticPrimary();
-
-        $parser->match(TokenType::T_CLOSE_PARENTHESIS);
-    }
-
-    public function getSql(SqlWalker $sqlWalker): string
-    {
-        $platform = $sqlWalker->getConnection()->getDatabasePlatform();
-
-        if (PlatformHelper::isMysql($platform)) {
-            return sprintf('MONTH(%s)', $sqlWalker->walkArithmeticPrimary($this->date));
-        }
-
-        if (PlatformHelper::isPostgreSQL($platform)) {
-            return sprintf('EXTRACT(MONTH FROM %s)', $sqlWalker->walkArithmeticPrimary($this->date));
-        }
-
-        if (PlatformHelper::isSqlite($platform)) {
-            return sprintf('CAST(STRFTIME("%%m", %s) AS NUMBER)', $sqlWalker->walkArithmeticPrimary($this->date));
-        }
-
-        throw new \RuntimeException(sprintf('Platform "%s" is not supported!', get_class($platform)));
     }
 }

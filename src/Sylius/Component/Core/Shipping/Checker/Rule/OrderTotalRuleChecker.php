@@ -13,36 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Shipping\Checker\Rule;
 
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Shipping\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Shipping\Model\ShippingSubjectInterface;
+class_exists(\Sylius\Core\Shipping\Checker\Rule\OrderTotalRuleChecker::class);
 
-abstract class OrderTotalRuleChecker implements RuleCheckerInterface
-{
-    /** @param array<string, mixed> $configuration */
-    public function isEligible(ShippingSubjectInterface $subject, array $configuration): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Shipping\Checker\Rule\OrderTotalRuleChecker" instead. */
+    abstract class OrderTotalRuleChecker extends \Sylius\Core\Shipping\Checker\Rule\OrderTotalRuleChecker
     {
-        if (!$subject instanceof ShipmentInterface) {
-            return false;
-        }
-
-        $order = $subject->getOrder();
-        if (null === $order) {
-            return false;
-        }
-
-        $channel = $order->getChannel();
-        if (null === $channel) {
-            return false;
-        }
-
-        $amount = $configuration[$channel->getCode()]['amount'] ?? null;
-        if (null === $amount) {
-            return false;
-        }
-
-        return $this->compare($order->getItemsTotal(), $amount);
     }
-
-    abstract protected function compare(int $total, int $threshold): bool;
 }

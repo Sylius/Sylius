@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Addressing\Model\Address as BaseAddress;
-use Sylius\Component\Customer\Model\CustomerInterface as BaseCustomerInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Model\Address::class);
 
-class Address extends BaseAddress implements AddressInterface
-{
-    /** @var CustomerInterface|null */
-    protected $customer;
-
-    public function getCustomer(): ?BaseCustomerInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\Address" instead. */
+    class Address extends \Sylius\Core\Model\Address
     {
-        return $this->customer;
-    }
-
-    public function setCustomer(?BaseCustomerInterface $customer): void
-    {
-        Assert::nullOrIsInstanceOf($customer, CustomerInterface::class);
-        $this->customer = $customer;
     }
 }

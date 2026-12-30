@@ -13,55 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Fixture;
 
-use Doctrine\Persistence\ObjectManager;
-use Sylius\Bundle\FixturesBundle\Fixture\AbstractFixture;
-use Sylius\Component\Locale\Model\LocaleInterface;
-use Sylius\Resource\Factory\FactoryInterface;
-use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
+class_exists(\Sylius\Core\Symfony\Fixture\LocaleFixture::class);
 
-class LocaleFixture extends AbstractFixture
-{
-    /** @param FactoryInterface<LocaleInterface> $localeFactory */
-    public function __construct(
-        private FactoryInterface $localeFactory,
-        private ObjectManager $localeManager,
-        private string $baseLocaleCode,
-    ) {
-    }
-
-    public function load(array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Fixture\LocaleFixture" instead. */
+    class LocaleFixture extends \Sylius\Core\Symfony\Fixture\LocaleFixture
     {
-        $localesCodes = $options['locales'];
-
-        if ($options['load_default_locale']) {
-            array_unshift($localesCodes, $this->baseLocaleCode);
-        }
-
-        $localesCodes = array_unique($localesCodes);
-
-        foreach ($localesCodes as $localeCode) {
-            /** @var LocaleInterface $locale */
-            $locale = $this->localeFactory->createNew();
-
-            $locale->setCode($localeCode);
-
-            $this->localeManager->persist($locale);
-        }
-
-        $this->localeManager->flush();
-    }
-
-    public function getName(): string
-    {
-        return 'locale';
-    }
-
-    protected function configureOptionsNode(ArrayNodeDefinition $optionsNode): void
-    {
-        $optionsNode
-            ->children()
-                ->scalarNode('load_default_locale')->defaultTrue()->end()
-                ->arrayNode('locales')->scalarPrototype()->end()
-        ;
     }
 }

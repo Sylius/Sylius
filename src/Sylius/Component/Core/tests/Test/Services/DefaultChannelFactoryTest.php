@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Test\Services;
+namespace Tests\Sylius\Core\Test\Services;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Factory\ChannelFactoryInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ShopBillingDataInterface;
-use Sylius\Component\Core\Test\Services\DefaultChannelFactory;
-use Sylius\Component\Core\Test\Services\DefaultChannelFactoryInterface;
 use Sylius\Component\Currency\Model\CurrencyInterface;
 use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ShopBillingDataInterface;
+use Sylius\Core\Test\Services\DefaultChannelFactory;
+use Sylius\Core\Test\Services\DefaultChannelFactoryInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 

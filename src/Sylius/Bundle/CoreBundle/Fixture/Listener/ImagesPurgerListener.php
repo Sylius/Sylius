@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Fixture\Listener;
 
-use Sylius\Bundle\FixturesBundle\Listener\AbstractListener;
-use Sylius\Bundle\FixturesBundle\Listener\BeforeSuiteListenerInterface;
-use Sylius\Bundle\FixturesBundle\Listener\SuiteEvent;
-use Symfony\Component\Filesystem\Filesystem;
+class_exists(\Sylius\Core\Symfony\Fixture\Listener\ImagesPurgerListener::class);
 
-final class ImagesPurgerListener extends AbstractListener implements BeforeSuiteListenerInterface
-{
-    public function __construct(private Filesystem $filesystem, private string $imagesDirectoryPath)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Fixture\Listener\ImagesPurgerListener" instead. */
+    final class ImagesPurgerListener extends \Sylius\Core\Symfony\Fixture\Listener\ImagesPurgerListener
     {
-    }
-
-    public function beforeSuite(SuiteEvent $suiteEvent, array $options): void
-    {
-        $this->filesystem->remove($this->imagesDirectoryPath);
-        $this->filesystem->mkdir($this->imagesDirectoryPath);
-        $this->filesystem->touch($this->imagesDirectoryPath . '/.gitkeep');
-    }
-
-    public function getName(): string
-    {
-        return 'images_purger';
     }
 }

@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ApiBundle\CommandHandler\Account;
 
 use Sylius\Bundle\ApiBundle\Command\Account\ResetPassword;
-use Sylius\Bundle\CoreBundle\Security\UserPasswordResetterInterface;
+use Sylius\Core\Security\UserPasswordResetterInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]

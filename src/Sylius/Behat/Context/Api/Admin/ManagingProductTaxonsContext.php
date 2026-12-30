@@ -21,9 +21,9 @@ use Sylius\Behat\Client\ApiClientInterface;
 use Sylius\Behat\Client\ResponseCheckerInterface;
 use Sylius\Behat\Context\Api\Resources;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductTaxonInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductTaxonInterface;
+use Sylius\Core\Model\TaxonInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingProductTaxonsContext implements Context

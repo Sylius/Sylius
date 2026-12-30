@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Customer;
 
-use Sylius\Component\Addressing\Comparator\AddressComparatorInterface;
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
+class_exists(\Sylius\Core\Customer\CustomerUniqueAddressAdder::class);
 
-final class CustomerUniqueAddressAdder implements CustomerAddressAdderInterface
-{
-    public function __construct(private AddressComparatorInterface $addressComparator)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Customer\CustomerUniqueAddressAdder" instead. */
+    final class CustomerUniqueAddressAdder extends \Sylius\Core\Customer\CustomerUniqueAddressAdder
     {
-    }
-
-    public function add(CustomerInterface $customer, AddressInterface $address): void
-    {
-        foreach ($customer->getAddresses() as $customerAddress) {
-            if ($this->addressComparator->equal($customerAddress, $address)) {
-                return;
-            }
-        }
-
-        $customer->addAddress($address);
     }
 }

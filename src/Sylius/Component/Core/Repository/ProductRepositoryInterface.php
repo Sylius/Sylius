@@ -13,48 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Product\Repository\ProductRepositoryInterface as BaseProductRepositoryInterface;
+interface_exists(\Sylius\Core\Repository\ProductRepositoryInterface::class);
 
-/**
- * @template T of ProductInterface
- *
- * @extends BaseProductRepositoryInterface<T>
- */
-interface ProductRepositoryInterface extends BaseProductRepositoryInterface
-{
-    public function createListQueryBuilder(string $locale, mixed $taxonId = null): QueryBuilder;
-
-    /** @param array<string, string> $sorting */
-    public function createShopListQueryBuilder(
-        ChannelInterface $channel,
-        TaxonInterface $taxon,
-        string $locale,
-        array $sorting = [],
-        bool $includeAllDescendants = false,
-    ): QueryBuilder;
-
-    /** @return T[] */
-    public function findLatestByChannel(ChannelInterface $channel, string $locale, int $count): array;
-
-    public function findOneByChannelAndSlug(ChannelInterface $channel, string $locale, string $slug): ?ProductInterface;
-
-    public function findOneByChannelAndCode(ChannelInterface $channel, string $code): ?ProductInterface;
-
-    public function findOneByCode(string $code): ?ProductInterface;
-
-    /** @return T[] */
-    public function findByTaxon(TaxonInterface $taxon): array;
-
+if (false) {
     /**
-     * @param array<array-key, mixed> $ids
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\ProductRepositoryInterface" instead.
      *
-     * @return T[]
+     * @template T of \Sylius\Core\Model\ProductInterface
+     *
+     * @extends \Sylius\Core\Repository\ProductRepositoryInterface<T>
      */
-    public function findByProductTaxonIds(array $ids): array;
-
-    public function findOneByChannelAndCodeWithAvailableAssociations(ChannelInterface $channel, string $code): ?ProductInterface;
+    interface ProductRepositoryInterface extends \Sylius\Core\Repository\ProductRepositoryInterface
+    {
+    }
 }

@@ -20,7 +20,7 @@ use Behat\Mink\Session;
 use FriendsOfBehat\PageObjectExtension\Page\UnexpectedPageException;
 use Sylius\Behat\Page\SyliusPage;
 use Sylius\Behat\Service\DriverHelper;
-use Sylius\Component\Core\Formatter\StringInflector;
+use Sylius\Core\Formatter\StringInflector;
 use Symfony\Component\Routing\RouterInterface;
 
 class UpdatePage extends SyliusPage implements UpdatePageInterface

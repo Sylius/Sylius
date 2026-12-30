@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Element\Admin\CatalogPromotion;
 
 use Sylius\Behat\Element\SyliusElement;
-use Sylius\Component\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelInterface;
 
 class FilterElement extends SyliusElement implements FilterElementInterface
 {

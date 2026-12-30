@@ -16,7 +16,7 @@ namespace Tests\Sylius\Bundle\AdminBundle\Twig\Component\Promotion;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\AdminBundle\Twig\Component\Promotion\FormComponent;
-use Sylius\Component\Core\Model\PromotionInterface;
+use Sylius\Core\Model\PromotionInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\PropertyAccess\PropertyAccess;

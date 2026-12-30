@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\Shipment;
 
-use Sylius\Bundle\ShippingBundle\Assigner\ShippingDateAssignerInterface;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Symfony\Component\Workflow\Event\TransitionEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\Shipment\AssignShippingDateListener::class);
 
-final class AssignShippingDateListener
-{
-    public function __construct(private ShippingDateAssignerInterface $shippingDateAssigner)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\Shipment\AssignShippingDateListener" instead. */
+    final class AssignShippingDateListener extends \Sylius\Core\Symfony\EventListener\Workflow\Shipment\AssignShippingDateListener
     {
-    }
-
-    public function __invoke(TransitionEvent $event): void
-    {
-        $shipment = $event->getSubject();
-        Assert::isInstanceOf($shipment, ShipmentInterface::class);
-
-        $this->shippingDateAssigner->assign($shipment);
     }
 }

@@ -13,18 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Order\Repository\OrderItemRepositoryInterface as BaseOrderItemRepositoryInterface;
+interface_exists(\Sylius\Core\Repository\OrderItemRepositoryInterface::class);
 
-/**
- * @template T of OrderItemInterface
- *
- * @extends BaseOrderItemRepositoryInterface<T>
- */
-interface OrderItemRepositoryInterface extends BaseOrderItemRepositoryInterface
-{
-    public function findOneByIdAndCustomer(mixed $id, CustomerInterface $customer): ?OrderItemInterface;
-
-    public function findOneByIdAndOrderTokenValue(int $id, string $tokenValue): ?OrderItemInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\OrderItemRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\OrderItemInterface
+     *
+     * @extends \Sylius\Core\Repository\OrderItemRepositoryInterface<T>
+     */
+    interface OrderItemRepositoryInterface extends \Sylius\Core\Repository\OrderItemRepositoryInterface
+    {
+    }
 }

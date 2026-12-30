@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Payment\Remover;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Payment\Remover\OrderPaymentsRemoverInterface::class);
 
-interface OrderPaymentsRemoverInterface
-{
-    public function canRemovePayments(OrderInterface $order): bool;
-
-    public function removePayments(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Payment\Remover\OrderPaymentsRemoverInterface" instead. */
+    interface OrderPaymentsRemoverInterface extends \Sylius\Core\Payment\Remover\OrderPaymentsRemoverInterface
+    {
+    }
 }

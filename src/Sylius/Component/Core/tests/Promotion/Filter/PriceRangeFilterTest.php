@@ -11,17 +11,17 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Promotion\Filter;
+namespace Tests\Sylius\Core\Promotion\Filter;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Promotion\Filter\FilterInterface;
-use Sylius\Component\Core\Promotion\Filter\PriceRangeFilter;
+use Sylius\Core\Calculator\ProductVariantPricesCalculatorInterface;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Promotion\Filter\FilterInterface;
+use Sylius\Core\Promotion\Filter\PriceRangeFilter;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PriceRangeFilterTest extends TestCase

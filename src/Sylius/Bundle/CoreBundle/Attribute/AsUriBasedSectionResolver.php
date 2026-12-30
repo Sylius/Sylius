@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsUriBasedSectionResolver
-{
-    public const SERVICE_TAG = 'sylius.uri_based_section_resolver';
+class_exists(\Sylius\Core\Attribute\AsUriBasedSectionResolver::class);
 
-    public function __construct(private int $priority = 0)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Attribute\AsUriBasedSectionResolver" instead. */
+    final class AsUriBasedSectionResolver extends \Sylius\Core\Attribute\AsUriBasedSectionResolver
     {
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

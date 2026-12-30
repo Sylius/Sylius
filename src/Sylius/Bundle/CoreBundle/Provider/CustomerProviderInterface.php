@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Provider;
 
-use Sylius\Component\Core\Model\CustomerInterface;
+interface_exists(\Sylius\Core\Provider\CustomerProviderInterface::class);
 
-interface CustomerProviderInterface
-{
-    public function provide(string $email): CustomerInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\CustomerProviderInterface" instead. */
+    interface CustomerProviderInterface extends \Sylius\Core\Provider\CustomerProviderInterface
+    {
+    }
 }

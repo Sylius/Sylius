@@ -15,8 +15,8 @@ namespace Sylius\Bundle\AdminBundle\Twig\ErrorTemplateFinder;
 
 use Sylius\Bundle\AdminBundle\Provider\LoggedInAdminUserProviderInterface;
 use Sylius\Bundle\AdminBundle\SectionResolver\AdminSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Bundle\UiBundle\Twig\ErrorTemplateFinder\ErrorTemplateFinderInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Twig\Environment;
 
 final readonly class ErrorTemplateFinder implements ErrorTemplateFinderInterface

@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\DependencyInjection;
 
-use Sylius\Bundle\CoreBundle\Checkout\CheckoutRedirectListener;
-use Sylius\Bundle\CoreBundle\Checkout\CheckoutResolver;
-use Sylius\Bundle\CoreBundle\Checkout\CheckoutStateUrlGenerator;
 use Sylius\Bundle\ShopBundle\Locale\LocaleSwitcherInterface;
+use Sylius\Core\Symfony\Checkout\CheckoutRedirectListener;
+use Sylius\Core\Symfony\Checkout\CheckoutResolver;
+use Sylius\Core\Symfony\Checkout\CheckoutStateUrlGenerator;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;

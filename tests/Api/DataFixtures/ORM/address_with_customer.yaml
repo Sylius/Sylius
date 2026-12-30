@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Address:
+Sylius\Core\Model\Address:
     address_{tony, oliver}:
         firstName: "John"
         lastName: "Doe"
@@ -10,7 +10,7 @@ Sylius\Component\Core\Model\Address:
         postcode: "00000"
         phoneNumber: "123456789"
 
-Sylius\Component\Core\Model\ShopUser:
+Sylius\Core\Model\ShopUser:
     shop_user_{tony, oliver}:
         plainPassword: "sylius"
         roles: [ROLE_USER]
@@ -19,7 +19,7 @@ Sylius\Component\Core\Model\ShopUser:
         username: "<current()>\\@example.com"
         usernameCanonical: "<current()>\\@example.com"
 
-Sylius\Component\Core\Model\Customer:
+Sylius\Core\Model\Customer:
     customer_{tony, oliver}:
         firstName: "<current()>"
         lastName: "Jones"

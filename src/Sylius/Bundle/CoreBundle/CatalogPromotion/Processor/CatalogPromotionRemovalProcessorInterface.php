@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Processor;
 
-interface CatalogPromotionRemovalProcessorInterface
-{
-    public function removeCatalogPromotion(string $catalogPromotionCode): void;
+interface_exists(\Sylius\Core\CatalogPromotion\Processor\CatalogPromotionRemovalProcessorInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Processor\CatalogPromotionRemovalProcessorInterface" instead. */
+    interface CatalogPromotionRemovalProcessorInterface extends \Sylius\Core\CatalogPromotion\Processor\CatalogPromotionRemovalProcessorInterface
+    {
+    }
 }

@@ -15,8 +15,8 @@ namespace Sylius\Bundle\AdminBundle\Action\Account;
 
 use Sylius\Bundle\AdminBundle\Form\Model\PasswordResetRequest;
 use Sylius\Bundle\AdminBundle\Form\RequestPasswordResetType;
-use Sylius\Bundle\CoreBundle\Command\Admin\Account\RequestResetPasswordEmail;
-use Sylius\Bundle\CoreBundle\Provider\FlashBagProvider;
+use Sylius\Core\Command\Admin\Account\RequestResetPasswordEmail;
+use Sylius\Core\Symfony\Provider\FlashBagProvider;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;

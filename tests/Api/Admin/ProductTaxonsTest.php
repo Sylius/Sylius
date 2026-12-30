@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Admin;
 
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductTaxonInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductTaxonInterface;
+use Sylius\Core\Model\TaxonInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Sylius\Tests\Api\Utils\AdminUserLoginTrait;
 use Symfony\Component\HttpFoundation\Response;

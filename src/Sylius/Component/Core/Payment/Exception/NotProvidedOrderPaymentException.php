@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Payment\Exception;
 
-final class NotProvidedOrderPaymentException extends \Exception
-{
-    public function __construct()
+class_exists(\Sylius\Core\Payment\Exception\NotProvidedOrderPaymentException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Payment\Exception\NotProvidedOrderPaymentException" instead. */
+    final class NotProvidedOrderPaymentException extends \Sylius\Core\Payment\Exception\NotProvidedOrderPaymentException
     {
-        parent::__construct('Order payment could not be provided!');
     }
 }

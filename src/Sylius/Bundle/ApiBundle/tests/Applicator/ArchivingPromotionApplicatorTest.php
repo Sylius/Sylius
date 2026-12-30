@@ -18,7 +18,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Clock\ClockInterface;
 use Sylius\Bundle\ApiBundle\Applicator\ArchivingPromotionApplicator;
-use Sylius\Component\Core\Model\PromotionInterface;
+use Sylius\Core\Model\PromotionInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ArchivingPromotionApplicatorTest extends TestCase

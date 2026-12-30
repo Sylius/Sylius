@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Installer\Provider;
 
-use Symfony\Component\Console\Helper\QuestionHelper;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
+interface_exists(\Sylius\Core\Symfony\Installer\Provider\DatabaseSetupCommandsProviderInterface::class);
 
-interface DatabaseSetupCommandsProviderInterface
-{
-    /** @return array<string, array<mixed>> */
-    public function getCommands(InputInterface $input, OutputInterface $output, QuestionHelper $questionHelper): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Installer\Provider\DatabaseSetupCommandsProviderInterface" instead. */
+    interface DatabaseSetupCommandsProviderInterface extends \Sylius\Core\Symfony\Installer\Provider\DatabaseSetupCommandsProviderInterface
+    {
+    }
 }

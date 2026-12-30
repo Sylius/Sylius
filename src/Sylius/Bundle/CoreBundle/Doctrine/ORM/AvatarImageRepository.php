@@ -13,25 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Core\Model\AvatarImageInterface;
-use Sylius\Component\Core\Model\ImageInterface;
-use Sylius\Component\Core\Repository\AvatarImageRepositoryInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\AvatarImageRepository::class);
 
-/**
- * @template T of AvatarImageInterface
- *
- * @implements AvatarImageRepositoryInterface<T>
- */
-final class AvatarImageRepository extends EntityRepository implements AvatarImageRepositoryInterface
-{
-    public function findOneByOwnerId(string $id): ?ImageInterface
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\AvatarImageRepository" instead.
+     *
+     * @template T of \Sylius\Core\Model\AvatarImageInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\AvatarImageRepository<T>
+     */
+    final class AvatarImageRepository extends \Sylius\Core\Doctrine\ORM\AvatarImageRepository
     {
-        return $this->createQueryBuilder('o')
-            ->andWhere('o.owner = :ownerId')
-            ->setParameter('ownerId', $id)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
     }
 }

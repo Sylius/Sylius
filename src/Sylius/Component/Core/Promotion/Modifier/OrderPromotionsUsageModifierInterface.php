@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Modifier;
 
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Promotion\Modifier\OrderPromotionsUsageModifierInterface::class);
 
-interface OrderPromotionsUsageModifierInterface
-{
-    public function increment(OrderInterface $order): void;
-
-    public function decrement(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Modifier\OrderPromotionsUsageModifierInterface" instead. */
+    interface OrderPromotionsUsageModifierInterface extends \Sylius\Core\Promotion\Modifier\OrderPromotionsUsageModifierInterface
+    {
+    }
 }

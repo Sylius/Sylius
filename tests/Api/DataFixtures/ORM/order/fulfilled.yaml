@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Order:
+Sylius\Core\Model\Order:
     order:
         channel: "@channel_web"
         currencyCode: "USD"
@@ -13,7 +13,7 @@ Sylius\Component\Core\Model\Order:
         billingAddress: "@billing_address"
         shippingAddress: "@shipping_address"
 
-Sylius\Component\Core\Model\Address:
+Sylius\Core\Model\Address:
     billing_address:
         customer: "@customer_tony"
         firstName: "Andrzej"

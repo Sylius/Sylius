@@ -26,9 +26,9 @@ use Sylius\Bundle\ApiBundle\Context\UserContextInterface;
 use Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Shop\PaymentRequest\VisitorBasedExtension;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
-use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Core\Model\ShopUserInterface;
 use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Core\Model\ShopUserInterface;
+use Sylius\Core\SectionResolver\SectionProviderInterface;
 use Sylius\Resource\Model\ResourceInterface;
 
 final class VisitorBasedExtensionTest extends TestCase

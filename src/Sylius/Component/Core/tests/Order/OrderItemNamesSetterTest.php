@@ -11,19 +11,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Order;
+namespace Tests\Sylius\Core\Order;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Model\ProductTranslationInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Order\OrderItemNamesSetter;
-use Sylius\Component\Core\Order\OrderItemNamesSetterInterface;
 use Sylius\Component\Product\Model\ProductVariantTranslationInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\OrderItemInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\Model\ProductTranslationInterface;
+use Sylius\Core\Model\ProductVariantInterface;
+use Sylius\Core\Order\OrderItemNamesSetter;
+use Sylius\Core\Order\OrderItemNamesSetterInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderItemNamesSetterTest extends TestCase

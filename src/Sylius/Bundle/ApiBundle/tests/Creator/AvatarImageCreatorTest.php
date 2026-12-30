@@ -20,9 +20,9 @@ use SplFileInfo;
 use Sylius\Bundle\ApiBundle\Creator\AvatarImageCreator;
 use Sylius\Bundle\ApiBundle\Exception\AdminUserNotFoundException;
 use Sylius\Bundle\ApiBundle\Exception\NoFileUploadedException;
-use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\Core\Model\AvatarImageInterface;
-use Sylius\Component\Core\Uploader\ImageUploaderInterface;
+use Sylius\Core\Model\AdminUserInterface;
+use Sylius\Core\Model\AvatarImageInterface;
+use Sylius\Core\Uploader\ImageUploaderInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 

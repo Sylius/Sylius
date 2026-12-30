@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core;
 
-interface OrderShippingStates
-{
-    public const STATE_CART = 'cart';
+interface_exists(\Sylius\Core\OrderShippingStates::class);
 
-    public const STATE_READY = 'ready';
-
-    public const STATE_CANCELLED = 'cancelled';
-
-    public const STATE_PARTIALLY_SHIPPED = 'partially_shipped';
-
-    public const STATE_SHIPPED = 'shipped';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\OrderShippingStates" instead. */
+    interface OrderShippingStates extends \Sylius\Core\OrderShippingStates
+    {
+    }
 }

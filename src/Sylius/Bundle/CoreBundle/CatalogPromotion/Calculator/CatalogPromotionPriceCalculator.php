@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator;
 
-use Sylius\Component\Core\Exception\ActionBasedPriceCalculatorNotFoundException;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+class_exists(\Sylius\Core\CatalogPromotion\Calculator\CatalogPromotionPriceCalculator::class);
 
-final class CatalogPromotionPriceCalculator implements CatalogPromotionPriceCalculatorInterface
-{
-    /** @param iterable<ActionBasedPriceCalculatorInterface> $priceCalculators */
-    public function __construct(private iterable $priceCalculators)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Calculator\CatalogPromotionPriceCalculator" instead. */
+    final class CatalogPromotionPriceCalculator extends \Sylius\Core\CatalogPromotion\Calculator\CatalogPromotionPriceCalculator
     {
-    }
-
-    public function calculate(ChannelPricingInterface $channelPricing, CatalogPromotionActionInterface $action): int
-    {
-        foreach ($this->priceCalculators as $calculator) {
-            if ($calculator->supports($action)) {
-                return $calculator->calculate($channelPricing, $action);
-            }
-        }
-
-        throw new ActionBasedPriceCalculatorNotFoundException();
     }
 }

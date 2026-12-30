@@ -13,65 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Fixture\Factory;
 
-use Sylius\Bundle\CoreBundle\Fixture\OptionsResolver\LazyOption;
-use Sylius\Component\Core\Model\ProductInterface;
-use Sylius\Component\Core\Repository\ProductRepositoryInterface;
-use Sylius\Component\Product\Model\ProductAssociationInterface;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
-use Sylius\Component\Product\Repository\ProductAssociationTypeRepositoryInterface;
-use Sylius\Resource\Factory\FactoryInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Core\Symfony\Fixture\Factory\ProductAssociationExampleFactory::class);
 
-/** @implements ExampleFactoryInterface<ProductAssociationInterface> */
-class ProductAssociationExampleFactory extends AbstractExampleFactory implements ExampleFactoryInterface
-{
-    protected OptionsResolver $optionsResolver;
-
-    /**
-     * @param FactoryInterface<ProductAssociationInterface> $productAssociationFactory
-     * @param ProductAssociationTypeRepositoryInterface<ProductAssociationTypeInterface> $productAssociationTypeRepository
-     * @param ProductRepositoryInterface<ProductInterface> $productRepository
-     */
-    public function __construct(
-        protected readonly FactoryInterface $productAssociationFactory,
-        protected readonly ProductAssociationTypeRepositoryInterface $productAssociationTypeRepository,
-        protected readonly ProductRepositoryInterface $productRepository,
-    ) {
-        $this->optionsResolver = new OptionsResolver();
-
-        $this->configureOptions($this->optionsResolver);
-    }
-
-    public function create(array $options = []): ProductAssociationInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Fixture\Factory\ProductAssociationExampleFactory" instead. */
+    class ProductAssociationExampleFactory extends \Sylius\Core\Symfony\Fixture\Factory\ProductAssociationExampleFactory
     {
-        $options = $this->optionsResolver->resolve($options);
-
-        /** @var ProductAssociationInterface $productAssociation */
-        $productAssociation = $this->productAssociationFactory->createNew();
-        $productAssociation->setType($options['type']);
-        $productAssociation->setOwner($options['owner']);
-
-        foreach ($options['associated_products'] as $associatedProduct) {
-            $productAssociation->addAssociatedProduct($associatedProduct);
-        }
-
-        return $productAssociation;
-    }
-
-    protected function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setDefault('type', LazyOption::randomOne($this->productAssociationTypeRepository))
-            ->setAllowedTypes('type', ['string', ProductAssociationTypeInterface::class])
-            ->setNormalizer('type', LazyOption::getOneBy($this->productAssociationTypeRepository, 'code'))
-
-            ->setDefault('owner', LazyOption::randomOne($this->productRepository))
-            ->setAllowedTypes('owner', ['string', ProductInterface::class])
-            ->setNormalizer('owner', LazyOption::getOneBy($this->productRepository, 'code'))
-
-            ->setDefault('associated_products', LazyOption::randomOnes($this->productRepository, 3))
-            ->setAllowedTypes('associated_products', 'array')
-            ->setNormalizer('associated_products', LazyOption::findBy($this->productRepository, 'code'))
-        ;
     }
 }

@@ -14,12 +14,12 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Admin;
 
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator\FixedDiscountPriceCalculator;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator\PercentageDiscountPriceCalculator;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\InForProductScopeVariantChecker;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\InForTaxonsScopeVariantChecker;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\InForVariantsScopeVariantChecker;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\CatalogPromotion\Calculator\FixedDiscountPriceCalculator;
+use Sylius\Core\CatalogPromotion\Calculator\PercentageDiscountPriceCalculator;
+use Sylius\Core\CatalogPromotion\Checker\InForProductScopeVariantChecker;
+use Sylius\Core\CatalogPromotion\Checker\InForTaxonsScopeVariantChecker;
+use Sylius\Core\CatalogPromotion\Checker\InForVariantsScopeVariantChecker;
+use Sylius\Core\Model\CatalogPromotionInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Symfony\Component\HttpFoundation\Response;
 

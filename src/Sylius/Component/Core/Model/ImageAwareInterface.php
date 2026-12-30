@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-interface ImageAwareInterface
-{
-    public function getImage(): ?ImageInterface;
+interface_exists(\Sylius\Core\Model\ImageAwareInterface::class);
 
-    public function setImage(?ImageInterface $image): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\ImageAwareInterface" instead. */
+    interface ImageAwareInterface extends \Sylius\Core\Model\ImageAwareInterface
+    {
+    }
 }

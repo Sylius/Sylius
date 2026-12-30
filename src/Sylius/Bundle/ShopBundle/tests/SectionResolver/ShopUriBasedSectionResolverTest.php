@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Tests\Sylius\Bundle\ShopBundle\SectionResolver;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\CoreBundle\SectionResolver\UriBasedSectionResolverInterface;
 use Sylius\Bundle\ShopBundle\SectionResolver\ShopCustomerAccountSubSection;
 use Sylius\Bundle\ShopBundle\SectionResolver\ShopSection;
 use Sylius\Bundle\ShopBundle\SectionResolver\ShopUriBasedSectionResolver;
+use Sylius\Core\SectionResolver\UriBasedSectionResolverInterface;
 
 final class ShopUriBasedSectionResolverTest extends TestCase
 {

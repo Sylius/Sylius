@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Installer\Requirement;
 
-/**
- * @implements \IteratorAggregate<Requirement>
- */
-abstract class RequirementCollection implements \IteratorAggregate
-{
-    /** @var array|Requirement[] */
-    protected $requirements = [];
+class_exists(\Sylius\Core\Installer\Requirement\RequirementCollection::class);
 
-    public function __construct(protected string $label)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Installer\Requirement\RequirementCollection" instead. */
+    abstract class RequirementCollection extends \Sylius\Core\Installer\Requirement\RequirementCollection
     {
-    }
-
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    public function getIterator(): \ArrayIterator
-    {
-        return new \ArrayIterator($this->requirements);
-    }
-
-    public function add(Requirement $requirement): self
-    {
-        $this->requirements[] = $requirement;
-
-        return $this;
     }
 }

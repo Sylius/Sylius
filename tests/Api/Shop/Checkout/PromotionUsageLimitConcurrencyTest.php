@@ -15,7 +15,7 @@ namespace Sylius\Tests\Api\Shop\Checkout;
 
 use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Core\Model\PromotionCouponInterface;
+use Sylius\Core\Model\PromotionCouponInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Sylius\Tests\Api\Utils\OrderPlacerTrait;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;

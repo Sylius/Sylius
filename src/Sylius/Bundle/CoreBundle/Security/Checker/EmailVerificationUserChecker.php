@@ -13,40 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Security\Checker;
 
-use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\User\Model\UserInterface;
-use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
-use Symfony\Component\Security\Core\Exception\CustomUserMessageAccountStatusException;
-use Symfony\Component\Security\Core\User\UserCheckerInterface;
-use Symfony\Component\Security\Core\User\UserInterface as SymfonyUserInterface;
+class_exists(\Sylius\Core\Symfony\Security\Checker\EmailVerificationUserChecker::class);
 
-final readonly class EmailVerificationUserChecker implements UserCheckerInterface
-{
-    public function __construct(private ChannelContextInterface $channelContext)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Security\Checker\EmailVerificationUserChecker" instead. */
+    final readonly class EmailVerificationUserChecker extends \Sylius\Core\Symfony\Security\Checker\EmailVerificationUserChecker
     {
-    }
-
-    public function checkPreAuth(SymfonyUserInterface $user): void
-    {
-    }
-
-    public function checkPostAuth(SymfonyUserInterface $user, ?TokenInterface $token = null): void
-    {
-        if (!$user instanceof UserInterface) {
-            return;
-        }
-
-        $channel = $this->channelContext->getChannel();
-        if (!$channel instanceof ChannelInterface || !$channel->isAccountVerificationRequired()) {
-            return;
-        }
-
-        if (null === $user->getVerifiedAt()) {
-            $exception = new CustomUserMessageAccountStatusException('sylius.user.email_not_verified');
-            $exception->setUser($user);
-
-            throw $exception;
-        }
     }
 }

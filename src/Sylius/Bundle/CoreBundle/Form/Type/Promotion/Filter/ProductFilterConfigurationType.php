@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\Promotion\Filter;
 
-use Sylius\Bundle\ProductBundle\Form\Type\ProductAutocompleteChoiceType;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\DataTransformerInterface;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Type\Promotion\Filter\ProductFilterConfigurationType::class);
 
-final class ProductFilterConfigurationType extends AbstractType
-{
-    public function __construct(private DataTransformerInterface $productsToCodesTransformer)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\Promotion\Filter\ProductFilterConfigurationType" instead. */
+    final class ProductFilterConfigurationType extends \Sylius\Core\Symfony\Form\Type\Promotion\Filter\ProductFilterConfigurationType
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        $builder
-            ->add('products', ProductAutocompleteChoiceType::class, [
-                'label' => 'sylius.form.promotion_filter.products',
-                'multiple' => true,
-            ])
-        ;
-
-        $builder->get('products')->addModelTransformer($this->productsToCodesTransformer);
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_promotion_action_filter_product_configuration';
     }
 }

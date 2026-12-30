@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Promotion\Checker\Rule;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Promotion\Checker\Rule\RuleCheckerInterface;
-use Sylius\Component\Promotion\Exception\UnsupportedTypeException;
-use Sylius\Component\Promotion\Model\PromotionSubjectInterface;
+class_exists(\Sylius\Core\Promotion\Checker\Rule\ContainsProductRuleChecker::class);
 
-final class ContainsProductRuleChecker implements RuleCheckerInterface
-{
-    public const TYPE = 'contains_product';
-
-    /**
-     * @param array<string, mixed> $configuration
-     *
-     * @throws UnsupportedTypeException
-     */
-    public function isEligible(PromotionSubjectInterface $subject, array $configuration): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Promotion\Checker\Rule\ContainsProductRuleChecker" instead. */
+    final class ContainsProductRuleChecker extends \Sylius\Core\Promotion\Checker\Rule\ContainsProductRuleChecker
     {
-        if (!$subject instanceof OrderInterface) {
-            throw new UnsupportedTypeException($subject, OrderInterface::class);
-        }
-
-        /** @var OrderItemInterface $item */
-        foreach ($subject->getItems() as $item) {
-            if ($configuration['product_code'] === $item->getProduct()->getCode()) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

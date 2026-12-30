@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Core\Calculator;
+namespace Tests\Sylius\Core\Calculator;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Core\Calculator\ProductVariantPriceCalculator;
-use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
-use Sylius\Component\Core\Checker\ProductVariantLowestPriceDisplayCheckerInterface;
-use Sylius\Component\Core\Exception\MissingChannelConfigurationException;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
+use Sylius\Core\Calculator\ProductVariantPriceCalculator;
+use Sylius\Core\Calculator\ProductVariantPricesCalculatorInterface;
+use Sylius\Core\Checker\ProductVariantLowestPriceDisplayCheckerInterface;
+use Sylius\Core\Exception\MissingChannelConfigurationException;
+use Sylius\Core\Model\ChannelInterface;
+use Sylius\Core\Model\ChannelPricingInterface;
+use Sylius\Core\Model\ProductVariantInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductVariantPriceCalculatorTest extends TestCase

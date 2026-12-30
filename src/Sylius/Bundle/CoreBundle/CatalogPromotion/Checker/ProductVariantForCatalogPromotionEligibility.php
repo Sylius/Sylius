@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Checker;
 
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\CatalogPromotionScopeInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Symfony\Component\DependencyInjection\ServiceLocator;
+class_exists(\Sylius\Core\Symfony\CatalogPromotion\Checker\ProductVariantForCatalogPromotionEligibility::class);
 
-final class ProductVariantForCatalogPromotionEligibility implements ProductVariantForCatalogPromotionEligibilityInterface
-{
-    public function __construct(private ServiceLocator $locator)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\CatalogPromotion\Checker\ProductVariantForCatalogPromotionEligibility" instead. */
+    final class ProductVariantForCatalogPromotionEligibility extends \Sylius\Core\Symfony\CatalogPromotion\Checker\ProductVariantForCatalogPromotionEligibility
     {
-    }
-
-    public function isApplicableOnVariant(CatalogPromotionInterface $promotion, ProductVariantInterface $variant): bool
-    {
-        /** @var CatalogPromotionScopeInterface $scope */
-        foreach ($promotion->getScopes() as $scope) {
-            /** @var VariantInScopeCheckerInterface $checker */
-            $checker = $this->locator->get($scope->getType());
-
-            if ($checker->inScope($scope, $variant)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

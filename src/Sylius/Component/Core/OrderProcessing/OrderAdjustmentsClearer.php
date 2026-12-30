@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\OrderProcessing;
 
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
+class_exists(\Sylius\Core\OrderProcessing\OrderAdjustmentsClearer::class);
 
-final class OrderAdjustmentsClearer implements OrderProcessorInterface
-{
-    /** @param string[] $adjustmentsToRemove */
-    public function __construct(private array $adjustmentsToRemove)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\OrderProcessing\OrderAdjustmentsClearer" instead. */
+    final class OrderAdjustmentsClearer extends \Sylius\Core\OrderProcessing\OrderAdjustmentsClearer
     {
-    }
-
-    public function process(OrderInterface $order): void
-    {
-        if (!$order->canBeProcessed()) {
-            return;
-        }
-
-        foreach ($this->adjustmentsToRemove as $type) {
-            $order->removeAdjustmentsRecursively($type);
-        }
     }
 }

@@ -16,7 +16,7 @@ Sylius\Component\Taxation\Model\TaxCategory:
         name: Tax Category <current()>
         description: <sentence(6)>
 
-Sylius\Component\Core\Model\TaxRate:
+Sylius\Core\Model\TaxRate:
     sales_tax:
         code: sales_tax
         name: "Sales Tax 20\\%"

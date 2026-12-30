@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     channel_web:
         code: 'WEB'
         name: 'Web Channel'
@@ -30,7 +30,7 @@ Sylius\Component\Locale\Model\Locale:
     locale_en:
         code: 'en_US'
 
-Sylius\Component\Core\Model\Product:
+Sylius\Core\Model\Product:
     product_in_web_channel:
         code: 'MUG'
         channels: ['@channel_web']
@@ -40,7 +40,7 @@ Sylius\Component\Core\Model\Product:
         channels: ['@channel_mobile']
         currentLocale: 'en_US'
 
-Sylius\Component\Core\Model\ProductTranslation:
+Sylius\Core\Model\ProductTranslation:
     product_translation_mug_en:
         slug: 'mug'
         locale: 'en_US'

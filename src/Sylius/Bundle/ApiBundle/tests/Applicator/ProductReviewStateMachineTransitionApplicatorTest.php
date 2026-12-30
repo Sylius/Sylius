@@ -19,8 +19,8 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\ApiBundle\Applicator\ProductReviewStateMachineTransitionApplicator;
 use Sylius\Bundle\ApiBundle\Exception\StateMachineTransitionFailedException;
-use Sylius\Component\Core\ProductReviewTransitions;
 use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Core\ProductReviewTransitions;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductReviewStateMachineTransitionApplicatorTest extends TestCase

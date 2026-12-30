@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Behat\Element\Admin\Taxon;
 
 use Sylius\Behat\Element\Admin\Crud\FormElementInterface as BaseFormElementInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
+use Sylius\Core\Model\TaxonInterface;
 
 interface FormElementInterface extends BaseFormElementInterface
 {

@@ -16,10 +16,10 @@ namespace Sylius\Behat\Context\Domain;
 use Behat\Behat\Context\Context;
 use Behat\Step\Then;
 use Behat\Step\When;
-use Sylius\Bundle\CoreBundle\PriceHistory\Remover\ChannelPricingLogEntriesRemoverInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Product\Resolver\ProductVariantResolverInterface;
+use Sylius\Core\Model\ChannelPricingInterface;
+use Sylius\Core\Model\ProductInterface;
+use Sylius\Core\PriceHistory\Remover\ChannelPricingLogEntriesRemoverInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Webmozart\Assert\Assert;
 

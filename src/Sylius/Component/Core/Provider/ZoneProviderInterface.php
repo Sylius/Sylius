@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Provider;
 
-use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Core\Model\OrderInterface;
+interface_exists(\Sylius\Core\Provider\ZoneProviderInterface::class);
 
-interface ZoneProviderInterface
-{
-    public function getZone(OrderInterface $order): ?ZoneInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Provider\ZoneProviderInterface" instead. */
+    interface ZoneProviderInterface extends \Sylius\Core\Provider\ZoneProviderInterface
+    {
+    }
 }

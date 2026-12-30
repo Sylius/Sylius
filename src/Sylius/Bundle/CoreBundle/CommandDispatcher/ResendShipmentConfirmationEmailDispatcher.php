@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CommandDispatcher;
 
-use Sylius\Bundle\CoreBundle\Command\ResendShipmentConfirmationEmail;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Symfony\Component\Messenger\MessageBusInterface;
+class_exists(\Sylius\Core\Symfony\CommandDispatcher\ResendShipmentConfirmationEmailDispatcher::class);
 
-final class ResendShipmentConfirmationEmailDispatcher implements ResendShipmentConfirmationEmailDispatcherInterface
-{
-    public function __construct(private MessageBusInterface $messageBus)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\CommandDispatcher\ResendShipmentConfirmationEmailDispatcher" instead. */
+    final class ResendShipmentConfirmationEmailDispatcher extends \Sylius\Core\Symfony\CommandDispatcher\ResendShipmentConfirmationEmailDispatcher
     {
-    }
-
-    public function dispatch(ShipmentInterface $shipment): void
-    {
-        $this->messageBus->dispatch(new ResendShipmentConfirmationEmail($shipment->getId()));
     }
 }

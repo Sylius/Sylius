@@ -16,9 +16,9 @@ namespace Sylius\Tests\Functional;
 use Fidry\AliceDataFixtures\LoaderInterface;
 use Fidry\AliceDataFixtures\Persistence\PurgeMode;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Announcer\CatalogPromotionRemovalAnnouncerInterface;
-use Sylius\Component\Core\Model\CatalogPromotion;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
+use Sylius\Core\CatalogPromotion\Announcer\CatalogPromotionRemovalAnnouncerInterface;
+use Sylius\Core\Model\CatalogPromotion;
+use Sylius\Core\Model\CatalogPromotionInterface;
 
 final class CatalogPromotionRemovalAnnouncerTest extends AbstractWebTestCase
 {

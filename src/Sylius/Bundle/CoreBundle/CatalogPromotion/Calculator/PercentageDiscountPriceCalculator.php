@@ -13,36 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Calculator;
 
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+class_exists(\Sylius\Core\CatalogPromotion\Calculator\PercentageDiscountPriceCalculator::class);
 
-final class PercentageDiscountPriceCalculator implements ActionBasedPriceCalculatorInterface
-{
-    public const TYPE = 'percentage_discount';
-
-    public function supports(CatalogPromotionActionInterface $action): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Calculator\PercentageDiscountPriceCalculator" instead. */
+    final class PercentageDiscountPriceCalculator extends \Sylius\Core\CatalogPromotion\Calculator\PercentageDiscountPriceCalculator
     {
-        return $action->getType() === self::TYPE;
-    }
-
-    public function calculate(ChannelPricingInterface $channelPricing, CatalogPromotionActionInterface $action): int
-    {
-        $price = (int) round($channelPricing->getPrice() - ($channelPricing->getPrice() * $action->getConfiguration()['amount']));
-
-        $minimumPrice = $this->provideMinimumPrice($channelPricing);
-        if ($price < $minimumPrice) {
-            return $minimumPrice;
-        }
-
-        return $price;
-    }
-
-    private function provideMinimumPrice(ChannelPricingInterface $channelPricing): int
-    {
-        if ($channelPricing->getMinimumPrice() <= 0) {
-            return 0;
-        }
-
-        return $channelPricing->getMinimumPrice();
     }
 }

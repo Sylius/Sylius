@@ -1,4 +1,4 @@
-Sylius\Component\Core\Model\Channel:
+Sylius\Core\Model\Channel:
     gb_web_channel:
         code: "WEB_GB"
         name: "Great Britain Channel"
@@ -13,7 +13,7 @@ Sylius\Component\Core\Model\Channel:
         taxCalculationStrategy: "order_items_based"
         channelPriceHistoryConfig: '@web_price_history_config'
 
-Sylius\Component\Core\Model\ChannelPriceHistoryConfig:
+Sylius\Core\Model\ChannelPriceHistoryConfig:
     web_price_history_config:
         lowestPriceForDiscountedProductsCheckingPeriod: 25
         lowestPriceForDiscountedProductsVisible: false
@@ -117,7 +117,7 @@ Sylius\Component\Taxonomy\Model\TaxonTranslation:
         description: "Einige Beschreibung Lorem ipsum dolor sit amet."
         translatable: "@brand_taxon"
 
-Sylius\Component\Core\Model\Taxon:
+Sylius\Core\Model\Taxon:
     category_taxon:
         code: "CATEGORY"
         currentLocale: "en_US"
@@ -164,7 +164,7 @@ Sylius\Component\Core\Model\Taxon:
         currentLocale: "en_US"
         translations: ["@en_us_yet_another_taxon_translation"]
 
-Sylius\Component\Core\Model\TaxonImage:
+Sylius\Core\Model\TaxonImage:
     category_taxon_thumbnail:
         type: "thumbnail"
         path: "/category.jpeg"

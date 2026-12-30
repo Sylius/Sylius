@@ -1,6 +1,6 @@
 {% import '@SyliusAdmin/shared/helper/money.html.twig' as money %}
 
-{% set unit_promotion_adjustment = constant('Sylius\\Component\\Core\\Model\\AdjustmentInterface::ORDER_UNIT_PROMOTION_ADJUSTMENT') %}
+{% set unit_promotion_adjustment = constant('Sylius\\Core\\Model\\AdjustmentInterface::ORDER_UNIT_PROMOTION_ADJUSTMENT') %}
 
 {% set order = hookable_metadata.context.resource %}
 {% set item = hookable_metadata.context.item %}

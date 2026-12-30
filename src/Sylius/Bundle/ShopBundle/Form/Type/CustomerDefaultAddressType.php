@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Type;
 
-use Sylius\Bundle\CoreBundle\Form\Type\Customer\CustomerDefaultAddressType as BaseCustomerDefaultAddressType;
+use Sylius\Core\Symfony\Form\Type\Customer\CustomerDefaultAddressType as BaseCustomerDefaultAddressType;
 use Symfony\Component\Form\AbstractType;
 
 final class CustomerDefaultAddressType extends AbstractType

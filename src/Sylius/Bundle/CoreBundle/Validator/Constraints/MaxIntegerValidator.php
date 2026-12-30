@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\MaxIntegerValidator::class);
 
-final class MaxIntegerValidator extends ConstraintValidator
-{
-    public function __construct(private int $maxInt)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\MaxIntegerValidator" instead. */
+    final class MaxIntegerValidator extends \Sylius\Core\Symfony\Validator\Constraints\MaxIntegerValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        Assert::isInstanceOf($constraint, MaxInteger::class);
-
-        if ($value >= $this->maxInt) {
-            $this->context->buildViolation($constraint->message)
-                ->setParameter('{{ compared_value }}', (string) $this->maxInt)
-                ->addViolation()
-            ;
-        }
     }
 }

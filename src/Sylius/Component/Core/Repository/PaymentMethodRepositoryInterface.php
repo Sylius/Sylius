@@ -13,20 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Repository\PaymentMethodRepositoryInterface as BasePaymentMethodRepositoryInterface;
+interface_exists(\Sylius\Core\Repository\PaymentMethodRepositoryInterface::class);
 
-/**
- * @template T of PaymentMethodInterface
- *
- * @extends BasePaymentMethodRepositoryInterface<T>
- */
-interface PaymentMethodRepositoryInterface extends BasePaymentMethodRepositoryInterface
-{
-    public function createListQueryBuilder(string $locale): QueryBuilder;
-
-    /** @return T[] */
-    public function findEnabledForChannel(ChannelInterface $channel): array;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Repository\PaymentMethodRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Core\Model\PaymentMethodInterface
+     *
+     * @extends \Sylius\Core\Repository\PaymentMethodRepositoryInterface<T>
+     */
+    interface PaymentMethodRepositoryInterface extends \Sylius\Core\Repository\PaymentMethodRepositoryInterface
+    {
+    }
 }

@@ -13,83 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Doctrine\ORM\Query\Expr\Join;
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\ProductBundle\Doctrine\ORM\ProductVariantRepository as BaseProductVariantRepository;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Core\Repository\ProductVariantRepositoryInterface;
+class_exists(\Sylius\Core\Doctrine\ORM\ProductVariantRepository::class);
 
-/**
- * @template T of ProductVariantInterface
- *
- * @extends BaseProductVariantRepository<T>
- *
- * @implements ProductVariantRepositoryInterface<T>
- */
-class ProductVariantRepository extends BaseProductVariantRepository implements ProductVariantRepositoryInterface
-{
-    public function createInventoryListQueryBuilder(string $locale): QueryBuilder
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\ProductVariantRepository" instead.
+     *
+     * @template T of \Sylius\Core\Model\ProductVariantInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\ProductVariantRepository<T>
+     */
+    class ProductVariantRepository extends \Sylius\Core\Doctrine\ORM\ProductVariantRepository
     {
-        return $this->createQueryBuilder('o')
-            ->addSelect('translation', 'product', 'productTranslation')
-            ->leftJoin('o.translations', 'translation', 'WITH', 'translation.locale = :locale')
-            ->innerJoin('o.product', 'product')
-            ->leftJoin('product.translations', 'productTranslation', 'WITH', 'productTranslation.locale = :locale')
-            ->andWhere('o.tracked = :tracked')
-            ->setParameter('locale', $locale)
-            ->setParameter('tracked', true)
-        ;
-    }
-
-    public function findByTaxon(TaxonInterface $taxon): array
-    {
-        return $this
-            ->createQueryBuilder('variant')
-            ->innerJoin('variant.product', 'product')
-            ->innerJoin('product.productTaxons', 'productTaxon')
-            ->andWhere('productTaxon.taxon = :taxon')
-            ->setParameter('taxon', $taxon)
-            ->getQuery()
-            ->getResult()
-        ;
-    }
-
-    public function createCatalogPromotionListQueryBuilder(
-        string $locale,
-        CatalogPromotionInterface $catalogPromotion,
-    ): QueryBuilder {
-        return $this->createQueryBuilder('o')
-            ->leftJoin('o.translations', 'translation', 'WITH', 'translation.locale = :locale')
-            ->leftJoin('o.channelPricings', 'channelPricing')
-            ->innerJoin('channelPricing.appliedPromotions', 'appliedPromotion', 'WITH', 'appliedPromotion = :catalogPromotion')
-            ->setParameter('catalogPromotion', $catalogPromotion)
-            ->setParameter('locale', $locale)
-        ;
-    }
-
-    public function countByProductOptionValueId(mixed $id): int
-    {
-        return (int) $this->createQueryBuilder('o')
-            ->select('COUNT(o.id)')
-            ->innerJoin('o.optionValues', 'optionValue', Join::WITH, 'optionValue.id = :id')
-            ->setParameter('id', $id)
-            ->getQuery()
-            ->getSingleScalarResult()
-        ;
-    }
-
-    public function countTrackedOutOfStock(): int
-    {
-        return $this->createQueryBuilder('o')
-            ->select('COUNT(o.id)')
-            ->andWhere('o.tracked = :tracked')
-            ->andWhere('o.onHand = :onHand')
-            ->setParameter('tracked', true)
-            ->setParameter('onHand', 0)
-            ->getQuery()
-            ->getSingleScalarResult()
-        ;
     }
 }

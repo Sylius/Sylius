@@ -28,9 +28,9 @@ use Sylius\Behat\Page\Shop\Account\Order\ShowPageInterface;
 use Sylius\Behat\Page\Shop\Account\ProfileUpdatePageInterface;
 use Sylius\Behat\Service\NotificationCheckerInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
+use Sylius\Core\Formatter\StringInflector;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class AccountContext implements Context

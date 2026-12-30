@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Applicator;
 
-use Sylius\Component\Core\Model\ShippingMethodInterface;
+use Sylius\Core\Model\ShippingMethodInterface;
 
 interface ArchivingShippingMethodApplicatorInterface
 {

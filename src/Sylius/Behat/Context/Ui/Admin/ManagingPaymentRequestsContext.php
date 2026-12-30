@@ -20,9 +20,9 @@ use Sylius\Behat\Page\Admin\Payment\PaymentRequest\IndexPageInterface;
 use Sylius\Behat\Page\Admin\Payment\PaymentRequest\ShowPageInterface;
 use Sylius\Behat\Service\SharedSecurityServiceInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
+use Sylius\Core\Model\OrderInterface;
+use Sylius\Core\Model\PaymentMethodInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingPaymentRequestsContext implements Context

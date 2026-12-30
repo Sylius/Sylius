@@ -13,6 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\SectionResolver;
 
-final class SectionCannotBeResolvedException extends \RuntimeException
-{
+class_exists(\Sylius\Core\SectionResolver\SectionCannotBeResolvedException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\SectionResolver\SectionCannotBeResolvedException" instead. */
+    final class SectionCannotBeResolvedException extends \Sylius\Core\SectionResolver\SectionCannotBeResolvedException
+    {
+    }
 }

@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\Order;
 
-use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Core\Promotion\Modifier\OrderPromotionsUsageModifierInterface;
-use Symfony\Component\Workflow\Event\CompletedEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\Workflow\Order\IncrementPromotionUsagesListener::class);
 
-final class IncrementPromotionUsagesListener
-{
-    public function __construct(private OrderPromotionsUsageModifierInterface $orderPromotionsUsageModifier)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\Workflow\Order\IncrementPromotionUsagesListener" instead. */
+    final class IncrementPromotionUsagesListener extends \Sylius\Core\Symfony\EventListener\Workflow\Order\IncrementPromotionUsagesListener
     {
-    }
-
-    public function __invoke(CompletedEvent $event): void
-    {
-        /** @var OrderInterface $order */
-        $order = $event->getSubject();
-        Assert::isInstanceOf($order, OrderInterface::class);
-
-        $this->orderPromotionsUsageModifier->increment($order);
     }
 }

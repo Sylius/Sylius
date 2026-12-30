@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\Applicator;
 
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Promotion\Model\CatalogPromotionActionInterface;
+interface_exists(\Sylius\Core\CatalogPromotion\Applicator\ActionBasedDiscountApplicatorInterface::class);
 
-interface ActionBasedDiscountApplicatorInterface
-{
-    public function applyDiscountOnChannelPricing(
-        CatalogPromotionInterface $catalogPromotion,
-        CatalogPromotionActionInterface $action,
-        ChannelPricingInterface $channelPricing,
-    ): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\Applicator\ActionBasedDiscountApplicatorInterface" instead. */
+    interface ActionBasedDiscountApplicatorInterface extends \Sylius\Core\CatalogPromotion\Applicator\ActionBasedDiscountApplicatorInterface
+    {
+    }
 }

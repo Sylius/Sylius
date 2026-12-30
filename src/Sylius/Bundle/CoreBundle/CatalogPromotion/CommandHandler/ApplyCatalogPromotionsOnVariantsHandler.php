@@ -13,39 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\CatalogPromotion\CommandHandler;
 
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Applicator\CatalogPromotionApplicatorInterface;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Command\ApplyCatalogPromotionsOnVariants;
-use Sylius\Bundle\CoreBundle\CatalogPromotion\Processor\CatalogPromotionClearerInterface;
-use Sylius\Bundle\PromotionBundle\Provider\EligibleCatalogPromotionsProviderInterface;
-use Sylius\Component\Core\Model\CatalogPromotionInterface;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Core\Repository\ProductVariantRepositoryInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\CatalogPromotion\CommandHandler\ApplyCatalogPromotionsOnVariantsHandler::class);
 
-final class ApplyCatalogPromotionsOnVariantsHandler
-{
-    /** @param EligibleCatalogPromotionsProviderInterface<CatalogPromotionInterface> $catalogPromotionsProvider */
-    public function __construct(
-        private EligibleCatalogPromotionsProviderInterface $catalogPromotionsProvider,
-        private CatalogPromotionApplicatorInterface $catalogPromotionApplicator,
-        private ProductVariantRepositoryInterface $productVariantRepository,
-        private CatalogPromotionClearerInterface $clearer,
-    ) {
-    }
-
-    public function __invoke(ApplyCatalogPromotionsOnVariants $updateVariants): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\CatalogPromotion\CommandHandler\ApplyCatalogPromotionsOnVariantsHandler" instead. */
+    final class ApplyCatalogPromotionsOnVariantsHandler extends \Sylius\Core\CatalogPromotion\CommandHandler\ApplyCatalogPromotionsOnVariantsHandler
     {
-        $catalogPromotions = $this->catalogPromotionsProvider->provide();
-
-        $variants = $this->productVariantRepository->findByCodes($updateVariants->variantsCodes);
-
-        foreach ($variants as $variant) {
-            Assert::isInstanceOf($variant, ProductVariantInterface::class);
-            $this->clearer->clearVariant($variant);
-
-            foreach ($catalogPromotions as $promotion) {
-                $this->catalogPromotionApplicator->applyOnVariant($variant, $promotion);
-            }
-        }
     }
 }

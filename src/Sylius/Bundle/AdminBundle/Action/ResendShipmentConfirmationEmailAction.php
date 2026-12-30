@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Action;
 
-use Sylius\Bundle\CoreBundle\CommandDispatcher\ResendShipmentConfirmationEmailDispatcherInterface;
-use Sylius\Bundle\CoreBundle\Provider\FlashBagProvider;
-use Sylius\Component\Core\Model\ShipmentInterface;
-use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\CommandDispatcher\ResendShipmentConfirmationEmailDispatcherInterface;
+use Sylius\Core\Model\ShipmentInterface;
+use Sylius\Core\Repository\ShipmentRepositoryInterface;
+use Sylius\Core\Symfony\Provider\FlashBagProvider;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;

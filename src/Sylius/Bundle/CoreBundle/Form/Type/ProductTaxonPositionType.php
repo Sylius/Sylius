@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Core\Symfony\Form\Type\ProductTaxonPositionType::class);
 
-final class ProductTaxonPositionType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Form\Type\ProductTaxonPositionType" instead. */
+    final class ProductTaxonPositionType extends \Sylius\Core\Symfony\Form\Type\ProductTaxonPositionType
     {
-        $builder
-            ->add('id', IntegerType::class)
-            ->add('position', IntegerType::class)
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_taxon_position';
     }
 }

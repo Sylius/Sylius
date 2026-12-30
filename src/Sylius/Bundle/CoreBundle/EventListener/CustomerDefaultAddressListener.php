@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Sylius\Component\Core\Model\AddressInterface;
-use Sylius\Component\Core\Model\Customer;
-use Sylius\Resource\Symfony\EventDispatcher\GenericEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Doctrine\EventListener\CustomerDefaultAddressListener::class);
 
-final class CustomerDefaultAddressListener
-{
-    public function preCreate(GenericEvent $event): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\EventListener\CustomerDefaultAddressListener" instead. */
+    final class CustomerDefaultAddressListener extends \Sylius\Core\Doctrine\EventListener\CustomerDefaultAddressListener
     {
-        $address = $event->getSubject();
-
-        /** @var AddressInterface $address */
-        Assert::isInstanceOf($address, AddressInterface::class);
-
-        $this->setAddressAsDefault($address);
-    }
-
-    private function setAddressAsDefault(AddressInterface $address): void
-    {
-        if (null !== $address->getId()) {
-            return;
-        }
-
-        /** @var Customer|null $customer */
-        $customer = $address->getCustomer();
-
-        if (null !== $customer && null === $customer->getDefaultAddress()) {
-            $customer->setDefaultAddress($address);
-        }
     }
 }

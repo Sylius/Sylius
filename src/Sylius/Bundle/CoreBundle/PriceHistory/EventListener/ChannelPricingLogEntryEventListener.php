@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\PriceHistory\EventListener;
 
-use Doctrine\Persistence\Event\LifecycleEventArgs;
-use Sylius\Bundle\CoreBundle\PriceHistory\Processor\ProductLowestPriceBeforeDiscountProcessorInterface;
-use Sylius\Component\Core\Model\ChannelPricingInterface;
-use Sylius\Component\Core\Model\ChannelPricingLogEntryInterface;
+class_exists(\Sylius\Core\PriceHistory\EventListener\ChannelPricingLogEntryEventListener::class);
 
-final class ChannelPricingLogEntryEventListener
-{
-    public function __construct(private ProductLowestPriceBeforeDiscountProcessorInterface $lowestPriceProcessor)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\PriceHistory\EventListener\ChannelPricingLogEntryEventListener" instead. */
+    final class ChannelPricingLogEntryEventListener extends \Sylius\Core\PriceHistory\EventListener\ChannelPricingLogEntryEventListener
     {
-    }
-
-    public function postPersist(LifecycleEventArgs $event): void
-    {
-        /** @var ChannelPricingLogEntryInterface $entity */
-        $entity = $event->getObject();
-
-        if (!$entity instanceof ChannelPricingLogEntryInterface) {
-            return;
-        }
-
-        /** @var ChannelPricingInterface $channelPricing */
-        $channelPricing = $entity->getChannelPricing();
-
-        $this->lowestPriceProcessor->process($channelPricing);
     }
 }

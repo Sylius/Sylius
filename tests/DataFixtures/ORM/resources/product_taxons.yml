@@ -1,8 +1,8 @@
-Sylius\Component\Core\Model\Taxon:
+Sylius\Core\Model\Taxon:
     mugs:
         code: "mugs"
 
-Sylius\Component\Core\Model\ProductTaxon:
+Sylius\Core\Model\ProductTaxon:
     productTaxon1:
         product: "@product1"
         taxon: "@mugs"

@@ -13,42 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Doctrine\Common\Collections\Collection;
-use Sylius\Component\Customer\Model\CustomerInterface as BaseCustomerInterface;
-use Sylius\Component\User\Model\UserAwareInterface;
-use Sylius\Component\User\Model\UserInterface;
+interface_exists(\Sylius\Core\Model\CustomerInterface::class);
 
-interface CustomerInterface extends BaseCustomerInterface, UserAwareInterface, ProductReviewerInterface
-{
-    /**
-     * @return Collection<array-key, OrderInterface>
-     */
-    public function getOrders(): Collection;
-
-    public function getDefaultAddress(): ?AddressInterface;
-
-    public function setDefaultAddress(?AddressInterface $defaultAddress): void;
-
-    public function addAddress(AddressInterface $address): void;
-
-    public function removeAddress(AddressInterface $address): void;
-
-    public function hasAddress(AddressInterface $address): bool;
-
-    /**
-     * @return Collection<array-key, AddressInterface>
-     */
-    public function getAddresses(): Collection;
-
-    public function hasUser(): bool;
-
-    /**
-     * @return ShopUserInterface|UserInterface|null
-     */
-    public function getUser(): ?UserInterface;
-
-    /**
-     * @param ShopUserInterface|UserInterface|null $user
-     */
-    public function setUser(?UserInterface $user): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Model\CustomerInterface" instead. */
+    interface CustomerInterface extends \Sylius\Core\Model\CustomerInterface
+    {
+    }
 }

@@ -21,9 +21,9 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Doctrine\ORM\QueryExtension\Common\RestrictingFilterEagerLoadingExtension;
-use Sylius\Component\Core\Model\Order;
-use Sylius\Component\Core\Model\Product;
-use Sylius\Component\Core\Model\ProductReview;
+use Sylius\Core\Model\Order;
+use Sylius\Core\Model\Product;
+use Sylius\Core\Model\ProductReview;
 
 #[AllowMockObjectsWithoutExpectations]
 final class RestrictingFilterEagerLoadingExtensionTest extends TestCase

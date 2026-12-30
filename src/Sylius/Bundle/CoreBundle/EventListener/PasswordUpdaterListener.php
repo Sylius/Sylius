@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\EventListener;
 
-use Sylius\Bundle\UserBundle\EventListener\PasswordUpdaterListener as BasePasswordUpdaterListener;
-use Sylius\Component\Core\Model\CustomerInterface;
-use Symfony\Component\EventDispatcher\GenericEvent;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\EventListener\PasswordUpdaterListener::class);
 
-final class PasswordUpdaterListener extends BasePasswordUpdaterListener
-{
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function customerUpdateEvent(GenericEvent $event): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\EventListener\PasswordUpdaterListener" instead. */
+    final class PasswordUpdaterListener extends \Sylius\Core\Symfony\EventListener\PasswordUpdaterListener
     {
-        $customer = $event->getSubject();
-
-        /** @var CustomerInterface $customer */
-        Assert::isInstanceOf($customer, CustomerInterface::class);
-
-        $user = $customer->getUser();
-        if (null !== $user) {
-            $this->updatePassword($user);
-        }
     }
 }

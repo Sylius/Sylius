@@ -13,37 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Validator\Constraints;
 
-use Symfony\Component\HttpFoundation\File\File;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Core\Symfony\Validator\Constraints\AllowedImageMimeTypesValidator::class);
 
-class AllowedImageMimeTypesValidator extends ConstraintValidator
-{
-    /**
-     * @param array<string> $allowedMimeTypes
-     */
-    public function __construct(private readonly array $allowedMimeTypes)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Core\Symfony\Validator\Constraints\AllowedImageMimeTypesValidator" instead. */
+    class AllowedImageMimeTypesValidator extends \Sylius\Core\Symfony\Validator\Constraints\AllowedImageMimeTypesValidator
     {
-    }
-
-    public function validate(mixed $value, Constraint $constraint): void
-    {
-        if (null === $value) {
-            return;
-        }
-
-        Assert::isInstanceOf($value, File::class);
-        Assert::isInstanceOf($constraint, AllowedImageMimeTypes::class);
-
-        // A failed upload has no file to read the MIME type from; the Image constraint reports the error
-        if ($value instanceof UploadedFile && !$value->isValid()) {
-            return;
-        }
-
-        if (!in_array($value->getMimeType(), $this->allowedMimeTypes, true)) {
-            $this->context->buildViolation($constraint->message, ['%types%' => implode(', ', $this->allowedMimeTypes)])->addViolation();
-        }
     }
 }

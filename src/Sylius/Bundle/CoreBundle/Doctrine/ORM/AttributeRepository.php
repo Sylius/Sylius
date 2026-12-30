@@ -13,32 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Mapping\ClassMetadata;
-use Sylius\Bundle\AttributeBundle\Doctrine\ORM\AttributeRepository as BaseAttributeRepository;
-use Sylius\Component\Attribute\Model\AttributeInterface;
-use SyliusLabs\AssociationHydrator\AssociationHydrator;
+class_exists(\Sylius\Core\Doctrine\ORM\AttributeRepository::class);
 
-/**
- * @template T of AttributeInterface
- */
-class AttributeRepository extends BaseAttributeRepository
-{
-    protected AssociationHydrator $associationHydrator;
-
-    public function __construct(EntityManagerInterface $entityManager, ClassMetadata $class)
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Core\Doctrine\ORM\AttributeRepository" instead.
+     *
+     * @template T of \Sylius\Component\Attribute\Model\AttributeInterface
+     *
+     * @extends \Sylius\Core\Doctrine\ORM\AttributeRepository<T>
+     */
+    class AttributeRepository extends \Sylius\Core\Doctrine\ORM\AttributeRepository
     {
-        parent::__construct($entityManager, $class);
-
-        $this->associationHydrator = new AssociationHydrator($entityManager, $class);
-    }
-
-    public function findAll(): array
-    {
-        $attributes = parent::findAll();
-
-        $this->associationHydrator->hydrateAssociation($attributes, 'translations');
-
-        return $attributes;
     }
 }
