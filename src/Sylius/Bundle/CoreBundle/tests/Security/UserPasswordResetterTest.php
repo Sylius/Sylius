@@ -18,10 +18,10 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\Security\UserPasswordResetter;
 use Sylius\Bundle\CoreBundle\Security\UserPasswordResetterInterface;
-use Sylius\Bundle\UserBundle\Exception\UserNotFoundException;
-use Sylius\Component\User\Model\UserInterface;
-use Sylius\Component\User\Repository\UserRepositoryInterface;
-use Sylius\Component\User\Security\PasswordUpdaterInterface;
+use Sylius\User\Exception\UserNotFoundException;
+use Sylius\User\Model\UserInterface;
+use Sylius\User\Repository\UserRepositoryInterface;
+use Sylius\User\Security\PasswordUpdaterInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class UserPasswordResetterTest extends TestCase

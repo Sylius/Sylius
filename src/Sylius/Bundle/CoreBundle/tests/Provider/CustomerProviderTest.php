@@ -20,7 +20,7 @@ use Sylius\Bundle\CoreBundle\Provider\CustomerProvider;
 use Sylius\Component\Core\Exception\CustomerNotFoundException;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Repository\CustomerRepositoryInterface;
-use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;
+use Sylius\User\Canonicalizer\CanonicalizerInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CustomerProviderTest extends TestCase

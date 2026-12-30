@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\User\Security\Generator;
+namespace Tests\Sylius\User\Security\Generator;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\User\Security\Checker\UniquenessCheckerInterface;
-use Sylius\Component\User\Security\Generator\GeneratorInterface;
-use Sylius\Component\User\Security\Generator\UniqueTokenGenerator;
 use Sylius\Resource\Generator\RandomnessGeneratorInterface;
+use Sylius\User\Security\Checker\UniquenessCheckerInterface;
+use Sylius\User\Security\Generator\GeneratorInterface;
+use Sylius\User\Security\Generator\UniqueTokenGenerator;
 
 #[AllowMockObjectsWithoutExpectations]
 final class UniqueTokenGeneratorTest extends TestCase

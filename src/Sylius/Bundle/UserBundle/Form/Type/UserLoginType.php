@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Form\Type;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\PasswordType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\User\Symfony\Form\Type\UserLoginType::class);
 
-final class UserLoginType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\Form\Type\UserLoginType" instead. */
+    final class UserLoginType extends \Sylius\User\Symfony\Form\Type\UserLoginType
     {
-        $builder
-            ->add('_username', TextType::class, [
-                'label' => 'sylius.form.user.email',
-            ])
-            ->add('_password', PasswordType::class, [
-                'label' => 'sylius.form.user.password.label',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_user_security_login';
     }
 }

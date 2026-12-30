@@ -17,7 +17,7 @@ use Behat\Behat\Context\Context;
 use Behat\Step\Then;
 use Behat\Step\When;
 use Sylius\Component\Core\Model\AdminUserInterface;
-use Sylius\Component\User\Repository\UserRepositoryInterface;
+use Sylius\User\Repository\UserRepositoryInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\HttpKernel\KernelInterface;

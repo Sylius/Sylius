@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Authentication;
 
-use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
-use Symfony\Component\Security\Http\Authentication\DefaultAuthenticationSuccessHandler;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\User\Symfony\Authentication\AuthenticationSuccessHandler::class);
 
-final class AuthenticationSuccessHandler extends DefaultAuthenticationSuccessHandler
-{
-    public function onAuthenticationSuccess(Request $request, TokenInterface $token): Response
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\Authentication\AuthenticationSuccessHandler" instead. */
+    final class AuthenticationSuccessHandler extends \Sylius\User\Symfony\Authentication\AuthenticationSuccessHandler
     {
-        if ($request->isXmlHttpRequest()) {
-            $user = $token->getUser();
-            Assert::notNull($user);
-            Assert::methodExists($user, 'getUsername');
-
-            return new JsonResponse(['success' => true, 'username' => $user->getUsername()]);
-        }
-
-        return parent::onAuthenticationSuccess($request, $token);
     }
 }

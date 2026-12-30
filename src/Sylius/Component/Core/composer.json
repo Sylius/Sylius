@@ -51,7 +51,7 @@
         "sylius/state-machine-abstraction": "^2.0",
         "sylius/taxation": "^2.0",
         "sylius/taxonomy": "^2.0",
-        "sylius/user": "^2.0",
+        "sylius/user": "^2.4",
         "symfony/http-client": "^6.4 || ^7.4 || ^8.0",
         "symfony/http-foundation": "^6.4 || ^7.4 || ^8.0",
         "symfony/mime": "^6.4 || ^7.4 || ^8.0",

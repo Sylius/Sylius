@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Security;
 
-use Sylius\Bundle\UserBundle\Exception\UserNotFoundException;
-use Sylius\Component\User\Model\UserInterface;
-use Sylius\Component\User\Repository\UserRepositoryInterface;
-use Sylius\Component\User\Security\PasswordUpdaterInterface;
+use Sylius\User\Exception\UserNotFoundException;
+use Sylius\User\Model\UserInterface;
+use Sylius\User\Repository\UserRepositoryInterface;
+use Sylius\User\Security\PasswordUpdaterInterface;
 
 final readonly class UserPasswordResetter implements UserPasswordResetterInterface
 {

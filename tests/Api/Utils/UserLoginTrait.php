@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Utils;
 
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
-use Sylius\Component\User\Repository\UserRepositoryInterface;
+use Sylius\User\Repository\UserRepositoryInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 trait UserLoginTrait

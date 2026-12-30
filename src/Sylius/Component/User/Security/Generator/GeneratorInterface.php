@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\User\Security\Generator;
 
-interface GeneratorInterface
-{
-    public function generate(): string;
+interface_exists(\Sylius\User\Security\Generator\GeneratorInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Security\Generator\GeneratorInterface" instead. */
+    interface GeneratorInterface extends \Sylius\User\Security\Generator\GeneratorInterface
+    {
+    }
 }

@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Event;
 
-use Sylius\Component\User\Model\UserInterface;
-use Symfony\Contracts\EventDispatcher\Event;
+class_exists(\Sylius\User\Symfony\Event\UserEvent::class);
 
-class UserEvent extends Event
-{
-    public function __construct(private UserInterface $user)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\Event\UserEvent" instead. */
+    class UserEvent extends \Sylius\User\Symfony\Event\UserEvent
     {
-    }
-
-    public function getUser(): UserInterface
-    {
-        return $this->user;
     }
 }

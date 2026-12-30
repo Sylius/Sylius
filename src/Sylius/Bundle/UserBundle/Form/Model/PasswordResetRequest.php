@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Form\Model;
 
-class PasswordResetRequest
-{
-    private ?string $email = null;
+class_exists(\Sylius\User\Symfony\Form\Model\PasswordResetRequest::class);
 
-    public function getEmail(): ?string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\Form\Model\PasswordResetRequest" instead. */
+    class PasswordResetRequest extends \Sylius\User\Symfony\Form\Model\PasswordResetRequest
     {
-        return $this->email;
-    }
-
-    public function setEmail(?string $email): void
-    {
-        $this->email = $email;
     }
 }

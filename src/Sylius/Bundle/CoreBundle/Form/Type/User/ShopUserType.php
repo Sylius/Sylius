@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Form\Type\User;
 
-use Sylius\Bundle\UserBundle\Form\Type\UserType;
+use Sylius\User\Symfony\Form\Type\UserType;
 use Symfony\Component\Form\FormBuilderInterface;
 
 final class ShopUserType extends UserType

@@ -17,7 +17,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\Validator\Initializer\CustomerInitializer;
 use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;
+use Sylius\User\Canonicalizer\CanonicalizerInterface;
 use Symfony\Component\Validator\ObjectInitializerInterface;
 
 final class CustomerInitializerTest extends TestCase

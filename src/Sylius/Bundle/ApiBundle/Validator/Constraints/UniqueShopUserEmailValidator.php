@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Validator\Constraints;
 
-use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;
-use Sylius\Component\User\Repository\UserRepositoryInterface;
+use Sylius\User\Canonicalizer\CanonicalizerInterface;
+use Sylius\User\Repository\UserRepositoryInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Webmozart\Assert\Assert;

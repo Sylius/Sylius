@@ -10,7 +10,7 @@ security:
             id: sylius.shop_user_provider.email_or_name_based
 
     password_hashers:
-        Sylius\Component\User\Model\UserInterface: argon2i
+        Sylius\User\Model\UserInterface: argon2i
     firewalls:
         dev:
             pattern:  ^/(_(profiler|wdt)|css|images|js)/

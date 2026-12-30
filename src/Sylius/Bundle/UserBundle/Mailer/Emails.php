@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Mailer;
 
-final class Emails
-{
-    public const RESET_PASSWORD_TOKEN = 'reset_password_token';
+class_exists(\Sylius\User\Mailer\Emails::class);
 
-    public const EMAIL_VERIFICATION_TOKEN = 'verification_token';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Mailer\Emails" instead. */
+    final class Emails extends \Sylius\User\Mailer\Emails
+    {
+    }
 }

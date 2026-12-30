@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\User\Model;
+namespace Tests\Sylius\User\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\User\Model\UserOAuth;
-use Sylius\Component\User\Model\UserOAuthInterface;
+use Sylius\User\Model\UserOAuth;
+use Sylius\User\Model\UserOAuthInterface;
 
 final class UserOAuthTest extends TestCase
 {

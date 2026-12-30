@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Form\Model;
 
-class PasswordReset
-{
-    private ?string $password = null;
+class_exists(\Sylius\User\Symfony\Form\Model\PasswordReset::class);
 
-    public function getPassword(): ?string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\Form\Model\PasswordReset" instead. */
+    class PasswordReset extends \Sylius\User\Symfony\Form\Model\PasswordReset
     {
-        return $this->password;
-    }
-
-    public function setPassword(?string $password): void
-    {
-        $this->password = $password;
     }
 }

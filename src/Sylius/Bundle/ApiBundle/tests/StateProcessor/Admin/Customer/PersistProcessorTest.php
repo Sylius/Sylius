@@ -24,7 +24,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\StateProcessor\Admin\Customer\PersistProcessor;
 use Sylius\Component\Core\Model\Customer;
 use Sylius\Component\Core\Model\ShopUser;
-use Sylius\Component\User\Security\PasswordUpdaterInterface;
+use Sylius\User\Security\PasswordUpdaterInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PersistProcessorTest extends TestCase

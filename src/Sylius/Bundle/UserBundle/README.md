@@ -1,6 +1,9 @@
 SyliusUserBundle
 ==================
 
+The classes of this bundle have moved to the `sylius/user` package, in the `Sylius\User\Symfony` and `Sylius\User` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 [**Symfony**](https://symfony.com) integration of Sylius User management component.
 
 Sylius

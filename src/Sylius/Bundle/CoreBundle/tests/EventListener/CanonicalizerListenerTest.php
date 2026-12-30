@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\EventListener\CanonicalizerListener;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\User\Canonicalizer\CanonicalizerInterface;
+use Sylius\User\Canonicalizer\CanonicalizerInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CanonicalizerListenerTest extends TestCase

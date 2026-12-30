@@ -1,3 +1,3 @@
 security:
     password_hashers:
-        Sylius\Component\User\Model\UserInterface: plaintext
+        Sylius\User\Model\UserInterface: plaintext

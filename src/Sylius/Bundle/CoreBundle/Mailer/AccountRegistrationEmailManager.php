@@ -15,7 +15,7 @@ namespace Sylius\Bundle\CoreBundle\Mailer;
 
 use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Mailer\Sender\SenderInterface;
-use Sylius\Component\User\Model\UserInterface;
+use Sylius\User\Model\UserInterface;
 
 class AccountRegistrationEmailManager implements AccountRegistrationEmailManagerInterface
 {

@@ -66,7 +66,7 @@ api_platform:
         Sylius\Bundle\ApiBundle\Exception\TranslationInDefaultLocaleCannotBeRemoved: 422
         Sylius\Bundle\ApiBundle\Exception\TranslationLocaleMismatchException: 422
         Sylius\Bundle\ApiBundle\Exception\CannotRemoveMenuTaxonException: 409
-        Sylius\Bundle\UserBundle\Exception\UserNotFoundException: 404
+        Sylius\User\Exception\UserNotFoundException: 404
         Sylius\Component\Core\Exception\ResourceDeleteException: 422
         Sylius\Component\Core\Inventory\Exception\NotEnoughUnitsOnHandException: 422
         Sylius\Component\Core\Inventory\Exception\NotEnoughUnitsOnHoldException: 422

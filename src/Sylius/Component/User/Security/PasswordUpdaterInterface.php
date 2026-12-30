@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\User\Security;
 
-use Sylius\Component\User\Model\CredentialsHolderInterface;
+interface_exists(\Sylius\User\Security\PasswordUpdaterInterface::class);
 
-interface PasswordUpdaterInterface
-{
-    public function updatePassword(CredentialsHolderInterface $user): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Security\PasswordUpdaterInterface" instead. */
+    interface PasswordUpdaterInterface extends \Sylius\User\Security\PasswordUpdaterInterface
+    {
+    }
 }

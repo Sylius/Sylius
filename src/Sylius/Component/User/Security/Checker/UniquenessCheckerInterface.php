@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\User\Security\Checker;
 
-interface UniquenessCheckerInterface
-{
-    public function isUnique(string $token): bool;
+interface_exists(\Sylius\User\Security\Checker\UniquenessCheckerInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Security\Checker\UniquenessCheckerInterface" instead. */
+    interface UniquenessCheckerInterface extends \Sylius\User\Security\Checker\UniquenessCheckerInterface
+    {
+    }
 }

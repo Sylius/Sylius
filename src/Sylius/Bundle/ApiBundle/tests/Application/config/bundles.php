@@ -46,7 +46,7 @@ use Sylius\Bundle\ReviewBundle\SyliusReviewBundle;
 use Sylius\Bundle\ShippingBundle\SyliusShippingBundle;
 use Sylius\Bundle\TaxationBundle\SyliusTaxationBundle;
 use Sylius\Bundle\TaxonomyBundle\SyliusTaxonomyBundle;
-use Sylius\Bundle\UserBundle\SyliusUserBundle;
+use Sylius\User\Symfony\SyliusUserBundle;
 use SyliusLabs\DoctrineMigrationsExtraBundle\SyliusLabsDoctrineMigrationsExtraBundle;
 use Symfony\Bundle\DebugBundle\DebugBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;

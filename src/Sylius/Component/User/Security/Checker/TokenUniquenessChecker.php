@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\User\Security\Checker;
 
-use Sylius\Component\User\Model\UserInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+class_exists(\Sylius\User\Security\Checker\TokenUniquenessChecker::class);
 
-final class TokenUniquenessChecker implements UniquenessCheckerInterface
-{
-    /** @param RepositoryInterface<UserInterface> $repository */
-    public function __construct(
-        private RepositoryInterface $repository,
-        private string $tokenFieldName,
-    ) {
-    }
-
-    public function isUnique(string $token): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Security\Checker\TokenUniquenessChecker" instead. */
+    final class TokenUniquenessChecker extends \Sylius\User\Security\Checker\TokenUniquenessChecker
     {
-        return null === $this->repository->findOneBy([$this->tokenFieldName => $token]);
     }
 }

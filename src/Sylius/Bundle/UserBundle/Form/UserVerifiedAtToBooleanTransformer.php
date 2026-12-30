@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\UserBundle\Form;
 
-use Symfony\Component\Form\DataTransformerInterface;
+class_exists(\Sylius\User\Symfony\Form\UserVerifiedAtToBooleanTransformer::class);
 
-final class UserVerifiedAtToBooleanTransformer implements DataTransformerInterface
-{
-    public function transform(mixed $value): mixed
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Symfony\Form\UserVerifiedAtToBooleanTransformer" instead. */
+    final class UserVerifiedAtToBooleanTransformer extends \Sylius\User\Symfony\Form\UserVerifiedAtToBooleanTransformer
     {
-        return (bool) $value;
-    }
-
-    public function reverseTransform(mixed $value): mixed
-    {
-        return $value ? new \DateTime() : null;
     }
 }

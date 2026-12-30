@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\User\Canonicalizer;
 
-interface CanonicalizerInterface
-{
-    public function canonicalize(?string $string): ?string;
+interface_exists(\Sylius\User\Canonicalizer\CanonicalizerInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\User\Canonicalizer\CanonicalizerInterface" instead. */
+    interface CanonicalizerInterface extends \Sylius\User\Canonicalizer\CanonicalizerInterface
+    {
+    }
 }

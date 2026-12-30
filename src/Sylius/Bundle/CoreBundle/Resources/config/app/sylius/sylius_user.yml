@@ -8,7 +8,7 @@ sylius_user:
                 classes:
                     model: Sylius\Component\Core\Model\AdminUser
                     interface: Sylius\Component\Core\Model\AdminUserInterface
-                    repository: Sylius\Bundle\UserBundle\Doctrine\ORM\UserRepository
+                    repository: Sylius\User\Doctrine\ORM\UserRepository
                     form: Sylius\Bundle\CoreBundle\Form\Type\User\AdminUserType
         shop:
             user:
@@ -20,6 +20,6 @@ sylius_user:
         oauth:
             user:
                 classes:
-                    model: Sylius\Component\User\Model\UserOAuth
-                    interface: Sylius\Component\User\Model\UserOAuthInterface
+                    model: Sylius\User\Model\UserOAuth
+                    interface: Sylius\User\Model\UserOAuthInterface
                     controller: Sylius\Bundle\ResourceBundle\Controller\ResourceController

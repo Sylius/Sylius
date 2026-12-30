@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Security;
 
-use Sylius\Bundle\UserBundle\Event\UserEvent;
-use Sylius\Bundle\UserBundle\UserEvents;
-use Sylius\Component\User\Model\UserInterface as SyliusUserInterface;
+use Sylius\User\Model\UserInterface as SyliusUserInterface;
+use Sylius\User\Symfony\Event\UserEvent;
+use Sylius\User\UserEvents;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;

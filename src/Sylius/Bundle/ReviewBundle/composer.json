@@ -43,7 +43,8 @@
         "sylius/mailer-bundle": "^2.2",
         "sylius/resource-bundle": "^1.14.2",
         "sylius/review": "^2.0",
-        "sylius/user-bundle": "^2.0",
+        "sylius/user": "^2.4",
+        "sylius/user-bundle": "^2.4",
         "symfony/framework-bundle": "^6.4.1 || ^7.4 || ^8.0"
     },
     "require-dev": {

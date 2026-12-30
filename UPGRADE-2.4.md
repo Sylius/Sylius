@@ -33,3 +33,23 @@ Class names compared as strings are not covered: check your code if it compares 
 
 - the API Platform files have to use the new name of the class in `<resource class="...">` and `<property resource="...">`;
 - the unit tests that extend `TypeTestCase` and preload a form type have to use its new name.
+
+### User
+
+| Before                                           | After                                       |
+|--------------------------------------------------|---------------------------------------------|
+| `Sylius\Component\User\*`                        | `Sylius\User\*`                             |
+| `Sylius\Bundle\UserBundle\Authentication\*`      | `Sylius\User\Symfony\Authentication\*`      |
+| `Sylius\Bundle\UserBundle\Console\*`             | `Sylius\User\Symfony\Console\*`             |
+| `Sylius\Bundle\UserBundle\Controller\*`          | `Sylius\User\Symfony\Controller\*`          |
+| `Sylius\Bundle\UserBundle\DependencyInjection\*` | `Sylius\User\Symfony\DependencyInjection\*` |
+| `Sylius\Bundle\UserBundle\Doctrine\*`            | `Sylius\User\Doctrine\*`                    |
+| `Sylius\Bundle\UserBundle\EventListener\*`       | `Sylius\User\Symfony\EventListener\*`       |
+| `Sylius\Bundle\UserBundle\Event\*`               | `Sylius\User\Symfony\Event\*`               |
+| `Sylius\Bundle\UserBundle\Exception\*`           | `Sylius\User\Exception\*`                   |
+| `Sylius\Bundle\UserBundle\Form\*`                | `Sylius\User\Symfony\Form\*`                |
+| `Sylius\Bundle\UserBundle\Mailer\*`              | `Sylius\User\Mailer\*`                      |
+| `Sylius\Bundle\UserBundle\Provider\*`            | `Sylius\User\Symfony\Provider\*`            |
+| `Sylius\Bundle\UserBundle\Reloader\*`            | `Sylius\User\Reloader\*`                    |
+| `Sylius\Bundle\UserBundle\SyliusUserBundle`      | `Sylius\User\Symfony\SyliusUserBundle`      |
+| `Sylius\Bundle\UserBundle\UserEvents`            | `Sylius\User\UserEvents`                    |

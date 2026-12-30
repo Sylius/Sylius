@@ -19,8 +19,8 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\AdminUser;
 use Sylius\Component\Core\Model\AdminUserInterface;
 use Sylius\Component\Core\Model\ImageInterface;
-use Sylius\Component\User\Model\User;
-use Sylius\Component\User\Model\UserInterface;
+use Sylius\User\Model\User;
+use Sylius\User\Model\UserInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class AdminUserTest extends TestCase

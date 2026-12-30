@@ -23,8 +23,8 @@ use Sylius\Bundle\CoreBundle\Fixture\Factory\ExampleFactoryInterface;
 use Sylius\Component\Core\Model\AdminUserInterface;
 use Sylius\Component\Core\Model\AvatarImageInterface;
 use Sylius\Component\Core\Uploader\ImageUploaderInterface;
-use Sylius\Component\User\Repository\UserRepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
+use Sylius\User\Repository\UserRepositoryInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 final class AdminUserContext implements Context

@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\User\Model;
+namespace Tests\Sylius\User\Model;
 
 use DateInterval;
 use DateTime;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\User\Model\User;
-use Sylius\Component\User\Model\UserInterface;
+use Sylius\User\Model\User;
+use Sylius\User\Model\UserInterface;
 
 final class UserTest extends TestCase
 {
