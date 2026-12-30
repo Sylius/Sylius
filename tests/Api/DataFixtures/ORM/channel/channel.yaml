@@ -39,7 +39,7 @@ Sylius\Component\Core\Model\ChannelPriceHistoryConfig:
         __calls:
             - addTaxonExcludedFromShowingLowestPrice: ["@menu_taxon"]
 
-Sylius\Component\Currency\Model\Currency:
+Sylius\Currency\Model\Currency:
     currency_usd:
         code: 'USD'
 

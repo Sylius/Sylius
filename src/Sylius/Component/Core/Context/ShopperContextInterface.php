@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Context;
 
 use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Currency\Context\CurrencyContextInterface;
 use Sylius\Component\Customer\Context\CustomerContextInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
+use Sylius\Currency\Context\CurrencyContextInterface;
 
 interface ShopperContextInterface extends
     ChannelContextInterface,

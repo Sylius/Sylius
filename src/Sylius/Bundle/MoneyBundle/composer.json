@@ -35,11 +35,15 @@
         "doctrine/doctrine-bundle": "^2.18 || ^3.2",
         "doctrine/orm": "^2.20 || ^3.6",
         "phpunit/phpunit": "^12.5",
-        "sylius/currency-bundle": "^2.0",
+        "sylius/currency": "^2.4",
+        "sylius/currency-bundle": "^2.4",
         "symfony/browser-kit": "^6.4 || ^7.4 || ^8.0",
         "symfony/dependency-injection": "^6.4.1 || ^7.4 || ^8.0",
         "symfony/form": "^6.4.1 || ^7.4 || ^8.0",
         "twig/twig": "^3.21"
+    },
+    "conflict": {
+        "sylius/currency": "<2.4"
     },
     "config": {
         "allow-plugins": {

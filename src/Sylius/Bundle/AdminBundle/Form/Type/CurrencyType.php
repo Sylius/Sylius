@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\CurrencyBundle\Form\Type\CurrencyType as BaseCurrencyType;
-use Sylius\Component\Currency\Model\CurrencyInterface;
-use Sylius\Component\Currency\Repository\CurrencyRepositoryInterface;
+use Sylius\Currency\Model\CurrencyInterface;
+use Sylius\Currency\Repository\CurrencyRepositoryInterface;
+use Sylius\Currency\Symfony\Form\Type\CurrencyType as BaseCurrencyType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CurrencyType as SymfonyCurrencyType;
 use Symfony\Component\Form\FormBuilderInterface;

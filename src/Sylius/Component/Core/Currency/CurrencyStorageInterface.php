@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Currency;
 
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Context\CurrencyNotFoundException;
+use Sylius\Currency\Context\CurrencyNotFoundException;
 
 interface CurrencyStorageInterface
 {

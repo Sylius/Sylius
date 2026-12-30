@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Currency\Converter;
+namespace Tests\Sylius\Currency\Converter;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Currency\Converter\CurrencyNameConverter;
-use Sylius\Component\Currency\Converter\CurrencyNameConverterInterface;
+use Sylius\Currency\Converter\CurrencyNameConverter;
+use Sylius\Currency\Converter\CurrencyNameConverterInterface;
 
 final class CurrencyNameConverterTest extends TestCase
 {

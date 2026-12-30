@@ -21,9 +21,9 @@ use Sylius\Component\Core\Context\ShopperContext;
 use Sylius\Component\Core\Context\ShopperContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
-use Sylius\Component\Currency\Context\CurrencyContextInterface;
 use Sylius\Component\Customer\Context\CustomerContextInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
+use Sylius\Currency\Context\CurrencyContextInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ShopperContextTest extends TestCase

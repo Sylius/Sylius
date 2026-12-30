@@ -36,7 +36,7 @@
         "sylius/addressing": "^2.0",
         "sylius/attribute": "^2.0",
         "sylius/channel": "^2.0",
-        "sylius/currency": "^2.0",
+        "sylius/currency": "^2.4",
         "sylius/customer": "^2.0",
         "sylius/inventory": "^2.0",
         "sylius/locale": "^2.0",

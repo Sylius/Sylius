@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CurrencyBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Currency\Model\CurrencyInterface;
-use Sylius\Component\Currency\Repository\CurrencyRepositoryInterface;
+class_exists(\Sylius\Currency\Doctrine\ORM\CurrencyRepository::class);
 
-/**
- * @implements CurrencyRepositoryInterface<CurrencyInterface>
- */
-class CurrencyRepository extends EntityRepository implements CurrencyRepositoryInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Doctrine\ORM\CurrencyRepository" instead. */
+    class CurrencyRepository extends \Sylius\Currency\Doctrine\ORM\CurrencyRepository
+    {
+    }
 }

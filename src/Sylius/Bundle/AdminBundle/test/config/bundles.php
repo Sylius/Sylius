@@ -20,7 +20,7 @@ return [
     Sylius\Abstraction\StateMachine\SyliusStateMachineAbstractionBundle::class => ['all' => true],
     Sylius\Bundle\OrderBundle\SyliusOrderBundle::class => ['all' => true],
     Sylius\Bundle\MoneyBundle\SyliusMoneyBundle::class => ['all' => true],
-    Sylius\Bundle\CurrencyBundle\SyliusCurrencyBundle::class => ['all' => true],
+    Sylius\Currency\Symfony\SyliusCurrencyBundle::class => ['all' => true],
     Sylius\Bundle\LocaleBundle\SyliusLocaleBundle::class => ['all' => true],
     Sylius\Bundle\ProductBundle\SyliusProductBundle::class => ['all' => true],
     Sylius\Bundle\ChannelBundle\SyliusChannelBundle::class => ['all' => true],

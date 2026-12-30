@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\CurrencyBundle\Form\Type\ExchangeRateType as BaseExchangeRateType;
+use Sylius\Currency\Symfony\Form\Type\ExchangeRateType as BaseExchangeRateType;
 use Symfony\Component\Form\AbstractType;
 
 final class ExchangeRateType extends AbstractType

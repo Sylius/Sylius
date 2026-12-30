@@ -1,6 +1,8 @@
 Currency Component
 ===============
 
+This package also provides its Symfony bundle, `Sylius\Currency\Symfony\SyliusCurrencyBundle`.
+
 Currency converting engine for PHP objects.
 
 Sylius

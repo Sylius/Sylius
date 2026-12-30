@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Currency\Converter;
 
-interface CurrencyNameConverterInterface
-{
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function convertToCode(string $name, ?string $locale = null): string;
+interface_exists(\Sylius\Currency\Converter\CurrencyNameConverterInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Converter\CurrencyNameConverterInterface" instead. */
+    interface CurrencyNameConverterInterface extends \Sylius\Currency\Converter\CurrencyNameConverterInterface
+    {
+    }
 }

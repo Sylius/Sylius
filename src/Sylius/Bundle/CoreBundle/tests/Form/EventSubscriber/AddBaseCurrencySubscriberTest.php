@@ -16,7 +16,7 @@ namespace Tests\Sylius\Bundle\CoreBundle\Form\EventSubscriber;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\Form\EventSubscriber\AddBaseCurrencySubscriber;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Model\CurrencyInterface;
+use Sylius\Currency\Model\CurrencyInterface;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Form\FormEvent;

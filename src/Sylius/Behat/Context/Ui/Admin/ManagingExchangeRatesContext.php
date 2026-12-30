@@ -21,8 +21,8 @@ use Sylius\Behat\Element\Admin\ExchangeRate\FormElementInterface;
 use Sylius\Behat\Page\Admin\Crud\CreatePageInterface;
 use Sylius\Behat\Page\Admin\Crud\UpdatePageInterface;
 use Sylius\Behat\Page\Admin\ExchangeRate\IndexPageInterface;
-use Sylius\Component\Currency\Model\CurrencyInterface;
-use Sylius\Component\Currency\Model\ExchangeRateInterface;
+use Sylius\Currency\Model\CurrencyInterface;
+use Sylius\Currency\Model\ExchangeRateInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingExchangeRatesContext implements Context

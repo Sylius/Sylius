@@ -20,8 +20,8 @@ use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Currency\Context\StorageBasedCurrencyContext;
 use Sylius\Component\Core\Currency\CurrencyStorageInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Context\CurrencyContextInterface;
-use Sylius\Component\Currency\Context\CurrencyNotFoundException;
+use Sylius\Currency\Context\CurrencyContextInterface;
+use Sylius\Currency\Context\CurrencyNotFoundException;
 
 #[AllowMockObjectsWithoutExpectations]
 final class StorageBasedCurrencyContextTest extends TestCase

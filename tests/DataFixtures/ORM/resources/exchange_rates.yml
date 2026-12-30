@@ -1,4 +1,4 @@
-Sylius\Component\Currency\Model\Currency:
+Sylius\Currency\Model\Currency:
     USD:
         code: "USD"
     EUR:
@@ -6,7 +6,7 @@ Sylius\Component\Currency\Model\Currency:
     GBP:
         code: "GBP"
 
-Sylius\Component\Currency\Model\ExchangeRate:
+Sylius\Currency\Model\ExchangeRate:
     eur_gbp_exchange_rate:
         ratio: 0.85
         sourceCurrency: "@EUR"

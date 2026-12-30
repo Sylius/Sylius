@@ -13,50 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Currency\Model;
 
-use Sylius\Resource\Model\TimestampableTrait;
-use Symfony\Component\Intl\Currencies;
+class_exists(\Sylius\Currency\Model\Currency::class);
 
-class Currency implements CurrencyInterface, \Stringable
-{
-    use TimestampableTrait;
-
-    /** @var mixed */
-    protected $id;
-
-    /** @var string|null */
-    protected $code;
-
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Model\Currency" instead. */
+    class Currency extends \Sylius\Currency\Model\Currency
     {
-        $this->createdAt = new \DateTime();
-    }
-
-    public function __toString(): string
-    {
-        return (string) $this->getCode();
-    }
-
-    public function getId()
-    {
-        return $this->id;
-    }
-
-    public function getName(): ?string
-    {
-        if (null === $code = $this->getCode()) {
-            return null;
-        }
-
-        return Currencies::getName($code);
-    }
-
-    public function getCode(): ?string
-    {
-        return $this->code;
-    }
-
-    public function setCode(?string $code): void
-    {
-        $this->code = $code;
     }
 }

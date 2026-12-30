@@ -31,7 +31,7 @@ Sylius\Component\Core\Model\ShopBillingData:
         city: 'Web Channel City'
         postcode: 'Web Channel Postcode'
 
-Sylius\Component\Currency\Model\Currency:
+Sylius\Currency\Model\Currency:
     currency_usd:
         code: 'USD'
 

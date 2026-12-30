@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Currency\Model;
 
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
+interface_exists(\Sylius\Currency\Model\CurrencyInterface::class);
 
-interface CurrencyInterface extends
-    CodeAwareInterface,
-    TimestampableInterface,
-    ResourceInterface
-{
-    public function getName(): ?string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Model\CurrencyInterface" instead. */
+    interface CurrencyInterface extends \Sylius\Currency\Model\CurrencyInterface
+    {
+    }
 }

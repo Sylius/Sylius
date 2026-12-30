@@ -29,8 +29,8 @@ use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\ApiBundle\Serializer\ContextKeys;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Model\Currency;
-use Sylius\Component\Currency\Model\CurrencyInterface;
+use Sylius\Currency\Model\Currency;
+use Sylius\Currency\Model\CurrencyInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ChannelBasedExtensionTest extends TestCase

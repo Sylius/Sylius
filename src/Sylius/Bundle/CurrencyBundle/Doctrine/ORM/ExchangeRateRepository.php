@@ -13,38 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CurrencyBundle\Doctrine\ORM;
 
-use Doctrine\ORM\NonUniqueResultException;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Currency\Model\ExchangeRateInterface;
-use Sylius\Component\Currency\Repository\ExchangeRateRepositoryInterface;
+class_exists(\Sylius\Currency\Doctrine\ORM\ExchangeRateRepository::class);
 
-/**
- * @template T of ExchangeRateInterface
- *
- * @implements ExchangeRateRepositoryInterface<T>
- */
-class ExchangeRateRepository extends EntityRepository implements ExchangeRateRepositoryInterface
-{
+if (false) {
     /**
-     * @throws NonUniqueResultException
+     * @deprecated since Sylius 2.4, use "\Sylius\Currency\Doctrine\ORM\ExchangeRateRepository" instead.
+     *
+     * @template T of \Sylius\Currency\Model\ExchangeRateInterface
+     *
+     * @extends \Sylius\Currency\Doctrine\ORM\ExchangeRateRepository<T>
      */
-    public function findOneWithCurrencyPair(string $firstCurrencyCode, string $secondCurrencyCode): ?ExchangeRateInterface
+    class ExchangeRateRepository extends \Sylius\Currency\Doctrine\ORM\ExchangeRateRepository
     {
-        $expr = $this->getEntityManager()->getExpressionBuilder();
-
-        return $this->createQueryBuilder('o')
-            ->addSelect('sourceCurrency')
-            ->addSelect('targetCurrency')
-            ->innerJoin('o.sourceCurrency', 'sourceCurrency')
-            ->innerJoin('o.targetCurrency', 'targetCurrency')
-            ->andWhere($expr->orX(
-                'sourceCurrency.code = :firstCurrency AND targetCurrency.code = :secondCurrency',
-                'targetCurrency.code = :firstCurrency AND sourceCurrency.code = :secondCurrency',
-            ))
-            ->setParameter('firstCurrency', $firstCurrencyCode)
-            ->setParameter('secondCurrency', $secondCurrencyCode)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
     }
 }

@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Currency\Converter;
 
-use Symfony\Component\Intl\Currencies;
+class_exists(\Sylius\Currency\Converter\CurrencyNameConverter::class);
 
-class CurrencyNameConverter implements CurrencyNameConverterInterface
-{
-    public function convertToCode(string $name, ?string $locale = null): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Converter\CurrencyNameConverter" instead. */
+    class CurrencyNameConverter extends \Sylius\Currency\Converter\CurrencyNameConverter
     {
-        $names = Currencies::getNames($locale ?? 'en');
-        $currencyCode = array_search($name, $names, true);
-
-        if (false === $currencyCode) {
-            throw new \InvalidArgumentException(sprintf(
-                'Currency "%s" not found! Available names: %s.',
-                $name,
-                implode(', ', $names),
-            ));
-        }
-
-        return $currencyCode;
     }
 }

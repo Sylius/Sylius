@@ -20,9 +20,9 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Currency\Context\ChannelAwareCurrencyContext;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Currency\Context\CurrencyContextInterface;
-use Sylius\Component\Currency\Context\CurrencyNotFoundException;
-use Sylius\Component\Currency\Model\Currency;
+use Sylius\Currency\Context\CurrencyContextInterface;
+use Sylius\Currency\Context\CurrencyNotFoundException;
+use Sylius\Currency\Model\Currency;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ChannelAwareCurrencyContextTest extends TestCase

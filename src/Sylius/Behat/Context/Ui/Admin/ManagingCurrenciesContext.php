@@ -19,7 +19,7 @@ use Behat\Step\When;
 use Sylius\Behat\Element\Admin\Currency\FormElementInterface;
 use Sylius\Behat\Page\Admin\Crud\CreatePageInterface;
 use Sylius\Behat\Page\Admin\Currency\IndexPageInterface;
-use Sylius\Component\Currency\Model\CurrencyInterface;
+use Sylius\Currency\Model\CurrencyInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingCurrenciesContext implements Context

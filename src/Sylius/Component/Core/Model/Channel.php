@@ -18,9 +18,9 @@ use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Addressing\Model\CountryInterface;
 use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Channel\Model\Channel as BaseChannel;
-use Sylius\Component\Currency\Model\CurrencyInterface;
 use Sylius\Component\Locale\Model\LocaleInterface;
 use Sylius\Component\Taxonomy\Model\TaxonInterface;
+use Sylius\Currency\Model\CurrencyInterface;
 
 class Channel extends BaseChannel implements ChannelInterface
 {

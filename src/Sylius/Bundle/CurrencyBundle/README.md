@@ -1,6 +1,9 @@
 SyliusCurrencyBundle
 ====================
 
+The classes of this bundle have moved to the `sylius/currency` package, in the `Sylius\Currency\Symfony` and `Sylius\Currency` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 [**Symfony**](https://symfony.com) integration of Sylius Currency processing component.
 
 Sylius

@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Currency\Context;
 
-interface CurrencyContextInterface
-{
-    /**
-     * @throws CurrencyNotFoundException
-     */
-    public function getCurrencyCode(): string;
+interface_exists(\Sylius\Currency\Context\CurrencyContextInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Currency\Context\CurrencyContextInterface" instead. */
+    interface CurrencyContextInterface extends \Sylius\Currency\Context\CurrencyContextInterface
+    {
+    }
 }
