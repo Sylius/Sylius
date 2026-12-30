@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Channel\Model\ChannelsAwareInterface::class);
 
-interface ChannelsAwareInterface
-{
-    /**
-     * @return Collection<array-key, ChannelInterface>
-     */
-    public function getChannels(): Collection;
-
-    public function hasChannel(ChannelInterface $channel): bool;
-
-    public function addChannel(ChannelInterface $channel): void;
-
-    public function removeChannel(ChannelInterface $channel): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Model\ChannelsAwareInterface" instead. */
+    interface ChannelsAwareInterface extends \Sylius\Channel\Model\ChannelsAwareInterface
+    {
+    }
 }

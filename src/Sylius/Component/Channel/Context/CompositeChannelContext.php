@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Context;
 
-use Laminas\Stdlib\PriorityQueue;
-use Sylius\Component\Channel\Model\ChannelInterface;
+class_exists(\Sylius\Channel\Context\CompositeChannelContext::class);
 
-final class CompositeChannelContext implements ChannelContextInterface
-{
-    /** @var PriorityQueue<ChannelContextInterface> */
-    private PriorityQueue $channelContexts;
-
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Context\CompositeChannelContext" instead. */
+    final class CompositeChannelContext extends \Sylius\Channel\Context\CompositeChannelContext
     {
-        $this->channelContexts = new PriorityQueue();
-    }
-
-    public function addContext(ChannelContextInterface $channelContext, int $priority = 0): void
-    {
-        $this->channelContexts->insert($channelContext, $priority);
-    }
-
-    public function getChannel(): ChannelInterface
-    {
-        foreach ($this->channelContexts as $channelContext) {
-            try {
-                return $channelContext->getChannel();
-            } catch (ChannelNotFoundException) {
-                continue;
-            }
-        }
-
-        throw new ChannelNotFoundException();
     }
 }

@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use Sylius\Bundle\CoreBundle\Mailer\ResetPasswordEmailManagerInterface;
-use Sylius\Component\Channel\Context\ChannelContextInterface;
+use Sylius\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Model\AdminUser;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;

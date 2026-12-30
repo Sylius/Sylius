@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Cart\Context;
 
-use Sylius\Component\Channel\Context\ChannelNotFoundException;
+use Sylius\Channel\Context\ChannelNotFoundException;
 use Sylius\Component\Core\Cart\Resolver\CreatedByGuestFlagResolverInterface;
 use Sylius\Component\Core\Context\ShopperContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;

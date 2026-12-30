@@ -15,7 +15,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Sylius\Bundle\CoreBundle\Context\CustomerAndChannelBasedCartContext;
 use Sylius\Bundle\LocaleBundle\Context\RequestBasedLocaleContext;
-use Sylius\Component\Channel\Context\CachedPerRequestChannelContext;
+use Sylius\Channel\Context\CachedPerRequestChannelContext;
 use Sylius\Component\Core\Cart\Context\ShopBasedCartContext;
 use Sylius\Component\Core\Context\ShopperContext;
 use Sylius\Component\Core\Context\ShopperContextInterface;

@@ -23,7 +23,7 @@ return [
     Sylius\Bundle\CurrencyBundle\SyliusCurrencyBundle::class => ['all' => true],
     Sylius\Bundle\LocaleBundle\SyliusLocaleBundle::class => ['all' => true],
     Sylius\Bundle\ProductBundle\SyliusProductBundle::class => ['all' => true],
-    Sylius\Bundle\ChannelBundle\SyliusChannelBundle::class => ['all' => true],
+    Sylius\Channel\Symfony\SyliusChannelBundle::class => ['all' => true],
     Sylius\Bundle\AttributeBundle\SyliusAttributeBundle::class => ['all' => true],
     Sylius\Bundle\TaxationBundle\SyliusTaxationBundle::class => ['all' => true],
     Sylius\Bundle\ShippingBundle\SyliusShippingBundle::class => ['all' => true],

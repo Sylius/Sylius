@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Checker;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
+class_exists(\Sylius\Channel\Checker\ChannelDeletionChecker::class);
 
-final class ChannelDeletionChecker implements ChannelDeletionCheckerInterface
-{
-    /**
-     * @param ChannelRepositoryInterface<ChannelInterface> $channelRepository
-     */
-    public function __construct(private ChannelRepositoryInterface $channelRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Checker\ChannelDeletionChecker" instead. */
+    final class ChannelDeletionChecker extends \Sylius\Channel\Checker\ChannelDeletionChecker
     {
-    }
-
-    public function isDeletable(ChannelInterface $channel): bool
-    {
-        if (!$channel->isEnabled()) {
-            return true;
-        }
-
-        $enabledChannels = $this->channelRepository->findEnabled();
-
-        return count($enabledChannels) > 1;
     }
 }

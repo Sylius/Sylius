@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Exception\ChannelNotFoundException;
 use Sylius\Bundle\ApiBundle\Query\GetStatistics;
 use Sylius\Bundle\ApiBundle\QueryHandler\GetStatisticsHandler;
-use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
+use Sylius\Channel\Repository\ChannelRepositoryInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Statistics\Provider\StatisticsProviderInterface;
 use Sylius\Component\Core\Statistics\ValueObject\Statistics;

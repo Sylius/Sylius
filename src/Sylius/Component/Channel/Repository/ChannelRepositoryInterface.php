@@ -13,30 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Repository;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Channel\Repository\ChannelRepositoryInterface::class);
 
-/**
- * @template T of ChannelInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ChannelRepositoryInterface extends RepositoryInterface
-{
-    public function findOneEnabledByHostname(string $hostname): ?ChannelInterface;
-
-    public function findOneByCode(string $code): ?ChannelInterface;
-
-    /** @return iterable<ChannelInterface> */
-    public function findByName(string $name): iterable;
-
-    /** @return iterable<array<string, mixed>> */
-    public function findAllWithBasicData(): iterable;
-
+if (false) {
     /**
-     * @return ChannelInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Channel\Repository\ChannelRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Channel\Model\ChannelInterface
+     *
+     * @extends \Sylius\Channel\Repository\ChannelRepositoryInterface<T>
      */
-    public function findEnabled(): iterable;
-
-    public function countAll(): int;
+    interface ChannelRepositoryInterface extends \Sylius\Channel\Repository\ChannelRepositoryInterface
+    {
+    }
 }

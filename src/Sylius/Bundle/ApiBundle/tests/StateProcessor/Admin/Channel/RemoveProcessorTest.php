@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\StateProcessor\Admin\Channel\RemoveProcessor;
-use Sylius\Component\Channel\Checker\ChannelDeletionCheckerInterface;
+use Sylius\Channel\Checker\ChannelDeletionCheckerInterface;
 use Sylius\Component\Core\Exception\ResourceDeleteException;
 use Sylius\Component\Core\Model\ChannelInterface;
 

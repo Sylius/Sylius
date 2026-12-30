@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ChannelBundle\Context\FakeChannel;
 
-use Symfony\Component\HttpFoundation\Cookie;
-use Symfony\Component\HttpKernel\Event\ResponseEvent;
-use Symfony\Component\HttpKernel\HttpKernelInterface;
+class_exists(\Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelPersister::class);
 
-final class FakeChannelPersister
-{
-    public function __construct(private FakeChannelCodeProviderInterface $fakeChannelCodeProvider)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelPersister" instead. */
+    final class FakeChannelPersister extends \Sylius\Channel\Symfony\Context\FakeChannel\FakeChannelPersister
     {
-    }
-
-    public function onKernelResponse(ResponseEvent $filterResponseEvent): void
-    {
-        if (HttpKernelInterface::SUB_REQUEST === $filterResponseEvent->getRequestType()) {
-            return;
-        }
-
-        $fakeChannelCode = $this->fakeChannelCodeProvider->getCode($filterResponseEvent->getRequest());
-
-        if (null === $fakeChannelCode) {
-            return;
-        }
-
-        $response = $filterResponseEvent->getResponse();
-        $response->headers->setCookie(new Cookie('_channel_code', $fakeChannelCode));
     }
 }

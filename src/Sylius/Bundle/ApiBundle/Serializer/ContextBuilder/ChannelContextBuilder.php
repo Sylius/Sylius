@@ -15,8 +15,8 @@ namespace Sylius\Bundle\ApiBundle\Serializer\ContextBuilder;
 
 use ApiPlatform\State\SerializerContextBuilderInterface;
 use Sylius\Bundle\ApiBundle\Serializer\ContextKeys;
-use Sylius\Component\Channel\Context\ChannelContextInterface;
-use Sylius\Component\Channel\Context\ChannelNotFoundException;
+use Sylius\Channel\Context\ChannelContextInterface;
+use Sylius\Channel\Context\ChannelNotFoundException;
 use Symfony\Component\HttpFoundation\Request;
 
 final readonly class ChannelContextBuilder implements SerializerContextBuilderInterface

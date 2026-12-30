@@ -1,6 +1,8 @@
 Channel Component
 =================
 
+This package also provides its Symfony bundle, `Sylius\Channel\Symfony\SyliusChannelBundle`.
+
 E-Commerce PHP component for managing different sales channels.
 
 Sylius

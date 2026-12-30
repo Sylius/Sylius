@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Mailer;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
+use Sylius\Channel\Model\ChannelInterface;
 use Sylius\Component\User\Model\UserInterface;
 
 interface AccountRegistrationEmailManagerInterface

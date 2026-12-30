@@ -41,7 +41,7 @@
             </cascade>
         </one-to-many>
 
-        <many-to-many field="channels" target-entity="Sylius\Component\Channel\Model\ChannelInterface">
+        <many-to-many field="channels" target-entity="Sylius\Channel\Model\ChannelInterface">
             <order-by>
                 <order-by-field name="id" />
             </order-by>

@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Context\RequestBased;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Symfony\Component\HttpFoundation\Request;
+interface_exists(\Sylius\Channel\Context\RequestBased\RequestResolverInterface::class);
 
-interface RequestResolverInterface
-{
-    public function findChannel(Request $request): ?ChannelInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Context\RequestBased\RequestResolverInterface" instead. */
+    interface RequestResolverInterface extends \Sylius\Channel\Context\RequestBased\RequestResolverInterface
+    {
+    }
 }

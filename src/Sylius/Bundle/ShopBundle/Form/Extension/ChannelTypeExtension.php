@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ShopBundle\Form\Extension;
 
-use Sylius\Bundle\ChannelBundle\Form\Type\ChannelType;
 use Sylius\Bundle\ThemeBundle\Form\Type\ThemeNameChoiceType;
+use Sylius\Channel\Symfony\Form\Type\ChannelType;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 

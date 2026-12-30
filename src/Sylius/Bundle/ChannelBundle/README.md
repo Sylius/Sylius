@@ -1,6 +1,9 @@
 SyliusChannelBundle
 ===================
 
+The classes of this bundle have moved to the `sylius/channel` package, in the `Sylius\Channel\Symfony` and `Sylius\Channel` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Symfony bundle for handling multiple channels in e-commerce applications.
 
 Sylius

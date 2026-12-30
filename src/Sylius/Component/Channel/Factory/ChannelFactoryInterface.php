@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Factory;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Channel\Factory\ChannelFactoryInterface::class);
 
-/**
- * @template T of ChannelInterface
- *
- * @extends FactoryInterface<T>
- */
-interface ChannelFactoryInterface extends FactoryInterface
-{
-    public function createNamed(string $name): ChannelInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Channel\Factory\ChannelFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Channel\Model\ChannelInterface
+     *
+     * @extends \Sylius\Channel\Factory\ChannelFactoryInterface<T>
+     */
+    interface ChannelFactoryInterface extends \Sylius\Channel\Factory\ChannelFactoryInterface
+    {
+    }
 }

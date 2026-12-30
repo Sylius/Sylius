@@ -142,7 +142,7 @@ The paths below are under `src/Sylius`.
 - Output and redirects: the templates of `Bundle/ShopBundle/templates` and `Bundle/AdminBundle/templates`, the emails,
   the Twig extensions and the Stimulus controllers that write HTML, `Bundle/ShopBundle/Controller/RedirectTrait`,
   `LocaleSwitchController`, `CurrencySwitchController`, `Bundle/AdminBundle/Controller/RedirectHandler`.
-- Channel resolution: `Component/Channel/Context/RequestBased/HostnameBasedRequestResolver`, and the channel, locale
+- Channel resolution: `Component/Channel/src/Context/RequestBased/HostnameBasedRequestResolver`, and the channel, locale
   and currency contexts.
 - The Sylius packages of other repositories: the resource controllers, request configuration and expression handling
   of `sylius/resource-bundle`, the filters, sorting and field rendering of `sylius/grid-bundle`, and

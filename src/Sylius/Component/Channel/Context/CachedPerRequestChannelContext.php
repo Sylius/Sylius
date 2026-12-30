@@ -13,42 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Context;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
-use Symfony\Component\HttpFoundation\RequestStack;
+class_exists(\Sylius\Channel\Context\CachedPerRequestChannelContext::class);
 
-final class CachedPerRequestChannelContext implements ChannelContextInterface
-{
-    private \SplObjectStorage $requestToChannelMap;
-
-    private \SplObjectStorage $requestToExceptionMap;
-
-    public function __construct(private ChannelContextInterface $decoratedChannelContext, private RequestStack $requestStack)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Context\CachedPerRequestChannelContext" instead. */
+    final class CachedPerRequestChannelContext extends \Sylius\Channel\Context\CachedPerRequestChannelContext
     {
-        $this->requestToChannelMap = new \SplObjectStorage();
-        $this->requestToExceptionMap = new \SplObjectStorage();
-    }
-
-    public function getChannel(): ChannelInterface
-    {
-        $objectIdentifier = $this->requestStack->getMainRequest();
-        if (null === $objectIdentifier) {
-            return $this->decoratedChannelContext->getChannel();
-        }
-
-        if (isset($this->requestToExceptionMap[$objectIdentifier])) {
-            throw $this->requestToExceptionMap[$objectIdentifier];
-        }
-
-        try {
-            if (!isset($this->requestToChannelMap[$objectIdentifier])) {
-                $this->requestToChannelMap[$objectIdentifier] = $this->decoratedChannelContext->getChannel();
-            }
-
-            return $this->requestToChannelMap[$objectIdentifier];
-        } catch (ChannelNotFoundException $exception) {
-            $this->requestToExceptionMap[$objectIdentifier] = $exception;
-
-            throw $exception;
-        }
     }
 }

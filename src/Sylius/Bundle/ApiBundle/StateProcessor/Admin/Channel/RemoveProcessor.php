@@ -16,7 +16,7 @@ namespace Sylius\Bundle\ApiBundle\StateProcessor\Admin\Channel;
 use ApiPlatform\Metadata\DeleteOperationInterface;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProcessorInterface;
-use Sylius\Component\Channel\Checker\ChannelDeletionCheckerInterface;
+use Sylius\Channel\Checker\ChannelDeletionCheckerInterface;
 use Sylius\Component\Core\Exception\ResourceDeleteException;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Webmozart\Assert\Assert;

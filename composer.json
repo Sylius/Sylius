@@ -266,6 +266,7 @@
             "Sylius\\Abstraction\\StateMachine\\": "src/Sylius/Abstraction/StateMachine/src",
             "Sylius\\Behat\\": "src/Sylius/Behat/",
             "Sylius\\Bundle\\": "src/Sylius/Bundle/",
+            "Sylius\\Channel\\": "src/Sylius/Component/Channel/src/",
             "Sylius\\Component\\": "src/Sylius/Component/"
         },
         "exclude-from-classmap": [

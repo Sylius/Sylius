@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ChannelBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsRequestBasedChannelResolver
-{
-    public const SERVICE_TAG = 'sylius.context.channel.request_based.resolver';
+class_exists(\Sylius\Channel\Attribute\AsRequestBasedChannelResolver::class);
 
-    public function __construct(private int $priority = 0)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Attribute\AsRequestBasedChannelResolver" instead. */
+    final class AsRequestBasedChannelResolver extends \Sylius\Channel\Attribute\AsRequestBasedChannelResolver
     {
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

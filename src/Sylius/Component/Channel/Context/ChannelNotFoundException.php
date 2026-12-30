@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Context;
 
-class ChannelNotFoundException extends \RuntimeException
-{
-    public function __construct(?string $message = null, ?\Throwable $previousException = null)
+class_exists(\Sylius\Channel\Context\ChannelNotFoundException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Context\ChannelNotFoundException" instead. */
+    class ChannelNotFoundException extends \Sylius\Channel\Context\ChannelNotFoundException
     {
-        parent::__construct(
-            $message ?? 'Channel could not be found! Tip: You can use the Web Debug Toolbar to switch between channels in development.',
-            0,
-            $previousException,
-        );
     }
 }

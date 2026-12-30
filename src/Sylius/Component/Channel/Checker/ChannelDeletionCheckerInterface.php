@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Checker;
 
-use Sylius\Component\Channel\Model\ChannelInterface;
+interface_exists(\Sylius\Channel\Checker\ChannelDeletionCheckerInterface::class);
 
-interface ChannelDeletionCheckerInterface
-{
-    public function isDeletable(ChannelInterface $channel): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Checker\ChannelDeletionCheckerInterface" instead. */
+    interface ChannelDeletionCheckerInterface extends \Sylius\Channel\Checker\ChannelDeletionCheckerInterface
+    {
+    }
 }

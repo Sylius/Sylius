@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Channel\Model;
 
-interface ChannelAwareInterface
-{
-    public function getChannel(): ?ChannelInterface;
+interface_exists(\Sylius\Channel\Model\ChannelAwareInterface::class);
 
-    public function setChannel(?ChannelInterface $channel): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Channel\Model\ChannelAwareInterface" instead. */
+    interface ChannelAwareInterface extends \Sylius\Channel\Model\ChannelAwareInterface
+    {
+    }
 }

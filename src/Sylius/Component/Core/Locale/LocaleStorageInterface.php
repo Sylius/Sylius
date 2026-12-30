@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Locale;
 
-use Sylius\Component\Channel\Context\ChannelNotFoundException;
-use Sylius\Component\Channel\Model\ChannelInterface;
+use Sylius\Channel\Context\ChannelNotFoundException;
+use Sylius\Channel\Model\ChannelInterface;
 use Sylius\Resource\Exception\StorageUnavailableException;
 
 interface LocaleStorageInterface
