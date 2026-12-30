@@ -13,25 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+class_exists(\Sylius\Payment\Provider\GatewayFactoryNameProvider::class);
 
-final class GatewayFactoryNameProvider implements GatewayFactoryNameProviderInterface
-{
-    public function provide(PaymentMethodInterface $paymentMethod): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Provider\GatewayFactoryNameProvider" instead. */
+    final class GatewayFactoryNameProvider extends \Sylius\Payment\Provider\GatewayFactoryNameProvider
     {
-        /** @var GatewayConfigInterface $gatewayConfig */
-        $gatewayConfig = $paymentMethod->getGatewayConfig();
-
-        return $gatewayConfig->getConfig()['factory'] ?? $gatewayConfig->getFactoryName();
-    }
-
-    public function provideFromPaymentRequest(PaymentRequestInterface $paymentRequest): string
-    {
-        /** @var PaymentMethodInterface $paymentMethod */
-        $paymentMethod = $paymentRequest->getMethod();
-
-        return $this->provide($paymentMethod);
     }
 }

@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Command\Offline;
 
-use Sylius\Bundle\PaymentBundle\Command\PaymentRequestHashAwareInterface;
-use Sylius\Bundle\PaymentBundle\Command\PaymentRequestHashAwareTrait;
+class_exists(\Sylius\Payment\Command\Offline\CapturePaymentRequest::class);
 
-class CapturePaymentRequest implements PaymentRequestHashAwareInterface
-{
-    use PaymentRequestHashAwareTrait;
-
-    public function __construct(protected ?string $hash)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Command\Offline\CapturePaymentRequest" instead. */
+    class CapturePaymentRequest extends \Sylius\Payment\Command\Offline\CapturePaymentRequest
     {
     }
 }

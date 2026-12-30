@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PayumBundle\PaymentRequest\Processor;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
 
 interface RequestProcessorInterface
 {

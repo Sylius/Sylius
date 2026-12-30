@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\OrderPay\Action;
 
 use Sylius\Bundle\CoreBundle\OrderPay\Provider\UrlProviderInterface;
-use Sylius\Bundle\PaymentBundle\Processor\HttpResponseProcessorInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Repository\PaymentRequestRepositoryInterface;
+use Sylius\Payment\Symfony\Processor\HttpResponseProcessorInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

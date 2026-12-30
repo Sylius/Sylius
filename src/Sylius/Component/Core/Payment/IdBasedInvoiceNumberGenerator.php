@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Payment;
 
 use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentInterface;
 
 final class IdBasedInvoiceNumberGenerator implements InvoiceNumberGeneratorInterface
 {

@@ -15,7 +15,7 @@ namespace Sylius\Behat\Context\Transform;
 
 use Behat\Behat\Context\Context;
 use Behat\Transformation\Transform;
-use Sylius\Component\Payment\Repository\PaymentMethodRepositoryInterface;
+use Sylius\Payment\Repository\PaymentMethodRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final class PaymentMethodContext implements Context

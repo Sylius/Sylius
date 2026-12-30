@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\CommandProvider;
 
-use Sylius\Bundle\PaymentBundle\Checker\PaymentRequestDuplicationCheckerInterface;
-use Sylius\Bundle\PaymentBundle\Provider\GatewayFactoryNameProviderInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Contracts\Service\ServiceProviderInterface;
+class_exists(\Sylius\Payment\Symfony\CommandProvider\GatewayFactoryCommandProvider::class);
 
-final class GatewayFactoryCommandProvider extends AbstractServiceCommandProvider
-{
-    /** @param ServiceProviderInterface<PaymentRequestCommandProviderInterface> $locator */
-    public function __construct(
-        private PaymentRequestDuplicationCheckerInterface $paymentRequestDuplicationChecker,
-        private GatewayFactoryNameProviderInterface $gatewayFactoryNameProvider,
-        protected ServiceProviderInterface $locator,
-    ) {
-    }
-
-    public function supports(PaymentRequestInterface $paymentRequest): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\CommandProvider\GatewayFactoryCommandProvider" instead. */
+    final class GatewayFactoryCommandProvider extends \Sylius\Payment\Symfony\CommandProvider\GatewayFactoryCommandProvider
     {
-        $hasDuplicates = $this->paymentRequestDuplicationChecker->hasDuplicates($paymentRequest);
-
-        if ($hasDuplicates) {
-            return false;
-        }
-
-        return parent::supports($paymentRequest);
-    }
-
-    protected function getCommandProviderIndex(PaymentRequestInterface $paymentRequest): string
-    {
-        return $this->gatewayFactoryNameProvider->provideFromPaymentRequest($paymentRequest);
     }
 }

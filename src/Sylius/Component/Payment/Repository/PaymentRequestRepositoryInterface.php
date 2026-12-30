@@ -13,35 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Payment\Repository\PaymentRequestRepositoryInterface::class);
 
-/**
- * @template T of PaymentRequestInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface PaymentRequestRepositoryInterface extends RepositoryInterface
-{
-    public function findOneByPaymentId(mixed $hash, mixed $paymentId): ?PaymentRequestInterface;
-
-    public function createQueryBuilderForPayment(string $paymentId): QueryBuilder;
-
-    public function duplicateExists(PaymentRequestInterface $paymentRequest): bool;
-
+if (false) {
     /**
-     * @param array<string> $states
+     * @deprecated since Sylius 2.4, use "\Sylius\Payment\Repository\PaymentRequestRepositoryInterface" instead.
      *
-     * @return array<PaymentRequestInterface>
+     * @template T of \Sylius\Payment\Model\PaymentRequestInterface
+     *
+     * @extends \Sylius\Payment\Repository\PaymentRequestRepositoryInterface<T>
      */
-    public function findByPaymentIdAndStates(mixed $paymentId, array $states): array;
-
-    public function findOneByActionPaymentAndMethod(
-        string $action,
-        PaymentInterface $payment,
-        PaymentMethodInterface $paymentMethod,
-    ): ?PaymentRequestInterface;
+    interface PaymentRequestRepositoryInterface extends \Sylius\Payment\Repository\PaymentRequestRepositoryInterface
+    {
+    }
 }

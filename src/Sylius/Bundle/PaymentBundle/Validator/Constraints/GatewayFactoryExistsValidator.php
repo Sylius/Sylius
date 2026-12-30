@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Validator\Constraints;
 
-use Symfony\Component\Validator\Constraint;
-use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+class_exists(\Sylius\Payment\Symfony\Validator\Constraints\GatewayFactoryExistsValidator::class);
 
-final class GatewayFactoryExistsValidator extends ConstraintValidator
-{
-    /** @param array<string, string> $factoryNames */
-    public function __construct(private array $factoryNames)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Validator\Constraints\GatewayFactoryExistsValidator" instead. */
+    final class GatewayFactoryExistsValidator extends \Sylius\Payment\Symfony\Validator\Constraints\GatewayFactoryExistsValidator
     {
-    }
-
-    /** @param string|null $value */
-    public function validate($value, Constraint $constraint): void
-    {
-        if (!$constraint instanceof GatewayFactoryExists) {
-            throw new UnexpectedTypeException($constraint, GatewayFactoryExists::class);
-        }
-
-        if ($value === null || $value === '') {
-            return;
-        }
-
-        if (!in_array($value, array_keys($this->factoryNames), true)) {
-            $this->context->buildViolation($constraint->invalidGatewayFactoryMessage)
-                ->setParameter('{{ available_factories }}', implode(', ', array_keys($this->factoryNames)))
-                ->addViolation()
-            ;
-        }
     }
 }

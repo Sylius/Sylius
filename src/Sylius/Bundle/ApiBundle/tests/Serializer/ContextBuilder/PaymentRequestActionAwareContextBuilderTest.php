@@ -21,8 +21,8 @@ use Sylius\Bundle\ApiBundle\Attribute\PaymentRequestActionAware;
 use Sylius\Bundle\ApiBundle\Command\Payment\AddPaymentRequest;
 use Sylius\Bundle\ApiBundle\Converter\IriToIdentifierConverterInterface;
 use Sylius\Bundle\ApiBundle\Serializer\ContextBuilder\PaymentRequestActionAwareContextBuilder;
-use Sylius\Bundle\PaymentBundle\Provider\DefaultActionProviderInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Provider\DefaultActionProviderInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 

@@ -13,19 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Factory;
 
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Payment\Factory\PaymentRequestFactoryInterface::class);
 
-/**
- * @template T of PaymentRequestInterface
- *
- * @extends FactoryInterface<T>
- */
-interface PaymentRequestFactoryInterface extends FactoryInterface
-{
-    public function create(PaymentInterface $payment, PaymentMethodInterface $paymentMethod): PaymentRequestInterface;
-
-    public function createFromPaymentRequest(PaymentRequestInterface $paymentRequest): PaymentRequestInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Payment\Factory\PaymentRequestFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Payment\Model\PaymentRequestInterface
+     *
+     * @extends \Sylius\Payment\Factory\PaymentRequestFactoryInterface<T>
+     */
+    interface PaymentRequestFactoryInterface extends \Sylius\Payment\Factory\PaymentRequestFactoryInterface
+    {
+    }
 }

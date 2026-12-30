@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Encryption;
 
-use Sylius\Component\Payment\Encryption\Exception\EncryptionException;
+interface_exists(\Sylius\Payment\Encryption\EncrypterInterface::class);
 
-/** @experimental */
-interface EncrypterInterface
-{
-    public const ENCRYPTION_SUFFIX = '#ENCRYPTED';
-
-    public const ENCRYPTION_SUFFIX_LENGTH = 10;
-
-    /** @throws EncryptionException */
-    public function encrypt(string $data): string;
-
-    /** @throws EncryptionException */
-    public function decrypt(string $data): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Encryption\EncrypterInterface" instead. */
+    interface EncrypterInterface extends \Sylius\Payment\Encryption\EncrypterInterface
+    {
+    }
 }

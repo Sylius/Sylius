@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
+interface_exists(\Sylius\Payment\Symfony\Provider\HttpResponseProviderInterface::class);
 
-interface HttpResponseProviderInterface
-{
-    public function supports(
-        Request $request,
-        PaymentRequestInterface $paymentRequest,
-    ): bool;
-
-    public function getResponse(
-        Request $request,
-        PaymentRequestInterface $paymentRequest,
-    ): Response;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Provider\HttpResponseProviderInterface" instead. */
+    interface HttpResponseProviderInterface extends \Sylius\Payment\Symfony\Provider\HttpResponseProviderInterface
+    {
+    }
 }

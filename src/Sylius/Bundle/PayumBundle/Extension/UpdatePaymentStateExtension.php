@@ -20,8 +20,8 @@ use Payum\Core\Request\GetStatusInterface;
 use Payum\Core\Request\Notify;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\PayumBundle\Request\GetStatus;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\PaymentTransitions;
+use Sylius\Payment\Model\PaymentInterface;
+use Sylius\Payment\PaymentTransitions;
 
 final class UpdatePaymentStateExtension implements ExtensionInterface
 {

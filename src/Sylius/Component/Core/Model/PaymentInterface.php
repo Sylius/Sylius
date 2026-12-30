@@ -15,7 +15,7 @@ namespace Sylius\Component\Core\Model;
 
 use Sylius\Component\Order\Model\OrderAwareInterface;
 use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
-use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
+use Sylius\Payment\Model\PaymentInterface as BasePaymentInterface;
 
 interface PaymentInterface extends BasePaymentInterface, OrderAwareInterface
 {

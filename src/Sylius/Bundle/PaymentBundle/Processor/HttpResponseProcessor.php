@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Processor;
 
-use Sylius\Bundle\PaymentBundle\Announcer\PaymentRequestAnnouncerInterface;
-use Sylius\Bundle\PaymentBundle\Provider\ServiceProviderAwareProviderInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
+class_exists(\Sylius\Payment\Symfony\Processor\HttpResponseProcessor::class);
 
-final class HttpResponseProcessor implements HttpResponseProcessorInterface
-{
-    public function __construct(
-        private PaymentRequestAnnouncerInterface $paymentRequestAnnouncer,
-        private ServiceProviderAwareProviderInterface $httpResponseProvider,
-    ) {
-    }
-
-    public function process(
-        Request $request,
-        PaymentRequestInterface $paymentRequest,
-    ): ?Response {
-        $this->paymentRequestAnnouncer->dispatchPaymentRequestCommand($paymentRequest);
-
-        if ($this->httpResponseProvider->supports($request, $paymentRequest)) {
-            return $this->httpResponseProvider->getResponse($request, $paymentRequest);
-        }
-
-        return null;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Processor\HttpResponseProcessor" instead. */
+    final class HttpResponseProcessor extends \Sylius\Payment\Symfony\Processor\HttpResponseProcessor
+    {
     }
 }

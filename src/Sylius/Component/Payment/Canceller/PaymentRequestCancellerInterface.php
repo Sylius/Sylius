@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Canceller;
 
-interface PaymentRequestCancellerInterface
-{
-    public function cancelPaymentRequests(mixed $paymentId, string $paymentMethodCode): void;
+interface_exists(\Sylius\Payment\Canceller\PaymentRequestCancellerInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Canceller\PaymentRequestCancellerInterface" instead. */
+    interface PaymentRequestCancellerInterface extends \Sylius\Payment\Canceller\PaymentRequestCancellerInterface
+    {
+    }
 }

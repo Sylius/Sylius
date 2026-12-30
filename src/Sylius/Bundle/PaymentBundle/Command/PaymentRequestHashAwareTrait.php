@@ -13,17 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Command;
 
-trait PaymentRequestHashAwareTrait
-{
-    protected ?string $hash;
+trait_exists(\Sylius\Payment\Command\PaymentRequestHashAwareTrait::class);
 
-    public function getHash(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Command\PaymentRequestHashAwareTrait" instead. */
+    trait PaymentRequestHashAwareTrait
     {
-        return $this->hash;
-    }
-
-    public function setHash(string $hash): void
-    {
-        $this->hash = $hash;
+        use \Sylius\Payment\Command\PaymentRequestHashAwareTrait;
     }
 }

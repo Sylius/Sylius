@@ -45,7 +45,7 @@
             </cascade>
         </many-to-one>
 
-        <one-to-many field="payments" target-entity="Sylius\Component\Payment\Model\PaymentInterface" mapped-by="order" orphan-removal="true">
+        <one-to-many field="payments" target-entity="Sylius\Payment\Model\PaymentInterface" mapped-by="order" orphan-removal="true">
             <order-by>
                 <order-by-field name="id" />
             </order-by>

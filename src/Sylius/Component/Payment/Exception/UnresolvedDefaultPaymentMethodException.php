@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Exception;
 
-class UnresolvedDefaultPaymentMethodException extends \Exception
-{
-    public function __construct()
+class_exists(\Sylius\Payment\Exception\UnresolvedDefaultPaymentMethodException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Exception\UnresolvedDefaultPaymentMethodException" instead. */
+    class UnresolvedDefaultPaymentMethodException extends \Sylius\Payment\Exception\UnresolvedDefaultPaymentMethodException
     {
-        parent::__construct('Default payment method could not be resolved!');
     }
 }

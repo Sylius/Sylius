@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Exception;
 
-final class PaymentRequestNotSupportedException extends \RuntimeException
-{
-    public function __construct(
-        string $message = 'Payment request not supported.',
-        int $code = 0,
-        ?\Throwable $previous = null,
-    ) {
-        parent::__construct($message, $code, $previous);
+class_exists(\Sylius\Payment\Exception\PaymentRequestNotSupportedException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Exception\PaymentRequestNotSupportedException" instead. */
+    final class PaymentRequestNotSupportedException extends \Sylius\Payment\Exception\PaymentRequestNotSupportedException
+    {
     }
 }

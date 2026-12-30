@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment;
 
-interface PaymentRequestTransitions
-{
-    public const GRAPH = 'sylius_payment_request';
+interface_exists(\Sylius\Payment\PaymentRequestTransitions::class);
 
-    public const TRANSITION_COMPLETE = 'complete';
-
-    public const TRANSITION_CANCEL = 'cancel';
-
-    public const TRANSITION_FAIL = 'fail';
-
-    public const TRANSITION_PROCESS = 'process';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\PaymentRequestTransitions" instead. */
+    interface PaymentRequestTransitions extends \Sylius\Payment\PaymentRequestTransitions
+    {
+    }
 }

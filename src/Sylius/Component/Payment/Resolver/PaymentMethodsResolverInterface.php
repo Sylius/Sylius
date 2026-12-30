@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Resolver;
 
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
+interface_exists(\Sylius\Payment\Resolver\PaymentMethodsResolverInterface::class);
 
-interface PaymentMethodsResolverInterface
-{
-    /**
-     * @return PaymentMethodInterface[]
-     */
-    public function getSupportedMethods(PaymentInterface $subject): array;
-
-    public function supports(PaymentInterface $subject): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Resolver\PaymentMethodsResolverInterface" instead. */
+    interface PaymentMethodsResolverInterface extends \Sylius\Payment\Resolver\PaymentMethodsResolverInterface
+    {
+    }
 }

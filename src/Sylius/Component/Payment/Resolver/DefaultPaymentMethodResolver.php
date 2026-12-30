@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Resolver;
 
-use Sylius\Component\Payment\Exception\UnresolvedDefaultPaymentMethodException;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Repository\PaymentMethodRepositoryInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Payment\Resolver\DefaultPaymentMethodResolver::class);
 
-final class DefaultPaymentMethodResolver implements DefaultPaymentMethodResolverInterface
-{
-    public function __construct(private PaymentMethodRepositoryInterface $paymentMethodRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Resolver\DefaultPaymentMethodResolver" instead. */
+    final class DefaultPaymentMethodResolver extends \Sylius\Payment\Resolver\DefaultPaymentMethodResolver
     {
-    }
-
-    /**
-     * @throws UnresolvedDefaultPaymentMethodException
-     */
-    public function getDefaultPaymentMethod(PaymentInterface $payment): PaymentMethodInterface
-    {
-        $paymentMethods = $this->paymentMethodRepository->findBy(['enabled' => true]);
-        if (empty($paymentMethods)) {
-            throw new UnresolvedDefaultPaymentMethodException();
-        }
-        $paymentMethod = $paymentMethods[0];
-        Assert::isInstanceOf($paymentMethod, PaymentMethodInterface::class);
-
-        return $paymentMethod;
     }
 }

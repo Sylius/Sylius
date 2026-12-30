@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PayumBundle\PaymentRequest\CommandProvider;
 
-use Sylius\Bundle\PaymentBundle\CommandProvider\AbstractServiceCommandProvider;
-use Sylius\Bundle\PaymentBundle\CommandProvider\PaymentRequestCommandProviderInterface;
 use Sylius\Bundle\PayumBundle\Model\GatewayConfigInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\CommandProvider\PaymentRequestCommandProviderInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Symfony\CommandProvider\AbstractServiceCommandProvider;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
 final class PayumActionsCommandProvider extends AbstractServiceCommandProvider

@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Payment\Model\PaymentsSubjectInterface::class);
 
-interface PaymentsSubjectInterface
-{
-    /**
-     * @return Collection<array-key, PaymentInterface>
-     */
-    public function getPayments(): Collection;
-
-    public function hasPayments(): bool;
-
-    public function addPayment(PaymentInterface $payment): void;
-
-    public function removePayment(PaymentInterface $payment): void;
-
-    public function hasPayment(PaymentInterface $payment): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Model\PaymentsSubjectInterface" instead. */
+    interface PaymentsSubjectInterface extends \Sylius\Payment\Model\PaymentsSubjectInterface
+    {
+    }
 }

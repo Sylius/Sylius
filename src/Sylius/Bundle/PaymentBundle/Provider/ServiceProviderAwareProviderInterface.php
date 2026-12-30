@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-interface ServiceProviderAwareProviderInterface extends HttpResponseProviderInterface
-{
-    public function getHttpResponseProvider(string $index): ?HttpResponseProviderInterface;
+interface_exists(\Sylius\Payment\Symfony\Provider\ServiceProviderAwareProviderInterface::class);
 
-    /** @return string[] */
-    public function getProviderIndexes(): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Provider\ServiceProviderAwareProviderInterface" instead. */
+    interface ServiceProviderAwareProviderInterface extends \Sylius\Payment\Symfony\Provider\ServiceProviderAwareProviderInterface
+    {
+    }
 }

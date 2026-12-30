@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Encryption;
 
-/**
- * Marker interface for encryption purposes
- *
- * @experimental
- */
-interface EncryptionAwareInterface
-{
+interface_exists(\Sylius\Payment\Encryption\EncryptionAwareInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Encryption\EncryptionAwareInterface" instead. */
+    interface EncryptionAwareInterface extends \Sylius\Payment\Encryption\EncryptionAwareInterface
+    {
+    }
 }

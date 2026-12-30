@@ -1,5 +1,5 @@
 <a
-    href="{{ path('sylius_admin_payment_index', { criteria: { 'state': constant('Sylius\\Component\\Payment\\Model\\PaymentInterface::STATE_NEW'), 'channel': channel.id } }) }}"
+    href="{{ path('sylius_admin_payment_index', { criteria: { 'state': constant('Sylius\\Payment\\Model\\PaymentInterface::STATE_NEW'), 'channel': channel.id } }) }}"
     class="d-flex align-items-center justify-content-between list-group-item list-group-item-action border-bottom"
     {{ attributes }}
     {{ sylius_test_html_attribute('pending-payments')}}

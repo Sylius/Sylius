@@ -20,8 +20,8 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Payment\Remover\OrderPaymentsRemover;
 use Sylius\Component\Core\Payment\Remover\OrderPaymentsRemoverInterface;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPaymentsRemoverTest extends TestCase

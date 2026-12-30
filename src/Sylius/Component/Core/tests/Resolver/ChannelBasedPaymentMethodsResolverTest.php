@@ -21,9 +21,9 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
 use Sylius\Component\Core\Resolver\ChannelBasedPaymentMethodsResolver;
-use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+use Sylius\Payment\Model\PaymentInterface as BasePaymentInterface;
+use Sylius\Payment\Model\PaymentMethodInterface;
+use Sylius\Payment\Resolver\PaymentMethodsResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ChannelBasedPaymentMethodsResolverTest extends TestCase

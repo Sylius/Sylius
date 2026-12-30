@@ -1,4 +1,4 @@
-Sylius\Component\Payment\Model\PaymentMethodTranslation:
+Sylius\Payment\Model\PaymentMethodTranslation:
     payment_method_not_in_channel_translation:
         name: 'Out of channel'
         locale: 'en_US'

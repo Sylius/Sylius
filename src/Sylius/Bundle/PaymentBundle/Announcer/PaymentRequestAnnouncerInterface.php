@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Announcer;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+interface_exists(\Sylius\Payment\Announcer\PaymentRequestAnnouncerInterface::class);
 
-interface PaymentRequestAnnouncerInterface
-{
-    public function dispatchPaymentRequestCommand(PaymentRequestInterface $paymentRequest): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Announcer\PaymentRequestAnnouncerInterface" instead. */
+    interface PaymentRequestAnnouncerInterface extends \Sylius\Payment\Announcer\PaymentRequestAnnouncerInterface
+    {
+    }
 }

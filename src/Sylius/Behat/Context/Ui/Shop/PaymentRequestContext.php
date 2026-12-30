@@ -21,8 +21,8 @@ use Doctrine\Persistence\ObjectManager;
 use Sylius\Behat\Page\Shop\PaymentRequest\PaymentMethodNotifyPageInterface;
 use Sylius\Behat\Page\Shop\PaymentRequest\PaymentRequestNotifyPage;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Repository\PaymentRequestRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class PaymentRequestContext implements Context

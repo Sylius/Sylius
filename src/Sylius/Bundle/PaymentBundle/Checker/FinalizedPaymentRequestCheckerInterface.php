@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Checker;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+interface_exists(\Sylius\Payment\Checker\FinalizedPaymentRequestCheckerInterface::class);
 
-interface FinalizedPaymentRequestCheckerInterface
-{
-    public function isFinal(PaymentRequestInterface $paymentRequest): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Checker\FinalizedPaymentRequestCheckerInterface" instead. */
+    interface FinalizedPaymentRequestCheckerInterface extends \Sylius\Payment\Checker\FinalizedPaymentRequestCheckerInterface
+    {
+    }
 }

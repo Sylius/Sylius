@@ -27,7 +27,7 @@ return [
     Sylius\Bundle\AttributeBundle\SyliusAttributeBundle::class => ['all' => true],
     Sylius\Bundle\TaxationBundle\SyliusTaxationBundle::class => ['all' => true],
     Sylius\Bundle\ShippingBundle\SyliusShippingBundle::class => ['all' => true],
-    Sylius\Bundle\PaymentBundle\SyliusPaymentBundle::class => ['all' => true],
+    Sylius\Payment\Symfony\SyliusPaymentBundle::class => ['all' => true],
     Sylius\Bundle\MailerBundle\SyliusMailerBundle::class => ['all' => true],
     Sylius\Bundle\PromotionBundle\SyliusPromotionBundle::class => ['all' => true],
     Sylius\Bundle\AddressingBundle\SyliusAddressingBundle::class => ['all' => true],

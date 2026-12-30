@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Encryption\Exception;
 
-/** @experimental */
-final class EncryptionException extends \RuntimeException
-{
-    public static function cannotEncrypt(\Throwable $previousException): self
-    {
-        return new self(
-            message: 'Cannot encrypt data.',
-            previous: $previousException,
-        );
-    }
+class_exists(\Sylius\Payment\Encryption\Exception\EncryptionException::class);
 
-    public static function cannotDecrypt(\Throwable $previousException): self
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Encryption\Exception\EncryptionException" instead. */
+    final class EncryptionException extends \Sylius\Payment\Encryption\Exception\EncryptionException
     {
-        return new self(
-            message: 'Cannot decrypt data.',
-            previous: $previousException,
-        );
-    }
-
-    public static function invalidKey(\Throwable $previousException): self
-    {
-        return new self(
-            message: 'Invalid encryption key.',
-            previous: $previousException,
-        );
-    }
-
-    public static function dataIsNotFullyEncrypted(?\Throwable $previousException = null): self
-    {
-        return new self(
-            message: 'Cannot decrypt data that is not fully encrypted while strict mode is enabled.',
-            previous: $previousException,
-        );
     }
 }

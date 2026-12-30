@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsPaymentMethodsResolver
-{
-    public const SERVICE_TAG = 'sylius.payment_method_resolver';
+class_exists(\Sylius\Payment\Attribute\AsPaymentMethodsResolver::class);
 
-    public function __construct(
-        private string $type,
-        private string $label,
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getType(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Attribute\AsPaymentMethodsResolver" instead. */
+    final class AsPaymentMethodsResolver extends \Sylius\Payment\Attribute\AsPaymentMethodsResolver
     {
-        return $this->type;
-    }
-
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

@@ -15,7 +15,7 @@ namespace Sylius\Component\Core\Payment\Remover;
 
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Payment\ClaimedByGatewayCheckerTrait;
-use Sylius\Component\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentInterface;
 
 final class OrderPaymentsRemover implements OrderPaymentsRemoverInterface
 {

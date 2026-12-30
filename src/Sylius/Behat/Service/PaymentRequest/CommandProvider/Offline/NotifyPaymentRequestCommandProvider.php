@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Behat\Service\PaymentRequest\CommandProvider\Offline;
 
 use Sylius\Behat\Service\PaymentRequest\Command\Offline\NotifyPaymentRequest;
-use Sylius\Bundle\PaymentBundle\CommandProvider\PaymentRequestCommandProviderInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\CommandProvider\PaymentRequestCommandProviderInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
 
 final class NotifyPaymentRequestCommandProvider implements PaymentRequestCommandProviderInterface
 {

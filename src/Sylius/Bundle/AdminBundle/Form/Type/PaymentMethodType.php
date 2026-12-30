@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\PaymentBundle\Form\Type\PaymentMethodType as BasePaymentMethodType;
+use Sylius\Payment\Symfony\Form\Type\PaymentMethodType as BasePaymentMethodType;
 use Symfony\Component\Form\AbstractType;
 
 final class PaymentMethodType extends AbstractType

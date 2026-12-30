@@ -23,7 +23,7 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+use Sylius\Payment\Resolver\PaymentMethodsResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPaymentMethodSelectionRequirementCheckerTest extends TestCase

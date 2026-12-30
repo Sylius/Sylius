@@ -17,7 +17,7 @@ use Payum\Core\Action\GatewayAwareAction;
 use Payum\Core\Bridge\Spl\ArrayObject;
 use Payum\Core\Exception\RequestNotSupportedException;
 use Payum\Core\Request\Generic;
-use Sylius\Component\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentInterface;
 
 final class ExecuteSameRequestWithPaymentDetailsAction extends GatewayAwareAction
 {

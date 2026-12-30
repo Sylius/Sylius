@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Tests\Api\Admin;
 
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentRequestInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 
 final class PaymentRequestsTest extends JsonApiTestCase

@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\PayumBundle\Action\Offline\ConvertPaymentAction;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
+use Sylius\Payment\Model\PaymentMethodInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ConvertPaymentActionTest extends TestCase

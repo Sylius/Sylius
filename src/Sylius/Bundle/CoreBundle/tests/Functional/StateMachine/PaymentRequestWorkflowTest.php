@@ -19,9 +19,9 @@ use PHPUnit\Framework\MockObject\MockObject;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\PaymentRequest;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Sylius\Component\Payment\PaymentRequestTransitions;
+use Sylius\Payment\Model\PaymentRequest;
+use Sylius\Payment\Model\PaymentRequestInterface;
+use Sylius\Payment\PaymentRequestTransitions;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class PaymentRequestWorkflowTest extends KernelTestCase

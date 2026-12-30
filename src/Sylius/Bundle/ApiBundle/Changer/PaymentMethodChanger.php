@@ -18,8 +18,8 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PaymentMethodInterface;
 use Sylius\Component\Core\Repository\PaymentMethodRepositoryInterface;
 use Sylius\Component\Core\Repository\PaymentRepositoryInterface;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+use Sylius\Payment\Model\PaymentInterface;
+use Sylius\Payment\Resolver\PaymentMethodsResolverInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class PaymentMethodChanger implements PaymentMethodChangerInterface

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Applicator;
 
-use Sylius\Component\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentInterface;
 
 interface PaymentStateMachineTransitionApplicatorInterface
 {

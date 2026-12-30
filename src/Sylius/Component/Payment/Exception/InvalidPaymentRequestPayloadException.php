@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Exception;
 
-final class InvalidPaymentRequestPayloadException extends \RuntimeException
-{
-    public function __construct(
-        string $message = 'Payload of the payment request is invalid.',
-        int $code = 0,
-        ?\Throwable $previous = null,
-    ) {
-        parent::__construct($message, $code, $previous);
+class_exists(\Sylius\Payment\Exception\InvalidPaymentRequestPayloadException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Exception\InvalidPaymentRequestPayloadException" instead. */
+    final class InvalidPaymentRequestPayloadException extends \Sylius\Payment\Exception\InvalidPaymentRequestPayloadException
+    {
     }
 }

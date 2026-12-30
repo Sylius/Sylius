@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Contracts\Service\ServiceProviderInterface;
+class_exists(\Sylius\Payment\Symfony\Provider\ActionsHttpResponseProvider::class);
 
-final class ActionsHttpResponseProvider extends AbstractServiceProvider
-{
-    /** @param ServiceProviderInterface<HttpResponseProviderInterface> $locator */
-    public function __construct(protected ServiceProviderInterface $locator)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Provider\ActionsHttpResponseProvider" instead. */
+    final class ActionsHttpResponseProvider extends \Sylius\Payment\Symfony\Provider\ActionsHttpResponseProvider
     {
-    }
-
-    protected function getHttpResponseProviderIndex(PaymentRequestInterface $paymentRequest): string
-    {
-        return $paymentRequest->getAction();
     }
 }

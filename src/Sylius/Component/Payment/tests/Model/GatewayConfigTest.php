@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Payment\Model;
+namespace Tests\Sylius\Payment\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Payment\Model\GatewayConfig;
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
+use Sylius\Payment\Model\GatewayConfig;
+use Sylius\Payment\Model\GatewayConfigInterface;
 
 final class GatewayConfigTest extends TestCase
 {

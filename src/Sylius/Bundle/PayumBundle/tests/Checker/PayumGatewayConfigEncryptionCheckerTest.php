@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\PayumBundle\Checker\PayumGatewayConfigEncryptionChecker;
 use Sylius\Bundle\PayumBundle\Model\GatewayConfigInterface;
-use Sylius\Component\Payment\Model\GatewayConfigInterface as BaseGatewayConfigInterface;
+use Sylius\Payment\Model\GatewayConfigInterface as BaseGatewayConfigInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PayumGatewayConfigEncryptionCheckerTest extends TestCase

@@ -16,7 +16,7 @@ namespace Sylius\Bundle\ApiBundle\Serializer\ContextBuilder;
 use ApiPlatform\State\SerializerContextBuilderInterface;
 use Sylius\Bundle\ApiBundle\Attribute\PaymentRequestActionAware;
 use Sylius\Bundle\ApiBundle\Converter\IriToIdentifierConverterInterface;
-use Sylius\Bundle\PaymentBundle\Provider\DefaultActionProviderInterface;
+use Sylius\Payment\Provider\DefaultActionProviderInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 final class PaymentRequestActionAwareContextBuilder extends AbstractInputContextBuilder

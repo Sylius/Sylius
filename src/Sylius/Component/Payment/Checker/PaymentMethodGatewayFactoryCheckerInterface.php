@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Checker;
 
-interface PaymentMethodGatewayFactoryCheckerInterface
-{
-    public function hasPaymentMethodWithGatewayFactory(string $factoryName): bool;
+interface_exists(\Sylius\Payment\Checker\PaymentMethodGatewayFactoryCheckerInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Checker\PaymentMethodGatewayFactoryCheckerInterface" instead. */
+    interface PaymentMethodGatewayFactoryCheckerInterface extends \Sylius\Payment\Checker\PaymentMethodGatewayFactoryCheckerInterface
+    {
+    }
 }

@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Behat\Service\PaymentRequest\Provider;
 
-use Sylius\Bundle\PaymentBundle\Attribute\AsNotifyPaymentProvider;
-use Sylius\Bundle\PaymentBundle\Provider\NotifyPaymentProviderInterface;
 use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
+use Sylius\Payment\Attribute\AsNotifyPaymentProvider;
+use Sylius\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentMethodInterface;
+use Sylius\Payment\Symfony\Provider\NotifyPaymentProviderInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 #[AsNotifyPaymentProvider()]

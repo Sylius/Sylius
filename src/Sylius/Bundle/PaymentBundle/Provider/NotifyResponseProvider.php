@@ -13,13 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
-use Symfony\Component\HttpFoundation\Response;
+class_exists(\Sylius\Payment\Symfony\Provider\NotifyResponseProvider::class);
 
-final class NotifyResponseProvider implements NotifyResponseProviderInterface
-{
-    public function provide(PaymentRequestInterface $paymentRequest): Response
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Provider\NotifyResponseProvider" instead. */
+    final class NotifyResponseProvider extends \Sylius\Payment\Symfony\Provider\NotifyResponseProvider
     {
-        return new Response('', Response::HTTP_NO_CONTENT);
     }
 }

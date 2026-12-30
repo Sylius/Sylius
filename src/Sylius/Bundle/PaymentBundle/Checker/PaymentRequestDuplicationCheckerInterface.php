@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Checker;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+interface_exists(\Sylius\Payment\Checker\PaymentRequestDuplicationCheckerInterface::class);
 
-interface PaymentRequestDuplicationCheckerInterface
-{
-    public function hasDuplicates(PaymentRequestInterface $paymentRequest): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Checker\PaymentRequestDuplicationCheckerInterface" instead. */
+    interface PaymentRequestDuplicationCheckerInterface extends \Sylius\Payment\Checker\PaymentRequestDuplicationCheckerInterface
+    {
+    }
 }

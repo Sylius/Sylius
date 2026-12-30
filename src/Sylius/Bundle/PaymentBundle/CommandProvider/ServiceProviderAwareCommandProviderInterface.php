@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\CommandProvider;
 
-interface ServiceProviderAwareCommandProviderInterface extends PaymentRequestCommandProviderInterface
-{
-    public function getCommandProvider(string $index): ?PaymentRequestCommandProviderInterface;
+interface_exists(\Sylius\Payment\CommandProvider\ServiceProviderAwareCommandProviderInterface::class);
 
-    /** @return string[] */
-    public function getCommandProviderIndexes(): array;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\CommandProvider\ServiceProviderAwareCommandProviderInterface" instead. */
+    interface ServiceProviderAwareCommandProviderInterface extends \Sylius\Payment\CommandProvider\ServiceProviderAwareCommandProviderInterface
+    {
+    }
 }

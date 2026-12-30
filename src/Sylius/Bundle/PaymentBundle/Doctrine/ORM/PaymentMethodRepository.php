@@ -13,51 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Repository\PaymentMethodRepositoryInterface;
+class_exists(\Sylius\Payment\Doctrine\ORM\PaymentMethodRepository::class);
 
-/**
- * @template T of PaymentMethodInterface
- *
- * @implements PaymentMethodRepositoryInterface<T>
- */
-class PaymentMethodRepository extends EntityRepository implements PaymentMethodRepositoryInterface
-{
-    public function findByName(string $name, string $locale): array
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Payment\Doctrine\ORM\PaymentMethodRepository" instead.
+     *
+     * @template T of \Sylius\Payment\Model\PaymentMethodInterface
+     *
+     * @extends \Sylius\Payment\Doctrine\ORM\PaymentMethodRepository<T>
+     */
+    class PaymentMethodRepository extends \Sylius\Payment\Doctrine\ORM\PaymentMethodRepository
     {
-        return $this->createQueryBuilder('o')
-            ->innerJoin('o.translations', 'translation')
-            ->andWhere('translation.name = :name')
-            ->andWhere('translation.locale = :locale')
-            ->setParameter('name', $name)
-            ->setParameter('locale', $locale)
-            ->getQuery()
-            ->getResult()
-        ;
-    }
-
-    public function countByGatewayFactoryName(string $factoryName): int
-    {
-        return (int) $this->createQueryBuilder('o')
-            ->select('COUNT(o.id)')
-            ->innerJoin('o.gatewayConfig', 'gatewayConfig')
-            ->andWhere('gatewayConfig.factoryName = :factoryName')
-            ->setParameter('factoryName', $factoryName)
-            ->getQuery()
-            ->getSingleScalarResult()
-        ;
-    }
-
-    public function createPaginator(array $criteria = [], array $sorting = []): iterable
-    {
-        $queryBuilder = $this->createQueryBuilder('o')
-            ->leftJoin('o.translations', 'translation')
-        ;
-
-        $this->applyCriteria($queryBuilder, $criteria);
-        $this->applySorting($queryBuilder, $sorting);
-
-        return $this->getPaginator($queryBuilder);
     }
 }

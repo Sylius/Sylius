@@ -31,10 +31,11 @@
         "php": "^8.3",
         "payum/offline": "^1.7.5",
         "payum/payum-bundle": "^2.7",
-        "sylius/core-bundle": "^2.0",
+        "sylius/core-bundle": "^2.4",
         "sylius/currency": "^2.0",
         "sylius/order-bundle": "^2.0",
-        "sylius/payment-bundle": "^2.0",
+        "sylius/payment": "^2.4",
+        "sylius/payment-bundle": "^2.4",
         "sylius/resource-bundle": "^1.14.2",
         "php-http/httplug": "^2.4",
         "php-http/message-factory": "^1.1"

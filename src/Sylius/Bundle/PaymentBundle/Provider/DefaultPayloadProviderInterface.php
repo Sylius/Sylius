@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+interface_exists(\Sylius\Payment\Provider\DefaultPayloadProviderInterface::class);
 
-interface DefaultPayloadProviderInterface
-{
-    public function getPayload(PaymentRequestInterface $paymentRequest): mixed;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Provider\DefaultPayloadProviderInterface" instead. */
+    interface DefaultPayloadProviderInterface extends \Sylius\Payment\Provider\DefaultPayloadProviderInterface
+    {
+    }
 }

@@ -13,20 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Repository;
 
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Payment\Repository\PaymentMethodRepositoryInterface::class);
 
-/**
- * @template T of PaymentMethodInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface PaymentMethodRepositoryInterface extends RepositoryInterface
-{
+if (false) {
     /**
-     * @return PaymentMethodInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Payment\Repository\PaymentMethodRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Payment\Model\PaymentMethodInterface
+     *
+     * @extends \Sylius\Payment\Repository\PaymentMethodRepositoryInterface<T>
      */
-    public function findByName(string $name, string $locale): array;
-
-    public function countByGatewayFactoryName(string $factoryName): int;
+    interface PaymentMethodRepositoryInterface extends \Sylius\Payment\Repository\PaymentMethodRepositoryInterface
+    {
+    }
 }

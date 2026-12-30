@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\PayumBundle\Request;
 
 use Payum\Core\Request\BaseGetStatus;
-use Sylius\Component\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentInterface;
 
 class GetStatus extends BaseGetStatus
 {

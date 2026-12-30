@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Model;
 
-use Sylius\Component\Payment\Encryption\EncryptionAwareInterface;
-use Sylius\Component\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Payment\Model\GatewayConfigInterface::class);
 
-interface GatewayConfigInterface extends ResourceInterface, EncryptionAwareInterface
-{
-    public function getGatewayName(): ?string;
-
-    /** @param string $gatewayName */
-    public function setGatewayName($gatewayName): void;
-
-    public function getFactoryName(): ?string;
-
-    /** @param string $factoryName */
-    public function setFactoryName($factoryName): void;
-
-    /** @return array<string, mixed> */
-    public function getConfig(): array;
-
-    /** @param array<string, mixed> $config */
-    public function setConfig(array $config): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Model\GatewayConfigInterface" instead. */
+    interface GatewayConfigInterface extends \Sylius\Payment\Model\GatewayConfigInterface
+    {
+    }
 }

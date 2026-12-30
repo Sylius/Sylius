@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\CommandHandler\Offline;
 
-use Sylius\Abstraction\StateMachine\StateMachineInterface;
-use Sylius\Bundle\PaymentBundle\Command\Offline\CapturePaymentRequest;
-use Sylius\Bundle\PaymentBundle\Provider\PaymentRequestProviderInterface;
-use Sylius\Component\Payment\PaymentRequestTransitions;
-use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+class_exists(\Sylius\Payment\Symfony\CommandHandler\Offline\CapturePaymentRequestHandler::class);
 
-#[AsMessageHandler]
-final readonly class CapturePaymentRequestHandler
-{
-    public function __construct(
-        private PaymentRequestProviderInterface $paymentRequestProvider,
-        private StateMachineInterface $stateMachine,
-    ) {
-    }
-
-    public function __invoke(CapturePaymentRequest $capturePaymentRequest): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\CommandHandler\Offline\CapturePaymentRequestHandler" instead. */
+    final readonly class CapturePaymentRequestHandler extends \Sylius\Payment\Symfony\CommandHandler\Offline\CapturePaymentRequestHandler
     {
-        $paymentRequest = $this->paymentRequestProvider->provide($capturePaymentRequest);
-
-        $this->stateMachine->apply(
-            $paymentRequest,
-            PaymentRequestTransitions::GRAPH,
-            PaymentRequestTransitions::TRANSITION_COMPLETE,
-        );
     }
 }

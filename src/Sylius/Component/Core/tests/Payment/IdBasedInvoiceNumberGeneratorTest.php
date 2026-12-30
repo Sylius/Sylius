@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Payment\IdBasedInvoiceNumberGenerator;
 use Sylius\Component\Core\Payment\InvoiceNumberGeneratorInterface;
 use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class IdBasedInvoiceNumberGeneratorTest extends TestCase

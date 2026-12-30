@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Provider;
 
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
-use Sylius\Component\Payment\Model\PaymentRequestInterface;
+interface_exists(\Sylius\Payment\Provider\DefaultActionProviderInterface::class);
 
-interface DefaultActionProviderInterface
-{
-    public function getAction(PaymentRequestInterface $paymentRequest): string;
-
-    public function getActionFromPaymentMethodCode(string $paymentMethodCode, ?string $defaultAction = null): string;
-
-    public function getActionFromPaymentMethod(PaymentMethodInterface $paymentMethod, ?string $defaultAction = null): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Provider\DefaultActionProviderInterface" instead. */
+    interface DefaultActionProviderInterface extends \Sylius\Payment\Provider\DefaultActionProviderInterface
+    {
+    }
 }

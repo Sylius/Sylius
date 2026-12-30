@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Payment\Model;
+namespace Tests\Sylius\Payment\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Payment\Model\Payment;
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
+use Sylius\Payment\Model\Payment;
+use Sylius\Payment\Model\PaymentInterface;
+use Sylius\Payment\Model\PaymentMethodInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PaymentTest extends TestCase

@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ShopBundle\Twig\OrderPaymentsExtension;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Payment\Resolver\PaymentMethodsResolverInterface;
+use Sylius\Payment\Resolver\PaymentMethodsResolverInterface;
 use Twig\Extension\AbstractExtension;
 
 #[AllowMockObjectsWithoutExpectations]

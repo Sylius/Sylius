@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Generator;
 
-use Sylius\Component\Payment\Model\PaymentMethodInterface;
+interface_exists(\Sylius\Payment\Generator\GatewayNameGeneratorInterface::class);
 
-interface GatewayNameGeneratorInterface
-{
-    public function generate(PaymentMethodInterface $paymentMethod): ?string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Generator\GatewayNameGeneratorInterface" instead. */
+    interface GatewayNameGeneratorInterface extends \Sylius\Payment\Generator\GatewayNameGeneratorInterface
+    {
+    }
 }

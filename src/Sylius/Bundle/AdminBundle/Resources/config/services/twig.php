@@ -24,7 +24,7 @@ use Sylius\Bundle\AdminBundle\Twig\PaymentMethodExtension;
 use Sylius\Bundle\AdminBundle\Twig\PaymentMethodGatewayFactoryExtension;
 use Sylius\Bundle\AdminBundle\Twig\PromotionLabelsExtension;
 use Sylius\Bundle\AdminBundle\Twig\ShopExtension;
-use Sylius\Component\Payment\Checker\PaymentMethodGatewayFactoryCheckerInterface;
+use Sylius\Payment\Checker\PaymentMethodGatewayFactoryCheckerInterface;
 use Twig\Extension\StringLoaderExtension;
 
 return static function (ContainerConfigurator $container) {

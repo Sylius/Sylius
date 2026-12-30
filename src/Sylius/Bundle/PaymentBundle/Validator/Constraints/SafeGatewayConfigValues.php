@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Validator\Constraints;
 
-use Symfony\Component\Validator\Constraint;
+class_exists(\Sylius\Payment\Symfony\Validator\Constraints\SafeGatewayConfigValues::class);
 
-#[\Attribute]
-final class SafeGatewayConfigValues extends Constraint
-{
-    public string $forbiddenValueMessage = 'sylius.gateway_config.config.forbidden_value';
-
-    public function validatedBy(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Symfony\Validator\Constraints\SafeGatewayConfigValues" instead. */
+    final class SafeGatewayConfigValues extends \Sylius\Payment\Symfony\Validator\Constraints\SafeGatewayConfigValues
     {
-        return 'sylius_safe_gateway_config_values_validator';
     }
 }

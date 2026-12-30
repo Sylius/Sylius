@@ -13,23 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Encryption;
 
-use Sylius\Component\Payment\Encryption\Exception\EncryptionException;
+trait_exists(\Sylius\Payment\Encryption\EncryptionCheckTrait::class);
 
-/** @experimental */
-trait EncryptionCheckTrait
-{
-    protected function isEncrypted(mixed $value): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Encryption\EncryptionCheckTrait" instead. */
+    trait EncryptionCheckTrait
     {
-        return is_string($value) && str_ends_with($value, EncrypterInterface::ENCRYPTION_SUFFIX);
-    }
-
-    /** @param array<array-key, mixed> $values */
-    protected function assertFullyEncrypted(array $values): void
-    {
-        foreach ($values as $value) {
-            if (!$this->isEncrypted($value)) {
-                throw EncryptionException::dataIsNotFullyEncrypted();
-            }
-        }
+        use \Sylius\Payment\Encryption\EncryptionCheckTrait;
     }
 }

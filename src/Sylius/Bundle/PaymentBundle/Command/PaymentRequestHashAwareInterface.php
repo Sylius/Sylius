@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PaymentBundle\Command;
 
-interface PaymentRequestHashAwareInterface
-{
-    public function getHash(): string;
+interface_exists(\Sylius\Payment\Command\PaymentRequestHashAwareInterface::class);
 
-    public function setHash(string $hash): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Command\PaymentRequestHashAwareInterface" instead. */
+    interface PaymentRequestHashAwareInterface extends \Sylius\Payment\Command\PaymentRequestHashAwareInterface
+    {
+    }
 }

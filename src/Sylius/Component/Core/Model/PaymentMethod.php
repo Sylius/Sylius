@@ -16,8 +16,8 @@ namespace Sylius\Component\Core\Model;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Channel\Model\ChannelInterface as BaseChannelInterface;
-use Sylius\Component\Payment\Model\PaymentMethod as BasePaymentMethod;
-use Sylius\Component\Payment\Model\PaymentMethodTranslation;
+use Sylius\Payment\Model\PaymentMethod as BasePaymentMethod;
+use Sylius\Payment\Model\PaymentMethodTranslation;
 
 class PaymentMethod extends BasePaymentMethod implements PaymentMethodInterface
 {

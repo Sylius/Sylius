@@ -13,59 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Model;
 
-use Sylius\Resource\Model\AbstractTranslation;
+class_exists(\Sylius\Payment\Model\PaymentMethodTranslation::class);
 
-class PaymentMethodTranslation extends AbstractTranslation implements PaymentMethodTranslationInterface, \Stringable
-{
-    /** @var mixed */
-    protected $id;
-
-    /** @var string|null */
-    protected $name;
-
-    /** @var string|null */
-    protected $description;
-
-    /** @var string|null */
-    protected $instructions;
-
-    public function __toString(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Payment\Model\PaymentMethodTranslation" instead. */
+    class PaymentMethodTranslation extends \Sylius\Payment\Model\PaymentMethodTranslation
     {
-        return (string) $this->getName();
-    }
-
-    public function getId()
-    {
-        return $this->id;
-    }
-
-    public function getName(): ?string
-    {
-        return $this->name;
-    }
-
-    public function setName(?string $name): void
-    {
-        $this->name = $name;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): void
-    {
-        $this->description = $description;
-    }
-
-    public function getInstructions(): ?string
-    {
-        return $this->instructions;
-    }
-
-    public function setInstructions(?string $instructions): void
-    {
-        $this->instructions = $instructions;
     }
 }

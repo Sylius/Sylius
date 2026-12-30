@@ -20,7 +20,7 @@ use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\ApiBundle\Applicator\PaymentStateMachineTransitionApplicator;
 use Sylius\Bundle\ApiBundle\Exception\StateMachineTransitionFailedException;
 use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Payment\PaymentTransitions;
+use Sylius\Payment\PaymentTransitions;
 
 #[AllowMockObjectsWithoutExpectations]
 final class PaymentStateMachineTransitionApplicatorTest extends TestCase

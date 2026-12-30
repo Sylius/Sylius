@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\PayumBundle\Checker;
 
-use Sylius\Component\Payment\Model\GatewayConfigInterface;
+use Sylius\Payment\Model\GatewayConfigInterface;
 
 /** @experimental */
 interface PayumGatewayConfigEncryptionCheckerInterface

@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Payment\Exception;
+namespace Tests\Sylius\Payment\Exception;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Payment\Exception\UnresolvedDefaultPaymentMethodException;
+use Sylius\Payment\Exception\UnresolvedDefaultPaymentMethodException;
 
 final class UnresolvedDefaultPaymentMethodExceptionTest extends TestCase
 {

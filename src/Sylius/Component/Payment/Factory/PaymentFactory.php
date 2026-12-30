@@ -13,33 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Payment\Factory;
 
-use Sylius\Component\Payment\Model\PaymentInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+class_exists(\Sylius\Payment\Factory\PaymentFactory::class);
 
-/**
- * @template T of PaymentInterface
- *
- * @implements PaymentFactoryInterface<T>
- */
-final class PaymentFactory implements PaymentFactoryInterface
-{
-    /** @param FactoryInterface<T> $factory */
-    public function __construct(private FactoryInterface $factory)
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Payment\Factory\PaymentFactory" instead.
+     *
+     * @template T of \Sylius\Payment\Model\PaymentInterface
+     *
+     * @extends \Sylius\Payment\Factory\PaymentFactory<T>
+     */
+    final class PaymentFactory extends \Sylius\Payment\Factory\PaymentFactory
     {
-    }
-
-    public function createNew(): PaymentInterface
-    {
-        return $this->factory->createNew();
-    }
-
-    public function createWithAmountAndCurrencyCode(int $amount, string $currency): PaymentInterface
-    {
-        /** @var PaymentInterface $payment */
-        $payment = $this->factory->createNew();
-        $payment->setAmount($amount);
-        $payment->setCurrencyCode($currency);
-
-        return $payment;
     }
 }
