@@ -13,41 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Factory;
 
-use Sylius\Component\Order\Model\AdjustmentInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+class_exists(\Sylius\Order\Factory\AdjustmentFactory::class);
 
-/**
- * @template T of AdjustmentInterface
- *
- * @implements AdjustmentFactoryInterface<T>
- */
-class AdjustmentFactory implements AdjustmentFactoryInterface
-{
-    /** @param FactoryInterface<T> $adjustmentFactory */
-    public function __construct(private FactoryInterface $adjustmentFactory)
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Order\Factory\AdjustmentFactory" instead.
+     *
+     * @template T of \Sylius\Order\Model\AdjustmentInterface
+     *
+     * @extends \Sylius\Order\Factory\AdjustmentFactory<T>
+     */
+    class AdjustmentFactory extends \Sylius\Order\Factory\AdjustmentFactory
     {
-    }
-
-    public function createNew(): AdjustmentInterface
-    {
-        return $this->adjustmentFactory->createNew();
-    }
-
-    /** @param array<mixed> $details */
-    public function createWithData(
-        string $type,
-        string $label,
-        int $amount,
-        bool $neutral = false,
-        array $details = [],
-    ): AdjustmentInterface {
-        $adjustment = $this->createNew();
-        $adjustment->setType($type);
-        $adjustment->setLabel($label);
-        $adjustment->setAmount($amount);
-        $adjustment->setNeutral($neutral);
-        $adjustment->setDetails($details);
-
-        return $adjustment;
     }
 }

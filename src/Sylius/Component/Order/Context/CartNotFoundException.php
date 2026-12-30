@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Context;
 
-class CartNotFoundException extends \RuntimeException
-{
-    public function __construct(?string $message = null, ?\Exception $previousException = null)
+class_exists(\Sylius\Order\Context\CartNotFoundException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Context\CartNotFoundException" instead. */
+    class CartNotFoundException extends \Sylius\Order\Context\CartNotFoundException
     {
-        parent::__construct($message ?? 'Sylius was not able to figure out the current cart.', 0, $previousException);
     }
 }

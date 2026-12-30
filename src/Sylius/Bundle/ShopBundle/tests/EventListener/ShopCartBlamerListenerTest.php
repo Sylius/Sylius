@@ -24,8 +24,8 @@ use Sylius\Bundle\UserBundle\Event\UserEvent;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\ShopUserInterface;
-use Sylius\Component\Order\Context\CartContextInterface;
-use Sylius\Component\Order\Context\CartNotFoundException;
+use Sylius\Order\Context\CartContextInterface;
+use Sylius\Order\Context\CartNotFoundException;
 use Sylius\Resource\Exception\UnexpectedTypeException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -50,8 +50,8 @@ final class ShopCartBlamerListenerTest extends TestCase
 
     public function testThrowsAnExceptionWhenCartDoesNotImplementCoreOrderInterfaceOnImplicitLogin(): void
     {
-        /** @var \Sylius\Component\Order\Model\OrderInterface&MockObject $order */
-        $order = $this->createMock(\Sylius\Component\Order\Model\OrderInterface::class);
+        /** @var \Sylius\Order\Model\OrderInterface&MockObject $order */
+        $order = $this->createMock(\Sylius\Order\Model\OrderInterface::class);
         /** @var ShopUserInterface&MockObject $user */
         $user = $this->createMock(ShopUserInterface::class);
         /** @var UserEvent&MockObject $userEvent */
@@ -70,8 +70,8 @@ final class ShopCartBlamerListenerTest extends TestCase
 
     public function testThrowsAnExceptionWhenCartDoesNotImplementCoreOrderInterfaceOnInteractiveLogin(): void
     {
-        /** @var \Sylius\Component\Order\Model\OrderInterface&MockObject $order */
-        $order = $this->createMock(\Sylius\Component\Order\Model\OrderInterface::class);
+        /** @var \Sylius\Order\Model\OrderInterface&MockObject $order */
+        $order = $this->createMock(\Sylius\Order\Model\OrderInterface::class);
         /** @var ShopUserInterface&MockObject $user */
         $user = $this->createMock(ShopUserInterface::class);
         /** @var Request&MockObject $request */

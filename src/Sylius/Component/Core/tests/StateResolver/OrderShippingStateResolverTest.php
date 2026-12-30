@@ -23,7 +23,7 @@ use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\OrderShippingStates;
 use Sylius\Component\Core\OrderShippingTransitions;
 use Sylius\Component\Core\StateResolver\OrderShippingStateResolver;
-use Sylius\Component\Order\StateResolver\StateResolverInterface;
+use Sylius\Order\StateResolver\StateResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderShippingStateResolverTest extends TestCase

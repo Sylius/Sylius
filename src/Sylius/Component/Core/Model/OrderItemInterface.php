@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\OrderItemInterface as BaseOrderItemInterface;
+use Sylius\Order\Model\OrderItemInterface as BaseOrderItemInterface;
 use Sylius\Resource\Model\VersionedInterface;
 
 interface OrderItemInterface extends BaseOrderItemInterface, VersionedInterface

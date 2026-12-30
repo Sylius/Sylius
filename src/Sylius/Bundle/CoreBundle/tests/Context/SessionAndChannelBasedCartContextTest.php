@@ -22,8 +22,8 @@ use Sylius\Component\Channel\Context\ChannelNotFoundException;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Storage\CartStorageInterface;
-use Sylius\Component\Order\Context\CartContextInterface;
-use Sylius\Component\Order\Context\CartNotFoundException;
+use Sylius\Order\Context\CartContextInterface;
+use Sylius\Order\Context\CartNotFoundException;
 
 #[AllowMockObjectsWithoutExpectations]
 final class SessionAndChannelBasedCartContextTest extends TestCase

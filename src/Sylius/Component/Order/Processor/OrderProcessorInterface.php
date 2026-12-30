@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Processor;
 
-use Sylius\Component\Order\Model\OrderInterface;
+interface_exists(\Sylius\Order\Processor\OrderProcessorInterface::class);
 
-interface OrderProcessorInterface
-{
-    public function process(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Processor\OrderProcessorInterface" instead. */
+    interface OrderProcessorInterface extends \Sylius\Order\Processor\OrderProcessorInterface
+    {
+    }
 }

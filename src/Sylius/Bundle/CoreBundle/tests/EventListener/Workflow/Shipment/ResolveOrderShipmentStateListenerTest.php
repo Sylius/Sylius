@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\EventListener\Workflow\Shipment\ResolveOrderShipmentStateListener;
 use Sylius\Component\Core\Model\Order;
 use Sylius\Component\Core\Model\Shipment;
-use Sylius\Component\Order\StateResolver\StateResolverInterface;
+use Sylius\Order\StateResolver\StateResolverInterface;
 use Symfony\Component\Workflow\Event\CompletedEvent;
 use Symfony\Component\Workflow\Marking;
 

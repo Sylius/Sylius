@@ -13,17 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Repository;
 
-use Sylius\Component\Order\Model\OrderItemInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Order\Repository\OrderItemRepositoryInterface::class);
 
-/**
- * @template T of OrderItemInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface OrderItemRepositoryInterface extends RepositoryInterface
-{
-    public function findOneByIdAndCartId(mixed $id, mixed $cartId): ?OrderItemInterface;
-
-    public function findOneByIdAndCartTokenValue(mixed $id, mixed $tokenValue): ?OrderItemInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Order\Repository\OrderItemRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Order\Model\OrderItemInterface
+     *
+     * @extends \Sylius\Order\Repository\OrderItemRepositoryInterface<T>
+     */
+    interface OrderItemRepositoryInterface extends \Sylius\Order\Repository\OrderItemRepositoryInterface
+    {
+    }
 }

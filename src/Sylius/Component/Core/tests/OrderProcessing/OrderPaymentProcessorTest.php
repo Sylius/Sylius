@@ -23,9 +23,9 @@ use Sylius\Component\Core\OrderProcessing\OrderPaymentProcessor;
 use Sylius\Component\Core\Payment\Exception\NotProvidedOrderPaymentException;
 use Sylius\Component\Core\Payment\Provider\OrderPaymentProviderInterface;
 use Sylius\Component\Core\Payment\Remover\OrderPaymentsRemoverInterface;
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
 use Sylius\Component\Payment\Model\PaymentRequestInterface;
+use Sylius\Order\Model\OrderInterface as BaseOrderInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPaymentProcessorTest extends TestCase

@@ -20,7 +20,7 @@ use stdClass;
 use Sylius\Bundle\CoreBundle\EventListener\Workflow\Payment\ProcessOrderListener;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 use Symfony\Component\Workflow\Event\CompletedEvent;
 use Symfony\Component\Workflow\Marking;
 

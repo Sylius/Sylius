@@ -20,12 +20,12 @@ use Sylius\Component\Core\OrderCheckoutStates;
 use Sylius\Component\Core\OrderPaymentStates;
 use Sylius\Component\Core\OrderShippingStates;
 use Sylius\Component\Customer\Model\CustomerInterface as BaseCustomerInterface;
-use Sylius\Component\Order\Model\AdjustmentInterface as BaseAdjustmentInterface;
-use Sylius\Component\Order\Model\Order as BaseOrder;
 use Sylius\Component\Payment\Model\PaymentInterface as BasePaymentInterface;
 use Sylius\Component\Promotion\Model\PromotionCouponInterface as BaseCouponInterface;
 use Sylius\Component\Promotion\Model\PromotionInterface as BasePromotionInterface;
 use Sylius\Component\User\Model\UserInterface as BaseUserInterface;
+use Sylius\Order\Model\AdjustmentInterface as BaseAdjustmentInterface;
+use Sylius\Order\Model\Order as BaseOrder;
 use Webmozart\Assert\Assert;
 
 class Order extends BaseOrder implements OrderInterface

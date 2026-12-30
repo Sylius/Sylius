@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Context;
 
-use Symfony\Contracts\Service\ResetInterface;
+interface_exists(\Sylius\Order\Context\ResettableCartContextInterface::class);
 
-interface ResettableCartContextInterface extends CartContextInterface, ResetInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Context\ResettableCartContextInterface" instead. */
+    interface ResettableCartContextInterface extends \Sylius\Order\Context\ResettableCartContextInterface
+    {
+    }
 }

@@ -17,10 +17,10 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\AdjustmentInterface;
-use Sylius\Component\Order\Model\Order;
-use Sylius\Component\Order\Model\OrderItem;
-use Sylius\Component\Order\Model\OrderItemInterface;
-use Sylius\Component\Order\Model\OrderItemUnit;
+use Sylius\Order\Model\Order;
+use Sylius\Order\Model\OrderItem;
+use Sylius\Order\Model\OrderItemInterface;
+use Sylius\Order\Model\OrderItemUnit;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderAdjustmentsRecalculationTest extends TestCase

@@ -15,10 +15,10 @@ namespace Sylius\Component\Core\Model;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Sylius\Component\Order\Model\AdjustmentInterface as BaseAdjustmentInterface;
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
 use Sylius\Component\Shipping\Model\Shipment as BaseShipment;
 use Sylius\Component\Shipping\Model\ShipmentUnitInterface;
+use Sylius\Order\Model\AdjustmentInterface as BaseAdjustmentInterface;
+use Sylius\Order\Model\OrderInterface as BaseOrderInterface;
 use Webmozart\Assert\Assert;
 
 class Shipment extends BaseShipment implements ShipmentInterface

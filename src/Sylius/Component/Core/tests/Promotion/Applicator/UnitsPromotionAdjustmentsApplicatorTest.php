@@ -27,8 +27,8 @@ use Sylius\Component\Core\Model\OrderItemUnitInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Promotion\Applicator\UnitsPromotionAdjustmentsApplicator;
 use Sylius\Component\Core\Promotion\Applicator\UnitsPromotionAdjustmentsApplicatorInterface;
-use Sylius\Component\Order\Factory\AdjustmentFactoryInterface;
 use Sylius\Component\Promotion\Model\PromotionInterface;
+use Sylius\Order\Factory\AdjustmentFactoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class UnitsPromotionAdjustmentsApplicatorTest extends TestCase

@@ -15,7 +15,7 @@ namespace Sylius\Bundle\CoreBundle\EventListener\Workflow\Payment;
 
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PaymentInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 use Symfony\Component\Workflow\Event\CompletedEvent;
 use Webmozart\Assert\Assert;
 

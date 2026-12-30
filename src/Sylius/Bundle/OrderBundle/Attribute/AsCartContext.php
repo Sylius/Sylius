@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsCartContext
-{
-    public const SERVICE_TAG = 'sylius.context.cart';
+class_exists(\Sylius\Order\Attribute\AsCartContext::class);
 
-    public function __construct(
-        private int $priority = 0,
-    ) {
-    }
-
-    public function getPriority(): int
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Attribute\AsCartContext" instead. */
+    final class AsCartContext extends \Sylius\Order\Attribute\AsCartContext
     {
-        return $this->priority;
     }
 }

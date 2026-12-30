@@ -13,16 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Order\Model\RecursiveAdjustmentsAwareInterface::class);
 
-interface RecursiveAdjustmentsAwareInterface
-{
-    /**
-     * @return Collection<array-key, AdjustmentInterface>
-     */
-    public function getAdjustmentsRecursively(?string $type = null): Collection;
-
-    public function removeAdjustmentsRecursively(?string $type = null): void;
-
-    public function getAdjustmentsTotalRecursively(?string $type = null): int;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Model\RecursiveAdjustmentsAwareInterface" instead. */
+    interface RecursiveAdjustmentsAwareInterface extends \Sylius\Order\Model\RecursiveAdjustmentsAwareInterface
+    {
+    }
 }

@@ -27,6 +27,18 @@ parameters:
         - '**/Component/*/vendor/**.php'
 
         # Stubs of the former names, that will be removed in Sylius 3.0 (one block per package that has moved)
+        - 'src/Sylius/Bundle/OrderBundle'
+        - 'src/Sylius/Component/Order/Aggregator'
+        - 'src/Sylius/Component/Order/Context'
+        - 'src/Sylius/Component/Order/Factory'
+        - 'src/Sylius/Component/Order/Model'
+        - 'src/Sylius/Component/Order/Modifier'
+        - 'src/Sylius/Component/Order/OrderTransitions.php'
+        - 'src/Sylius/Component/Order/Processor'
+        - 'src/Sylius/Component/Order/Remover'
+        - 'src/Sylius/Component/Order/Repository'
+        - 'src/Sylius/Component/Order/StateResolver'
+        - 'src/Sylius/Component/Order/SyliusCartEvents.php'
 
         # Temporary exclusion during upgrade to API Platform 3
         - 'src/Sylius/Bundle/ApiBundle/**.php'

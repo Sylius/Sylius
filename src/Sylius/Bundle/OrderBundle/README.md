@@ -1,6 +1,9 @@
 SyliusOrderBundle
 =================
 
+The classes of this bundle have moved to the `sylius/order` package, in the `Sylius\Order\Symfony` and `Sylius\Order` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Sales order bundle for [**Symfony**](https://symfony.com) ecommerce applications. It allows you to start building you application with sensible and flexible models.
 Provides default forms, controllers, entities, mappings and everything that can help you building your perfect solution.
 

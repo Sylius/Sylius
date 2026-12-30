@@ -18,8 +18,8 @@ use Sylius\Component\Core\Checker\OrderPaymentMethodSelectionRequirementCheckerI
 use Sylius\Component\Core\Checker\OrderShippingMethodSelectionRequirementCheckerInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\OrderCheckoutTransitions;
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
-use Sylius\Component\Order\StateResolver\StateResolverInterface;
+use Sylius\Order\Model\OrderInterface as BaseOrderInterface;
+use Sylius\Order\StateResolver\StateResolverInterface;
 use Webmozart\Assert\Assert;
 
 final class CheckoutStateResolver implements StateResolverInterface

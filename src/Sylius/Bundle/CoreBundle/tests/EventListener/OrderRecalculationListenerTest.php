@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 use stdClass;
 use Sylius\Bundle\CoreBundle\EventListener\OrderRecalculationListener;
 use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 use Symfony\Component\EventDispatcher\GenericEvent;
 
 #[AllowMockObjectsWithoutExpectations]

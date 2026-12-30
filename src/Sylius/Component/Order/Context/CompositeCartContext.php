@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Context;
 
-use Laminas\Stdlib\PriorityQueue;
-use Sylius\Component\Order\Model\OrderInterface;
+class_exists(\Sylius\Order\Context\CompositeCartContext::class);
 
-final class CompositeCartContext implements CartContextInterface
-{
-    /** @var PriorityQueue<CartContextInterface> */
-    private PriorityQueue $cartContexts;
-
-    public function __construct()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Context\CompositeCartContext" instead. */
+    final class CompositeCartContext extends \Sylius\Order\Context\CompositeCartContext
     {
-        $this->cartContexts = new PriorityQueue();
-    }
-
-    public function addContext(CartContextInterface $cartContext, int $priority = 0): void
-    {
-        $this->cartContexts->insert($cartContext, $priority);
-    }
-
-    public function getCart(): OrderInterface
-    {
-        foreach ($this->cartContexts as $cartContext) {
-            try {
-                return $cartContext->getCart();
-            } catch (CartNotFoundException) {
-                continue;
-            }
-        }
-
-        throw new CartNotFoundException();
     }
 }

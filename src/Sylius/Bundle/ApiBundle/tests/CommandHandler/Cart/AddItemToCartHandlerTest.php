@@ -26,8 +26,8 @@ use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Repository\OrderRepositoryInterface;
 use Sylius\Component\Core\Repository\ProductVariantRepositoryInterface;
-use Sylius\Component\Order\Modifier\OrderItemQuantityModifierInterface;
-use Sylius\Component\Order\Modifier\OrderModifierInterface;
+use Sylius\Order\Modifier\OrderItemQuantityModifierInterface;
+use Sylius\Order\Modifier\OrderModifierInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class AddItemToCartHandlerTest extends TestCase

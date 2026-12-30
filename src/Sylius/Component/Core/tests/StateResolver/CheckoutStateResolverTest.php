@@ -22,7 +22,7 @@ use Sylius\Component\Core\Checker\OrderShippingMethodSelectionRequirementChecker
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\OrderCheckoutTransitions;
 use Sylius\Component\Core\StateResolver\CheckoutStateResolver;
-use Sylius\Component\Order\StateResolver\StateResolverInterface;
+use Sylius\Order\StateResolver\StateResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CheckoutStateResolverTest extends TestCase

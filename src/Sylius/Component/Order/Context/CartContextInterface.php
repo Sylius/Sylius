@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Context;
 
-use Sylius\Component\Order\Model\OrderInterface;
+interface_exists(\Sylius\Order\Context\CartContextInterface::class);
 
-interface CartContextInterface
-{
-    /**
-     * @throws CartNotFoundException
-     */
-    public function getCart(): OrderInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Context\CartContextInterface" instead. */
+    interface CartContextInterface extends \Sylius\Order\Context\CartContextInterface
+    {
+    }
 }

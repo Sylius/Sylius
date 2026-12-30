@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ShopBundle\EventListener\CartItemRemoveListener;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
-use Sylius\Component\Order\Modifier\OrderModifierInterface;
+use Sylius\Order\Modifier\OrderModifierInterface;
 use Symfony\Component\EventDispatcher\GenericEvent;
 
 #[AllowMockObjectsWithoutExpectations]

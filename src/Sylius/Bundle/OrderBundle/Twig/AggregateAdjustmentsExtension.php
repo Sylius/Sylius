@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\Twig;
 
-use Sylius\Component\Order\Aggregator\AdjustmentsAggregatorInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+class_exists(\Sylius\Order\Twig\AggregateAdjustmentsExtension::class);
 
-final class AggregateAdjustmentsExtension extends AbstractExtension
-{
-    public function __construct(private AdjustmentsAggregatorInterface $adjustmentsAggregator)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Twig\AggregateAdjustmentsExtension" instead. */
+    final class AggregateAdjustmentsExtension extends \Sylius\Order\Twig\AggregateAdjustmentsExtension
     {
-    }
-
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('sylius_aggregate_adjustments', [$this->adjustmentsAggregator, 'aggregate']),
-        ];
     }
 }

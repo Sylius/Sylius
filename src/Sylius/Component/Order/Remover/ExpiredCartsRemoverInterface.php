@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Remover;
 
-interface ExpiredCartsRemoverInterface
-{
-    public function remove(): void;
+interface_exists(\Sylius\Order\Remover\ExpiredCartsRemoverInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Remover\ExpiredCartsRemoverInterface" instead. */
+    interface ExpiredCartsRemoverInterface extends \Sylius\Order\Remover\ExpiredCartsRemoverInterface
+    {
+    }
 }

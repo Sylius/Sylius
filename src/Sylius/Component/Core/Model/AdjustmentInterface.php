@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Order\Model\AdjustmentInterface as BaseAdjustmentInterface;
+use Sylius\Order\Model\AdjustmentInterface as BaseAdjustmentInterface;
 
 interface AdjustmentInterface extends BaseAdjustmentInterface
 {

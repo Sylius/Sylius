@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Model;
 
-interface OrderAwareInterface
-{
-    public function getOrder(): ?OrderInterface;
+interface_exists(\Sylius\Order\Model\OrderAwareInterface::class);
 
-    public function setOrder(?OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Model\OrderAwareInterface" instead. */
+    interface OrderAwareInterface extends \Sylius\Order\Model\OrderAwareInterface
+    {
+    }
 }

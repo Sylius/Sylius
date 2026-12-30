@@ -13,45 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Modifier;
 
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Order\Model\OrderItemInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
+class_exists(\Sylius\Order\Modifier\OrderModifier::class);
 
-final class OrderModifier implements OrderModifierInterface
-{
-    public function __construct(
-        private OrderProcessorInterface $orderProcessor,
-        private OrderItemQuantityModifierInterface $orderItemQuantityModifier,
-    ) {
-    }
-
-    public function addToOrder(OrderInterface $cart, OrderItemInterface $cartItem): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Modifier\OrderModifier" instead. */
+    final class OrderModifier extends \Sylius\Order\Modifier\OrderModifier
     {
-        $this->resolveOrderItem($cart, $cartItem);
-
-        $this->orderProcessor->process($cart);
-    }
-
-    public function removeFromOrder(OrderInterface $cart, OrderItemInterface $item): void
-    {
-        $cart->removeItem($item);
-
-        $this->orderProcessor->process($cart);
-    }
-
-    private function resolveOrderItem(OrderInterface $cart, OrderItemInterface $item): void
-    {
-        foreach ($cart->getItems() as $existingItem) {
-            if ($item->equals($existingItem)) {
-                $this->orderItemQuantityModifier->modify(
-                    $existingItem,
-                    $existingItem->getQuantity() + $item->getQuantity(),
-                );
-
-                return;
-            }
-        }
-
-        $cart->addItem($item);
     }
 }

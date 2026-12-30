@@ -1,0 +1,85 @@
+<?php
+
+/*
+ * This file is part of the Sylius package.
+ *
+ * (c) Sylius Sp. z o.o.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
+/** The new names of the classes, indexed by the former ones that are kept until Sylius 3.0 */
+return [
+    'Sylius\Bundle\OrderBundle\Adder\CartItemAdder' => 'Sylius\Order\Symfony\Adder\CartItemAdder',
+    'Sylius\Bundle\OrderBundle\Adder\CartItemAdderInterface' => 'Sylius\Order\Adder\CartItemAdderInterface',
+    'Sylius\Bundle\OrderBundle\Attribute\AsCartContext' => 'Sylius\Order\Attribute\AsCartContext',
+    'Sylius\Bundle\OrderBundle\Attribute\AsOrderProcessor' => 'Sylius\Order\Attribute\AsOrderProcessor',
+    'Sylius\Bundle\OrderBundle\Console\Command\RemoveExpiredCartsCommand' => 'Sylius\Order\Symfony\Console\Command\RemoveExpiredCartsCommand',
+    'Sylius\Bundle\OrderBundle\Context\SessionBasedCartContext' => 'Sylius\Order\Symfony\Context\SessionBasedCartContext',
+    'Sylius\Bundle\OrderBundle\Controller\AddToCartCommand' => 'Sylius\Order\Command\AddToCartCommand',
+    'Sylius\Bundle\OrderBundle\Controller\AddToCartCommandInterface' => 'Sylius\Order\Command\AddToCartCommandInterface',
+    'Sylius\Bundle\OrderBundle\Controller\OrderController' => 'Sylius\Order\Symfony\Controller\OrderController',
+    'Sylius\Bundle\OrderBundle\DependencyInjection\Compiler\RegisterCartContextsPass' => 'Sylius\Order\Symfony\DependencyInjection\Compiler\RegisterCartContextsPass',
+    'Sylius\Bundle\OrderBundle\DependencyInjection\Compiler\RegisterProcessorsPass' => 'Sylius\Order\Symfony\DependencyInjection\Compiler\RegisterProcessorsPass',
+    'Sylius\Bundle\OrderBundle\DependencyInjection\Compiler\TagResettableCartContextsPass' => 'Sylius\Order\Symfony\DependencyInjection\Compiler\TagResettableCartContextsPass',
+    'Sylius\Bundle\OrderBundle\DependencyInjection\Configuration' => 'Sylius\Order\Symfony\DependencyInjection\Configuration',
+    'Sylius\Bundle\OrderBundle\DependencyInjection\SyliusOrderExtension' => 'Sylius\Order\Symfony\DependencyInjection\SyliusOrderExtension',
+    'Sylius\Bundle\OrderBundle\Doctrine\ORM\OrderItemRepository' => 'Sylius\Order\Doctrine\ORM\OrderItemRepository',
+    'Sylius\Bundle\OrderBundle\Doctrine\ORM\OrderRepository' => 'Sylius\Order\Doctrine\ORM\OrderRepository',
+    'Sylius\Bundle\OrderBundle\Factory\AddToCartCommandFactory' => 'Sylius\Order\Factory\AddToCartCommandFactory',
+    'Sylius\Bundle\OrderBundle\Factory\AddToCartCommandFactoryInterface' => 'Sylius\Order\Factory\AddToCartCommandFactoryInterface',
+    'Sylius\Bundle\OrderBundle\Form\DataMapper\OrderItemQuantityDataMapper' => 'Sylius\Order\Symfony\Form\DataMapper\OrderItemQuantityDataMapper',
+    'Sylius\Bundle\OrderBundle\Form\Type\CartItemType' => 'Sylius\Order\Symfony\Form\Type\CartItemType',
+    'Sylius\Bundle\OrderBundle\Form\Type\CartType' => 'Sylius\Order\Symfony\Form\Type\CartType',
+    'Sylius\Bundle\OrderBundle\Form\Type\OrderItemType' => 'Sylius\Order\Symfony\Form\Type\OrderItemType',
+    'Sylius\Bundle\OrderBundle\Form\Type\OrderType' => 'Sylius\Order\Symfony\Form\Type\OrderType',
+    'Sylius\Bundle\OrderBundle\NumberAssigner\OrderNumberAssigner' => 'Sylius\Order\NumberAssigner\OrderNumberAssigner',
+    'Sylius\Bundle\OrderBundle\NumberAssigner\OrderNumberAssignerInterface' => 'Sylius\Order\NumberAssigner\OrderNumberAssignerInterface',
+    'Sylius\Bundle\OrderBundle\NumberGenerator\OrderNumberGeneratorInterface' => 'Sylius\Order\NumberGenerator\OrderNumberGeneratorInterface',
+    'Sylius\Bundle\OrderBundle\NumberGenerator\SequentialOrderNumberGenerator' => 'Sylius\Order\NumberGenerator\SequentialOrderNumberGenerator',
+    'Sylius\Bundle\OrderBundle\Remover\ExpiredCartsRemover' => 'Sylius\Order\Symfony\Remover\ExpiredCartsRemover',
+    'Sylius\Bundle\OrderBundle\Resetter\CartChangesResetter' => 'Sylius\Order\Resetter\CartChangesResetter',
+    'Sylius\Bundle\OrderBundle\Resetter\CartChangesResetterInterface' => 'Sylius\Order\Resetter\CartChangesResetterInterface',
+    'Sylius\Bundle\OrderBundle\SyliusExpiredCartsEvents' => 'Sylius\Order\SyliusExpiredCartsEvents',
+    'Sylius\Bundle\OrderBundle\SyliusOrderBundle' => 'Sylius\Order\Symfony\SyliusOrderBundle',
+    'Sylius\Bundle\OrderBundle\Twig\AggregateAdjustmentsExtension' => 'Sylius\Order\Twig\AggregateAdjustmentsExtension',
+    'Sylius\Component\Order\Aggregator\AdjustmentsAggregatorInterface' => 'Sylius\Order\Aggregator\AdjustmentsAggregatorInterface',
+    'Sylius\Component\Order\Aggregator\AdjustmentsByLabelAggregator' => 'Sylius\Order\Aggregator\AdjustmentsByLabelAggregator',
+    'Sylius\Component\Order\Context\CartContext' => 'Sylius\Order\Context\CartContext',
+    'Sylius\Component\Order\Context\CartContextInterface' => 'Sylius\Order\Context\CartContextInterface',
+    'Sylius\Component\Order\Context\CartNotFoundException' => 'Sylius\Order\Context\CartNotFoundException',
+    'Sylius\Component\Order\Context\CompositeCartContext' => 'Sylius\Order\Context\CompositeCartContext',
+    'Sylius\Component\Order\Context\ResettableCartContextInterface' => 'Sylius\Order\Context\ResettableCartContextInterface',
+    'Sylius\Component\Order\Factory\AdjustmentFactory' => 'Sylius\Order\Factory\AdjustmentFactory',
+    'Sylius\Component\Order\Factory\AdjustmentFactoryInterface' => 'Sylius\Order\Factory\AdjustmentFactoryInterface',
+    'Sylius\Component\Order\Factory\OrderItemUnitFactory' => 'Sylius\Order\Factory\OrderItemUnitFactory',
+    'Sylius\Component\Order\Factory\OrderItemUnitFactoryInterface' => 'Sylius\Order\Factory\OrderItemUnitFactoryInterface',
+    'Sylius\Component\Order\Model\AdjustableInterface' => 'Sylius\Order\Model\AdjustableInterface',
+    'Sylius\Component\Order\Model\Adjustment' => 'Sylius\Order\Model\Adjustment',
+    'Sylius\Component\Order\Model\AdjustmentInterface' => 'Sylius\Order\Model\AdjustmentInterface',
+    'Sylius\Component\Order\Model\Order' => 'Sylius\Order\Model\Order',
+    'Sylius\Component\Order\Model\OrderAwareInterface' => 'Sylius\Order\Model\OrderAwareInterface',
+    'Sylius\Component\Order\Model\OrderInterface' => 'Sylius\Order\Model\OrderInterface',
+    'Sylius\Component\Order\Model\OrderItem' => 'Sylius\Order\Model\OrderItem',
+    'Sylius\Component\Order\Model\OrderItemInterface' => 'Sylius\Order\Model\OrderItemInterface',
+    'Sylius\Component\Order\Model\OrderItemUnit' => 'Sylius\Order\Model\OrderItemUnit',
+    'Sylius\Component\Order\Model\OrderItemUnitInterface' => 'Sylius\Order\Model\OrderItemUnitInterface',
+    'Sylius\Component\Order\Model\OrderSequence' => 'Sylius\Order\Model\OrderSequence',
+    'Sylius\Component\Order\Model\OrderSequenceInterface' => 'Sylius\Order\Model\OrderSequenceInterface',
+    'Sylius\Component\Order\Model\RecursiveAdjustmentsAwareInterface' => 'Sylius\Order\Model\RecursiveAdjustmentsAwareInterface',
+    'Sylius\Component\Order\Modifier\OrderItemQuantityModifier' => 'Sylius\Order\Modifier\OrderItemQuantityModifier',
+    'Sylius\Component\Order\Modifier\OrderItemQuantityModifierInterface' => 'Sylius\Order\Modifier\OrderItemQuantityModifierInterface',
+    'Sylius\Component\Order\Modifier\OrderModifier' => 'Sylius\Order\Modifier\OrderModifier',
+    'Sylius\Component\Order\Modifier\OrderModifierInterface' => 'Sylius\Order\Modifier\OrderModifierInterface',
+    'Sylius\Component\Order\OrderTransitions' => 'Sylius\Order\OrderTransitions',
+    'Sylius\Component\Order\Processor\CompositeOrderProcessor' => 'Sylius\Order\Processor\CompositeOrderProcessor',
+    'Sylius\Component\Order\Processor\OrderProcessorInterface' => 'Sylius\Order\Processor\OrderProcessorInterface',
+    'Sylius\Component\Order\Remover\ExpiredCartsRemoverInterface' => 'Sylius\Order\Remover\ExpiredCartsRemoverInterface',
+    'Sylius\Component\Order\Repository\OrderItemRepositoryInterface' => 'Sylius\Order\Repository\OrderItemRepositoryInterface',
+    'Sylius\Component\Order\Repository\OrderRepositoryInterface' => 'Sylius\Order\Repository\OrderRepositoryInterface',
+    'Sylius\Component\Order\StateResolver\StateResolverInterface' => 'Sylius\Order\StateResolver\StateResolverInterface',
+    'Sylius\Component\Order\SyliusCartEvents' => 'Sylius\Order\SyliusCartEvents',
+];

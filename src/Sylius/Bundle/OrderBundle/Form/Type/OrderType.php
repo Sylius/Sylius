@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
+class_exists(\Sylius\Order\Symfony\Form\Type\OrderType::class);
 
-final class OrderType extends AbstractResourceType
-{
-    public function getBlockPrefix(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Symfony\Form\Type\OrderType" instead. */
+    final class OrderType extends \Sylius\Order\Symfony\Form\Type\OrderType
     {
-        return 'sylius_order';
     }
 }

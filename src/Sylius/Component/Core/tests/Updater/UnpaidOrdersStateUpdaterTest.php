@@ -24,7 +24,7 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Repository\OrderRepositoryInterface;
 use Sylius\Component\Core\Updater\UnpaidOrdersStateUpdater;
 use Sylius\Component\Core\Updater\UnpaidOrdersStateUpdaterInterface;
-use Sylius\Component\Order\OrderTransitions;
+use Sylius\Order\OrderTransitions;
 
 #[AllowMockObjectsWithoutExpectations]
 final class UnpaidOrdersStateUpdaterTest extends TestCase

@@ -19,9 +19,9 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Repository\OrderRepositoryInterface;
 use Sylius\Component\Customer\Context\CustomerContextInterface;
-use Sylius\Component\Order\Context\CartContextInterface;
-use Sylius\Component\Order\Context\CartNotFoundException;
-use Sylius\Component\Order\Model\OrderInterface;
+use Sylius\Order\Context\CartContextInterface;
+use Sylius\Order\Context\CartNotFoundException;
+use Sylius\Order\Model\OrderInterface;
 use Webmozart\Assert\Assert;
 
 final class CustomerAndChannelBasedCartContext implements CartContextInterface

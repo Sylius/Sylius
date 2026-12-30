@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\NumberAssigner;
 
-use Sylius\Component\Order\Model\OrderInterface;
+interface_exists(\Sylius\Order\NumberAssigner\OrderNumberAssignerInterface::class);
 
-interface OrderNumberAssignerInterface
-{
-    public function assignNumber(OrderInterface $order): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\NumberAssigner\OrderNumberAssignerInterface" instead. */
+    interface OrderNumberAssignerInterface extends \Sylius\Order\NumberAssigner\OrderNumberAssignerInterface
+    {
+    }
 }

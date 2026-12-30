@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle;
 
-interface SyliusExpiredCartsEvents
-{
-    public const PRE_REMOVE = 'sylius.carts.pre_remove';
+interface_exists(\Sylius\Order\SyliusExpiredCartsEvents::class);
 
-    public const POST_REMOVE = 'sylius.carts.post_remove';
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\SyliusExpiredCartsEvents" instead. */
+    interface SyliusExpiredCartsEvents extends \Sylius\Order\SyliusExpiredCartsEvents
+    {
+    }
 }

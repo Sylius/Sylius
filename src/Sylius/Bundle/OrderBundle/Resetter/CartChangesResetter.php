@@ -13,32 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\Resetter;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\UnitOfWork;
-use Sylius\Component\Order\Model\OrderInterface;
+class_exists(\Sylius\Order\Resetter\CartChangesResetter::class);
 
-final class CartChangesResetter implements CartChangesResetterInterface
-{
-    public function __construct(private readonly EntityManagerInterface $manager)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Resetter\CartChangesResetter" instead. */
+    final class CartChangesResetter extends \Sylius\Order\Resetter\CartChangesResetter
     {
-    }
-
-    public function resetChanges(OrderInterface $cart): void
-    {
-        if (!$this->manager->contains($cart)) {
-            return;
-        }
-
-        $uow = $this->manager->getUnitOfWork();
-
-        foreach ($cart->getItems() as $item) {
-            foreach ($item->getUnits() as $unit) {
-                if ($uow->getEntityState($unit) === UnitOfWork::STATE_NEW) {
-                    $item->removeUnit($unit);
-                }
-            }
-            $this->manager->refresh($item);
-        }
-        $this->manager->refresh($cart);
     }
 }

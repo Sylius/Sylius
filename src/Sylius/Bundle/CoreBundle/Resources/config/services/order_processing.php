@@ -22,7 +22,7 @@ use Sylius\Component\Core\OrderProcessing\OrderPromotionProcessor;
 use Sylius\Component\Core\OrderProcessing\OrderShipmentProcessor;
 use Sylius\Component\Core\OrderProcessing\OrderTaxesProcessor;
 use Sylius\Component\Core\OrderProcessing\ShippingChargesProcessor;
-use Sylius\Component\Order\Model\OrderInterface;
+use Sylius\Order\Model\OrderInterface;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

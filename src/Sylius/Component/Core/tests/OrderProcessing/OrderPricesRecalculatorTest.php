@@ -23,8 +23,8 @@ use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\OrderProcessing\OrderPricesRecalculator;
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
+use Sylius\Order\Model\OrderInterface as BaseOrderInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderPricesRecalculatorTest extends TestCase

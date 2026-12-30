@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Order\Model;
+namespace Tests\Sylius\Order\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Order\Model\OrderSequence;
-use Sylius\Component\Order\Model\OrderSequenceInterface;
+use Sylius\Order\Model\OrderSequence;
+use Sylius\Order\Model\OrderSequenceInterface;
 
 final class OrderSequenceTest extends TestCase
 {

@@ -17,8 +17,8 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Cart\Modifier\LimitingOrderItemQuantityModifier;
-use Sylius\Component\Order\Model\OrderItemInterface;
-use Sylius\Component\Order\Modifier\OrderItemQuantityModifierInterface;
+use Sylius\Order\Model\OrderItemInterface;
+use Sylius\Order\Modifier\OrderItemQuantityModifierInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class LimitingOrderItemQuantityModifierTest extends TestCase

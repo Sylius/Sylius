@@ -1,5 +1,5 @@
 <a
-    href="{{ path('sylius_admin_order_index', { criteria: { 'state': constant('Sylius\\Component\\Order\\Model\\OrderInterface::STATE_NEW'), 'channel': channel.id } }) }}"
+    href="{{ path('sylius_admin_order_index', { criteria: { 'state': constant('Sylius\\Order\\Model\\OrderInterface::STATE_NEW'), 'channel': channel.id } }) }}"
     class="d-flex align-items-center justify-content-between list-group-item list-group-item-action border-bottom"
     {{ attributes }}
     {{ sylius_test_html_attribute('orders-to-process')}}

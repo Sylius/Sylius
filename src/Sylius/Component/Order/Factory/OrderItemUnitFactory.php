@@ -13,34 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Factory;
 
-use Sylius\Component\Order\Model\OrderItemInterface;
-use Sylius\Component\Order\Model\OrderItemUnitInterface;
-use Sylius\Resource\Exception\UnsupportedMethodException;
+class_exists(\Sylius\Order\Factory\OrderItemUnitFactory::class);
 
-/**
- * @template T of OrderItemUnitInterface
- *
- * @implements OrderItemUnitFactoryInterface<T>
- */
-class OrderItemUnitFactory implements OrderItemUnitFactoryInterface
-{
+if (false) {
     /**
-     * @param class-string $className
+     * @deprecated since Sylius 2.4, use "\Sylius\Order\Factory\OrderItemUnitFactory" instead.
+     *
+     * @template T of \Sylius\Order\Model\OrderItemUnitInterface
+     *
+     * @extends \Sylius\Order\Factory\OrderItemUnitFactory<T>
      */
-    public function __construct(private string $className)
+    class OrderItemUnitFactory extends \Sylius\Order\Factory\OrderItemUnitFactory
     {
-    }
-
-    /**
-     * @throws UnsupportedMethodException
-     */
-    public function createNew(): OrderItemUnitInterface
-    {
-        throw new UnsupportedMethodException('createNew');
-    }
-
-    public function createForItem(OrderItemInterface $orderItem): OrderItemUnitInterface
-    {
-        return new $this->className($orderItem);
     }
 }

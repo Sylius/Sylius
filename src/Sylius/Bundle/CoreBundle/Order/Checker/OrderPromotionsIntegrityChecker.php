@@ -16,7 +16,7 @@ namespace Sylius\Bundle\CoreBundle\Order\Checker;
 use Doctrine\Common\Collections\ArrayCollection;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\PromotionInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 
 final class OrderPromotionsIntegrityChecker implements OrderPromotionsIntegrityCheckerInterface
 {

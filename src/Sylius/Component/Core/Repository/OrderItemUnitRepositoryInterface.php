@@ -15,7 +15,7 @@ namespace Sylius\Component\Core\Repository;
 
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderItemUnitInterface;
-use Sylius\Component\Order\Model\OrderItemUnitInterface as BaseOrderItemUnitInterface;
+use Sylius\Order\Model\OrderItemUnitInterface as BaseOrderItemUnitInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 
 /**

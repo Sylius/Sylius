@@ -1,6 +1,8 @@
 Order Component
 ===============
 
+This package also provides its Symfony bundle, `Sylius\Order\Symfony\SyliusOrderBundle`.
+
 This component contains default Order model for PHP applications. It supports
 flexible system of adjustments, which allows you to apply fees or discounts to
 specific order items or order as a whole.

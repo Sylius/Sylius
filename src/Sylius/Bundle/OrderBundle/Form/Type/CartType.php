@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\OrderBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\CollectionType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Order\Symfony\Form\Type\CartType::class);
 
-class CartType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Symfony\Form\Type\CartType" instead. */
+    class CartType extends \Sylius\Order\Symfony\Form\Type\CartType
     {
-        $builder
-            ->add('items', CollectionType::class, [
-                'entry_type' => CartItemType::class,
-                'allow_add' => false,
-                'allow_delete' => false,
-                'by_reference' => false,
-                'label' => 'sylius.form.cart.items',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_cart';
     }
 }

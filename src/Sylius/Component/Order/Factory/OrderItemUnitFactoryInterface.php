@@ -13,16 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Factory;
 
-use Sylius\Component\Order\Model\OrderItemInterface;
-use Sylius\Component\Order\Model\OrderItemUnitInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Order\Factory\OrderItemUnitFactoryInterface::class);
 
-/**
- * @template T of OrderItemUnitInterface
- *
- * @extends FactoryInterface<T>
- */
-interface OrderItemUnitFactoryInterface extends FactoryInterface
-{
-    public function createForItem(OrderItemInterface $orderItem): OrderItemUnitInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Order\Factory\OrderItemUnitFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Order\Model\OrderItemUnitInterface
+     *
+     * @extends \Sylius\Order\Factory\OrderItemUnitFactoryInterface<T>
+     */
+    interface OrderItemUnitFactoryInterface extends \Sylius\Order\Factory\OrderItemUnitFactoryInterface
+    {
+    }
 }

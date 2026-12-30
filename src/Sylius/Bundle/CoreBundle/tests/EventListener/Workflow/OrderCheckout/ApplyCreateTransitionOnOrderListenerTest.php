@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\CoreBundle\EventListener\Workflow\OrderCheckout\ApplyCreateTransitionOnOrderListener;
 use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Order\OrderTransitions;
+use Sylius\Order\OrderTransitions;
 use Symfony\Component\Workflow\Event\CompletedEvent;
 use Symfony\Component\Workflow\Marking;
 

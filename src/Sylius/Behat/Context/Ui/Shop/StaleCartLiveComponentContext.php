@@ -23,7 +23,7 @@ use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\OrderCheckoutStates;
 use Sylius\Component\Core\Repository\OrderRepositoryInterface;
-use Sylius\Component\Order\Model\OrderInterface as BaseOrderInterface;
+use Sylius\Order\Model\OrderInterface as BaseOrderInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class StaleCartLiveComponentContext implements Context

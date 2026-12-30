@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
+interface_exists(\Sylius\Order\Model\OrderSequenceInterface::class);
 
-interface OrderSequenceInterface extends ResourceInterface
-{
-    public function getIndex(): int;
-
-    public function incrementIndex(): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Model\OrderSequenceInterface" instead. */
+    interface OrderSequenceInterface extends \Sylius\Order\Model\OrderSequenceInterface
+    {
+    }
 }

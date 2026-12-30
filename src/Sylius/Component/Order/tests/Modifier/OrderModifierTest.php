@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Order\Modifier;
+namespace Tests\Sylius\Order\Modifier;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Order\Model\OrderInterface;
-use Sylius\Component\Order\Model\OrderItemInterface;
-use Sylius\Component\Order\Modifier\OrderItemQuantityModifierInterface;
-use Sylius\Component\Order\Modifier\OrderModifier;
-use Sylius\Component\Order\Modifier\OrderModifierInterface;
-use Sylius\Component\Order\Processor\OrderProcessorInterface;
+use Sylius\Order\Model\OrderInterface;
+use Sylius\Order\Model\OrderItemInterface;
+use Sylius\Order\Modifier\OrderItemQuantityModifierInterface;
+use Sylius\Order\Modifier\OrderModifier;
+use Sylius\Order\Modifier\OrderModifierInterface;
+use Sylius\Order\Processor\OrderProcessorInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderModifierTest extends TestCase

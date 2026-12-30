@@ -30,7 +30,7 @@
             </cascade>
         </one-to-one>
 
-        <one-to-many field="orders" target-entity="Sylius\Component\Order\Model\OrderInterface" mapped-by="customer">
+        <one-to-many field="orders" target-entity="Sylius\Order\Model\OrderInterface" mapped-by="customer">
             <order-by>
                 <order-by-field name="id" />
             </order-by>

@@ -13,44 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Order\Modifier;
 
-use Sylius\Component\Order\Factory\OrderItemUnitFactoryInterface;
-use Sylius\Component\Order\Model\OrderItemInterface;
+class_exists(\Sylius\Order\Modifier\OrderItemQuantityModifier::class);
 
-class OrderItemQuantityModifier implements OrderItemQuantityModifierInterface
-{
-    public function __construct(private OrderItemUnitFactoryInterface $orderItemUnitFactory)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Order\Modifier\OrderItemQuantityModifier" instead. */
+    class OrderItemQuantityModifier extends \Sylius\Order\Modifier\OrderItemQuantityModifier
     {
-    }
-
-    public function modify(OrderItemInterface $orderItem, int $targetQuantity): void
-    {
-        $currentQuantity = $orderItem->getQuantity();
-        if (0 >= $targetQuantity || $currentQuantity === $targetQuantity) {
-            return;
-        }
-
-        if ($targetQuantity < $currentQuantity) {
-            $this->decreaseUnitsNumber($orderItem, $currentQuantity - $targetQuantity);
-        } elseif ($targetQuantity > $currentQuantity) {
-            $this->increaseUnitsNumber($orderItem, $targetQuantity - $currentQuantity);
-        }
-    }
-
-    private function increaseUnitsNumber(OrderItemInterface $orderItem, int $increaseBy): void
-    {
-        for ($i = 0; $i < $increaseBy; ++$i) {
-            $this->orderItemUnitFactory->createForItem($orderItem);
-        }
-    }
-
-    private function decreaseUnitsNumber(OrderItemInterface $orderItem, int $decreaseBy): void
-    {
-        foreach ($orderItem->getUnits() as $unit) {
-            if (0 >= $decreaseBy--) {
-                break;
-            }
-
-            $orderItem->removeUnit($unit);
-        }
     }
 }
