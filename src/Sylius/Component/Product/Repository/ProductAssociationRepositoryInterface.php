@@ -13,14 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Repository;
 
-use Sylius\Component\Product\Model\ProductAssociationInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Product\Repository\ProductAssociationRepositoryInterface::class);
 
-/**
- * @template T of ProductAssociationInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ProductAssociationRepositoryInterface extends RepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Repository\ProductAssociationRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductAssociationInterface
+     *
+     * @extends \Sylius\Product\Repository\ProductAssociationRepositoryInterface<T>
+     */
+    interface ProductAssociationRepositoryInterface extends \Sylius\Product\Repository\ProductAssociationRepositoryInterface
+    {
+    }
 }

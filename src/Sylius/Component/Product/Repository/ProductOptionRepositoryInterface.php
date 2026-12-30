@@ -13,35 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Product\Model\ProductOptionInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Product\Repository\ProductOptionRepositoryInterface::class);
 
-/**
- * @template T of ProductOptionInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ProductOptionRepositoryInterface extends RepositoryInterface
-{
-    public function createListQueryBuilder(string $locale): QueryBuilder;
-
+if (false) {
     /**
-     * @return ProductOptionInterface[]
-     */
-    public function findByName(string $name, string $locale): array;
-
-    /**
-     * @param array<string>|null $excludes
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Repository\ProductOptionRepositoryInterface" instead.
      *
-     * @return ProductOptionInterface[]
-     */
-    public function findByPhrase(string $phrase, string $locale, int $limit = 10, ?array $excludes = null): array;
-
-    /**
-     * @param string[] $codes
+     * @template T of \Sylius\Product\Model\ProductOptionInterface
      *
-     * @return ProductOptionInterface[]
+     * @extends \Sylius\Product\Repository\ProductOptionRepositoryInterface<T>
      */
-    public function findByCodes(array $codes = []): array;
+    interface ProductOptionRepositoryInterface extends \Sylius\Product\Repository\ProductOptionRepositoryInterface
+    {
+    }
 }

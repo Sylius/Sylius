@@ -19,7 +19,7 @@ use Behat\Step\When;
 use Sylius\Behat\Client\ApiClientInterface;
 use Sylius\Behat\Client\ResponseCheckerInterface;
 use Sylius\Behat\Context\Api\Resources;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
+use Sylius\Product\Model\ProductAssociationTypeInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingProductAssociationTypesContext implements Context

@@ -59,7 +59,7 @@ Sylius\Component\Core\Model\ProductVariant:
         currentLocale: 'en_US'
         optionValues: ['@product_option_value_color_red']
 
-Sylius\Component\Product\Model\ProductVariantTranslation:
+Sylius\Product\Model\ProductVariantTranslation:
     product_variant_translation_mug_blue:
         locale: 'en_US'
         name: 'Blue Mug'
@@ -69,13 +69,13 @@ Sylius\Component\Product\Model\ProductVariantTranslation:
         name: 'Red Mug'
         translatable: '@product_variant_mug_red'
 
-Sylius\Component\Product\Model\ProductOption:
+Sylius\Product\Model\ProductOption:
     product_option_color:
         code: 'COLOR'
     product_option_size:
         code: 'SIZE'
 
-Sylius\Component\Product\Model\ProductOptionTranslation:
+Sylius\Product\Model\ProductOptionTranslation:
     product_option_translation_color:
         locale: 'en_US'
         name: 'Color'
@@ -85,7 +85,7 @@ Sylius\Component\Product\Model\ProductOptionTranslation:
         name: 'Size'
         translatable: '@product_option_size'
 
-Sylius\Component\Product\Model\ProductOptionValue:
+Sylius\Product\Model\ProductOptionValue:
     product_option_value_color_blue:
         code: 'COLOR_BLUE'
         currentLocale: 'en_US'
@@ -107,7 +107,7 @@ Sylius\Component\Product\Model\ProductOptionValue:
         fallbackLocale: 'en_US'
         option: '@product_option_size'
 
-Sylius\Component\Product\Model\ProductOptionValueTranslation:
+Sylius\Product\Model\ProductOptionValueTranslation:
     product_option_value_translation_blue:
         locale: 'en_US'
         value: 'Blue'

@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\AttributeBundle\Form\Type\AttributeTranslationType;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductAttributeTranslationType::class);
 
-final class ProductAttributeTranslationType extends AttributeTranslationType
-{
-    public function getBlockPrefix(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductAttributeTranslationType" instead. */
+    final class ProductAttributeTranslationType extends \Sylius\Product\Symfony\Form\Type\ProductAttributeTranslationType
     {
-        return 'sylius_product_attribute_translation';
     }
 }

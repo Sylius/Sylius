@@ -15,7 +15,7 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://symfony.com/schema/dic/serializer-mapping https://symfony.com/schema/dic/serializer-mapping/serializer-mapping-1.0.xsd"
 >
-    <class name="Sylius\Component\Product\Model\ProductAttribute">
+    <class name="Sylius\Product\Model\ProductAttribute">
         <attribute name="id">
             <group>sylius:shop:product_attribute:show</group>
         </attribute>

@@ -11,18 +11,18 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Product\Resolver;
+namespace Tests\Sylius\Product\Resolver;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Component\Product\Model\ProductOptionInterface;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
-use Sylius\Component\Product\Model\ProductVariantInterface;
-use Sylius\Component\Product\Resolver\AvailableProductOptionValuesResolver;
-use Sylius\Component\Product\Resolver\AvailableProductOptionValuesResolverInterface;
+use Sylius\Product\Model\ProductInterface;
+use Sylius\Product\Model\ProductOptionInterface;
+use Sylius\Product\Model\ProductOptionValueInterface;
+use Sylius\Product\Model\ProductVariantInterface;
+use Sylius\Product\Resolver\AvailableProductOptionValuesResolver;
+use Sylius\Product\Resolver\AvailableProductOptionValuesResolverInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class AvailableProductOptionValuesResolverTest extends TestCase

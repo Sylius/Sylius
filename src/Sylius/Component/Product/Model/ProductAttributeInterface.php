@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Component\Attribute\Model\AttributeInterface as BaseAttributeInterface;
+interface_exists(\Sylius\Product\Model\ProductAttributeInterface::class);
 
-interface ProductAttributeInterface extends BaseAttributeInterface
-{
-    public function getNameByLocaleCode(string $localeCode): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Model\ProductAttributeInterface" instead. */
+    interface ProductAttributeInterface extends \Sylius\Product\Model\ProductAttributeInterface
+    {
+    }
 }

@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Doctrine\Common\Collections\Collection;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
+interface_exists(\Sylius\Product\Model\ProductAssociationInterface::class);
 
-interface ProductAssociationInterface extends TimestampableInterface, ResourceInterface
-{
-    public function getType(): ?ProductAssociationTypeInterface;
-
-    public function setType(?ProductAssociationTypeInterface $type): void;
-
-    public function getOwner(): ?ProductInterface;
-
-    public function setOwner(?ProductInterface $owner): void;
-
-    /**
-     * @return Collection<array-key, ProductInterface>
-     */
-    public function getAssociatedProducts(): Collection;
-
-    public function addAssociatedProduct(ProductInterface $product): void;
-
-    public function removeAssociatedProduct(ProductInterface $product): void;
-
-    public function hasAssociatedProduct(ProductInterface $product): bool;
-
-    public function clearAssociatedProducts(): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Model\ProductAssociationInterface" instead. */
+    interface ProductAssociationInterface extends \Sylius\Product\Model\ProductAssociationInterface
+    {
+    }
 }

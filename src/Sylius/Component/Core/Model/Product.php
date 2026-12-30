@@ -16,9 +16,9 @@ namespace Sylius\Component\Core\Model;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Channel\Model\ChannelInterface as BaseChannelInterface;
-use Sylius\Component\Product\Model\Product as BaseProduct;
-use Sylius\Component\Product\Model\ProductTranslationInterface as BaseProductTranslationInterface;
 use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Product\Model\Product as BaseProduct;
+use Sylius\Product\Model\ProductTranslationInterface as BaseProductTranslationInterface;
 use Sylius\Resource\Model\TranslationInterface;
 use Webmozart\Assert\Assert;
 

@@ -13,16 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Product\Model\ProductAttributeInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Product\Repository\ProductAttributeRepositoryInterface::class);
 
-/**
- * @template T of ProductAttributeInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ProductAttributeRepositoryInterface extends RepositoryInterface
-{
-    public function createListQueryBuilder(string $locale): QueryBuilder;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Repository\ProductAttributeRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductAttributeInterface
+     *
+     * @extends \Sylius\Product\Repository\ProductAttributeRepositoryInterface<T>
+     */
+    interface ProductAttributeRepositoryInterface extends \Sylius\Product\Repository\ProductAttributeRepositoryInterface
+    {
+    }
 }

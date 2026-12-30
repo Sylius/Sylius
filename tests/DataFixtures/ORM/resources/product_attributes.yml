@@ -1,4 +1,4 @@
-Sylius\Component\Product\Model\ProductAttributeTranslation:
+Sylius\Product\Model\ProductAttributeTranslation:
     attributeTranslation1:
         locale: de
         name: "Becher Sammlung"
@@ -24,7 +24,7 @@ Sylius\Component\Product\Model\ProductAttributeTranslation:
         name: "Mug size"
         translatable: "@productAttributeNotTranslatable"
 
-Sylius\Component\Product\Model\ProductAttribute:
+Sylius\Product\Model\ProductAttribute:
     productAttribute1:
         translatable: true
         fallbackLocale: en_US

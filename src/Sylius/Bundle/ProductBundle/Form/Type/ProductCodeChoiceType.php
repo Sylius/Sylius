@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\DataTransformer\ResourceToIdentifierTransformer;
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Form\ReversedTransformer;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductCodeChoiceType::class);
 
-final class ProductCodeChoiceType extends AbstractType
-{
-    /** @param RepositoryInterface<ProductInterface> $productRepository */
-    public function __construct(private RepositoryInterface $productRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductCodeChoiceType" instead. */
+    final class ProductCodeChoiceType extends \Sylius\Product\Symfony\Form\Type\ProductCodeChoiceType
     {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        $builder->addModelTransformer(
-            new ReversedTransformer(new ResourceToIdentifierTransformer($this->productRepository, 'code')),
-        );
-    }
-
-    public function getParent(): string
-    {
-        return ProductChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_code_choice';
     }
 }

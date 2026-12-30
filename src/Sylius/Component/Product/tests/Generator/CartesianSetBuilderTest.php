@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Product\Generator;
+namespace Tests\Sylius\Product\Generator;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Product\Generator\CartesianSetBuilder;
+use Sylius\Product\Generator\CartesianSetBuilder;
 
 final class CartesianSetBuilderTest extends TestCase
 {

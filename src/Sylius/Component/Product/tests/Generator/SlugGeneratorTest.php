@@ -11,13 +11,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Product\Generator;
+namespace Tests\Sylius\Product\Generator;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Product\Generator\SlugGenerator;
-use Sylius\Component\Product\Generator\SlugGeneratorInterface;
+use Sylius\Product\Generator\SlugGenerator;
+use Sylius\Product\Generator\SlugGeneratorInterface;
 use Symfony\Component\String\Slugger\AsciiSlugger;
 use Symfony\Component\String\Slugger\SluggerInterface;
 

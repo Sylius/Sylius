@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Component\Attribute\Model\Attribute as BaseAttribute;
-use Sylius\Component\Attribute\Model\AttributeTranslationInterface;
+class_exists(\Sylius\Product\Model\ProductAttribute::class);
 
-class ProductAttribute extends BaseAttribute implements ProductAttributeInterface
-{
-    public function getNameByLocaleCode(string $localeCode): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Model\ProductAttribute" instead. */
+    class ProductAttribute extends \Sylius\Product\Model\ProductAttribute
     {
-        /** @var ProductTranslationInterface $translation */
-        $translation = $this->getTranslation($localeCode);
-
-        return $translation->getName();
-    }
-
-    protected function createTranslation(): AttributeTranslationInterface
-    {
-        return new ProductAttributeTranslation();
     }
 }

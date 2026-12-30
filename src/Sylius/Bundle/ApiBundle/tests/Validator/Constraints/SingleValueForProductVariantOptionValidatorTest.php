@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\SingleValueForProductVariantOption;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\SingleValueForProductVariantOptionValidator;
 use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
+use Sylius\Product\Model\ProductOptionValueInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidatorInterface;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;

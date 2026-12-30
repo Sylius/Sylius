@@ -13,40 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Doctrine\Common\Collections\Collection;
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
-use Sylius\Resource\Model\TranslatableInterface;
-use Sylius\Resource\Model\TranslationInterface;
+interface_exists(\Sylius\Product\Model\ProductOptionInterface::class);
 
-interface ProductOptionInterface extends
-    ResourceInterface,
-    CodeAwareInterface,
-    TimestampableInterface,
-    TranslatableInterface
-{
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
-    public function getPosition(): ?int;
-
-    public function setPosition(?int $position): void;
-
-    /**
-     * @return Collection<array-key, ProductOptionValueInterface>
-     */
-    public function getValues(): Collection;
-
-    public function addValue(ProductOptionValueInterface $optionValue): void;
-
-    public function removeValue(ProductOptionValueInterface $optionValue): void;
-
-    public function hasValue(ProductOptionValueInterface $optionValue): bool;
-
-    /**
-     * @return ProductOptionTranslationInterface
-     */
-    public function getTranslation(?string $locale = null): TranslationInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Model\ProductOptionInterface" instead. */
+    interface ProductOptionInterface extends \Sylius\Product\Model\ProductOptionInterface
+    {
+    }
 }

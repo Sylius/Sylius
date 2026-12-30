@@ -13,28 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Resource\Model\AbstractTranslation;
+class_exists(\Sylius\Product\Model\ProductVariantTranslation::class);
 
-class ProductVariantTranslation extends AbstractTranslation implements ProductVariantTranslationInterface
-{
-    /** @var mixed */
-    protected $id;
-
-    /** @var string|null */
-    protected $name;
-
-    public function getId()
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Model\ProductVariantTranslation" instead. */
+    class ProductVariantTranslation extends \Sylius\Product\Model\ProductVariantTranslation
     {
-        return $this->id;
-    }
-
-    public function getName(): ?string
-    {
-        return $this->name;
-    }
-
-    public function setName(?string $name): void
-    {
-        $this->name = $name;
     }
 }

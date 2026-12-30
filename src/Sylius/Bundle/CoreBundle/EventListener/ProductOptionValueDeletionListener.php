@@ -16,7 +16,7 @@ namespace Sylius\Bundle\CoreBundle\EventListener;
 use Sylius\Component\Core\Exception\ResourceDeleteException;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Repository\ProductVariantRepositoryInterface;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
+use Sylius\Product\Model\ProductOptionValueInterface;
 
 final class ProductOptionValueDeletionListener
 {

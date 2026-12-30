@@ -13,38 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Doctrine\ORM;
 
-use Doctrine\ORM\Query\Expr\Join;
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
-use Sylius\Component\Product\Repository\ProductAssociationTypeRepositoryInterface;
+class_exists(\Sylius\Product\Doctrine\ORM\ProductAssociationTypeRepository::class);
 
-/**
- * @template T of ProductAssociationTypeInterface
- *
- * @implements ProductAssociationTypeRepositoryInterface<T>
- */
-class ProductAssociationTypeRepository extends EntityRepository implements ProductAssociationTypeRepositoryInterface
-{
-    public function createListQueryBuilder(string $locale): QueryBuilder
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Doctrine\ORM\ProductAssociationTypeRepository" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductAssociationTypeInterface
+     *
+     * @extends \Sylius\Product\Doctrine\ORM\ProductAssociationTypeRepository<T>
+     */
+    class ProductAssociationTypeRepository extends \Sylius\Product\Doctrine\ORM\ProductAssociationTypeRepository
     {
-        return $this->createQueryBuilder('o')
-            ->addSelect('translation')
-            ->leftJoin('o.translations', 'translation', Join::WITH, 'translation.locale = :locale')
-            ->setParameter('locale', $locale)
-        ;
-    }
-
-    public function findByName(string $name, string $locale): array
-    {
-        return $this->createQueryBuilder('o')
-            ->innerJoin('o.translations', 'translation')
-            ->andWhere('translation.name = :name')
-            ->andWhere('translation.locale = :locale')
-            ->setParameter('name', $name)
-            ->setParameter('locale', $locale)
-            ->getQuery()
-            ->getResult()
-        ;
     }
 }

@@ -15,7 +15,7 @@ namespace Sylius\Behat\Page\Shop\Product;
 
 use Behat\Mink\Exception\ElementNotFoundException;
 use Sylius\Behat\Page\Shop\PageInterface as ShopPageInterface;
-use Sylius\Component\Product\Model\ProductOptionInterface;
+use Sylius\Product\Model\ProductOptionInterface;
 
 interface ShowPageInterface extends ShopPageInterface
 {

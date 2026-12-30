@@ -23,7 +23,7 @@ use Sylius\Behat\Page\Admin\Crud\IndexPageInterface;
 use Sylius\Behat\Page\Admin\Crud\UpdatePageInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Product\Model\ProductOptionInterface;
+use Sylius\Product\Model\ProductOptionInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingProductOptionsContext implements Context

@@ -65,7 +65,7 @@ Sylius\Component\Core\Model\ProductVariant:
             HOME: '@channel_pricing_product_variant_mug_red_home'
             FASHION: '@channel_pricing_product_variant_mug_red_fashion'
 
-Sylius\Component\Product\Model\ProductVariantTranslation:
+Sylius\Product\Model\ProductVariantTranslation:
     product_variant_translation_mug_blue:
         locale: 'en_US'
         name: 'Blue Mug'

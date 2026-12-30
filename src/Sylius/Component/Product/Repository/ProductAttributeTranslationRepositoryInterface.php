@@ -13,14 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Repository;
 
-use Sylius\Component\Product\Model\ProductAttributeTranslationInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Product\Repository\ProductAttributeTranslationRepositoryInterface::class);
 
-/**
- * @template T of ProductAttributeTranslationInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ProductAttributeTranslationRepositoryInterface extends RepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Repository\ProductAttributeTranslationRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductAttributeTranslationInterface
+     *
+     * @extends \Sylius\Product\Repository\ProductAttributeTranslationRepositoryInterface<T>
+     */
+    interface ProductAttributeTranslationRepositoryInterface extends \Sylius\Product\Repository\ProductAttributeTranslationRepositoryInterface
+    {
+    }
 }

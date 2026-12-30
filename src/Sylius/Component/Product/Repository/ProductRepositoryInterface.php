@@ -13,22 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Repository;
 
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Product\Repository\ProductRepositoryInterface::class);
 
-/**
- * @template T of ProductInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ProductRepositoryInterface extends RepositoryInterface
-{
-    /** @return T[] */
-    public function findByName(string $name, string $locale): array;
-
-    /** @return T[] */
-    public function findByNamePart(string $phrase, string $locale, ?int $limit = null): array;
-
-    /** @return iterable<T> */
-    public function findByPhrase(string $phrase, string $locale, ?int $limit = null): iterable;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Repository\ProductRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductInterface
+     *
+     * @extends \Sylius\Product\Repository\ProductRepositoryInterface<T>
+     */
+    interface ProductRepositoryInterface extends \Sylius\Product\Repository\ProductRepositoryInterface
+    {
+    }
 }

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Twig;
 
-use Sylius\Component\Product\Resolver\ProductVariantResolverInterface;
+use Sylius\Product\Resolver\ProductVariantResolverInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 

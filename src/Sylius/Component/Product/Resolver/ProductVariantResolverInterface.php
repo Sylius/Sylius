@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Resolver;
 
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Component\Product\Model\ProductVariantInterface;
+interface_exists(\Sylius\Product\Resolver\ProductVariantResolverInterface::class);
 
-interface ProductVariantResolverInterface
-{
-    public function getVariant(ProductInterface $subject): ?ProductVariantInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Resolver\ProductVariantResolverInterface" instead. */
+    interface ProductVariantResolverInterface extends \Sylius\Product\Resolver\ProductVariantResolverInterface
+    {
+    }
 }

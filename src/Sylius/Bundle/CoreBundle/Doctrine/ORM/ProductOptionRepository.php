@@ -15,8 +15,8 @@ namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
-use Sylius\Bundle\ProductBundle\Doctrine\ORM\ProductOptionRepository as BaseProductOptionRepository;
-use Sylius\Component\Product\Model\ProductOptionInterface;
+use Sylius\Product\Doctrine\ORM\ProductOptionRepository as BaseProductOptionRepository;
+use Sylius\Product\Model\ProductOptionInterface;
 use SyliusLabs\AssociationHydrator\AssociationHydrator;
 
 /**

@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\ProductBundle\Form\Type\ProductGenerateVariantsType as BaseProductGenerateVariantsType;
-use Sylius\Bundle\ProductBundle\Form\Type\ProductVariantGenerationType;
+use Sylius\Product\Symfony\Form\Type\ProductGenerateVariantsType as BaseProductGenerateVariantsType;
+use Sylius\Product\Symfony\Form\Type\ProductVariantGenerationType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\UX\LiveComponent\Form\Type\LiveCollectionType;

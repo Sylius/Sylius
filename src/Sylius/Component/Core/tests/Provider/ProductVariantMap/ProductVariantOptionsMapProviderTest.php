@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Provider\ProductVariantMap\ProductVariantMapProviderInterface;
 use Sylius\Component\Core\Provider\ProductVariantMap\ProductVariantOptionsMapProvider;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
+use Sylius\Product\Model\ProductOptionValueInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductVariantOptionsMapProviderTest extends TestCase

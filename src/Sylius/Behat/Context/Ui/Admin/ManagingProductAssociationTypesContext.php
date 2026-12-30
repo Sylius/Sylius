@@ -22,7 +22,7 @@ use Sylius\Behat\Page\Admin\Crud\UpdatePageInterface;
 use Sylius\Behat\Page\Admin\ProductAssociationType\IndexPageInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Locale\Model\LocaleInterface;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
+use Sylius\Product\Model\ProductAssociationTypeInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingProductAssociationTypesContext implements Context

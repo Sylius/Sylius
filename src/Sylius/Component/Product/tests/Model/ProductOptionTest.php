@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Product\Model;
+namespace Tests\Sylius\Product\Model;
 
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Product\Model\ProductOption;
-use Sylius\Component\Product\Model\ProductOptionValue;
+use Sylius\Product\Model\ProductOption;
+use Sylius\Product\Model\ProductOptionValue;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductOptionTest extends TestCase

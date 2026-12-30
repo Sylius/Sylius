@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
-use Sylius\Component\Product\Repository\ProductOptionValueRepositoryInterface;
+class_exists(\Sylius\Product\Doctrine\ORM\ProductOptionValueRepository::class);
 
-/**
- * @template T of ProductOptionValueInterface
- *
- * @implements ProductOptionValueRepositoryInterface<T>
- */
-class ProductOptionValueRepository extends EntityRepository implements ProductOptionValueRepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Doctrine\ORM\ProductOptionValueRepository" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductOptionValueInterface
+     *
+     * @extends \Sylius\Product\Doctrine\ORM\ProductOptionValueRepository<T>
+     */
+    class ProductOptionValueRepository extends \Sylius\Product\Doctrine\ORM\ProductOptionValueRepository
+    {
+    }
 }

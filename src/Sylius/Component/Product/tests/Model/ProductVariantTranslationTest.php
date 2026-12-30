@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Product\Model;
+namespace Tests\Sylius\Product\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Product\Model\ProductVariantTranslation;
-use Sylius\Component\Product\Model\ProductVariantTranslationInterface;
+use Sylius\Product\Model\ProductVariantTranslation;
+use Sylius\Product\Model\ProductVariantTranslationInterface;
 
 final class ProductVariantTranslationTest extends TestCase
 {

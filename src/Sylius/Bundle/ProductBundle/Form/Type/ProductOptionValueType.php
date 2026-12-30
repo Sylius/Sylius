@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Sylius\Bundle\ResourceBundle\Form\Type\ResourceTranslationsType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductOptionValueType::class);
 
-final class ProductOptionValueType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductOptionValueType" instead. */
+    final class ProductOptionValueType extends \Sylius\Product\Symfony\Form\Type\ProductOptionValueType
     {
-        $builder
-            ->add('translations', ResourceTranslationsType::class, [
-                'entry_type' => ProductOptionValueTranslationType::class,
-                'label' => 'sylius.form.option.name',
-            ])
-            ->addEventSubscriber(new AddCodeFormSubscriber())
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_option_value';
     }
 }

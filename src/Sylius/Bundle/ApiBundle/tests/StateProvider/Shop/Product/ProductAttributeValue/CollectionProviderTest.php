@@ -30,9 +30,9 @@ use Sylius\Bundle\ApiBundle\StateProvider\Shop\Product\ProductAttributeValue\Col
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
 use Sylius\Component\Locale\Provider\LocaleProviderInterface;
-use Sylius\Component\Product\Model\ProductAttributeValue;
-use Sylius\Component\Product\Model\ProductAttributeValueInterface;
-use Sylius\Component\Product\Repository\ProductAttributeValueRepositoryInterface;
+use Sylius\Product\Model\ProductAttributeValue;
+use Sylius\Product\Model\ProductAttributeValueInterface;
+use Sylius\Product\Repository\ProductAttributeValueRepositoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CollectionProviderTest extends TestCase

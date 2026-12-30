@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Resolver;
 
-use Doctrine\Common\Collections\Collection;
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Component\Product\Model\ProductOptionInterface;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
+interface_exists(\Sylius\Product\Resolver\AvailableProductOptionValuesResolverInterface::class);
 
-interface AvailableProductOptionValuesResolverInterface
-{
-    /**
-     * @return Collection<array-key, ProductOptionValueInterface>
-     */
-    public function resolve(ProductInterface $product, ProductOptionInterface $productOption): Collection;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Resolver\AvailableProductOptionValuesResolverInterface" instead. */
+    interface AvailableProductOptionValuesResolverInterface extends \Sylius\Product\Resolver\AvailableProductOptionValuesResolverInterface
+    {
+    }
 }

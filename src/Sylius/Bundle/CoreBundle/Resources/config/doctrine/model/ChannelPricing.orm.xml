@@ -49,7 +49,7 @@
             </join-table>
         </many-to-many>
 
-        <many-to-one field="productVariant" target-entity="Sylius\Component\Product\Model\ProductVariantInterface" inversed-by="channelPricings">
+        <many-to-one field="productVariant" target-entity="Sylius\Product\Model\ProductVariantInterface" inversed-by="channelPricings">
             <join-column name="product_variant_id" referenced-column-name="id" nullable="false" on-delete="CASCADE" />
             <cascade>
                 <cascade-persist />

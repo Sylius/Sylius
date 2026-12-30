@@ -13,7 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Generator;
 
-interface SlugGeneratorInterface
-{
-    public function generate(string $name): string;
+interface_exists(\Sylius\Product\Generator\SlugGeneratorInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Generator\SlugGeneratorInterface" instead. */
+    interface SlugGeneratorInterface extends \Sylius\Product\Generator\SlugGeneratorInterface
+    {
+    }
 }

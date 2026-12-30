@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\CoreBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ProductBundle\Doctrine\ORM\ProductAssociationRepository as BaseProductAssociationRepository;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Repository\ProductAssociationRepositoryInterface;
-use Sylius\Component\Product\Model\ProductAssociationInterface;
+use Sylius\Product\Doctrine\ORM\ProductAssociationRepository as BaseProductAssociationRepository;
+use Sylius\Product\Model\ProductAssociationInterface;
 
 /**
  * @template T of ProductAssociationInterface

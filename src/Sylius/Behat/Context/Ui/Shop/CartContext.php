@@ -30,7 +30,7 @@ use Sylius\Behat\Service\SessionManagerInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Product\Model\ProductOptionInterface;
+use Sylius\Product\Model\ProductOptionInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class CartContext implements Context

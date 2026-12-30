@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Product\Model\ProductVariantTranslationInterface;
-use Sylius\Component\Product\Repository\ProductVariantTranslationRepositoryInterface;
+class_exists(\Sylius\Product\Doctrine\ORM\ProductVariantTranslationRepository::class);
 
-/**
- * @template T of ProductVariantTranslationInterface
- *
- * @implements ProductVariantTranslationRepositoryInterface<T>
- */
-class ProductVariantTranslationRepository extends EntityRepository implements ProductVariantTranslationRepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Doctrine\ORM\ProductVariantTranslationRepository" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductVariantTranslationInterface
+     *
+     * @extends \Sylius\Product\Doctrine\ORM\ProductVariantTranslationRepository<T>
+     */
+    class ProductVariantTranslationRepository extends \Sylius\Product\Doctrine\ORM\ProductVariantTranslationRepository
+    {
+    }
 }

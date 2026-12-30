@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
 use Doctrine\Common\Collections\Collection;
-use Sylius\Bundle\ProductBundle\Form\Type\ProductAssociationsType as BaseProductAssociationsType;
-use Sylius\Component\Product\Model\ProductAssociationInterface;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
-use Sylius\Component\Product\Model\ProductInterface;
+use Sylius\Product\Model\ProductAssociationInterface;
+use Sylius\Product\Model\ProductAssociationTypeInterface;
+use Sylius\Product\Model\ProductInterface;
+use Sylius\Product\Symfony\Form\Type\ProductAssociationsType as BaseProductAssociationsType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\FormBuilderInterface;

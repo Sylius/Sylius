@@ -45,7 +45,7 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
+use Sylius\Product\Model\ProductAssociationTypeInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingProductsContext implements Context

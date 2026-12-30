@@ -51,7 +51,7 @@ Sylius\Component\Core\Model\ProductVariant:
         tracked: true
         onHand: 2
 
-Sylius\Component\Product\Model\ProductVariantTranslation:
+Sylius\Product\Model\ProductVariantTranslation:
     sw_mug_translation:
         locale: "en_US"
         name: "Star wars mug"

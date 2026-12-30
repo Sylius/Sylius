@@ -18,9 +18,9 @@ use Behat\Step\Given;
 use Doctrine\Persistence\ObjectManager;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Core\Formatter\StringInflector;
-use Sylius\Component\Product\Model\ProductOptionInterface;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
-use Sylius\Component\Product\Repository\ProductOptionRepositoryInterface;
+use Sylius\Product\Model\ProductOptionInterface;
+use Sylius\Product\Model\ProductOptionValueInterface;
+use Sylius\Product\Repository\ProductOptionRepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 
 final class ProductOptionContext implements Context

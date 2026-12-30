@@ -16,7 +16,7 @@ namespace Tests\Sylius\Component\Core\Model;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ProductTranslation;
 use Sylius\Component\Core\Model\ProductTranslationInterface;
-use Sylius\Component\Product\Model\ProductTranslation as BaseProductTranslation;
+use Sylius\Product\Model\ProductTranslation as BaseProductTranslation;
 
 final class ProductTranslationTest extends TestCase
 {

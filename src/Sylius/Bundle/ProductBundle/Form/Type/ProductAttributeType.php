@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\AttributeBundle\Form\Type\AttributeType;
-use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductAttributeType::class);
 
-final class ProductAttributeType extends AttributeType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductAttributeType" instead. */
+    final class ProductAttributeType extends \Sylius\Product\Symfony\Form\Type\ProductAttributeType
     {
-        parent::buildForm($builder, $options);
-
-        $builder
-            ->add('position', IntegerType::class, [
-                'required' => false,
-                'label' => 'sylius.form.product_attribute.position',
-                'invalid_message' => 'sylius.product_attribute.invalid',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_attribute';
     }
 }

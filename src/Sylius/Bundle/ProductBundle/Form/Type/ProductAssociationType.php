@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductAssociationType::class);
 
-final class ProductAssociationType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductAssociationType" instead. */
+    final class ProductAssociationType extends \Sylius\Product\Symfony\Form\Type\ProductAssociationType
     {
-        $builder
-            ->add('type', ProductAssociationTypeChoiceType::class, [
-                'label' => 'sylius.form.product_association.type',
-            ])
-            ->add('product', ProductChoiceType::class, [
-                'label' => 'sylius.form.product_association.product',
-                'property_path' => 'associatedProducts',
-                'multiple' => true,
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_association';
     }
 }

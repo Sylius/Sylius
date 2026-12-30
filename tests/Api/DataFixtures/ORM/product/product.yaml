@@ -75,7 +75,7 @@ Sylius\Component\Core\Model\ProductVariant:
         channelPricings:
             WEB: '@channel_pricing_cap_red_web'
 
-Sylius\Component\Product\Model\ProductVariantTranslation:
+Sylius\Product\Model\ProductVariantTranslation:
     product_variant_translation_mug_blue:
         locale: 'en_US'
         name: 'Blue Mug'
@@ -104,11 +104,11 @@ Sylius\Component\Core\Model\ChannelPricing:
         channelCode: 'WEB'
         price: 2000
 
-Sylius\Component\Product\Model\ProductOption:
+Sylius\Product\Model\ProductOption:
     product_option_color:
         code: 'COLOR'
 
-Sylius\Component\Product\Model\ProductOptionValue:
+Sylius\Product\Model\ProductOptionValue:
     product_option_value_color_blue:
         code: 'COLOR_BLUE'
         currentLocale: 'en_US'
@@ -120,7 +120,7 @@ Sylius\Component\Product\Model\ProductOptionValue:
         fallbackLocale: 'en_US'
         option: '@product_option_color'
 
-Sylius\Component\Product\Model\ProductOptionValueTranslation:
+Sylius\Product\Model\ProductOptionValueTranslation:
     product_option_value_translation_blue:
         locale: 'en_US'
         value: 'Blue'
@@ -172,7 +172,7 @@ Sylius\Component\Core\Model\Customer:
         email: 'john.doe@example.com'
         emailCanonical: 'john.doe@example.com'
 
-Sylius\Component\Product\Model\ProductAttribute:
+Sylius\Product\Model\ProductAttribute:
     product_attribute_material:
         translatable: true
         fallbackLocale: 'en_US'
@@ -181,7 +181,7 @@ Sylius\Component\Product\Model\ProductAttribute:
         type: 'text'
         storageType: 'text'
 
-Sylius\Component\Product\Model\ProductAttributeValue:
+Sylius\Product\Model\ProductAttributeValue:
     product_attribute_value_material_en_US:
         localeCode: 'en_US'
         product: '@product_mug'
@@ -193,7 +193,7 @@ Sylius\Component\Product\Model\ProductAttributeValue:
         attribute: '@product_attribute_material'
         value: 'Ceramika'
 
-Sylius\Component\Product\Model\ProductAttributeTranslation:
+Sylius\Product\Model\ProductAttributeTranslation:
     product_attribute_translation_material_en_US:
         locale: 'en_US'
         name: 'Mug material'
@@ -219,17 +219,17 @@ Sylius\Component\Core\Model\OrderItem:
         variant: '@product_variant_cap_red'
         order: '@cart_with_items'
 
-Sylius\Component\Product\Model\ProductAssociation:
+Sylius\Product\Model\ProductAssociation:
     product_association:
         type: '@product_association_type'
         owner: '@product_mug'
         associatedProducts: ['@product_cap']
 
-Sylius\Component\Product\Model\ProductAssociationType:
+Sylius\Product\Model\ProductAssociationType:
     product_association_type:
         code: 'similar_products'
 
-Sylius\Component\Product\Model\ProductAssociationTypeTranslation:
+Sylius\Product\Model\ProductAssociationTypeTranslation:
     product_association_type_translation:
         name: 'Similar products'
         locale: 'en_US'

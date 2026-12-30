@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Attribute;
 
-#[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsProductVariantResolver
-{
-    public const SERVICE_TAG = 'sylius.product_variant_resolver';
+class_exists(\Sylius\Product\Attribute\AsProductVariantResolver::class);
 
-    public function __construct(private int $priority = 0)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Attribute\AsProductVariantResolver" instead. */
+    final class AsProductVariantResolver extends \Sylius\Product\Attribute\AsProductVariantResolver
     {
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
     }
 }

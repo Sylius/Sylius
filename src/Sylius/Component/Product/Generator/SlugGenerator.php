@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Generator;
 
-use Behat\Transliterator\Transliterator;
-use Symfony\Component\String\Slugger\SluggerInterface;
+class_exists(\Sylius\Product\Generator\SlugGenerator::class);
 
-final class SlugGenerator implements SlugGeneratorInterface
-{
-    public function __construct(private ?SluggerInterface $slugger = null)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Generator\SlugGenerator" instead. */
+    final class SlugGenerator extends \Sylius\Product\Generator\SlugGenerator
     {
-        if (null === $this->slugger) {
-            trigger_deprecation(
-                'sylius/product',
-                '2.3',
-                'Not passing a "%s" to "%s" is deprecated and will be required in Sylius 3.0.',
-                SluggerInterface::class,
-                self::class,
-            );
-        }
-    }
-
-    public function generate(string $name): string
-    {
-        if (null !== $this->slugger) {
-            return $this->slugger->slug($name)->lower()->toString();
-        }
-
-        // Manually replacing apostrophes since Transliterator started removing them at v1.2.
-        $name = str_replace('\'', '-', $name);
-
-        return Transliterator::transliterate($name);
     }
 }

@@ -13,54 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Doctrine\Common\Collections\Collection;
-use Sylius\Bundle\ResourceBundle\Form\Type\FixedCollectionType;
-use Sylius\Component\Product\Model\ProductAssociationInterface;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\DataTransformerInterface;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductAssociationsType::class);
 
-final class ProductAssociationsType extends AbstractType
-{
-    /**
-     * @param RepositoryInterface<ProductAssociationTypeInterface> $productAssociationTypeRepository
-     * @param DataTransformerInterface<Collection<array-key, ProductAssociationInterface>, Collection<array-key, ProductInterface>> $productsToProductAssociationsTransformer
-     */
-    public function __construct(
-        private readonly RepositoryInterface $productAssociationTypeRepository,
-        private readonly DataTransformerInterface $productsToProductAssociationsTransformer,
-    ) {
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductAssociationsType" instead. */
+    final class ProductAssociationsType extends \Sylius\Product\Symfony\Form\Type\ProductAssociationsType
     {
-        $builder->addModelTransformer($this->productsToProductAssociationsTransformer);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'entries' => $this->productAssociationTypeRepository->findAll(),
-            'entry_type' => TextType::class,
-            'entry_name' => fn (ProductAssociationTypeInterface $productAssociationType) => $productAssociationType->getCode(),
-            'entry_options' => fn (ProductAssociationTypeInterface $productAssociationType) => [
-                'label' => $productAssociationType->getName(),
-            ],
-        ]);
-    }
-
-    public function getParent(): string
-    {
-        return FixedCollectionType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_associations';
     }
 }

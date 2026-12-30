@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Checker;
 
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Component\Product\Model\ProductVariantInterface;
+interface_exists(\Sylius\Product\Checker\ProductVariantsParityCheckerInterface::class);
 
-interface ProductVariantsParityCheckerInterface
-{
-    public function checkParity(ProductVariantInterface $variant, ProductInterface $product): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Checker\ProductVariantsParityCheckerInterface" instead. */
+    interface ProductVariantsParityCheckerInterface extends \Sylius\Product\Checker\ProductVariantsParityCheckerInterface
+    {
+    }
 }

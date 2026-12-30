@@ -1,6 +1,8 @@
 Product Component
 =================
 
+This package also provides its Symfony bundle, `Sylius\Product\Symfony\SyliusProductBundle`.
+
 Sylius product catalog comes with support of different product attributes,
 options and variants.
 

@@ -17,7 +17,7 @@ use Doctrine\ORM\QueryBuilder;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Product\Repository\ProductRepositoryInterface as BaseProductRepositoryInterface;
+use Sylius\Product\Repository\ProductRepositoryInterface as BaseProductRepositoryInterface;
 
 /**
  * @template T of ProductInterface

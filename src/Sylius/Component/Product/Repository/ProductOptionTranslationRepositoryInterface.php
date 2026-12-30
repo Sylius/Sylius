@@ -13,14 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Repository;
 
-use Sylius\Component\Product\Model\ProductOptionTranslationInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Product\Repository\ProductOptionTranslationRepositoryInterface::class);
 
-/**
- * @template T of ProductOptionTranslationInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ProductOptionTranslationRepositoryInterface extends RepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Repository\ProductOptionTranslationRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductOptionTranslationInterface
+     *
+     * @extends \Sylius\Product\Repository\ProductOptionTranslationRepositoryInterface<T>
+     */
+    interface ProductOptionTranslationRepositoryInterface extends \Sylius\Product\Repository\ProductOptionTranslationRepositoryInterface
+    {
+    }
 }

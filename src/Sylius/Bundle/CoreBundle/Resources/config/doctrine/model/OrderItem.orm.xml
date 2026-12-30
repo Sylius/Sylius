@@ -21,7 +21,7 @@
         <field name="variantName" column="variant_name" type="string" nullable="true"/>
         <field name="version" type="integer" version="true" />
 
-        <many-to-one field="variant" target-entity="Sylius\Component\Product\Model\ProductVariantInterface">
+        <many-to-one field="variant" target-entity="Sylius\Product\Model\ProductVariantInterface">
             <join-column name="variant_id" referenced-column-name="id" nullable="false" />
         </many-to-one>
     </mapped-superclass>

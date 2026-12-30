@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ApiBundle\Serializer\Normalizer;
 
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
 use Sylius\Component\Resource\Translation\TranslatableEntityLocaleAssignerInterface;
+use Sylius\Product\Model\ProductOptionValueInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;

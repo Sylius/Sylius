@@ -13,83 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Doctrine\ORM;
 
-use Doctrine\ORM\Query\Expr\Join;
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Product\Model\ProductOptionInterface;
-use Sylius\Component\Product\Repository\ProductOptionRepositoryInterface;
+class_exists(\Sylius\Product\Doctrine\ORM\ProductOptionRepository::class);
 
-/**
- * @template T of ProductOptionInterface
- *
- * @implements ProductOptionRepositoryInterface<T>
- */
-class ProductOptionRepository extends EntityRepository implements ProductOptionRepositoryInterface
-{
-    public function createListQueryBuilder(string $locale): QueryBuilder
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Doctrine\ORM\ProductOptionRepository" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductOptionInterface
+     *
+     * @extends \Sylius\Product\Doctrine\ORM\ProductOptionRepository<T>
+     */
+    class ProductOptionRepository extends \Sylius\Product\Doctrine\ORM\ProductOptionRepository
     {
-        return $this->createQueryBuilder('o')
-            ->addSelect('translation')
-            ->leftJoin('o.translations', 'translation', Join::WITH, 'translation.locale = :locale')
-            ->setParameter('locale', $locale)
-        ;
-    }
-
-    public function findByName(string $name, string $locale): array
-    {
-        return $this->createQueryBuilder('o')
-            ->innerJoin('o.translations', 'translation')
-            ->andWhere('translation.name = :name')
-            ->andWhere('translation.locale = :locale')
-            ->setParameter('name', $name)
-            ->setParameter('locale', $locale)
-            ->getQuery()
-            ->getResult()
-        ;
-    }
-
-    public function findByPhrase(string $phrase, string $locale, int $limit = 10, ?array $excludes = null): array
-    {
-        $subqueryBuilder = $this->createQueryBuilder('sq')
-            ->innerJoin('sq.translations', 'translation', 'WITH', 'translation.name LIKE :name')
-            ->groupBy('sq.id')
-            ->addGroupBy('translation.translatable')
-            ->orderBy('translation.translatable', 'DESC')
-        ;
-
-        $queryBuilder = $this->createQueryBuilder('o');
-
-        if (null !== $excludes) {
-            $queryBuilder
-                ->andWhere($queryBuilder->expr()->notIn('o.code', $excludes))
-            ;
-        }
-
-        /** @var ProductOptionInterface[] $results */
-        $results = $queryBuilder
-            ->andWhere($queryBuilder->expr()->in('o', $subqueryBuilder->getDQL()))
-            ->setParameter('name', '%' . $phrase . '%')
-            ->setMaxResults($limit)
-            ->getQuery()
-            ->getResult()
-        ;
-
-        foreach ($results as $result) {
-            $result->setFallbackLocale(array_key_first($result->getTranslations()->toArray()));
-        }
-
-        return $results;
-    }
-
-    public function findByCodes(array $codes = []): array
-    {
-        $expr = $this->getEntityManager()->getExpressionBuilder();
-
-        return $this->createQueryBuilder('o')
-            ->andWhere($expr->in('o.code', ':codes'))
-            ->setParameter('codes', $codes)
-            ->getQuery()
-            ->getResult()
-        ;
     }
 }

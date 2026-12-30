@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Component\Attribute\Model\AttributeTranslation as BaseAttributeTranslation;
+class_exists(\Sylius\Product\Model\ProductAttributeTranslation::class);
 
-class ProductAttributeTranslation extends BaseAttributeTranslation implements ProductAttributeTranslationInterface
-{
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Model\ProductAttributeTranslation" instead. */
+    class ProductAttributeTranslation extends \Sylius\Product\Model\ProductAttributeTranslation
+    {
+    }
 }

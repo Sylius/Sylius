@@ -13,16 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Factory;
 
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Resource\Factory\TranslatableFactoryInterface;
+interface_exists(\Sylius\Product\Factory\ProductFactoryInterface::class);
 
-/**
- * @template T of ProductInterface
- *
- * @extends TranslatableFactoryInterface<T>
- */
-interface ProductFactoryInterface extends TranslatableFactoryInterface
-{
-    /** @return T */
-    public function createWithVariant(): ProductInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Factory\ProductFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductInterface
+     *
+     * @extends \Sylius\Product\Factory\ProductFactoryInterface<T>
+     */
+    interface ProductFactoryInterface extends \Sylius\Product\Factory\ProductFactoryInterface
+    {
+    }
 }

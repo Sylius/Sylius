@@ -21,8 +21,8 @@ use Sylius\Behat\Client\ResponseCheckerInterface;
 use Sylius\Behat\Context\Api\Resources;
 use Sylius\Behat\Service\Converter\IriConverterInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Product\Model\ProductInterface;
 use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Product\Model\ProductInterface;
 use Webmozart\Assert\Assert;
 
 final class ProductReviewContext implements Context
