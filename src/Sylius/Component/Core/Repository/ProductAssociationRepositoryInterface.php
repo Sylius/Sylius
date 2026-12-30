@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Repository;
 
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Product\Model\ProductAssociationInterface;
+use Sylius\Product\Model\ProductAssociationInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 
 /**

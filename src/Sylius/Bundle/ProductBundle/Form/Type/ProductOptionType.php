@@ -13,39 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Sylius\Bundle\ResourceBundle\Form\Type\ResourceTranslationsType;
-use Symfony\Component\Form\Extension\Core\Type\CollectionType;
-use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductOptionType::class);
 
-final class ProductOptionType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductOptionType" instead. */
+    final class ProductOptionType extends \Sylius\Product\Symfony\Form\Type\ProductOptionType
     {
-        $builder
-            ->add('position', IntegerType::class, [
-                'required' => false,
-                'label' => 'sylius.form.option.position',
-            ])
-            ->add('translations', ResourceTranslationsType::class, [
-                'entry_type' => ProductOptionTranslationType::class,
-                'label' => 'sylius.form.option.name',
-            ])
-            ->add('values', CollectionType::class, [
-                'entry_type' => ProductOptionValueType::class,
-                'allow_add' => true,
-                'by_reference' => false,
-                'label' => false,
-                'button_add_label' => 'sylius.form.option_value.add_value',
-            ])
-            ->addEventSubscriber(new AddCodeFormSubscriber())
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_option';
     }
 }

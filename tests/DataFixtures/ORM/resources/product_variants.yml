@@ -1,10 +1,10 @@
-Sylius\Component\Product\Model\ProductOptionTranslation:
+Sylius\Product\Model\ProductOptionTranslation:
     productOptionTranslation:
         name: "Mug type"
         locale: en_US
         translatable: "@productOption"
 
-Sylius\Component\Product\Model\ProductOption:
+Sylius\Product\Model\ProductOption:
     productOption:
         code: MUG_TYPE
         position: 0
@@ -16,7 +16,7 @@ Sylius\Component\Product\Model\ProductOption:
             - "@productOptionValue"
             - "@productOptionValue2"
 
-Sylius\Component\Product\Model\ProductOptionValue:
+Sylius\Product\Model\ProductOptionValue:
     productOptionValue:
         code: MUG_TYPE_MEDIUM
         option: "@productOption"
@@ -36,7 +36,7 @@ Sylius\Component\Core\Model\Product:
         currentLocale: en
         code: STICKER
 
-Sylius\Component\Product\Model\ProductVariantTranslation:
+Sylius\Product\Model\ProductVariantTranslation:
     productVariantTranslation{1..30}:
         name: "Mug <current()>"
         locale: en_US

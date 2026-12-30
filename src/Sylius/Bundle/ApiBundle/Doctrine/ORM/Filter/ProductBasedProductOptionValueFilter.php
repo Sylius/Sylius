@@ -20,7 +20,7 @@ use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
+use Sylius\Product\Model\ProductOptionValueInterface;
 use Symfony\Component\Serializer\NameConverter\NameConverterInterface;
 
 final class ProductBasedProductOptionValueFilter extends AbstractFilter

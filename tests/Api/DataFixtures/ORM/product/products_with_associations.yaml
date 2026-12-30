@@ -97,7 +97,7 @@ Sylius\Component\Core\Model\ProductVariant:
         channelPricings:
             WEB: '@channel_pricing_product_variant_mug_red_web'
 
-Sylius\Component\Product\Model\ProductVariantTranslation:
+Sylius\Product\Model\ProductVariantTranslation:
     product_variant_mug_blue_translation_en_EN:
         locale: 'en_US'
         name: 'Blue Mug'
@@ -116,18 +116,18 @@ Sylius\Component\Core\Model\ChannelPricing:
         channelCode: 'WEB'
         price: 2000
 
-Sylius\Component\Product\Model\ProductOption:
+Sylius\Product\Model\ProductOption:
     product_option_color:
         code: 'COLOR'
         currentLocale: 'en_US'
 
-Sylius\Component\Product\Model\ProductOptionTranslation:
+Sylius\Product\Model\ProductOptionTranslation:
     product_option_translation_en_EN:
         locale: 'en_US'
         name: 'Color'
         translatable: '@product_option_color'
 
-Sylius\Component\Product\Model\ProductOptionValue:
+Sylius\Product\Model\ProductOptionValue:
     product_option_value_color_blue:
         code: 'COLOR_BLUE'
         currentLocale: 'en_US'
@@ -139,7 +139,7 @@ Sylius\Component\Product\Model\ProductOptionValue:
         fallbackLocale: 'en_US'
         option: '@product_option_color'
 
-Sylius\Component\Product\Model\ProductOptionValueTranslation:
+Sylius\Product\Model\ProductOptionValueTranslation:
     product_option_value_translation_blue:
         locale: 'en_US'
         value: 'Blue'
@@ -149,7 +149,7 @@ Sylius\Component\Product\Model\ProductOptionValueTranslation:
         value: 'Red'
         translatable: '@product_option_value_color_red'
 
-Sylius\Component\Product\Model\ProductAssociation:
+Sylius\Product\Model\ProductAssociation:
     product_association:
         type: '@product_association_type'
         owner: '@product_mug'
@@ -159,13 +159,13 @@ Sylius\Component\Product\Model\ProductAssociation:
         owner: '@product_mug'
         associatedProducts: ['@product_hat', '@product_hat_2']
 
-Sylius\Component\Product\Model\ProductAssociationType:
+Sylius\Product\Model\ProductAssociationType:
     product_association_type:
         code: 'similar_products'
     another_product_association_type:
         code: 'another_similar_products'
 
-Sylius\Component\Product\Model\ProductAssociationTypeTranslation:
+Sylius\Product\Model\ProductAssociationTypeTranslation:
     product_association_type_translation:
         name: 'Similar products'
         locale: 'en_US'

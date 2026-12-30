@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Component\Attribute\Model\AttributeValueInterface as BaseAttributeValueInterface;
+interface_exists(\Sylius\Product\Model\ProductAttributeValueInterface::class);
 
-interface ProductAttributeValueInterface extends BaseAttributeValueInterface
-{
-    public function getProduct(): ?ProductInterface;
-
-    public function setProduct(?ProductInterface $product): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Model\ProductAttributeValueInterface" instead. */
+    interface ProductAttributeValueInterface extends \Sylius\Product\Model\ProductAttributeValueInterface
+    {
+    }
 }

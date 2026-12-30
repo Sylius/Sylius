@@ -13,24 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
-use Sylius\Resource\Model\TranslatableInterface;
-use Sylius\Resource\Model\TranslationInterface;
+interface_exists(\Sylius\Product\Model\ProductAssociationTypeInterface::class);
 
-interface ProductAssociationTypeInterface extends
-    CodeAwareInterface,
-    TimestampableInterface,
-    ResourceInterface,
-    TranslatableInterface
-{
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
-    /**
-     * @return ProductAssociationTypeTranslationInterface
-     */
-    public function getTranslation(?string $locale = null): TranslationInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Model\ProductAssociationTypeInterface" instead. */
+    interface ProductAssociationTypeInterface extends \Sylius\Product\Model\ProductAssociationTypeInterface
+    {
+    }
 }

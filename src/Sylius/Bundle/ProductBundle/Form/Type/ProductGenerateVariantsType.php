@@ -13,39 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\Form\Extension\Core\Type\CollectionType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductGenerateVariantsType::class);
 
-final class ProductGenerateVariantsType extends AbstractResourceType
-{
-    /**
-     * @param array|string[] $validationGroups
-     */
-    public function __construct(
-        string $dataClass,
-        array $validationGroups,
-        private EventSubscriberInterface $generateProductVariantsSubscriber,
-    ) {
-        parent::__construct($dataClass, $validationGroups);
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductGenerateVariantsType" instead. */
+    final class ProductGenerateVariantsType extends \Sylius\Product\Symfony\Form\Type\ProductGenerateVariantsType
     {
-        $builder
-            ->add('variants', CollectionType::class, [
-                'entry_type' => ProductVariantGenerationType::class,
-                'allow_add' => false,
-                'allow_delete' => true,
-                'by_reference' => false,
-            ])
-            ->addEventSubscriber($this->generateProductVariantsSubscriber)
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_generate_variants';
     }
 }

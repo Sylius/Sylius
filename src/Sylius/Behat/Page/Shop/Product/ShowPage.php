@@ -20,7 +20,7 @@ use FriendsOfBehat\PageObjectExtension\Page\UnexpectedPageException;
 use Sylius\Behat\Page\Shop\Cart\SummaryPageInterface;
 use Sylius\Behat\Page\Shop\Page as ShopPage;
 use Sylius\Behat\Service\DriverHelper;
-use Sylius\Component\Product\Model\ProductOptionInterface;
+use Sylius\Product\Model\ProductOptionInterface;
 use Symfony\Component\Routing\RouterInterface;
 use Webmozart\Assert\Assert;
 

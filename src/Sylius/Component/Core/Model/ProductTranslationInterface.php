@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Product\Model\ProductTranslationInterface as BaseProductTranslationInterface;
+use Sylius\Product\Model\ProductTranslationInterface as BaseProductTranslationInterface;
 
 interface ProductTranslationInterface extends BaseProductTranslationInterface
 {

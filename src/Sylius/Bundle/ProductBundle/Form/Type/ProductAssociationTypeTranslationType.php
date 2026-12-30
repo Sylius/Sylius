@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductAssociationTypeTranslationType::class);
 
-final class ProductAssociationTypeTranslationType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductAssociationTypeTranslationType" instead. */
+    final class ProductAssociationTypeTranslationType extends \Sylius\Product\Symfony\Form\Type\ProductAssociationTypeTranslationType
     {
-        $builder
-            ->add('name', TextType::class, [
-                'label' => 'sylius.form.product_association_type.name',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_association_type_translation';
     }
 }

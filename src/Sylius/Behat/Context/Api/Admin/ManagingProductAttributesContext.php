@@ -21,7 +21,7 @@ use Sylius\Behat\Client\ApiClientInterface;
 use Sylius\Behat\Client\ResponseCheckerInterface;
 use Sylius\Behat\Context\Api\Resources;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Product\Model\ProductAttributeInterface;
+use Sylius\Product\Model\ProductAttributeInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingProductAttributesContext implements Context

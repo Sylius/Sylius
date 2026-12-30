@@ -15,7 +15,7 @@ namespace Sylius\Tests\Api\Shop;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Product\Model\ProductInterface;
+use Sylius\Product\Model\ProductInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
 use Symfony\Component\HttpFoundation\Response;
 

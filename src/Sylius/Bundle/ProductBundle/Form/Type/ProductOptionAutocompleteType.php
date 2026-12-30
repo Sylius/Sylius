@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\ResourceAutocompleteChoiceType;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormInterface;
-use Symfony\Component\Form\FormView;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductOptionAutocompleteType::class);
 
-final class ProductOptionAutocompleteType extends AbstractType
-{
-    public function configureOptions(OptionsResolver $resolver): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductOptionAutocompleteType" instead. */
+    final class ProductOptionAutocompleteType extends \Sylius\Product\Symfony\Form\Type\ProductOptionAutocompleteType
     {
-        $resolver->setDefaults([
-            'choice_name' => 'name',
-            'resource' => 'sylius.product_option',
-        ]);
-    }
-
-    public function buildView(FormView $view, FormInterface $form, array $options): void
-    {
-        $view->vars['remote_criteria_type'] = 'contains';
-        $view->vars['remote_criteria_name'] = 'phrase';
-    }
-
-    public function getParent(): string
-    {
-        return ResourceAutocompleteChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_option_autocomplete_choice';
     }
 }

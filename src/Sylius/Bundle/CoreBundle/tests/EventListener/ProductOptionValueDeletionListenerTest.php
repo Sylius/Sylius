@@ -19,7 +19,7 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\EventListener\ProductOptionValueDeletionListener;
 use Sylius\Component\Core\Exception\ResourceDeleteException;
 use Sylius\Component\Core\Repository\ProductVariantRepositoryInterface;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
+use Sylius\Product\Model\ProductOptionValueInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductOptionValueDeletionListenerTest extends TestCase

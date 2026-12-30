@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Resolver;
 
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Component\Product\Model\ProductVariantInterface;
+class_exists(\Sylius\Product\Resolver\CompositeProductVariantResolver::class);
 
-final class CompositeProductVariantResolver implements ProductVariantResolverInterface
-{
-    /**
-     * @param ProductVariantResolverInterface[] $productVariantResolvers
-     */
-    public function __construct(private iterable $productVariantResolvers)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Resolver\CompositeProductVariantResolver" instead. */
+    final class CompositeProductVariantResolver extends \Sylius\Product\Resolver\CompositeProductVariantResolver
     {
-    }
-
-    public function getVariant(ProductInterface $subject): ?ProductVariantInterface
-    {
-        foreach ($this->productVariantResolvers as $resolver) {
-            $variant = $resolver->getVariant($subject);
-            if (null !== $variant) {
-                return $variant;
-            }
-        }
-
-        return null;
     }
 }

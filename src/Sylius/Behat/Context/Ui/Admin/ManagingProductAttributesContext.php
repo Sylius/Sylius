@@ -22,7 +22,7 @@ use Sylius\Behat\Element\Admin\ProductAttribute\FormElementInterface;
 use Sylius\Behat\Page\Admin\Crud\CreatePageInterface;
 use Sylius\Behat\Page\Admin\Crud\IndexPageInterface;
 use Sylius\Behat\Page\Admin\Crud\UpdatePageInterface;
-use Sylius\Component\Product\Model\ProductAttributeInterface;
+use Sylius\Product\Model\ProductAttributeInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingProductAttributesContext implements Context

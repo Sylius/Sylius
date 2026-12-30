@@ -46,7 +46,7 @@ Sylius\Component\Core\Model\ProductVariant:
         product: '@product_mug'
         shippingRequired: false
 
-Sylius\Component\Product\Model\ProductVariantTranslation:
+Sylius\Product\Model\ProductVariantTranslation:
     product_variant_translation_mug_blue:
         locale: 'en_US'
         name: 'Blue Mug'
@@ -74,18 +74,18 @@ Sylius\Component\Core\Model\ChannelPricing:
         channelCode: 'MOBILE'
         price: 2000
 
-Sylius\Component\Product\Model\ProductOption:
+Sylius\Product\Model\ProductOption:
     product_option_color:
         code: 'COLOR'
 
-Sylius\Component\Product\Model\ProductOptionValue:
+Sylius\Product\Model\ProductOptionValue:
     product_option_value_color_blue:
         code: 'COLOR_BLUE'
         currentLocale: 'en_US'
         fallbackLocale: 'en_US'
         option: '@product_option_color'
 
-Sylius\Component\Product\Model\ProductOptionValueTranslation:
+Sylius\Product\Model\ProductOptionValueTranslation:
     product_option_value_translation_blue:
         locale: 'en_US'
         value: 'Blue'

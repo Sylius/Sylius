@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductOptionValueTranslationType::class);
 
-final class ProductOptionValueTranslationType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductOptionValueTranslationType" instead. */
+    final class ProductOptionValueTranslationType extends \Sylius\Product\Symfony\Form\Type\ProductOptionValueTranslationType
     {
-        $builder
-            ->add('value', TextType::class, [
-                'label' => 'sylius.form.option_value.value',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_option_value_translation';
     }
 }

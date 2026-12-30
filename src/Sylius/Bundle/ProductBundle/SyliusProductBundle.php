@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle;
 
-use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
+class_exists(\Sylius\Product\Symfony\SyliusProductBundle::class);
 
-final class SyliusProductBundle extends AbstractResourceBundle
-{
-    /** @return string[] */
-    public function getSupportedDrivers(): array
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\SyliusProductBundle" instead. */
+    final class SyliusProductBundle extends \Sylius\Product\Symfony\SyliusProductBundle
     {
-        return [
-            SyliusResourceBundle::DRIVER_DOCTRINE_ORM,
-        ];
-    }
-
-    protected function getModelNamespace(): string
-    {
-        return 'Sylius\Component\Product\Model';
     }
 }

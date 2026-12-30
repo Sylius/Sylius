@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Checker;
 
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Component\Product\Model\ProductVariantInterface;
+class_exists(\Sylius\Product\Checker\ProductVariantsParityChecker::class);
 
-final class ProductVariantsParityChecker implements ProductVariantsParityCheckerInterface
-{
-    public function checkParity(ProductVariantInterface $variant, ProductInterface $product): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Checker\ProductVariantsParityChecker" instead. */
+    final class ProductVariantsParityChecker extends \Sylius\Product\Checker\ProductVariantsParityChecker
     {
-        foreach ($product->getVariants() as $existingVariant) {
-            // This check is require, because this function has to look for any other different variant with same option values set
-            if ($variant === $existingVariant || count($variant->getOptionValues()) !== count($product->getOptions())) {
-                continue;
-            }
-
-            if ($this->matchOptions($variant, $existingVariant)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private function matchOptions(ProductVariantInterface $variant, ProductVariantInterface $existingVariant): bool
-    {
-        foreach ($variant->getOptionValues() as $option) {
-            if (!$existingVariant->hasOptionValue($option)) {
-                return false;
-            }
-        }
-
-        return true;
     }
 }

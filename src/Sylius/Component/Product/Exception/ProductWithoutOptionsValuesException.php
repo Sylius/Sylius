@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Exception;
 
-final class ProductWithoutOptionsValuesException extends \Exception
-{
-    public function __construct(?\Exception $previousException = null)
+class_exists(\Sylius\Product\Exception\ProductWithoutOptionsValuesException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Exception\ProductWithoutOptionsValuesException" instead. */
+    final class ProductWithoutOptionsValuesException extends \Sylius\Product\Exception\ProductWithoutOptionsValuesException
     {
-        parent::__construct('sylius.product_variant.cannot_generate_variants', 0, $previousException);
     }
 }

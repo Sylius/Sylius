@@ -13,38 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\ProductBundle\Form\EventSubscriber\BuildProductVariantFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\EventSubscriber\AddCodeFormSubscriber;
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Valid;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductVariantGenerationType::class);
 
-final class ProductVariantGenerationType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductVariantGenerationType" instead. */
+    final class ProductVariantGenerationType extends \Sylius\Product\Symfony\Form\Type\ProductVariantGenerationType
     {
-        $builder
-            ->add('name', TextType::class, [
-                'required' => false,
-                'label' => 'sylius.form.variant.name',
-            ])
-            ->addEventSubscriber(new AddCodeFormSubscriber())
-        ;
-
-        $builder->addEventSubscriber(new BuildProductVariantFormSubscriber($builder->getFormFactory(), true));
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        parent::configureOptions($resolver);
-
-        $resolver->setDefault('constraints', [new Valid()]);
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_variant_generation';
     }
 }

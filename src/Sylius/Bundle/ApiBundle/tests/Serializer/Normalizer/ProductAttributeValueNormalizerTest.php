@@ -19,8 +19,8 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Serializer\Normalizer\ProductAttributeValueNormalizer;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Locale\Provider\LocaleProviderInterface;
-use Sylius\Component\Product\Model\ProductAttributeInterface;
-use Sylius\Component\Product\Model\ProductAttributeValueInterface;
+use Sylius\Product\Model\ProductAttributeInterface;
+use Sylius\Product\Model\ProductAttributeValueInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 #[AllowMockObjectsWithoutExpectations]

@@ -19,7 +19,7 @@ use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Core\Formatter\StringInflector;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Repository\ProductRepositoryInterface;
-use Sylius\Component\Product\Repository\ProductVariantRepositoryInterface;
+use Sylius\Product\Repository\ProductVariantRepositoryInterface;
 use Webmozart\Assert\Assert;
 
 final class ProductVariantContext implements Context

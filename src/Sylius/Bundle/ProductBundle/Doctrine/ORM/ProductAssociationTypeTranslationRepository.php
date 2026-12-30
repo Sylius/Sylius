@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Doctrine\ORM;
 
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Product\Model\ProductAssociationTypeTranslationInterface;
-use Sylius\Component\Product\Repository\ProductAssociationTypeTranslationRepositoryInterface;
+class_exists(\Sylius\Product\Doctrine\ORM\ProductAssociationTypeTranslationRepository::class);
 
-/**
- * @template T of ProductAssociationTypeTranslationInterface
- *
- * @implements ProductAssociationTypeTranslationRepositoryInterface<T>
- */
-class ProductAssociationTypeTranslationRepository extends EntityRepository implements ProductAssociationTypeTranslationRepositoryInterface
-{
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Doctrine\ORM\ProductAssociationTypeTranslationRepository" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductAssociationTypeTranslationInterface
+     *
+     * @extends \Sylius\Product\Doctrine\ORM\ProductAssociationTypeTranslationRepository<T>
+     */
+    class ProductAssociationTypeTranslationRepository extends \Sylius\Product\Doctrine\ORM\ProductAssociationTypeTranslationRepository
+    {
+    }
 }

@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Doctrine\ORM\Query\AST\Function;
 
-/**
- * "JSONB_ARRAY_ELEMENTS_TEXT" "(" StringPrimary ")"
- */
-final class JsonbArrayElementsText extends AbstractPostgresqlJsonFunctionNode
-{
-    public const FUNCTION_NAME = 'JSONB_ARRAY_ELEMENTS_TEXT';
+class_exists(\Sylius\Product\Doctrine\ORM\Query\AST\Function\JsonbArrayElementsText::class);
 
-    /** @var string[] */
-    protected array $requiredArgumentTypes = [self::STRING_PRIMARY_ARG];
-
-    protected function getSqlForArgs(array $arguments): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Doctrine\ORM\Query\AST\Function\JsonbArrayElementsText" instead. */
+    final class JsonbArrayElementsText extends \Sylius\Product\Doctrine\ORM\Query\AST\Function\JsonbArrayElementsText
     {
-        return sprintf('(SELECT * FROM jsonb_array_elements_text(%s))', array_shift($arguments));
     }
 }

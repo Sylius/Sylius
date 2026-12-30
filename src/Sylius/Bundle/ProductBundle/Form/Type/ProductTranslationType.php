@@ -13,39 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\FormBuilderInterface;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductTranslationType::class);
 
-final class ProductTranslationType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductTranslationType" instead. */
+    final class ProductTranslationType extends \Sylius\Product\Symfony\Form\Type\ProductTranslationType
     {
-        $builder
-            ->add('name', TextType::class, [
-                'label' => 'sylius.form.product.name',
-            ])
-            ->add('slug', TextType::class, [
-                'label' => 'sylius.form.product.slug',
-            ])
-            ->add('description', TextareaType::class, [
-                'required' => false,
-                'label' => 'sylius.form.product.description',
-            ])
-            ->add('metaKeywords', TextType::class, [
-                'required' => false,
-                'label' => 'sylius.form.product.meta_keywords',
-            ])
-            ->add('metaDescription', TextType::class, [
-                'required' => false,
-                'label' => 'sylius.form.product.meta_description',
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_product_translation';
     }
 }

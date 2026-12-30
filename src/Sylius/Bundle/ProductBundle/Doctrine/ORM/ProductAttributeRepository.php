@@ -13,25 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Doctrine\ORM;
 
-use Doctrine\ORM\Query\Expr\Join;
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\ResourceBundle\Doctrine\ORM\EntityRepository;
-use Sylius\Component\Product\Model\ProductAttributeInterface;
-use Sylius\Component\Product\Repository\ProductAttributeRepositoryInterface;
+class_exists(\Sylius\Product\Doctrine\ORM\ProductAttributeRepository::class);
 
-/**
- * @template T of ProductAttributeInterface
- *
- * @implements ProductAttributeRepositoryInterface<T>
- */
-class ProductAttributeRepository extends EntityRepository implements ProductAttributeRepositoryInterface
-{
-    public function createListQueryBuilder(string $locale): QueryBuilder
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Doctrine\ORM\ProductAttributeRepository" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductAttributeInterface
+     *
+     * @extends \Sylius\Product\Doctrine\ORM\ProductAttributeRepository<T>
+     */
+    class ProductAttributeRepository extends \Sylius\Product\Doctrine\ORM\ProductAttributeRepository
     {
-        return $this->createQueryBuilder('o')
-            ->addSelect('translation')
-            ->leftJoin('o.translations', 'translation', Join::WITH, 'translation.locale = :locale')
-            ->setParameter('locale', $locale)
-        ;
     }
 }

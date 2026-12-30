@@ -3,7 +3,7 @@
 #   - products.yml
 #   - product_association_types.yml
 
-Sylius\Component\Product\Model\ProductAssociation:
+Sylius\Product\Model\ProductAssociation:
     association_{1..4}:
         type: "@productAssociationType1"
         owner: "@product<current()>"

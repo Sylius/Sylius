@@ -17,7 +17,7 @@ use Doctrine\ORM\QueryBuilder;
 use Sylius\Component\Core\Model\CatalogPromotionInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Product\Repository\ProductVariantRepositoryInterface as BaseProductVariantRepositoryInterface;
+use Sylius\Product\Repository\ProductVariantRepositoryInterface as BaseProductVariantRepositoryInterface;
 
 /**
  * @template T of ProductVariantInterface

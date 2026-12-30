@@ -19,7 +19,7 @@ use Doctrine\Persistence\ObjectManager;
 use Sylius\Component\Core\Model\ChannelPricingInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Product\Resolver\ProductVariantResolverInterface;
+use Sylius\Product\Resolver\ProductVariantResolverInterface;
 use Webmozart\Assert\Assert;
 
 final class PriceHistoryContext implements Context

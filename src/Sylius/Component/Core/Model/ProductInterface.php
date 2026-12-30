@@ -15,9 +15,9 @@ namespace Sylius\Component\Core\Model;
 
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Channel\Model\ChannelsAwareInterface;
-use Sylius\Component\Product\Model\ProductInterface as BaseProductInterface;
 use Sylius\Component\Review\Model\ReviewableInterface;
 use Sylius\Component\Review\Model\ReviewInterface;
+use Sylius\Product\Model\ProductInterface as BaseProductInterface;
 use Sylius\Resource\Model\TranslationInterface;
 
 interface ProductInterface extends

@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
 use Sylius\Bundle\OrderBundle\Form\Type\CartItemType;
-use Sylius\Bundle\ProductBundle\Form\Type\ProductVariantChoiceType;
-use Sylius\Bundle\ProductBundle\Form\Type\ProductVariantMatchType;
 use Sylius\Component\Core\Model\Product;
 use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Product\Symfony\Form\Type\ProductVariantChoiceType;
+use Sylius\Product\Symfony\Form\Type\ProductVariantMatchType;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\FormBuilderInterface;

@@ -15,9 +15,9 @@ namespace Sylius\Bundle\AdminBundle\Form\DataTransformer;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Sylius\Component\Product\Model\ProductAssociationInterface;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
-use Sylius\Component\Product\Model\ProductInterface;
+use Sylius\Product\Model\ProductAssociationInterface;
+use Sylius\Product\Model\ProductAssociationTypeInterface;
+use Sylius\Product\Model\ProductInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 use Symfony\Component\Form\DataTransformerInterface;

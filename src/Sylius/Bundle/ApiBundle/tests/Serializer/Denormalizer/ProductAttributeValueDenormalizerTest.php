@@ -19,8 +19,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Exception\InvalidProductAttributeValueTypeException;
 use Sylius\Bundle\ApiBundle\Serializer\Denormalizer\ProductAttributeValueDenormalizer;
-use Sylius\Component\Product\Model\ProductAttributeInterface;
-use Sylius\Component\Product\Model\ProductAttributeValueInterface;
+use Sylius\Product\Model\ProductAttributeInterface;
+use Sylius\Product\Model\ProductAttributeValueInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 #[AllowMockObjectsWithoutExpectations]

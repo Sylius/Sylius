@@ -16,9 +16,9 @@ namespace Sylius\Component\Core\Model;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Comparable;
-use Sylius\Component\Product\Model\ProductVariant as BaseVariant;
 use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
 use Sylius\Component\Taxation\Model\TaxCategoryInterface;
+use Sylius\Product\Model\ProductVariant as BaseVariant;
 use Webmozart\Assert\Assert;
 
 class ProductVariant extends BaseVariant implements ProductVariantInterface, Comparable, \Stringable

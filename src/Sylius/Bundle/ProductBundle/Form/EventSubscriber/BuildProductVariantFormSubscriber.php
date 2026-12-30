@@ -13,51 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\EventSubscriber;
 
-use Sylius\Bundle\ProductBundle\Form\Type\ProductOptionValueCollectionType;
-use Sylius\Component\Product\Model\ProductVariantInterface;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
-use Symfony\Component\Form\FormFactoryInterface;
+class_exists(\Sylius\Product\Symfony\Form\EventSubscriber\BuildProductVariantFormSubscriber::class);
 
-final class BuildProductVariantFormSubscriber implements EventSubscriberInterface
-{
-    public function __construct(private FormFactoryInterface $factory, private bool $disabled = false)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\EventSubscriber\BuildProductVariantFormSubscriber" instead. */
+    final class BuildProductVariantFormSubscriber extends \Sylius\Product\Symfony\Form\EventSubscriber\BuildProductVariantFormSubscriber
     {
-    }
-
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            FormEvents::PRE_SET_DATA => 'preSetData',
-        ];
-    }
-
-    public function preSetData(FormEvent $event): void
-    {
-        /** @var ProductVariantInterface|null $productVariant */
-        $productVariant = $event->getData();
-        $form = $event->getForm();
-
-        if (null === $productVariant) {
-            return;
-        }
-
-        $product = $productVariant->getProduct();
-
-        if (!$product->hasOptions()) {
-            return;
-        }
-
-        $form->add($this->factory->createNamed(
-            'optionValues',
-            ProductOptionValueCollectionType::class,
-            $productVariant->getOptionValues(),
-            [
-                'disabled' => $this->disabled,
-                'options' => $product->getOptions(),
-                'auto_initialize' => false,
-            ],
-        ));
     }
 }

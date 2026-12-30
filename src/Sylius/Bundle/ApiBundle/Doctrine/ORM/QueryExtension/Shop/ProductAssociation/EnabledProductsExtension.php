@@ -20,7 +20,7 @@ use Doctrine\ORM\QueryBuilder;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\ApiBundle\Serializer\ContextKeys;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
-use Sylius\Component\Product\Model\ProductAssociationInterface;
+use Sylius\Product\Model\ProductAssociationInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class EnabledProductsExtension implements QueryItemExtensionInterface

@@ -11,23 +11,23 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Product\Generator;
+namespace Tests\Sylius\Product\Generator;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Product\Checker\ProductVariantsParityCheckerInterface;
-use Sylius\Component\Product\Exception\ProductWithoutOptionsException;
-use Sylius\Component\Product\Exception\ProductWithoutOptionsValuesException;
-use Sylius\Component\Product\Factory\ProductVariantFactoryInterface;
-use Sylius\Component\Product\Generator\ProductVariantGenerator;
-use Sylius\Component\Product\Generator\ProductVariantGeneratorInterface;
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Component\Product\Model\ProductOptionInterface;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
-use Sylius\Component\Product\Model\ProductVariant;
-use Sylius\Component\Product\Model\ProductVariantInterface;
+use Sylius\Product\Checker\ProductVariantsParityCheckerInterface;
+use Sylius\Product\Exception\ProductWithoutOptionsException;
+use Sylius\Product\Exception\ProductWithoutOptionsValuesException;
+use Sylius\Product\Factory\ProductVariantFactoryInterface;
+use Sylius\Product\Generator\ProductVariantGenerator;
+use Sylius\Product\Generator\ProductVariantGeneratorInterface;
+use Sylius\Product\Model\ProductInterface;
+use Sylius\Product\Model\ProductOptionInterface;
+use Sylius\Product\Model\ProductOptionValueInterface;
+use Sylius\Product\Model\ProductVariant;
+use Sylius\Product\Model\ProductVariantInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductVariantGeneratorTest extends TestCase

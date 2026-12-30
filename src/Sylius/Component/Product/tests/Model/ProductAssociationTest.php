@@ -11,15 +11,15 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Product\Model;
+namespace Tests\Sylius\Product\Model;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Product\Model\ProductAssociation;
-use Sylius\Component\Product\Model\ProductAssociationInterface;
-use Sylius\Component\Product\Model\ProductAssociationType;
-use Sylius\Component\Product\Model\ProductInterface;
+use Sylius\Product\Model\ProductAssociation;
+use Sylius\Product\Model\ProductAssociationInterface;
+use Sylius\Product\Model\ProductAssociationType;
+use Sylius\Product\Model\ProductInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductAssociationTest extends TestCase

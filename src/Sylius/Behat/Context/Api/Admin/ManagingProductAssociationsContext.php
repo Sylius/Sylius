@@ -22,9 +22,9 @@ use Sylius\Behat\Context\Api\Resources;
 use Sylius\Behat\Service\Converter\IriConverterInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Core\Repository\ProductAssociationRepositoryInterface;
-use Sylius\Component\Product\Model\ProductAssociationInterface;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
-use Sylius\Component\Product\Model\ProductInterface;
+use Sylius\Product\Model\ProductAssociationInterface;
+use Sylius\Product\Model\ProductAssociationTypeInterface;
+use Sylius\Product\Model\ProductInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class ManagingProductAssociationsContext implements Context

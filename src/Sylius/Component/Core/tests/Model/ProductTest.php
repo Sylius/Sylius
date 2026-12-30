@@ -25,7 +25,7 @@ use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductTaxonInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Product\Model\Product as BaseProduct;
+use Sylius\Product\Model\Product as BaseProduct;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ProductTest extends TestCase

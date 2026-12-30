@@ -15,11 +15,11 @@ namespace Sylius\Component\Core\Model;
 
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Inventory\Model\StockableInterface;
-use Sylius\Component\Product\Model\ProductVariantInterface as BaseVariantInterface;
 use Sylius\Component\Shipping\Model\ShippableInterface;
 use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
 use Sylius\Component\Taxation\Model\TaxableInterface;
 use Sylius\Component\Taxation\Model\TaxCategoryInterface;
+use Sylius\Product\Model\ProductVariantInterface as BaseVariantInterface;
 use Sylius\Resource\Model\VersionedInterface;
 
 interface ProductVariantInterface extends

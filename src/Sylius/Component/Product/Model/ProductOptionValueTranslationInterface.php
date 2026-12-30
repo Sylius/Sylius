@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TranslationInterface;
+interface_exists(\Sylius\Product\Model\ProductOptionValueTranslationInterface::class);
 
-interface ProductOptionValueTranslationInterface extends ResourceInterface, TranslationInterface
-{
-    public function getValue(): ?string;
-
-    public function setValue(?string $value): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Model\ProductOptionValueTranslationInterface" instead. */
+    interface ProductOptionValueTranslationInterface extends \Sylius\Product\Model\ProductOptionValueTranslationInterface
+    {
+    }
 }

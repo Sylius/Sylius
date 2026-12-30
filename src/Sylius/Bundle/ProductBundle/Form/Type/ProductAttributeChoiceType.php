@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ProductBundle\Form\Type;
 
-use Sylius\Bundle\AttributeBundle\Form\Type\AttributeChoiceType;
+class_exists(\Sylius\Product\Symfony\Form\Type\ProductAttributeChoiceType::class);
 
-final class ProductAttributeChoiceType extends AttributeChoiceType
-{
-    public function getBlockPrefix(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Symfony\Form\Type\ProductAttributeChoiceType" instead. */
+    final class ProductAttributeChoiceType extends \Sylius\Product\Symfony\Form\Type\ProductAttributeChoiceType
     {
-        return 'sylius_product_attribute_choice';
     }
 }

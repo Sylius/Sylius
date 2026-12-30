@@ -26,10 +26,10 @@ use Sylius\Component\Core\Formatter\StringInflector;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Product\Model\ProductOptionInterface;
-use Sylius\Component\Product\Model\ProductOptionValueInterface;
-use Sylius\Component\Product\Resolver\ProductVariantResolverInterface;
 use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
+use Sylius\Product\Model\ProductOptionInterface;
+use Sylius\Product\Model\ProductOptionValueInterface;
+use Sylius\Product\Resolver\ProductVariantResolverInterface;
 use Webmozart\Assert\Assert;
 
 final class ManagingProductVariantsContext implements Context

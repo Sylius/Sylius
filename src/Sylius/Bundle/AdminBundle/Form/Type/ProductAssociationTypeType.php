@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\AdminBundle\Form\Type;
 
-use Sylius\Bundle\ProductBundle\Form\Type\ProductAssociationTypeType as BaseProductAssociationTypeType;
+use Sylius\Product\Symfony\Form\Type\ProductAssociationTypeType as BaseProductAssociationTypeType;
 use Symfony\Component\Form\AbstractType;
 
 final class ProductAssociationTypeType extends AbstractType

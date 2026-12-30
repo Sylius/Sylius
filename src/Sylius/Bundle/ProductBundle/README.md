@@ -1,6 +1,9 @@
 SyliusProductBundle
 ===================
 
+The classes of this bundle have moved to the `sylius/product` package, in the `Sylius\Product\Symfony` and `Sylius\Product` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Products system for [**Symfony**](https://symfony.com) applications.
 It supports simple product catalogs, as well as stores with requirement for fully customizable variants, options and properties.
 

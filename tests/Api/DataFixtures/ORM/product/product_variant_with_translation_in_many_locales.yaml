@@ -4,7 +4,7 @@ Sylius\Component\Core\Model\Product:
         currentLocale: en
         code: MUG_SW
 
-Sylius\Component\Product\Model\ProductVariantTranslation:
+Sylius\Product\Model\ProductVariantTranslation:
     product_variant_translation_en_US:
         name: 'Mug'
         locale: en_US

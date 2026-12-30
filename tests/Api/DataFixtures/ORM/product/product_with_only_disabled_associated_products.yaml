@@ -46,17 +46,17 @@ Sylius\Component\Core\Model\ProductTranslation:
         shortDescription: 'Disabled Hat'
         translatable: '@product_disabled_hat'
 
-Sylius\Component\Product\Model\ProductAssociationType:
+Sylius\Product\Model\ProductAssociationType:
     similar_products_type:
         code: 'similar_products'
 
-Sylius\Component\Product\Model\ProductAssociationTypeTranslation:
+Sylius\Product\Model\ProductAssociationTypeTranslation:
     similar_products_type_translation_en_US:
         name: 'Similar products'
         locale: 'en_US'
         translatable: '@similar_products_type'
 
-Sylius\Component\Product\Model\ProductAssociation:
+Sylius\Product\Model\ProductAssociation:
     kettle_dead_association:
         type: '@similar_products_type'
         owner: '@product_kettle'

@@ -13,26 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Attribute\Repository\AttributeValueRepositoryInterface as BaseAttributeValueRepositoryInterface;
-use Sylius\Component\Product\Model\ProductAttributeValueInterface;
+interface_exists(\Sylius\Product\Repository\ProductAttributeValueRepositoryInterface::class);
 
-/**
- * @template T of ProductAttributeValueInterface
- *
- * @extends BaseAttributeValueRepositoryInterface<T>
- */
-interface ProductAttributeValueRepositoryInterface extends BaseAttributeValueRepositoryInterface
-{
+if (false) {
     /**
-     * @return array|ProductAttributeValueInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Repository\ProductAttributeValueRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductAttributeValueInterface
+     *
+     * @extends \Sylius\Product\Repository\ProductAttributeValueRepositoryInterface<T>
      */
-    public function findByJsonChoiceKey(string $choiceKey): array;
-
-    public function createByProductCodeAndLocaleQueryBuilder(
-        string $productCode,
-        string $localeCode,
-        ?string $fallbackLocaleCode,
-        ?string $defaultLocaleCode,
-    ): QueryBuilder;
+    interface ProductAttributeValueRepositoryInterface extends \Sylius\Product\Repository\ProductAttributeValueRepositoryInterface
+    {
+    }
 }

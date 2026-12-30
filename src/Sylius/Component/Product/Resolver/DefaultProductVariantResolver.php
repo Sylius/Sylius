@@ -13,39 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Resolver;
 
-use Sylius\Component\Product\Model\ProductInterface;
-use Sylius\Component\Product\Model\ProductVariantInterface;
-use Sylius\Component\Product\Repository\ProductVariantRepositoryInterface;
+class_exists(\Sylius\Product\Resolver\DefaultProductVariantResolver::class);
 
-final class DefaultProductVariantResolver implements ProductVariantResolverInterface
-{
-    public function __construct(private readonly ProductVariantRepositoryInterface $productVariantRepository)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Resolver\DefaultProductVariantResolver" instead. */
+    final class DefaultProductVariantResolver extends \Sylius\Product\Resolver\DefaultProductVariantResolver
     {
-    }
-
-    public function getVariant(ProductInterface $subject): ?ProductVariantInterface
-    {
-        if (null !== $subject->getId()) {
-            /** @var ProductVariantInterface[] $productVariants */
-            $productVariants = $this->productVariantRepository->findBy(
-                [
-                    'product' => $subject,
-                    'enabled' => true,
-                ],
-                [
-                    'position' => 'ASC',
-                    'id' => 'ASC',
-                ],
-                1,
-            );
-
-            return $productVariants[0] ?? null;
-        }
-
-        if ($subject->getEnabledVariants()->isEmpty()) {
-            return null;
-        }
-
-        return $subject->getEnabledVariants()->first();
     }
 }

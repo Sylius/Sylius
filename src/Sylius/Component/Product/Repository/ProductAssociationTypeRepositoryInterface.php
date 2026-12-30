@@ -13,21 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Repository;
 
-use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
-use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+interface_exists(\Sylius\Product\Repository\ProductAssociationTypeRepositoryInterface::class);
 
-/**
- * @template T of ProductAssociationTypeInterface
- *
- * @extends RepositoryInterface<T>
- */
-interface ProductAssociationTypeRepositoryInterface extends RepositoryInterface
-{
-    public function createListQueryBuilder(string $locale): QueryBuilder;
-
+if (false) {
     /**
-     * @return array|ProductAssociationTypeInterface[]
+     * @deprecated since Sylius 2.4, use "\Sylius\Product\Repository\ProductAssociationTypeRepositoryInterface" instead.
+     *
+     * @template T of \Sylius\Product\Model\ProductAssociationTypeInterface
+     *
+     * @extends \Sylius\Product\Repository\ProductAssociationTypeRepositoryInterface<T>
      */
-    public function findByName(string $name, string $locale): array;
+    interface ProductAssociationTypeRepositoryInterface extends \Sylius\Product\Repository\ProductAssociationTypeRepositoryInterface
+    {
+    }
 }

@@ -13,23 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Product\Model;
 
-use Sylius\Component\Attribute\Model\AttributeValue as BaseAttributeValue;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Product\Model\ProductAttributeValue::class);
 
-class ProductAttributeValue extends BaseAttributeValue implements ProductAttributeValueInterface
-{
-    public function getProduct(): ?ProductInterface
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Product\Model\ProductAttributeValue" instead. */
+    class ProductAttributeValue extends \Sylius\Product\Model\ProductAttributeValue
     {
-        $subject = parent::getSubject();
-
-        /** @var ProductInterface|null $subject */
-        Assert::nullOrIsInstanceOf($subject, ProductInterface::class);
-
-        return $subject;
-    }
-
-    public function setProduct(?ProductInterface $product): void
-    {
-        parent::setSubject($product);
     }
 }

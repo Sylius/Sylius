@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Product\Model;
+namespace Tests\Sylius\Product\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Product\Model\ProductAssociationType;
-use Sylius\Component\Product\Model\ProductAssociationTypeInterface;
+use Sylius\Product\Model\ProductAssociationType;
+use Sylius\Product\Model\ProductAssociationTypeInterface;
 
 final class ProductAssociationTypeTest extends TestCase
 {

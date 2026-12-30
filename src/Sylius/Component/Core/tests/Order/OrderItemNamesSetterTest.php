@@ -23,7 +23,7 @@ use Sylius\Component\Core\Model\ProductTranslationInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Order\OrderItemNamesSetter;
 use Sylius\Component\Core\Order\OrderItemNamesSetterInterface;
-use Sylius\Component\Product\Model\ProductVariantTranslationInterface;
+use Sylius\Product\Model\ProductVariantTranslationInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class OrderItemNamesSetterTest extends TestCase
