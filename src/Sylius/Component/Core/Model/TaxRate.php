@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Core\Model;
 
 use Sylius\Component\Addressing\Model\ZoneInterface;
-use Sylius\Component\Taxation\Model\TaxRate as BaseTaxRate;
+use Sylius\Taxation\Model\TaxRate as BaseTaxRate;
 
 class TaxRate extends BaseTaxRate implements TaxRateInterface
 {

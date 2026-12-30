@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\Form\Extension;
 
 use Sylius\Bundle\AddressingBundle\Form\Type\ZoneChoiceType;
-use Sylius\Bundle\TaxationBundle\Form\Type\TaxRateType;
 use Sylius\Component\Core\Model\Scope;
+use Sylius\Taxation\Symfony\Form\Type\TaxRateType;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\FormBuilderInterface;
 

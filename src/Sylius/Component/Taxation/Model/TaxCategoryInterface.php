@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Model;
 
-use Doctrine\Common\Collections\Collection;
-use Sylius\Resource\Model\CodeAwareInterface;
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\TimestampableInterface;
+interface_exists(\Sylius\Taxation\Model\TaxCategoryInterface::class);
 
-interface TaxCategoryInterface extends CodeAwareInterface, TimestampableInterface, ResourceInterface
-{
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
-    public function getDescription(): ?string;
-
-    public function setDescription(?string $description): void;
-
-    /**
-     * @return Collection<array-key, TaxRateInterface>
-     */
-    public function getRates(): Collection;
-
-    public function addRate(TaxRateInterface $rate): void;
-
-    public function removeRate(TaxRateInterface $rate): void;
-
-    public function hasRate(TaxRateInterface $rate): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Model\TaxCategoryInterface" instead. */
+    interface TaxCategoryInterface extends \Sylius\Taxation\Model\TaxCategoryInterface
+    {
+    }
 }

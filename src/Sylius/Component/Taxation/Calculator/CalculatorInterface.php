@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Calculator;
 
-use Sylius\Component\Taxation\Model\TaxRateInterface;
+interface_exists(\Sylius\Taxation\Calculator\CalculatorInterface::class);
 
-interface CalculatorInterface
-{
-    public function calculate(float $base, TaxRateInterface $rate): float;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Calculator\CalculatorInterface" instead. */
+    interface CalculatorInterface extends \Sylius\Taxation\Calculator\CalculatorInterface
+    {
+    }
 }

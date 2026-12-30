@@ -1,6 +1,9 @@
 SyliusTaxationBundle
 ====================
 
+The classes of this bundle have moved to the `sylius/taxation` package, in the `Sylius\Taxation\Symfony` and `Sylius\Taxation` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Customizable taxation system for [**Symfony**](https://symfony.com) e-commerce applications.
 
 Sylius

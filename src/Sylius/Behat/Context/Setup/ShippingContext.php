@@ -32,9 +32,9 @@ use Sylius\Component\Shipping\Checker\Rule\TotalWeightLessThanOrEqualRuleChecker
 use Sylius\Component\Shipping\Model\ShippingCategoryInterface;
 use Sylius\Component\Shipping\Model\ShippingMethodRuleInterface;
 use Sylius\Component\Shipping\Model\ShippingMethodTranslationInterface;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
+use Sylius\Taxation\Model\TaxCategoryInterface;
 
 final readonly class ShippingContext implements Context
 {

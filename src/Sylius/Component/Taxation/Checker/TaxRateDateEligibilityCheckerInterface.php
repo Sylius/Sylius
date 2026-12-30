@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Checker;
 
-use Sylius\Component\Taxation\Model\TaxRateInterface;
+interface_exists(\Sylius\Taxation\Checker\TaxRateDateEligibilityCheckerInterface::class);
 
-interface TaxRateDateEligibilityCheckerInterface
-{
-    public function isEligible(TaxRateInterface $taxRate): bool;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Checker\TaxRateDateEligibilityCheckerInterface" instead. */
+    interface TaxRateDateEligibilityCheckerInterface extends \Sylius\Taxation\Checker\TaxRateDateEligibilityCheckerInterface
+    {
+    }
 }

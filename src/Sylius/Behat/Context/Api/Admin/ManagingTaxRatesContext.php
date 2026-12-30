@@ -24,7 +24,7 @@ use Sylius\Behat\Context\Api\Resources;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Addressing\Model\ZoneInterface;
 use Sylius\Component\Core\Model\TaxRateInterface;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
+use Sylius\Taxation\Model\TaxCategoryInterface;
 use Webmozart\Assert\Assert;
 
 class ManagingTaxRatesContext implements Context

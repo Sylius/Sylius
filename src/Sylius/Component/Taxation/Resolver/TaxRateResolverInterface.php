@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Resolver;
 
-use Sylius\Component\Taxation\Model\TaxableInterface;
-use Sylius\Component\Taxation\Model\TaxRateInterface;
+interface_exists(\Sylius\Taxation\Resolver\TaxRateResolverInterface::class);
 
-interface TaxRateResolverInterface
-{
-    /** @param array<array-key, mixed> $criteria */
-    public function resolve(TaxableInterface $taxable, array $criteria = []): ?TaxRateInterface;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Resolver\TaxRateResolverInterface" instead. */
+    interface TaxRateResolverInterface extends \Sylius\Taxation\Resolver\TaxRateResolverInterface
+    {
+    }
 }

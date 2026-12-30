@@ -13,34 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\TaxationBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
+class_exists(\Sylius\Taxation\Symfony\DependencyInjection\Compiler\RegisterCalculatorsPass::class);
 
-final class RegisterCalculatorsPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Symfony\DependencyInjection\Compiler\RegisterCalculatorsPass" instead. */
+    final class RegisterCalculatorsPass extends \Sylius\Taxation\Symfony\DependencyInjection\Compiler\RegisterCalculatorsPass
     {
-        if (!$container->hasDefinition('sylius.registry.tax_calculator')) {
-            return;
-        }
-
-        $calculatorRegistry = $container->getDefinition('sylius.registry.tax_calculator');
-        $calculators = [];
-
-        foreach ($container->findTaggedServiceIds('sylius.tax_calculator') as $id => $attributes) {
-            foreach ($attributes as $attribute) {
-                if (!isset($attribute['calculator'])) {
-                    throw new \InvalidArgumentException('Tagged taxation calculators needs to have `calculator` attribute.');
-                }
-
-                $name = $attribute['calculator'];
-                $calculators[$name] = $name;
-
-                $calculatorRegistry->addMethodCall('register', [$name, new Reference($id)]);
-            }
-        }
-
-        $container->setParameter('sylius.tax_calculators', $calculators);
     }
 }

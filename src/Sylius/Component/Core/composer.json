@@ -49,7 +49,7 @@
         "sylius/review": "^2.0",
         "sylius/shipping": "^2.0",
         "sylius/state-machine-abstraction": "^2.0",
-        "sylius/taxation": "^2.0",
+        "sylius/taxation": "^2.4",
         "sylius/taxonomy": "^2.0",
         "sylius/user": "^2.0",
         "symfony/http-client": "^6.4 || ^7.4 || ^8.0",

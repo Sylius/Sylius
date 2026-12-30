@@ -22,7 +22,7 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ShippingMethod;
 use Sylius\Component\Core\Model\ShippingMethodInterface;
 use Sylius\Component\Shipping\Model\ShippingMethod as BaseShippingMethod;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
+use Sylius\Taxation\Model\TaxCategoryInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ShippingMethodTest extends TestCase

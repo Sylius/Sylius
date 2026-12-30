@@ -13,22 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxation\Checker;
 
-use Sylius\Component\Taxation\Model\TaxRateInterface;
-use Symfony\Component\Clock\ClockInterface;
+class_exists(\Sylius\Taxation\Checker\TaxRateDateEligibilityChecker::class);
 
-final class TaxRateDateEligibilityChecker implements TaxRateDateEligibilityCheckerInterface
-{
-    public function __construct(
-        private ClockInterface $clock,
-    ) {
-    }
-
-    public function isEligible(TaxRateInterface $taxRate): bool
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Checker\TaxRateDateEligibilityChecker" instead. */
+    final class TaxRateDateEligibilityChecker extends \Sylius\Taxation\Checker\TaxRateDateEligibilityChecker
     {
-        $date = $this->clock->now();
-        $startDate = $taxRate->getStartDate();
-        $endDate = $taxRate->getEndDate();
-
-        return (null === $startDate || $startDate <= $date) && (null === $endDate || $endDate >= $date);
     }
 }

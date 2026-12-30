@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\TaxationBundle\Form\Type;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Taxation\Symfony\Form\Type\TaxCalculatorChoiceType::class);
 
-final class TaxCalculatorChoiceType extends AbstractType
-{
-    /** @param array<string, string> $calculators */
-    public function __construct(private array $calculators)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxation\Symfony\Form\Type\TaxCalculatorChoiceType" instead. */
+    final class TaxCalculatorChoiceType extends \Sylius\Taxation\Symfony\Form\Type\TaxCalculatorChoiceType
     {
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setDefaults([
-                'choices' => array_flip($this->calculators),
-            ])
-        ;
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_tax_calculator_choice';
     }
 }

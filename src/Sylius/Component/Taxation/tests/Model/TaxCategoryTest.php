@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Taxation\Model;
+namespace Tests\Sylius\Taxation\Model;
 
 use DateTimeInterface;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Taxation\Model\TaxCategory;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
+use Sylius\Taxation\Model\TaxCategory;
+use Sylius\Taxation\Model\TaxCategoryInterface;
 
 final class TaxCategoryTest extends TestCase
 {

@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Taxation\Model;
+namespace Tests\Sylius\Taxation\Model;
 
 use DateTime;
 use DateTimeInterface;
@@ -19,9 +19,9 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Taxation\Model\TaxCategoryInterface;
-use Sylius\Component\Taxation\Model\TaxRate;
-use Sylius\Component\Taxation\Model\TaxRateInterface;
+use Sylius\Taxation\Model\TaxCategoryInterface;
+use Sylius\Taxation\Model\TaxRate;
+use Sylius\Taxation\Model\TaxRateInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class TaxRateTest extends TestCase
