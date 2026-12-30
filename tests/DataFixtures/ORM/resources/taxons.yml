@@ -20,7 +20,7 @@ Sylius\Component\Core\Model\Taxon:
         code: "women"
         parent: "@t-shirts"
         
-Sylius\Component\Taxonomy\Model\TaxonTranslation:
+Sylius\Taxonomy\Model\TaxonTranslation:
     en_us_category_translation:
         slug: "categories"
         locale: "en_US"

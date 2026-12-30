@@ -19,12 +19,12 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\InForTaxonsScopeVariantChecker;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\Checker\VariantInScopeCheckerInterface;
-use Sylius\Bundle\TaxonomyBundle\Repository\TaxonTreeRepositoryInterface;
 use Sylius\Component\Core\Model\CatalogPromotionScopeInterface;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
+use Sylius\Taxonomy\Repository\TaxonRepositoryInterface;
+use Sylius\Taxonomy\Repository\TaxonTreeRepositoryInterface;
 
 final class InForTaxonsScopeVariantCheckerTest extends TestCase
 {

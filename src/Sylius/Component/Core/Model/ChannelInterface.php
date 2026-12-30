@@ -21,7 +21,7 @@ use Sylius\Component\Currency\Model\CurrenciesAwareInterface;
 use Sylius\Component\Currency\Model\CurrencyInterface;
 use Sylius\Component\Locale\Model\LocaleInterface;
 use Sylius\Component\Locale\Model\LocalesAwareInterface;
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
+use Sylius\Taxonomy\Model\TaxonInterface;
 
 interface ChannelInterface extends
     BaseChannelInterface,

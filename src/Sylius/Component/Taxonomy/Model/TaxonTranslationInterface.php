@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxonomy\Model;
 
-use Sylius\Resource\Model\ResourceInterface;
-use Sylius\Resource\Model\SlugAwareInterface;
-use Sylius\Resource\Model\TranslationInterface;
+interface_exists(\Sylius\Taxonomy\Model\TaxonTranslationInterface::class);
 
-interface TaxonTranslationInterface extends SlugAwareInterface, ResourceInterface, TranslationInterface
-{
-    public function getName(): ?string;
-
-    public function setName(?string $name): void;
-
-    public function getDescription(): ?string;
-
-    public function setDescription(?string $description): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Model\TaxonTranslationInterface" instead. */
+    interface TaxonTranslationInterface extends \Sylius\Taxonomy\Model\TaxonTranslationInterface
+    {
+    }
 }

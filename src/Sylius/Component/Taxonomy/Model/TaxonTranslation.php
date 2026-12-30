@@ -13,59 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxonomy\Model;
 
-use Sylius\Resource\Model\AbstractTranslation;
+class_exists(\Sylius\Taxonomy\Model\TaxonTranslation::class);
 
-class TaxonTranslation extends AbstractTranslation implements TaxonTranslationInterface, \Stringable
-{
-    /** @var mixed */
-    protected $id;
-
-    /** @var string|null */
-    protected $name;
-
-    /** @var string|null */
-    protected $slug;
-
-    /** @var string|null */
-    protected $description;
-
-    public function __toString(): string
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Model\TaxonTranslation" instead. */
+    class TaxonTranslation extends \Sylius\Taxonomy\Model\TaxonTranslation
     {
-        return (string) $this->getName();
-    }
-
-    public function getId()
-    {
-        return $this->id;
-    }
-
-    public function getName(): ?string
-    {
-        return $this->name;
-    }
-
-    public function setName(?string $name): void
-    {
-        $this->name = $name;
-    }
-
-    public function getSlug(): ?string
-    {
-        return $this->slug;
-    }
-
-    public function setSlug(?string $slug): void
-    {
-        $this->slug = $slug;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): void
-    {
-        $this->description = $description;
     }
 }

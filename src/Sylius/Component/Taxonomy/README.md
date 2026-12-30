@@ -1,6 +1,8 @@
 Taxonomy Component
 ==================
 
+This package also provides its Symfony bundle, `Sylius\Taxonomy\Symfony\SyliusTaxonomyBundle`.
+
 Categorization is one of the most basic functionality for modern web
 applications. Sylius Taxonomy component is an implementation of classification
 system, which can handle different and unlimited hierarchical terms (taxons).

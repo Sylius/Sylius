@@ -1,5 +1,6 @@
-vendor/
-bin/
-
-composer.phar
-composer.lock
+/vendor/
+/bin/
+/composer.phar
+/composer.lock
+.phpunit.result.cache
+/tests/Functional/app/db.sql

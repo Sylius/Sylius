@@ -33,3 +33,17 @@ Class names compared as strings are not covered: check your code if it compares 
 
 - the API Platform files have to use the new name of the class in `<resource class="...">` and `<property resource="...">`;
 - the unit tests that extend `TypeTestCase` and preload a form type have to use its new name.
+
+### Taxonomy
+
+| Before                                                                 | After                                                     |
+|------------------------------------------------------------------------|-----------------------------------------------------------|
+| `Sylius\Component\Taxonomy\*`                                          | `Sylius\Taxonomy\*`                                       |
+| `Sylius\Bundle\TaxonomyBundle\DependencyInjection\*`                   | `Sylius\Taxonomy\Symfony\DependencyInjection\*`           |
+| `Sylius\Bundle\TaxonomyBundle\Doctrine\*`                              | `Sylius\Taxonomy\Doctrine\*`                              |
+| `Sylius\Bundle\TaxonomyBundle\Form\*`                                  | `Sylius\Taxonomy\Symfony\Form\*`                          |
+| `Sylius\Bundle\TaxonomyBundle\Provider\*`                              | `Sylius\Taxonomy\Provider\*`                              |
+| `Sylius\Bundle\TaxonomyBundle\Repository\TaxonTreeRepository`          | `Sylius\Taxonomy\Doctrine\ORM\TaxonTreeRepository`        |
+| `Sylius\Bundle\TaxonomyBundle\Repository\TaxonTreeRepositoryInterface` | `Sylius\Taxonomy\Repository\TaxonTreeRepositoryInterface` |
+| `Sylius\Bundle\TaxonomyBundle\SyliusTaxonomyBundle`                    | `Sylius\Taxonomy\Symfony\SyliusTaxonomyBundle`            |
+| `Sylius\Bundle\TaxonomyBundle\Validator\*`                             | `Sylius\Taxonomy\Symfony\Validator\*`                     |

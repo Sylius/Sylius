@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxonomy\Generator;
 
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
+interface_exists(\Sylius\Taxonomy\Generator\TaxonSlugGeneratorInterface::class);
 
-interface TaxonSlugGeneratorInterface
-{
-    public function generate(TaxonInterface $taxon, ?string $locale = null): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Generator\TaxonSlugGeneratorInterface" instead. */
+    interface TaxonSlugGeneratorInterface extends \Sylius\Taxonomy\Generator\TaxonSlugGeneratorInterface
+    {
+    }
 }

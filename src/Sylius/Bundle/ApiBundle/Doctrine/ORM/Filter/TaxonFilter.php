@@ -21,7 +21,7 @@ use ApiPlatform\Metadata\IriConverterInterface;
 use ApiPlatform\Metadata\Operation;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
+use Sylius\Taxonomy\Model\TaxonInterface;
 
 final class TaxonFilter extends AbstractFilter
 {

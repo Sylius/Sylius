@@ -19,10 +19,10 @@ use Sylius\Bundle\CoreBundle\Fixture\Factory\ExampleFactoryInterface;
 use Sylius\Bundle\CoreBundle\Fixture\Factory\TaxonExampleFactory;
 use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Locale\Model\Locale;
-use Sylius\Component\Taxonomy\Generator\TaxonSlugGeneratorInterface;
-use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
+use Sylius\Taxonomy\Generator\TaxonSlugGeneratorInterface;
+use Sylius\Taxonomy\Repository\TaxonRepositoryInterface;
 
 final class TaxonExampleFactoryTest extends TestCase
 {

@@ -13,19 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\TaxonomyBundle\Repository;
 
-interface TaxonTreeRepositoryInterface
-{
-    /**
-     * @param string|string[]|null $sortByField
-     * @param string|string[] $direction
-     *
-     * @return array<object>|null
-     */
-    public function children(
-        ?object $node = null,
-        bool $direct = false,
-        array|string|null $sortByField = null,
-        array|string $direction = 'ASC',
-        bool $includeNode = false,
-    ): array|null;
+interface_exists(\Sylius\Taxonomy\Repository\TaxonTreeRepositoryInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Repository\TaxonTreeRepositoryInterface" instead. */
+    interface TaxonTreeRepositoryInterface extends \Sylius\Taxonomy\Repository\TaxonTreeRepositoryInterface
+    {
+    }
 }

@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Taxonomy\Factory;
+namespace Tests\Sylius\Taxonomy\Factory;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Taxonomy\Factory\TaxonFactory;
-use Sylius\Component\Taxonomy\Factory\TaxonFactoryInterface;
-use Sylius\Component\Taxonomy\Model\Taxon;
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
 use Sylius\Resource\Factory\FactoryInterface;
+use Sylius\Taxonomy\Factory\TaxonFactory;
+use Sylius\Taxonomy\Factory\TaxonFactoryInterface;
+use Sylius\Taxonomy\Model\Taxon;
+use Sylius\Taxonomy\Model\TaxonInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class TaxonFactoryTest extends TestCase

@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Taxonomy\Model;
+namespace Tests\Sylius\Taxonomy\Model;
 
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Taxonomy\Model\Taxon;
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
+use Sylius\Taxonomy\Model\Taxon;
+use Sylius\Taxonomy\Model\TaxonInterface;
 
 #[AllowMockObjectsWithoutExpectations]
 final class TaxonTest extends TestCase

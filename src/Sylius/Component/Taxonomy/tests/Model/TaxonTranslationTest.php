@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Taxonomy\Model;
+namespace Tests\Sylius\Taxonomy\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Taxonomy\Model\TaxonTranslation;
-use Sylius\Component\Taxonomy\Model\TaxonTranslationInterface;
+use Sylius\Taxonomy\Model\TaxonTranslation;
+use Sylius\Taxonomy\Model\TaxonTranslationInterface;
 
 final class TaxonTranslationTest extends TestCase
 {

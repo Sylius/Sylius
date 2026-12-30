@@ -21,8 +21,8 @@ use Sylius\Bundle\ApiBundle\Exception\TaxonNotFoundException as ApiTaxonNotFound
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Taxonomy\Exception\TaxonNotFoundException;
-use Sylius\Component\Taxonomy\Provider\TaxonTreeProviderInterface;
+use Sylius\Taxonomy\Exception\TaxonNotFoundException;
+use Sylius\Taxonomy\Provider\TaxonTreeProviderInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Webmozart\Assert\Assert;

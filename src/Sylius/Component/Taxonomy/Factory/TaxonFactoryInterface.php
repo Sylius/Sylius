@@ -13,15 +13,17 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxonomy\Factory;
 
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
-use Sylius\Resource\Factory\FactoryInterface;
+interface_exists(\Sylius\Taxonomy\Factory\TaxonFactoryInterface::class);
 
-/**
- * @template T of TaxonInterface
- *
- * @extends FactoryInterface<T>
- */
-interface TaxonFactoryInterface extends FactoryInterface
-{
-    public function createForParent(TaxonInterface $parent): TaxonInterface;
+if (false) {
+    /**
+     * @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Factory\TaxonFactoryInterface" instead.
+     *
+     * @template T of \Sylius\Taxonomy\Model\TaxonInterface
+     *
+     * @extends \Sylius\Taxonomy\Factory\TaxonFactoryInterface<T>
+     */
+    interface TaxonFactoryInterface extends \Sylius\Taxonomy\Factory\TaxonFactoryInterface
+    {
+    }
 }

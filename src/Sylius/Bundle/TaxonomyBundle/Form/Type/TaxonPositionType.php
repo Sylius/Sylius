@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\TaxonomyBundle\Form\Type;
 
-use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
-use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Taxonomy\Symfony\Form\Type\TaxonPositionType::class);
 
-final class TaxonPositionType extends AbstractResourceType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Symfony\Form\Type\TaxonPositionType" instead. */
+    final class TaxonPositionType extends \Sylius\Taxonomy\Symfony\Form\Type\TaxonPositionType
     {
-        $builder
-            ->add('position', IntegerType::class, [
-                'label' => 'sylius.form.taxon.position',
-            ])
-        ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        parent::configureOptions($resolver);
-
-        $resolver->setDefaults([
-            'csrf_protection' => false,
-        ]);
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_taxon_position';
     }
 }

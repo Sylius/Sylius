@@ -1,6 +1,9 @@
 SyliusTaxonomyBundle
 ======================
 
+The classes of this bundle have moved to the `sylius/taxonomy` package, in the `Sylius\Taxonomy\Symfony` and `Sylius\Taxonomy` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Flexible categorization system based on [Spree Taxonomies system](https://user-docs.spreecommerce.org/products/taxonomies-and-taxons) for [**Symfony**](https://symfony.com) eCommerce applications.
 
 Sylius

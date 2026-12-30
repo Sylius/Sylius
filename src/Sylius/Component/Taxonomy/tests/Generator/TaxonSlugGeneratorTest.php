@@ -11,16 +11,16 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Taxonomy\Generator;
+namespace Tests\Sylius\Taxonomy\Generator;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Taxonomy\Generator\TaxonSlugGenerator;
-use Sylius\Component\Taxonomy\Generator\TaxonSlugGeneratorInterface;
-use Sylius\Component\Taxonomy\Model\TaxonInterface;
-use Sylius\Component\Taxonomy\Model\TaxonTranslationInterface;
+use Sylius\Taxonomy\Generator\TaxonSlugGenerator;
+use Sylius\Taxonomy\Generator\TaxonSlugGeneratorInterface;
+use Sylius\Taxonomy\Model\TaxonInterface;
+use Sylius\Taxonomy\Model\TaxonTranslationInterface;
 use Symfony\Component\String\Slugger\AsciiSlugger;
 use Symfony\Component\String\Slugger\SluggerInterface;
 

@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Taxonomy\Exception;
 
-final class TaxonNotFoundException extends \RuntimeException
-{
-    public static function withCode(string $code): self
+class_exists(\Sylius\Taxonomy\Exception\TaxonNotFoundException::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Taxonomy\Exception\TaxonNotFoundException" instead. */
+    final class TaxonNotFoundException extends \Sylius\Taxonomy\Exception\TaxonNotFoundException
     {
-        return new self(sprintf('Taxon with code "%s" could not be found.', $code));
     }
 }
