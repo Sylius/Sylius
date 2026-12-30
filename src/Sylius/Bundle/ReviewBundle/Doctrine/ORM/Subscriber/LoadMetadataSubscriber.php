@@ -13,98 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\ReviewBundle\Doctrine\ORM\Subscriber;
 
-use Doctrine\Common\EventSubscriber;
-use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
-use Doctrine\ORM\Mapping\ClassMetadata;
+class_exists(\Sylius\Review\Doctrine\ORM\Subscriber\LoadMetadataSubscriber::class);
 
-final class LoadMetadataSubscriber implements EventSubscriber
-{
-    /** @param array<string, mixed> $subjects */
-    public function __construct(private array $subjects)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Review\Doctrine\ORM\Subscriber\LoadMetadataSubscriber" instead. */
+    final class LoadMetadataSubscriber extends \Sylius\Review\Doctrine\ORM\Subscriber\LoadMetadataSubscriber
     {
-    }
-
-    public function getSubscribedEvents(): array
-    {
-        return [
-            'loadClassMetadata',
-        ];
-    }
-
-    public function loadClassMetadata(LoadClassMetadataEventArgs $eventArguments): void
-    {
-        $metadata = $eventArguments->getClassMetadata();
-
-        $metadataFactory = $eventArguments->getEntityManager()->getMetadataFactory();
-
-        foreach ($this->subjects as $subject => $class) {
-            if ($class['review']['classes']['model'] === $metadata->getName()) {
-                if (!$metadata->hasAssociation('reviewSubject')) {
-                    $reviewableEntity = $class['subject'];
-                    $reviewableEntityMetadata = $metadataFactory->getMetadataFor($reviewableEntity);
-
-                    $metadata->mapManyToOne($this->createSubjectMapping($reviewableEntity, $subject, $reviewableEntityMetadata));
-                }
-
-                if (!$metadata->hasAssociation('author')) {
-                    $reviewerEntity = $class['reviewer']['classes']['model'];
-                    $reviewerEntityMetadata = $metadataFactory->getMetadataFor($reviewerEntity);
-
-                    $metadata->mapManyToOne($this->createReviewerMapping($reviewerEntity, $reviewerEntityMetadata));
-                }
-            }
-
-            if ($class['subject'] === $metadata->getName() && !$metadata->hasAssociation('reviews')) {
-                $reviewEntity = $class['review']['classes']['model'];
-
-                $metadata->mapOneToMany($this->createReviewsMapping($reviewEntity));
-            }
-        }
-    }
-
-    /** @return array<string, array<array-key, array<string, mixed>>|string> */
-    private function createSubjectMapping(
-        string $reviewableEntity,
-        string $subject,
-        ClassMetadata $reviewableEntityMetadata,
-    ): array {
-        return [
-            'fieldName' => 'reviewSubject',
-            'targetEntity' => $reviewableEntity,
-            'inversedBy' => 'reviews',
-            'joinColumns' => [[
-                'name' => $subject . '_id',
-                'referencedColumnName' => $reviewableEntityMetadata->fieldMappings['id']['columnName'] ?? $reviewableEntityMetadata->fieldMappings['id']['fieldName'],
-                'nullable' => false,
-                'onDelete' => 'CASCADE',
-            ]],
-        ];
-    }
-
-    /** @return array<string, array<array-key, array<string, mixed>>|string[]|string> */
-    private function createReviewerMapping(string $reviewerEntity, ClassMetadata $reviewerEntityMetadata): array
-    {
-        return [
-            'fieldName' => 'author',
-            'targetEntity' => $reviewerEntity,
-            'joinColumns' => [[
-                'name' => 'author_id',
-                'referencedColumnName' => $reviewerEntityMetadata->fieldMappings['id']['columnName'] ?? $reviewerEntityMetadata->fieldMappings['id']['fieldName'],
-                'nullable' => false,
-                'onDelete' => 'CASCADE',
-            ]],
-            'cascade' => ['persist'],
-        ];
-    }
-
-    /** @return array<string, string[]|string> */
-    private function createReviewsMapping(string $reviewEntity): array
-    {
-        return [
-            'fieldName' => 'reviews',
-            'targetEntity' => $reviewEntity,
-            'mappedBy' => 'reviewSubject',
-            'cascade' => ['all'],
-        ];
     }
 }

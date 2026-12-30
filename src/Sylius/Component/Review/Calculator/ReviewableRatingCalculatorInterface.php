@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Review\Calculator;
 
-use Sylius\Component\Review\Model\ReviewableInterface;
+interface_exists(\Sylius\Review\Calculator\ReviewableRatingCalculatorInterface::class);
 
-interface ReviewableRatingCalculatorInterface
-{
-    public function calculate(ReviewableInterface $reviewable): float;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Review\Calculator\ReviewableRatingCalculatorInterface" instead. */
+    interface ReviewableRatingCalculatorInterface extends \Sylius\Review\Calculator\ReviewableRatingCalculatorInterface
+    {
+    }
 }

@@ -1,6 +1,9 @@
 SyliusReviewBundle
 ====================
 
+The classes of this bundle have moved to the `sylius/review` package, in the `Sylius\Review\Symfony` and `Sylius\Review` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 Sylius
 ------
 

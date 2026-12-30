@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Review\Model;
+namespace Tests\Sylius\Review\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Review\Model\Reviewer;
-use Sylius\Component\Review\Model\ReviewerInterface;
+use Sylius\Review\Model\Reviewer;
+use Sylius\Review\Model\ReviewerInterface;
 
 final class ReviewerTest extends TestCase
 {

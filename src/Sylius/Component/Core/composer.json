@@ -46,7 +46,7 @@
         "sylius/promotion": "^2.0",
         "sylius/registry": "^1.6",
         "sylius/resource": "^1.14.2",
-        "sylius/review": "^2.0",
+        "sylius/review": "^2.4",
         "sylius/shipping": "^2.0",
         "sylius/state-machine-abstraction": "^2.0",
         "sylius/taxation": "^2.0",

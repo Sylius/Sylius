@@ -14,11 +14,11 @@ declare(strict_types=1);
 namespace Sylius\Bundle\CoreBundle\Remover;
 
 use Doctrine\Persistence\ObjectManager;
-use Sylius\Bundle\ReviewBundle\Updater\ReviewableRatingUpdaterInterface;
-use Sylius\Component\Review\Model\ReviewableInterface;
-use Sylius\Component\Review\Model\ReviewerInterface;
-use Sylius\Component\Review\Model\ReviewInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
+use Sylius\Review\Model\ReviewableInterface;
+use Sylius\Review\Model\ReviewerInterface;
+use Sylius\Review\Model\ReviewInterface;
+use Sylius\Review\Updater\ReviewableRatingUpdaterInterface;
 
 final class ReviewerReviewsRemover implements ReviewerReviewsRemoverInterface
 {

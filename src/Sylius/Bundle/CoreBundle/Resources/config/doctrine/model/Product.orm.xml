@@ -35,7 +35,7 @@
             </cascade>
         </one-to-many>
 
-        <one-to-many field="reviews" target-entity="Sylius\Component\Review\Model\ReviewInterface" mapped-by="reviewSubject">
+        <one-to-many field="reviews" target-entity="Sylius\Review\Model\ReviewInterface" mapped-by="reviewSubject">
             <cascade>
                 <cascade-all />
             </cascade>

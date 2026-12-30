@@ -1,6 +1,8 @@
 Review Component
 =================
 
+This package also provides its Symfony bundle, `Sylius\Review\Symfony\SyliusReviewBundle`.
+
 E-Commerce PHP component for managing reviews.
 
 Sylius

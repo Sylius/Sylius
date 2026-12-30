@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Model;
 
-use Sylius\Component\Review\Model\ReviewableInterface;
+use Sylius\Review\Model\ReviewableInterface;
 
 interface ReviewableProductInterface extends ReviewableInterface
 {
