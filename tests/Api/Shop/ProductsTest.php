@@ -266,6 +266,33 @@ final class ProductsTest extends JsonApiTestCase
         $this->assertCount(2, json_decode($this->client->getResponse()->getContent(), true)['hydra:member']);
     }
 
+    #[DataProvider('getTranslationNameOrders')]
+    #[Test]
+    public function it_returns_products_collection_sorted_by_translation_name_with_locale_code(
+        string $direction,
+        array $expectedNames,
+    ): void {
+        $this->loadFixturesFromFile('product/product_with_many_locales.yaml');
+
+        $this->client->request(
+            method: 'GET',
+            uri: '/api/v2/shop/products',
+            parameters: [
+                'order' => ['translation.name' => $direction],
+                'localeCode for order' => ['translation.name' => 'en_US'],
+            ],
+            server: self::CONTENT_TYPE_HEADER,
+        );
+
+        $response = $this->client->getResponse();
+
+        $this->assertResponseCode($response, Response::HTTP_OK);
+        $this->assertSame(
+            $expectedNames,
+            array_column(json_decode($response->getContent(), true)['hydra:member'], 'name'),
+        );
+    }
+
     public static function getGermanLocales(): iterable
     {
         yield ['de_DE']; // Locale code syntax
@@ -280,5 +307,11 @@ final class ProductsTest extends JsonApiTestCase
         yield ['pl-PL']; // RFC 4647 and RFC 3066
         yield ['PL-PL']; // RFC 4647 and RFC 3066
         yield ['pl-pl']; // RFC 4647 and RFC 3066
+    }
+
+    public static function getTranslationNameOrders(): iterable
+    {
+        yield 'ascending' => ['asc', ['Cup', 'Mug']];
+        yield 'descending' => ['desc', ['Mug', 'Cup']];
     }
 }

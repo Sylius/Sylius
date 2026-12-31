@@ -31,13 +31,18 @@ class MediaFormElement extends BaseFormElement implements MediaFormElementInterf
         parent::__construct($session, $minkParameters);
     }
 
-    public function attachImage(string $path, ?string $type = null, ?ProductVariantInterface $productVariant = null): void
+    public function addImage(): void
     {
         $this->changeTab();
 
         $this->getElement('add_image')->click();
 
         $this->waitForFormUpdate();
+    }
+
+    public function attachImage(string $path, ?string $type = null, ?ProductVariantInterface $productVariant = null): void
+    {
+        $this->addImage();
 
         $images = $this->getElement('images');
         $imagesSubform = $images->findAll('css', '[data-test-image-subform]');

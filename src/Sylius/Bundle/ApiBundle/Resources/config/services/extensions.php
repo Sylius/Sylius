@@ -57,7 +57,7 @@ return static function (ContainerConfigurator $container) {
     $services
         ->set('sylius_api.doctrine.orm.query_extension.common.translation_order_locale', TranslationOrderLocaleExtension::class)
         ->args([service('sylius.section_resolver.uri_based')])
-        ->tag('api_platform.doctrine.orm.query_extension.collection')
+        ->tag('api_platform.doctrine.orm.query_extension.collection', ['priority' => -8])
     ;
 
     $services

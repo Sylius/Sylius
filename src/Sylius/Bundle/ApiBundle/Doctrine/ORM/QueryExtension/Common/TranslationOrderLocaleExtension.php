@@ -46,6 +46,9 @@ final class TranslationOrderLocaleExtension implements QueryCollectionExtensionI
         if (!$queryBuilder->getEntityManager()->getClassMetadata($resourceClass)->hasAssociation('translations')) {
             return;
         }
+        if (in_array('translation', $queryBuilder->getAllAliases(), true)) {
+            return;
+        }
 
         $localeCode = $this->resolveContextLocaleCode($context);
         $rootAlias = $queryBuilder->getRootAliases()[0];

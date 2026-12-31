@@ -5,8 +5,8 @@ sylius:
     tax_category:
         name:
             not_blank: 'Prosím, zadajte názov daňovej kategórie.'
-            min_length: 'Názov daňovej kategórie musí mať aspoň 1 znak.|Názov daňovej kategórie musí mať aspoň {{ limit }} znakov.'
-            max_length: 'Názov daňovej kategórie nesmie byť dlhší než 1 znak.|Názov daňovej kategórie nesmie byť dlhší než {{ limit }} znakov.'
+            min_length: 'Názov daňovej kategórie musí mať aspoň 1 znak.|Názov daňovej kategórie musí mať aspoň {{ limit }} znaky.|Názov daňovej kategórie musí mať aspoň {{ limit }} znakov.'
+            max_length: 'Názov daňovej kategórie nesmie byť dlhší než 1 znak.|Názov daňovej kategórie nesmie byť dlhší než {{ limit }} znaky.|Názov daňovej kategórie nesmie byť dlhší než {{ limit }} znakov.'
         code:
             max_length: 'Kód nesmie byť dlhší než {{ limit }} znakov.'
             not_blank: 'Prosím, zadajte kód daňovej kategórie.'
@@ -17,8 +17,8 @@ sylius:
             not_blank: 'Prosím, vyberte daňovú kategóriu.'
         name:
             not_blank: 'Prosím, zadajte názov daňovej sadzby.'
-            min_length: 'Názov daňovej sadzby musí mať aspoň 1 znak.|Názov daňovej sadzby musí mať aspoň {{ limit }} znakov.'
-            max_length: 'Názov daňovej sadzby nesmie byť dlhší než 1 znak.|Názov daňovej sadzby nesmie byť dlhší než {{ limit }} znakov.'
+            min_length: 'Názov daňovej sadzby musí mať aspoň 1 znak.|Názov daňovej sadzby musí mať aspoň {{ limit }} znaky.|Názov daňovej sadzby musí mať aspoň {{ limit }} znakov.'
+            max_length: 'Názov daňovej sadzby nesmie byť dlhší než 1 znak.|Názov daňovej sadzby nesmie byť dlhší než {{ limit }} znaky.|Názov daňovej sadzby nesmie byť dlhší než {{ limit }} znakov.'
         amount:
             invalid: 'Hodnota daňovej sadzby je neplatná.'
             not_blank: 'Prosím, zadajte hodnotu daňovej sadzby.'
