@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: Tento konfigurovatelný produkt zatím nemá žádné varianty. Vytvořte alespoň jednu variantu, abyste jej mohli povolit.
         sku:
             not_blank: 'Prosím zadejte SKU produktu.'
             unique: 'SKU produktu musí být jedinečné.'

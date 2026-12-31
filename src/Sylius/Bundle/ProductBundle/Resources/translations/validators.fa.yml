@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: این محصول قابل پیکربندی هنوز هیچ گونه‌ای ندارد. برای فعال‌سازی آن، حداقل یک گونه ایجاد کنید.
         sku:
             not_blank: کد محصول را وارد کنید.
             unique: کد محصول باید منحصر به فرد باشد.

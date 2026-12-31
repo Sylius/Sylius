@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: 此可配置商品尚无变体。请至少创建一个变体才能启用它。
         sku:
             not_blank: '请输入产品SKU。'
             unique: '产品SKU必须唯一。'

@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: למוצר הניתן להגדרה זה אין עדיין גרסאות. צור לפחות גרסה אחת כדי שתוכל להפעיל אותו.
         sku:
             not_blank: אנא הזינו מספר קטלוגי (מק"ט, SKU) של המוצר.
             unique: מק"ט מוצר SKU חייב להיות ייחודי.

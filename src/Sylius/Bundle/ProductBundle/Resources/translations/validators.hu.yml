@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: Ennek a konfigurálható terméknek még nincsenek változatai. Hozzon létre legalább egy változatot, hogy engedélyezni tudja.
         sku:
             not_blank: Kérjük, írja be a termék SKU azonosítóját.
             unique: Az SKU azonosító egyedi kell legyen.

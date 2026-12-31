@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: この構成可能な商品にはまだバリエーションがありません。有効にするには、少なくとも1つのバリエーションを作成してください。
         sku:
             not_blank: '商品SKUを入力してください。'
             unique: '商品SKUは一意でなければなりません。'

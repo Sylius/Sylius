@@ -3,6 +3,8 @@
 
 sylius:
     product:
+        enabled:
+            configurable_without_variants: 이 구성 가능한 상품에는 아직 옵션 상품이 없습니다. 활성화하려면 옵션 상품을 하나 이상 생성하세요.
         sku:
             not_blank: '상품 SKU를 입력하세요.'
             unique: '상품 SKU는 고유해야 합니다.'
