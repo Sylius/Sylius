@@ -20,6 +20,7 @@ use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\Question;
+use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Intl\Exception\MissingResourceException;
 use Symfony\Component\Intl\Languages;
@@ -43,9 +44,10 @@ final class LocaleSetup implements LocaleSetupInterface
 
     public function setup(InputInterface $input, OutputInterface $output, QuestionHelper $questionHelper): LocaleInterface
     {
-        $code = $this->getLanguageCodeFromUser($input, $output, $questionHelper);
+        $outputStyle = new SymfonyStyle($input, $output);
+        $code = $this->getLanguageCodeFromUser($input, $outputStyle, $questionHelper);
 
-        $output->writeln(sprintf('Adding <info>%s</info> locale.', $code));
+        $outputStyle->text(sprintf('Adding <info>%s</info> locale.', $code));
 
         /** @var LocaleInterface|null $existingLocale */
         $existingLocale = $this->localeRepository->findOneBy(['code' => $code]);
@@ -62,15 +64,13 @@ final class LocaleSetup implements LocaleSetupInterface
         return $locale;
     }
 
-    private function getLanguageCodeFromUser(InputInterface $input, OutputInterface $output, QuestionHelper $questionHelper): string
+    private function getLanguageCodeFromUser(InputInterface $input, SymfonyStyle $output, QuestionHelper $questionHelper): string
     {
         $code = $this->getNewLanguageCode($input, $output, $questionHelper);
         $name = $this->getLanguageName($code);
 
         while (null === $name) {
-            $output->writeln(
-                sprintf('<comment>Language with code <info>%s</info> could not be resolved.</comment>', $code),
-            );
+            $output->warning(sprintf('Language with code "%s" could not be resolved.', $code));
 
             $code = $this->getNewLanguageCode($input, $output, $questionHelper);
             $name = $this->getLanguageName($code);
@@ -78,14 +78,14 @@ final class LocaleSetup implements LocaleSetupInterface
 
         $this->updateLocaleParameter($code, $output);
 
-        $output->writeln(sprintf('Adding <info>%s</info> Language.', $name));
+        $output->text(sprintf('Adding <info>%s</info> language.', $name));
 
         return $code;
     }
 
     private function getNewLanguageCode(InputInterface $input, OutputInterface $output, QuestionHelper $questionHelper): string
     {
-        $question = new Question('Language (press enter to use ' . $this->locale . '): ', $this->locale);
+        $question = new Question('Language', $this->locale);
 
         return trim($questionHelper->ask($input, $output, $question));
     }
@@ -99,13 +99,13 @@ final class LocaleSetup implements LocaleSetupInterface
         }
     }
 
-    private function updateLocaleParameter(string $code, OutputInterface $output): void
+    private function updateLocaleParameter(string $code, SymfonyStyle $output): void
     {
         if (
             !$this->filesystem->exists($this->localeParameterFilePath) ||
             !is_writable($this->localeParameterFilePath)
         ) {
-            $output->writeln('<info>You may also need to add this locale into config/parameters.yaml configuration.</info>');
+            $output->note('You may also need to add this locale into config/parameters.yaml configuration.');
 
             return;
         }

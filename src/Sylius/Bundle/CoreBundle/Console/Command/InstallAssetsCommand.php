@@ -19,6 +19,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'sylius:install:assets',
@@ -47,7 +48,8 @@ EOT
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $output->writeln(sprintf(
+        $outputStyle = new SymfonyStyle($input, $output);
+        $outputStyle->text(sprintf(
             'Installing Sylius assets for environment <info>%s</info>.',
             $this->getEnvironment(),
         ));
@@ -56,7 +58,7 @@ EOT
             $this->ensureDirectoryExistsAndIsWritable($this->publicDir . '/assets/', $output);
             $this->ensureDirectoryExistsAndIsWritable($this->publicDir . '/bundles/', $output);
         } catch (\RuntimeException $exception) {
-            $output->writeln($exception->getMessage());
+            $outputStyle->error($exception->getMessage());
 
             return Command::FAILURE;
         }
