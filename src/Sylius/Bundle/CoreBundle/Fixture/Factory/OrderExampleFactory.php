@@ -169,6 +169,10 @@ class OrderExampleFactory extends AbstractExampleFactory implements ExampleFacto
         for ($i = 0; $i < $numberOfItems; ++$i) {
             /** @var ProductInterface $product */
             $product = $this->faker->randomElement($products);
+            $translation = $product->getTranslations()->first();
+            if (false !== $translation) {
+                $product->setFallbackLocale($translation->getLocale());
+            }
             $variant = $this->faker->randomElement($product->getVariants()->toArray());
 
             if (array_key_exists($variant->getCode(), $generatedItems)) {
