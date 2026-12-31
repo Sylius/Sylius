@@ -100,6 +100,11 @@ jobs:
                 if: matrix.twig == '^2.12'
                 run: composer require --no-update --no-scripts --no-interaction "twig/twig:${{ matrix.twig }}"
 
+            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
+            -   name: Ignore advisories fixed in API Platform 4.3.24
+                if: matrix.symfony == '~6.4.0'
+                run: composer config --json policy.advisories.ignore-id '{"PKSA-sm1p-sd8f-17hd":"Fixed in 4.3.24","PKSA-s8qz-9pnv-95j6":"Fixed in 4.3.24"}'
+
             -   name: Build application
                 uses: SyliusLabs/BuildTestAppAction@v4
                 with:
@@ -180,6 +185,11 @@ jobs:
             -   name: Restrict Twig
                 if: matrix.twig == '^2.12'
                 run: composer require --no-update --no-scripts --no-interaction "twig/twig:${{ matrix.twig }}"
+
+            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
+            -   name: Ignore advisories fixed in API Platform 4.3.24
+                if: matrix.symfony == '~6.4.0'
+                run: composer config --json policy.advisories.ignore-id '{"PKSA-sm1p-sd8f-17hd":"Fixed in 4.3.24","PKSA-s8qz-9pnv-95j6":"Fixed in 4.3.24"}'
 
             -   name: Build application
                 uses: SyliusLabs/BuildTestAppAction@v4

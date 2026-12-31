@@ -80,6 +80,11 @@ jobs:
                     composer global require --no-progress --no-scripts --no-plugins "symfony/flex:^2.4"
                     composer config extra.symfony.require "${{ matrix.symfony }}"
 
+            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
+            -   name: Ignore advisories fixed in API Platform 4.3.24
+                if: matrix.symfony == '~6.4.0'
+                run: composer config --global --json policy.advisories.ignore-id '{"PKSA-sm1p-sd8f-17hd":"Fixed in 4.3.24","PKSA-s8qz-9pnv-95j6":"Fixed in 4.3.24"}'
+
             -   name: Get Composer cache directory
                 id: composer-cache
                 run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
