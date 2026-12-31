@@ -36,14 +36,14 @@ sylius:
             regex: 'Kód propagace může obsahovat pouze písmena, číslice, pomlčky a podtržítka.'
             not_blank: 'Prosím zadejte kód propagace.'
         description:
-            max_length: 'Popis propagace nesmí být delší než 1 znak.|Popis propagace nesmí být delší než {{ limit }} znaků.'
-            min_length: 'Popis propagace musí mít alespoň 1 znak.|Popis propagace musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Popis propagace nesmí být delší než 1 znak.|Popis propagace nesmí být delší než {{ limit }} znaky.|Popis propagace nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Popis propagace musí mít alespoň 1 znak.|Popis propagace musí mít alespoň {{ limit }} znaky.|Popis propagace musí mít alespoň {{ limit }} znaků.'
             not_blank: 'Prosím zadejte popis propagace.'
         end_date_cannot_be_set_prior_start_date: 'Datum ukončení nemůže být nastaveno před datem zahájení.'
         is_invalid: 'Propagace je neplatná.'
         name:
-            max_length: 'Název propagace nesmí být delší než 1 znak.|Název propagace nesmí být delší než {{ limit }} znaků.'
-            min_length: 'Název propagace musí mít alespoň 1 znak.|Název propagace musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Název propagace nesmí být delší než 1 znak.|Název propagace nesmí být delší než {{ limit }} znaky.|Název propagace nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Název propagace musí mít alespoň 1 znak.|Název propagace musí mít alespoň {{ limit }} znaky.|Název propagace musí mít alespoň {{ limit }} znaků.'
             not_blank: 'Prosím zadejte název propagace.'
     promotion_action:
         invalid_type: 'Typ akce propagace je neplatný. Dostupné typy akcí jsou {{ available_action_types }}.'
@@ -54,7 +54,7 @@ sylius:
     promotion_coupon:
         code:
             max_length: 'Kód nesmí být delší než {{ limit }} znaků.'
-            min_length: 'Kód kupónu musí mít alespoň 1 znak.|Kód kupónu musí mít alespoň {{ limit }} znaků.'
+            min_length: 'Kód kupónu musí mít alespoň 1 znak.|Kód kupónu musí mít alespoň {{ limit }} znaky.|Kód kupónu musí mít alespoň {{ limit }} znaků.'
             not_blank: 'Prosím zadejte kód kupónu.'
             regex: 'Kód kupónu může obsahovat pouze písmena, číslice, pomlčky a podtržítka.'
             unique: 'Tento kupón již existuje.'

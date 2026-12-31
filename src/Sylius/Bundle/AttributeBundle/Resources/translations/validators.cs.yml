@@ -5,11 +5,11 @@ sylius:
     attribute:
         name:
             not_blank: 'Prosím zadejte název atributu.'
-            min_length: 'Název atributu musí mít alespoň 1 znak.|Název atributu musí mít alespoň {{ limit }} znaků.'
-            max_length: 'Název atributu nesmí být delší než 1 znak.|Název atributu nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Název atributu musí mít alespoň 1 znak.|Název atributu musí mít alespoň {{ limit }} znaky.|Název atributu musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Název atributu nesmí být delší než 1 znak.|Název atributu nesmí být delší než {{ limit }} znaky.|Název atributu nesmí být delší než {{ limit }} znaků.'
         code:
-            min_length: 'Kód atributu musí mít alespoň 1 znak.|Kód atributu musí mít alespoň {{ limit }} znaků.'
-            max_length: 'Kód atributu nesmí být delší než 1 znak.|Kód atributu nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Kód atributu musí mít alespoň 1 znak.|Kód atributu musí mít alespoň {{ limit }} znaky.|Kód atributu musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Kód atributu nesmí být delší než 1 znak.|Kód atributu nesmí být delší než {{ limit }} znaky.|Kód atributu nesmí být delší než {{ limit }} znaků.'
             not_blank: 'Prosím zadejte kód atributu.'
             regex: 'Kód atributu může obsahovat pouze písmena, číslice, pomlčky a podtržítka.'
             unique: 'Tento kód je již použit.'
@@ -20,8 +20,8 @@ sylius:
             multiple: 'Konfigurace pro více položek musí být nastavena na true, pokud jsou specifikovány hodnoty pro minimální nebo maximální počet položek.'
         presentation:
             not_blank: 'Prosím zadejte prezentaci atributu.'
-            min_length: 'Prezentace atributu musí mít alespoň 1 znak.|Prezentace atributu musí mít alespoň {{ limit }} znaků.'
-            max_length: 'Prezentace atributu nesmí být delší než 1 znak.|Prezentace atributu nesmí být delší než {{ limit }} znaků.'
+            min_length: 'Prezentace atributu musí mít alespoň 1 znak.|Prezentace atributu musí mít alespoň {{ limit }} znaky.|Prezentace atributu musí mít alespoň {{ limit }} znaků.'
+            max_length: 'Prezentace atributu nesmí být delší než 1 znak.|Prezentace atributu nesmí být delší než {{ limit }} znaky.|Prezentace atributu nesmí být delší než {{ limit }} znaků.'
         type:
             unregistered: 'Typ atributu "%type%" není registrován. Dostupné typy atributů: %available_types%.'
     attribute_value:
