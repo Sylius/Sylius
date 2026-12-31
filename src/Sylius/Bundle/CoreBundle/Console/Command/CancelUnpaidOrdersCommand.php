@@ -19,6 +19,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'sylius:cancel-unpaid-orders',
@@ -36,7 +37,8 @@ final class CancelUnpaidOrdersCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $output->writeln(sprintf(
+        $outputStyle = new SymfonyStyle($input, $output);
+        $outputStyle->text(sprintf(
             'Command will cancel orders that have been unpaid for <info>%s</info>.',
             $this->orderExpirationPeriod,
         ));
@@ -45,7 +47,7 @@ final class CancelUnpaidOrdersCommand extends Command
 
         $this->orderManager->flush();
 
-        $output->writeln('<info>Unpaid orders have been canceled</info>');
+        $outputStyle->success('Unpaid orders have been canceled');
 
         return Command::SUCCESS;
     }

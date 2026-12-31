@@ -18,7 +18,7 @@ use Sylius\Bundle\CoreBundle\Installer\Checker\CommandDirectoryChecker;
 use Sylius\Bundle\CoreBundle\Installer\Provider\DatabaseSetupCommandsProviderInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Helper\QuestionHelper;
+use Symfony\Component\Console\Helper\SymfonyQuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -55,18 +55,17 @@ EOT
         $suite = $input->getOption('fixture-suite');
 
         $outputStyle = new SymfonyStyle($input, $output);
-        $outputStyle->writeln(sprintf(
+        $outputStyle->text(sprintf(
             'Creating Sylius database for environment <info>%s</info>.',
             $this->getEnvironment(),
         ));
 
-        /** @var QuestionHelper $questionHelper */
-        $questionHelper = $this->getHelper('question');
+        $commands = $this->databaseSetupCommandsProvider->getCommands($input, $outputStyle, new SymfonyQuestionHelper());
 
-        $commands = $this->databaseSetupCommandsProvider->getCommands($input, $output, $questionHelper);
-        $this->runCommands($commands, $output);
-
-        $outputStyle->newLine();
+        if ([] !== $commands) {
+            $this->runCommands($commands, $output);
+            $outputStyle->newLine();
+        }
 
         $parameters = [];
         if (null !== $suite) {

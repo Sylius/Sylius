@@ -17,11 +17,9 @@ use Doctrine\ORM\EntityManagerInterface;
 use Sylius\Bundle\CoreBundle\Installer\Checker\CommandDirectoryChecker;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Console\Question\ConfirmationQuestion;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
@@ -52,21 +50,19 @@ EOT
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        /** @var QuestionHelper $questionHelper */
-        $questionHelper = $this->getHelper('question');
         $suite = $input->getOption('fixture-suite');
 
         $outputStyle = new SymfonyStyle($input, $output);
         $outputStyle->newLine();
-        $outputStyle->writeln(sprintf(
+        $outputStyle->text(sprintf(
             'Loading sample data for environment <info>%s</info> from suite <info>%s</info>.',
             $this->getEnvironment(),
             $suite ?? 'default',
         ));
-        $outputStyle->writeln('<error>Warning! This action will erase your database.</error>');
+        $outputStyle->caution('This action will erase your database.');
 
-        if (!$questionHelper->ask($input, $output, new ConfirmationQuestion('Continue? (y/N) ', null !== $suite))) {
-            $outputStyle->writeln('Cancelled loading sample data.');
+        if (!$outputStyle->confirm('Continue?', null !== $suite)) {
+            $outputStyle->note('Cancelled loading sample data.');
 
             return Command::SUCCESS;
         }
@@ -75,7 +71,7 @@ EOT
             $this->ensureDirectoryExistsAndIsWritable($this->publicDir . '/media/', $output);
             $this->ensureDirectoryExistsAndIsWritable($this->publicDir . '/media/image/', $output);
         } catch (\RuntimeException $exception) {
-            $outputStyle->writeln($exception->getMessage());
+            $outputStyle->error($exception->getMessage());
 
             return Command::FAILURE;
         }
