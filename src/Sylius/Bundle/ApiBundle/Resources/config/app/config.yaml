@@ -26,6 +26,10 @@ sylius_api:
                     sylius_api_shop_product_get_collection: ~
     order_states_to_filter_out:
         - !php/const Sylius\Component\Core\Model\OrderInterface::STATE_CART
+    payment_states_to_filter_out:
+        - !php/const Sylius\Component\Core\Model\PaymentInterface::STATE_CART
+    shipment_states_to_filter_out:
+        - !php/const Sylius\Component\Core\Model\ShipmentInterface::STATE_CART
 
 api_platform:
     serializer:

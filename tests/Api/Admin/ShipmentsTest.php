@@ -161,6 +161,44 @@ final class ShipmentsTest extends JsonApiTestCase
         );
     }
 
+    #[Test]
+    public function it_gets_shipments_without_shipments_of_carts(): void
+    {
+        $this->loadFixturesFromFiles(['authentication/api_administrator.yaml', 'channel/channel.yaml', 'cart.yaml', 'country.yaml', 'shipping_method.yaml', 'payment_method.yaml']);
+
+        $this->placeOrder('token');
+        $this->placeOrder('nAWw2jexpB');
+        $this->pickUpCartWithoutTokenValue();
+
+        $this->client->request(
+            method: 'GET',
+            uri: '/api/v2/admin/shipments',
+            server: $this->buildHeadersWithJsonLd('api@example.com'),
+        );
+
+        $this->assertResponse(
+            $this->client->getResponse(),
+            'admin/shipment/get_shipments_response',
+            Response::HTTP_OK,
+        );
+    }
+
+    #[Test]
+    public function it_does_not_get_shipment_of_cart(): void
+    {
+        $this->loadFixturesFromFiles(['authentication/api_administrator.yaml', 'channel/channel.yaml', 'cart.yaml', 'country.yaml', 'shipping_method.yaml', 'payment_method.yaml']);
+
+        $cart = $this->pickUpCartWithoutTokenValue();
+
+        $this->client->request(
+            method: 'GET',
+            uri: '/api/v2/admin/shipments/' . $cart->getShipments()->first()->getId(),
+            server: $this->buildHeadersWithJsonLd('api@example.com'),
+        );
+
+        $this->assertResponseCode($this->client->getResponse(), Response::HTTP_NOT_FOUND);
+    }
+
     /** @return array<string, string> */
     private function buildHeadersWithMergePatchJson(string $adminEmail): array
     {

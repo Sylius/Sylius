@@ -37,6 +37,8 @@ final class SyliusApiExtension extends Extension implements PrependExtensionInte
             $config['filter_eager_loading_extension']['restricted_resources'],
         );
         $container->setParameter('sylius_api.order_states_to_filter_out', $config['order_states_to_filter_out']);
+        $container->setParameter('sylius_api.payment_states_to_filter_out', $config['payment_states_to_filter_out']);
+        $container->setParameter('sylius_api.shipment_states_to_filter_out', $config['shipment_states_to_filter_out']);
         $container->setParameter('sylius_api.operations_to_remove', $config['operations_to_remove']);
         $container->setParameter('sylius_api.jwt.firewall_expectations', $config['jwt']['firewall_expectations']);
         $container->setParameter(
