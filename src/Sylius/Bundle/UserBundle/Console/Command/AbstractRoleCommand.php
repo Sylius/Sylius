@@ -75,38 +75,44 @@ abstract class AbstractRoleCommand extends Command
 
         $roles = $input->getArgument('roles');
 
-        if ($roles === null) {
+        if ([] === $roles && !$input->getOption('super-admin')) {
             $question = new Question('Please enter user\'s roles (separated by space):');
-            $question->setValidator(function (?string $roles) {
-                if ('' === $roles) {
+            $question->setValidator(function (?string $answer): string {
+                // Question trims input and returns the default (null) for an empty answer
+                if (null === $answer || '' === $answer) {
                     throw new \RuntimeException('The value cannot be blank.');
                 }
 
-                return $roles;
+                return $answer;
             });
-            $roles = $helper->ask($input, $output, $question);
 
-            if (!empty($roles)) {
-                $input->setArgument('roles', explode(' ', $roles));
-            }
+            $answer = $helper->ask($input, $output, $question);
+
+            $input->setArgument('roles', preg_split('/\s+/', $answer, -1, \PREG_SPLIT_NO_EMPTY));
         }
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $email = $input->getArgument('email');
-        $securityRoles = $input->getArgument('roles');
+        $roles = $input->getArgument('roles');
         $superAdmin = $input->getOption('super-admin');
         $userType = $input->getOption('user-type');
 
         if ($superAdmin) {
-            $securityRoles[] = 'ROLE_ADMINISTRATION_ACCESS';
+            $roles[] = 'ROLE_ADMINISTRATION_ACCESS';
+        }
+
+        if ([] === $roles) {
+            $output->writeln('<error>No roles given. Pass at least one role or use the --super-admin option.</error>');
+
+            return Command::FAILURE;
         }
 
         /** @var UserInterface $user */
         $user = $this->findUserByEmail($email, $userType);
 
-        $this->executeRoleCommand($input, $output, $user, $securityRoles);
+        $this->executeRoleCommand($input, $output, $user, $roles);
 
         return Command::SUCCESS;
     }
