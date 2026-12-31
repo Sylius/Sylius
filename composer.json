@@ -160,6 +160,7 @@
         "sylius/customer-bundle": "self.version",
         "sylius/inventory": "self.version",
         "sylius/inventory-bundle": "self.version",
+        "sylius/legacy-names-abstraction": "self.version",
         "sylius/locale": "self.version",
         "sylius/locale-bundle": "self.version",
         "sylius/money-bundle": "self.version",
@@ -261,6 +262,7 @@
     },
     "autoload": {
         "psr-4": {
+            "Sylius\\Abstraction\\LegacyNames\\": "src/Sylius/Abstraction/LegacyNames/src",
             "Sylius\\Abstraction\\StateMachine\\": "src/Sylius/Abstraction/StateMachine/src",
             "Sylius\\Behat\\": "src/Sylius/Behat/",
             "Sylius\\Bundle\\": "src/Sylius/Bundle/",
@@ -277,6 +279,7 @@
         "psr-4": {
             "Sylius\\Tests\\": "tests/",
             "Tests\\Sylius\\Behat\\": "src/Sylius/Behat/tests/",
+            "Tests\\Sylius\\Abstraction\\LegacyNames\\": "src/Sylius/Abstraction/LegacyNames/tests",
             "Tests\\Sylius\\Abstraction\\StateMachine\\": "src/Sylius/Abstraction/StateMachine/tests"
         },
         "classmap": [
