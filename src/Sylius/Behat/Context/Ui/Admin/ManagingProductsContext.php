@@ -877,6 +877,14 @@ final readonly class ManagingProductsContext implements Context
     }
 
     /**
+     * @When I add a new image without attaching any file
+     */
+    public function iAddANewImageWithoutAttachingAnyFile(): void
+    {
+        $this->mediaFormElement->addImage();
+    }
+
+    /**
      * @When I attach the :path image with :type type
      * @When I attach the :path image
      * @When I attach the :path image with :type type to this product
