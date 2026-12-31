@@ -52,12 +52,12 @@ class OrderShipmentTaxesApplicator implements OrderTaxesApplicatorInterface
                 continue;
             }
 
-            $taxAmount = $this->calculator->calculate($shipment->getAdjustmentsTotal(), $taxRate);
-            if (0.00 === $taxAmount) {
+            $taxAmount = (int) round($this->calculator->calculate($shipment->getAdjustmentsTotal(), $taxRate));
+            if (0 === $taxAmount) {
                 continue;
             }
 
-            $this->addAdjustment($shipment, (int) $taxAmount, $taxRate, $shippingMethod);
+            $this->addAdjustment($shipment, $taxAmount, $taxRate, $shippingMethod);
         }
     }
 
