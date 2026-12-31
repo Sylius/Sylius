@@ -23,6 +23,7 @@ use Sylius\Component\Core\Model\AdjustmentInterface;
 use Sylius\Component\Core\Model\OrderItem;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 #[AllowMockObjectsWithoutExpectations]
 final class CollectionProviderTest extends TestCase
@@ -78,7 +79,7 @@ final class CollectionProviderTest extends TestCase
             ->with([self::IDENTIFIER => 1])
             ->willReturn(null);
 
-        self::expectException(\RuntimeException::class);
+        self::expectException(NotFoundHttpException::class);
 
         $this->collectionProvider->provide($operation, [self::IDENTIFIER => 1]);
     }

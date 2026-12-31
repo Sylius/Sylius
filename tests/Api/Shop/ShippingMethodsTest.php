@@ -22,17 +22,22 @@ use Sylius\Component\Core\Model\ShipmentInterface;
 use Sylius\Component\Core\Model\ShopUserInterface;
 use Sylius\Component\Core\Repository\ShipmentRepositoryInterface;
 use Sylius\Tests\Api\JsonApiTestCase;
+use Sylius\Tests\Api\Utils\OrderPlacerTrait;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 
 final class ShippingMethodsTest extends JsonApiTestCase
 {
+    use OrderPlacerTrait;
+
     protected function setUp(): void
     {
         $this->setUpDefaultGetHeaders();
 
         parent::setUp();
+
+        $this->setUpOrderPlacer();
     }
 
     #[Test]
@@ -165,6 +170,24 @@ final class ShippingMethodsTest extends JsonApiTestCase
         ]);
 
         $this->requestGet('/api/v2/shop/orders/test/shipments/-10/methods');
+
+        $this->assertResponse($this->client->getResponse(), 'shop/shipping_method/get_empty_order_shipping_methods_response');
+    }
+
+    #[Test]
+    public function it_gets_empty_list_of_available_shipping_methods_for_placed_order(): void
+    {
+        $this->loadFixturesFromFiles([
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        $order = $this->placeOrder('token');
+
+        $this->requestGet(sprintf('/api/v2/shop/orders/token/shipments/%s/methods', $order->getShipments()->first()->getId()));
 
         $this->assertResponse($this->client->getResponse(), 'shop/shipping_method/get_empty_order_shipping_methods_response');
     }

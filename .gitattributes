@@ -23,6 +23,8 @@
 .npmignore                      export-ignore
 .readthedocs.yaml               export-ignore
 .symfony.insight.yaml           export-ignore
+AGENTS.md                       export-ignore
+CLAUDE.md                       export-ignore
 composer-require-checker.json   export-ignore
 docker-compose.*                export-ignore
 ecs.php                         export-ignore

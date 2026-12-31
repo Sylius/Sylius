@@ -332,4 +332,33 @@ final class CustomersTest extends JsonApiTestCase
 
         $this->assertResponseSuccessful('admin/customer/get_customer_without_shop_user_response');
     }
+
+    #[Test]
+    public function it_does_not_allow_updating_a_customer_with_user_given_without_iri(): void
+    {
+        $fixtures = $this->loadFixturesFromFiles(['authentication/api_administrator.yaml', 'customer.yaml']);
+        $header = array_merge($this->logInAdminUser('api@example.com'), self::CONTENT_TYPE_HEADER);
+
+        /** @var CustomerInterface $customer */
+        $customer = $fixtures['customer_tony'];
+
+        $this->client->request(
+            method: 'PUT',
+            uri: '/api/v2/admin/customers/' . $customer->getId(),
+            server: $header,
+            content: json_encode([
+                'user' => [
+                    'enabled' => false,
+                ],
+            ], \JSON_THROW_ON_ERROR),
+        );
+
+        $this->assertResponseCode($this->client->getResponse(), Response::HTTP_UNPROCESSABLE_ENTITY);
+        $this->assertResponseViolations([
+            [
+                'propertyPath' => 'user.customer',
+                'message' => 'This customer already has a shop user. Use its IRI to update it.',
+            ],
+        ]);
+    }
 }
