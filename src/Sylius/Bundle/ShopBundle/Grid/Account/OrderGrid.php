@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace Sylius\Bundle\ShopBundle\Grid\Account;
 
 use Sylius\Bundle\GridBundle\Builder\Action\Action;
-use Sylius\Bundle\GridBundle\Builder\Field\DateTimeField;
 use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface;
 use Sylius\Component\Grid\Attribute\AsGrid;
@@ -35,7 +34,7 @@ final class OrderGrid implements OrderGridInterface
                 TwigField::create('number', '@SyliusShop/account/order/grid/field/number.html.twig')
                     ->setLabel('sylius.ui.number')
                     ->setSortable(true),
-                DateTimeField::create('checkoutCompletedAt', 'm/d/Y')
+                TwigField::create('checkoutCompletedAt', '@SyliusShop/account/order/grid/field/checkout_completed_at.html.twig')
                     ->setLabel('sylius.ui.date'),
                 TwigField::create('shippingAddress', '@SyliusShop/account/order/grid/field/address.html.twig')
                     ->setLabel('sylius.ui.ship_to'),

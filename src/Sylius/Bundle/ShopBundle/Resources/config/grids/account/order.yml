@@ -23,11 +23,11 @@ sylius_grid:
                     options:
                         template: "@SyliusShop/account/order/grid/field/number.html.twig"
                 checkoutCompletedAt:
-                    type: datetime
+                    type: twig
                     label: sylius.ui.date
                     sortable: ~
                     options:
-                        format: m/d/Y
+                        template: "@SyliusShop/account/order/grid/field/checkout_completed_at.html.twig"
                 shippingAddress:
                     type: twig
                     label: sylius.ui.ship_to
