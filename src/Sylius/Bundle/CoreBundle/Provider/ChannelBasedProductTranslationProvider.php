@@ -47,9 +47,8 @@ final class ChannelBasedProductTranslationProvider implements ChannelBasedProduc
         }
 
         $localesEnabledInChannel = $this->getLocalesCodesEnabledInChannel($channel);
-        $productTranslation = $this->findTranslationWithSlugForLocales($productTranslations, $localesEnabledInChannel);
 
-        return $productTranslation;
+        return $this->findTranslationWithSlugForLocales($productTranslations, $localesEnabledInChannel);
     }
 
     /**

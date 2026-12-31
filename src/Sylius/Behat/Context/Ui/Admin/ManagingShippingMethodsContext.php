@@ -473,7 +473,7 @@ final readonly class ManagingShippingMethodsContext implements Context
     #[Then('I should be notified that the weight rule has an invalid configuration')]
     public function iShouldBeNotifiedThatTheWeightRuleHasAnInvalidConfiguration(): void
     {
-        $channel = $this->sharedStorage->get('channel');
+        $this->sharedStorage->get('channel');
         Assert::same(
             $this->shippingMethodFormElement->getValidationMessage('last_rule_weight'),
             'Please enter a number.',

@@ -80,7 +80,7 @@ final class PayumPayResponseProvider implements PayResponseProviderInterface
         $config = $gatewayConfig->getConfig();
         $tokenFactory = $this->payum->getTokenFactory();
 
-        if (isset($config['use_authorize']) && true === (bool) $config['use_authorize']) {
+        if (isset($config['use_authorize']) && (bool) $config['use_authorize']) {
             return $tokenFactory->createAuthorizeToken(
                 $gatewayConfig->getGatewayName(),
                 $payment,

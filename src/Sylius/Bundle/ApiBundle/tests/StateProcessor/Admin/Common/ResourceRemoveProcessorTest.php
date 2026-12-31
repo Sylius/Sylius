@@ -59,9 +59,6 @@ final class ResourceRemoveProcessorTest extends TestCase
 
         $data = new ShippingMethod();
 
-        $driverException = $this->getMockBuilder(\Doctrine\DBAL\Driver\Exception::class)
-            ->getMock();
-
         $foreignKeyException = $this->getMockBuilder(ForeignKeyConstraintViolationException::class)
             ->disableOriginalConstructor()
             ->getMock();

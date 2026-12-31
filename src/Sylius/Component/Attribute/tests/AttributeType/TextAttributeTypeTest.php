@@ -17,7 +17,6 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Attribute\AttributeType\AttributeTypeInterface;
 use Sylius\Component\Attribute\AttributeType\TextAttributeType;
-use Sylius\Component\Attribute\Model\AttributeInterface;
 use Sylius\Component\Attribute\Model\AttributeValueInterface;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
@@ -117,7 +116,6 @@ class TextAttributeTypeTest extends TestCase
 
     public function testChecksIfAttributeValueIsValidAccordingToRequiredConstraint(): void
     {
-        $attribute = $this->createMock(AttributeInterface::class);
         $attributeValue = $this->createMock(AttributeValueInterface::class);
         $constraintViolationBuilder = $this->createMock(ConstraintViolationBuilderInterface::class);
         $constraintViolation = $this->createMock(ConstraintViolationInterface::class);

@@ -69,7 +69,7 @@ final class PaymentRequestsTest extends JsonApiTestCase
     #[Test]
     public function it_creates_a_payment_request(array $fixturesPaths, string $responsePath): void
     {
-        $fixtures = $this->loadFixturesFromFiles($fixturesPaths);
+        $this->loadFixturesFromFiles($fixturesPaths);
 
         $tokenValue = 'nAWw2jewpA';
         $order = $this->placeOrder($tokenValue, 'oliver@doe.com');

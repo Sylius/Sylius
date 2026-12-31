@@ -106,7 +106,7 @@ class ResponseLoader implements ResponseLoaderInterface
      */
     private function assertSourceIsNotFolder($source)
     {
-        if (true === is_dir($source)) {
+        if (is_dir($source)) {
             throw new \RuntimeException(sprintf('Given source %s is a folder!', $source));
         }
     }

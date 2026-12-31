@@ -26,7 +26,6 @@ use Sylius\Bundle\ApiBundle\Command\Cart\PickupCart;
 use Sylius\Bundle\ApiBundle\Command\Cart\RemoveItemFromCart;
 use Sylius\Bundle\ApiBundle\Command\Checkout\UpdateCart;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Core\Model\ProductInterface;
@@ -231,7 +230,6 @@ final readonly class CartContext implements Context
             $user = $this->sharedStorage->get('user');
 
             if ($user instanceof ShopUserInterface) {
-                /** @var CustomerInterface $customer */
                 $email = $user->getCustomer()->getEmail();
             }
 

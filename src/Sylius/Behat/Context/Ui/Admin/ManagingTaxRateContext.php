@@ -132,7 +132,7 @@ final class ManagingTaxRateContext implements Context
 
         Assert::true(
             $taxRate->isIncludedInPrice(),
-            sprintf('Tax rate is not included in price'),
+            'Tax rate is not included in price',
         );
     }
 

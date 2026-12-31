@@ -352,7 +352,7 @@ final readonly class ManagingTaxonsContext implements Context
     {
         $this->iWantToModifyATaxon($taxon);
 
-        Assert::same($this->imageFormElement->countImages(), (int) $count);
+        Assert::same($this->imageFormElement->countImages(), $count);
     }
 
     #[Then('I should be notified that I cannot delete a menu taxon of any channel')]

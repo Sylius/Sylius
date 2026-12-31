@@ -308,7 +308,7 @@ final readonly class ManagingProductsContext implements Context
         $images = $this->responseChecker->getValue($this->client->showByIri($this->sharedStorage->get('productIri')), 'images');
         $productCode = $this->responseChecker->getValue($this->client->getLastResponse(), 'code');
 
-        foreach ($images as $key => $imageData) {
+        foreach ($images as $imageData) {
             if ($imageData['type'] === $imageType) {
                 $imageId = $imageData['id'];
             }

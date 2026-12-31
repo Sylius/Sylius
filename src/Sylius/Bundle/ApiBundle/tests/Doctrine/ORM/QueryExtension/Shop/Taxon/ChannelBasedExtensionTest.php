@@ -27,7 +27,6 @@ use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
 use Sylius\Component\Core\Model\AddressInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
-use Sylius\Component\Taxonomy\Repository\TaxonRepositoryInterface;
 use Symfony\Component\HttpFoundation\Request;
 
 #[AllowMockObjectsWithoutExpectations]
@@ -86,11 +85,8 @@ final class ChannelBasedExtensionTest extends TestCase
 
     public function test_applies_conditions_for_shop_api_section(): void
     {
-        $taxonRepository = $this->createMock(TaxonRepositoryInterface::class);
         $shopApiSection = $this->createMock(ShopApiSection::class);
         $menuTaxon = $this->createMock(TaxonInterface::class);
-        $firstTaxon = $this->createMock(TaxonInterface::class);
-        $secondTaxon = $this->createMock(TaxonInterface::class);
         $channel = $this->createMock(ChannelInterface::class);
         $this->sectionProvider->method('getSection')->willReturn($shopApiSection);
         $channel->method('getMenuTaxon')->willReturn($menuTaxon);

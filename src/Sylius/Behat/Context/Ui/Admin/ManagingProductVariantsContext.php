@@ -542,7 +542,7 @@ final class ManagingProductVariantsContext implements Context
     #[Then('I should not have configured price for :channel channel')]
     public function iShouldNotHaveConfiguredPriceForChannel(ChannelInterface $channel): void
     {
-        /** @var ProductVariantInterface $product */
+        /** @var ProductVariantInterface $productVariant */
         $productVariant = $this->sharedStorage->get('variant');
 
         $this->updatePage->open(['productId' => $productVariant->getProduct()->getId(), 'id' => $productVariant->getId()]);
@@ -553,7 +553,7 @@ final class ManagingProductVariantsContext implements Context
     #[Then('I should have original price equal to :price in :channel channel')]
     public function iShouldHaveOriginalPriceEqualInChannel(string $price, ChannelInterface $channel): void
     {
-        /** @var ProductVariantInterface $product */
+        /** @var ProductVariantInterface $productVariant */
         $productVariant = $this->sharedStorage->get('variant');
 
         $this->updatePage->open(['productId' => $productVariant->getProduct()->getId(), 'id' => $productVariant->getId()]);
