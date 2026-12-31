@@ -54,8 +54,6 @@ jobs:
             APP_ENV: ${{ matrix.env || 'test_cached' }}
             BEHAT_BASE_CMD: "vendor/bin/behat --colors --strict --no-interaction -vvv -f progress"
             BEHAT_RERUN_CMD: "vendor/bin/behat --colors --strict --no-interaction -vvv -f pretty --rerun"
-            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
-            COMPOSER_POLICY_ADVISORIES_BLOCK: ${{ matrix.symfony != '~6.4.0' }}
 
         steps:
             -   name: Set variables
@@ -94,6 +92,11 @@ jobs:
                     echo "{}" > public/build/shop/manifest.json
                     echo "{}" > public/build/app/admin/manifest.json
                     echo "{}" > public/build/app/shop/manifest.json
+
+            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
+            -   name: Ignore advisories fixed in API Platform 4.3.24
+                if: matrix.symfony == '~6.4.0'
+                run: composer config --json policy.advisories.ignore-id '{"PKSA-sm1p-sd8f-17hd":"Fixed in 4.3.24","PKSA-s8qz-9pnv-95j6":"Fixed in 4.3.24"}'
 
             -   name: Build application
                 uses: SyliusLabs/BuildTestAppAction@v4
@@ -155,8 +158,6 @@ jobs:
             APP_ENV: ${{ matrix.env || 'test_cached' }}
             BEHAT_BASE_CMD: "vendor/bin/behat --colors --strict --no-interaction -vvv -f progress"
             BEHAT_RERUN_CMD: "vendor/bin/behat --colors --strict --no-interaction -vvv -f pretty --rerun"
-            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
-            COMPOSER_POLICY_ADVISORIES_BLOCK: ${{ matrix.symfony != '~6.4.0' }}
 
         steps:
             -   name: Set variables
@@ -195,6 +196,11 @@ jobs:
                     echo "{}" > public/build/shop/manifest.json
                     echo "{}" > public/build/app/admin/manifest.json
                     echo "{}" > public/build/app/shop/manifest.json
+
+            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
+            -   name: Ignore advisories fixed in API Platform 4.3.24
+                if: matrix.symfony == '~6.4.0'
+                run: composer config --json policy.advisories.ignore-id '{"PKSA-sm1p-sd8f-17hd":"Fixed in 4.3.24","PKSA-s8qz-9pnv-95j6":"Fixed in 4.3.24"}'
 
             -   name: Build application
                 uses: SyliusLabs/BuildTestAppAction@v4

@@ -52,8 +52,6 @@ jobs:
         env:
             APP_ENV: test_cached
             DATABASE_URL: "mysql://root:root@127.0.0.1/sylius?charset=utf8mb4&serverVersion=8.0"
-            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
-            COMPOSER_POLICY_ADVISORIES_BLOCK: ${{ matrix.symfony != '~6.4.0' }}
         steps:
             -   name: "Checkout (With Branch)"
                 if: "${{ inputs.branch != '' }}"
@@ -79,6 +77,11 @@ jobs:
                     composer global config --no-plugins allow-plugins.symfony/flex true
                     composer global require --no-progress --no-scripts --no-plugins "symfony/flex:^2.4"
                     composer config extra.symfony.require "${{ matrix.symfony }}"
+
+            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
+            -   name: Ignore advisories fixed in API Platform 4.3.24
+                if: matrix.symfony == '~6.4.0'
+                run: composer config --json policy.advisories.ignore-id '{"PKSA-sm1p-sd8f-17hd":"Fixed in 4.3.24","PKSA-s8qz-9pnv-95j6":"Fixed in 4.3.24"}'
 
             -   name: Get Composer cache directory
                 id: composer-cache
