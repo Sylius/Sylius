@@ -37,9 +37,13 @@ final class UnpaidOrdersStateUpdater implements UnpaidOrdersStateUpdaterInterfac
     /** @throws \Exception */
     public function cancel(): void
     {
-        while ([] !== $expiredUnpaidOrders = $this->findExpiredUnpaidOrders($this->batchSize)) {
+        $failedOrdersIds = [];
+
+        while ([] !== $expiredUnpaidOrders = $this->findExpiredUnpaidOrders($this->batchSize, $failedOrdersIds)) {
             foreach ($expiredUnpaidOrders as $expiredUnpaidOrder) {
-                $this->cancelOrder($expiredUnpaidOrder);
+                if (!$this->cancelOrder($expiredUnpaidOrder)) {
+                    $failedOrdersIds[] = $expiredUnpaidOrder->getId();
+                }
             }
 
             $this->orderManager->flush();
@@ -48,19 +52,27 @@ final class UnpaidOrdersStateUpdater implements UnpaidOrdersStateUpdaterInterfac
     }
 
     /**
+     * @param array<mixed> $failedOrdersIds
+     *
      * @return array<OrderInterface>
      *
      * @throws \Exception
      */
-    private function findExpiredUnpaidOrders(int $batchSize): array
+    private function findExpiredUnpaidOrders(int $batchSize, array $failedOrdersIds): array
     {
-        return $this->orderRepository->findOrdersUnpaidSince(
+        // Orders that couldn't be cancelled are still unpaid, so they are found again
+        $expiredUnpaidOrders = $this->orderRepository->findOrdersUnpaidSince(
             new \DateTime('-' . $this->expirationPeriod),
-            $batchSize,
+            $batchSize + count($failedOrdersIds),
+        );
+
+        return array_filter(
+            $expiredUnpaidOrders,
+            fn (OrderInterface $order): bool => !in_array($order->getId(), $failedOrdersIds, true),
         );
     }
 
-    private function cancelOrder(OrderInterface $expiredUnpaidOrder): void
+    private function cancelOrder(OrderInterface $expiredUnpaidOrder): bool
     {
         try {
             $this->stateMachine->apply($expiredUnpaidOrder, OrderTransitions::GRAPH, OrderTransitions::TRANSITION_CANCEL);
@@ -69,6 +81,10 @@ final class UnpaidOrdersStateUpdater implements UnpaidOrdersStateUpdaterInterfac
                 sprintf('An error occurred while cancelling unpaid order #%s', $expiredUnpaidOrder->getId()),
                 ['exception' => $e, 'message' => $e->getMessage()],
             );
+
+            return false;
         }
+
+        return true;
     }
 }

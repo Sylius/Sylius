@@ -101,14 +101,16 @@ final class UnpaidOrdersStateUpdaterTest extends TestCase
         $this->orderRepository
             ->expects($this->exactly(2))
             ->method('findOrdersUnpaidSince')
-            ->with($this->isInstanceOf(\DateTimeInterface::class), 100)
-            ->willReturnOnConsecutiveCalls(
-                [$this->firstOrder, $this->secondOrder],
-                [],
-            );
+            ->willReturnCallback(function (\DateTimeInterface $terminalDate, ?int $limit): array {
+                static $limits = [100, 101];
+                $this->assertSame(array_shift($limits), $limit);
+
+                return 101 === $limit ? [$this->firstOrder] : [$this->firstOrder, $this->secondOrder];
+            });
         $this->objectManager->expects($this->once())->method('flush');
         $this->objectManager->expects($this->once())->method('clear');
-        $this->firstOrder->expects($this->once())->method('getId')->willReturn(13);
+        $this->firstOrder->method('getId')->willReturn(13);
+        $this->secondOrder->method('getId')->willReturn(14);
         $this->stateMachine
             ->expects($this->exactly(2))
             ->method('apply')
