@@ -13,6 +13,7 @@ sylius_twig_hooks:
                 component: 'sylius_shop:checkout:payment:form'
                 props:
                     resource: '@=_context.order'
+                    form: '@=_context.form'
                     template: '@SyliusShop/checkout/select_payment/content/form.html.twig'
                 priority: 0
 
