@@ -26,11 +26,11 @@ final class ProportionalIntegerDistributor implements ProportionalIntegerDistrib
         $distributed = $this->distributeAmounts($integers, $amount, $total);
         $remainder = $amount - array_sum($distributed);
 
-        if (0 === $remainder || $amount === $remainder) {
+        if (0 === $remainder || 0 === $total) {
             return $distributed;
         }
 
-        return $this->distributeRemainder($distributed, $remainder);
+        return $this->distributeRemainder($distributed, $remainder, $integers);
     }
 
     /**
@@ -48,10 +48,11 @@ final class ProportionalIntegerDistributor implements ProportionalIntegerDistrib
 
     /**
      * @param array<array-key, int> $distributedAmounts
+     * @param array<array-key, int> $integers
      *
      * @return array<array-key, int>
      */
-    private function distributeRemainder(array $distributedAmounts, int $remainder): array
+    private function distributeRemainder(array $distributedAmounts, int $remainder, array $integers): array
     {
         $iMax = abs($remainder);
 
@@ -59,6 +60,10 @@ final class ProportionalIntegerDistributor implements ProportionalIntegerDistrib
         foreach ($distributedAmounts as $key => $distributedAmount) {
             if ($i === $iMax) {
                 break;
+            }
+
+            if (0 === $integers[$key]) {
+                continue;
             }
 
             $distributedAmounts[$key] += $remainder >= 0 ? 1 : -1;

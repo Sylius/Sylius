@@ -17,6 +17,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Addressing\Model\ZoneInterface;
+use Sylius\Component\Core\Distributor\ProportionalIntegerDistributor;
 use Sylius\Component\Core\Distributor\ProportionalIntegerDistributorInterface;
 use Sylius\Component\Core\Model\AdjustmentInterface;
 use Sylius\Component\Core\Model\OrderInterface;
@@ -174,7 +175,7 @@ final class OrderItemUnitsTaxesApplicatorTest extends TestCase
         $this->proportionalIntegerDistributor
             ->expects($this->once())
             ->method('distribute')
-            ->with([100, 90], 191)
+            ->with([1000, 900], 191)
             ->willReturn([101, 90]);
         $this->adjustmentsFactory->expects($this->exactly(2))->method('createWithData')->willReturnMap([
             [
@@ -204,6 +205,37 @@ final class OrderItemUnitsTaxesApplicatorTest extends TestCase
         ]);
         $this->firstUnit->expects($this->once())->method('addAdjustment')->with($firstTaxAdjustment);
         $this->secondUnit->expects($this->once())->method('addAdjustment')->with($secondTaxAdjustment);
+
+        $this->applicator->apply($this->order, $this->zone);
+    }
+
+    public function testShouldApplyTaxesWhenTheTaxOfEveryUnitIsLessThanHalfACent(): void
+    {
+        $this->applicator = new OrderItemUnitsTaxesApplicator(
+            $this->calculator,
+            $this->adjustmentsFactory,
+            $this->taxRateResolver,
+            new ProportionalIntegerDistributor(),
+        );
+
+        $units = [];
+        for ($i = 0; $i < 5; ++$i) {
+            $units[$i] = $this->createMock(OrderItemUnitInterface::class);
+            $units[$i]->method('getTotal')->willReturn(2);
+            $units[$i]->expects($i < 2 ? $this->once() : $this->never())->method('addAdjustment');
+        }
+
+        $this->order->method('getItems')->willReturn(new ArrayCollection([$this->orderItem]));
+        $this->orderItem->method('getVariant')->willReturn($this->productVariant);
+        $this->orderItem->method('getUnits')->willReturn(new ArrayCollection($units));
+        $this->taxRateResolver->method('resolve')->willReturn($this->taxRate);
+        $this->taxRate->method('getLabel')->willReturn('VAT (19%)');
+        $this->calculator->method('calculate')->with(2.0, $this->taxRate)->willReturn(0.38);
+        $this->adjustmentsFactory
+            ->expects($this->exactly(2))
+            ->method('createWithData')
+            ->with(AdjustmentInterface::TAX_ADJUSTMENT, 'VAT (19%)', 1)
+            ->willReturn($this->createMock(AdjustmentInterface::class));
 
         $this->applicator->apply($this->order, $this->zone);
     }
