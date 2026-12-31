@@ -55,6 +55,8 @@ jobs:
             COMPOSER_ROOT_VERSION: "dev-main"
             SYMFONY_VERSION: "${{ matrix.symfony }}"
             UNSTABLE: "no"
+            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
+            COMPOSER_POLICY_ADVISORIES_BLOCK: ${{ matrix.symfony != '~6.4.0' }}
 
         steps:
             -   name: "Checkout (With Branch)"

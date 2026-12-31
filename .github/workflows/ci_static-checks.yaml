@@ -52,6 +52,8 @@ jobs:
         env:
             APP_ENV: test_cached
             DATABASE_URL: "mysql://root:root@127.0.0.1/sylius?charset=utf8mb4&serverVersion=8.0"
+            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
+            COMPOSER_POLICY_ADVISORIES_BLOCK: ${{ matrix.symfony != '~6.4.0' }}
         steps:
             -   name: "Checkout (With Branch)"
                 if: "${{ inputs.branch != '' }}"
