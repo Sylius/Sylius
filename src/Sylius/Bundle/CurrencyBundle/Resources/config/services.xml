@@ -25,6 +25,7 @@
 
         <service id="sylius.converter.currency" class="Sylius\Component\Currency\Converter\CurrencyConverter">
             <argument type="service" id="sylius.repository.exchange_rate" />
+            <tag name="kernel.reset" method="reset" />
         </service>
         <service id="Sylius\Component\Currency\Converter\CurrencyConverterInterface" alias="sylius.converter.currency" />
 

@@ -20,6 +20,7 @@
         <service id="sylius_shop.theme.context.channel_based" class="Sylius\Bundle\ShopBundle\Theme\ChannelBasedThemeContext">
             <argument type="service" id="sylius.context.channel" />
             <argument type="service" id="sylius.repository.theme" />
+            <tag name="kernel.reset" method="reset" />
         </service>
     </services>
 </container>

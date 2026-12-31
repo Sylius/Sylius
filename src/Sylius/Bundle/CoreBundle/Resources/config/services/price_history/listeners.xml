@@ -25,12 +25,14 @@
         <service id="sylius.entity_observer.price_history.process_lowest_prices_on_channel_change" class="Sylius\Bundle\CoreBundle\PriceHistory\EntityObserver\ProcessLowestPricesOnChannelChangeObserver">
             <argument type="service" id="sylius.command_dispatcher.price_history.batched_apply_lowest_price_on_channel_pricings" />
             <tag name="sylius.entity_observer" />
+            <tag name="kernel.reset" method="reset" />
         </service>
 
         <service id="sylius.entity_observer.price_history.process_lowest_prices_on_channel_price_history_config_change" class="Sylius\Bundle\CoreBundle\PriceHistory\EntityObserver\ProcessLowestPricesOnChannelPriceHistoryConfigChangeObserver">
             <argument type="service" id="sylius.repository.channel" />
             <argument type="service" id="sylius.command_dispatcher.price_history.batched_apply_lowest_price_on_channel_pricings" />
             <tag name="sylius.entity_observer" />
+            <tag name="kernel.reset" method="reset" />
         </service>
 
         <service id="sylius.listener.price_history.on_flush_entity_observer" class="Sylius\Bundle\CoreBundle\PriceHistory\EventListener\OnFlushEntityObserverListener">
