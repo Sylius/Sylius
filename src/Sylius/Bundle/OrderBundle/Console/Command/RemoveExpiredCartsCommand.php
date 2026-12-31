@@ -18,6 +18,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
  * @final
@@ -37,12 +38,15 @@ class RemoveExpiredCartsCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $output->writeln(sprintf(
+        $outputStyle = new SymfonyStyle($input, $output);
+        $outputStyle->text(sprintf(
             'Command will remove carts that have been idle for <info>%s</info>.',
             $this->expirationTime,
         ));
 
         $this->expiredCartsRemover->remove();
+
+        $outputStyle->success('Expired carts have been removed');
 
         return Command::SUCCESS;
     }
