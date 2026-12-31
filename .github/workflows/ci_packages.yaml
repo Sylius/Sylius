@@ -91,6 +91,11 @@ jobs:
                     composer global require --no-progress --no-scripts --no-plugins "symfony/flex:^2.4"
                     composer config extra.symfony.require "${{ matrix.symfony }}"
 
+            # Packagist still lists the patched API Platform 4.3.24 as affected, see https://github.com/composer/packagist/issues/2047
+            -   name: Ignore advisories fixed in API Platform 4.3.24
+                if: matrix.symfony == '~6.4.0'
+                run: composer config --global --json policy.advisories.ignore-id '{"PKSA-sm1p-sd8f-17hd":"Fixed in 4.3.24","PKSA-s8qz-9pnv-95j6":"Fixed in 4.3.24"}'
+
             # API Platform 5 moved ApiTestCase to the api-platform/test package, which is not available for API Platform 4
             -   name: Require API Platform test package for the ApiBundle on Symfony 7.4+
                 if: matrix.package == 'Bundle/ApiBundle' && matrix.symfony != '~6.4.0' && inputs.branch != '2.2'
