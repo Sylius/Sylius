@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\LocaleBundle\Doctrine\EventListener;
 
-use Sylius\Component\Locale\Provider\CachedLocaleCollectionProvider;
-use Symfony\Contracts\Cache\CacheInterface;
+class_exists(\Sylius\Locale\Doctrine\EventListener\LocaleModificationListener::class);
 
-final class LocaleModificationListener
-{
-    public function __construct(private CacheInterface $cache)
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Doctrine\EventListener\LocaleModificationListener" instead. */
+    final class LocaleModificationListener extends \Sylius\Locale\Doctrine\EventListener\LocaleModificationListener
     {
-    }
-
-    public function invalidateCachedLocales(): void
-    {
-        $this->cache->delete(CachedLocaleCollectionProvider::LOCALES_CACHE_KEY);
     }
 }

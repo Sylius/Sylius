@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Locale\Model;
+namespace Tests\Sylius\Locale\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Locale\Model\Locale;
-use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Locale\Model\Locale;
+use Sylius\Locale\Model\LocaleInterface;
 use Sylius\Resource\Model\TimestampableInterface;
 
 final class LocaleTest extends TestCase

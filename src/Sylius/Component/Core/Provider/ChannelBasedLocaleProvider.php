@@ -16,8 +16,8 @@ namespace Sylius\Component\Core\Provider;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Channel\Context\ChannelNotFoundException;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Locale\Model\LocaleInterface;
-use Sylius\Component\Locale\Provider\LocaleProviderInterface;
+use Sylius\Locale\Model\LocaleInterface;
+use Sylius\Locale\Provider\LocaleProviderInterface;
 
 final class ChannelBasedLocaleProvider implements LocaleProviderInterface
 {

@@ -39,7 +39,7 @@
         "sylius/currency": "^2.0",
         "sylius/customer": "^2.0",
         "sylius/inventory": "^2.0",
-        "sylius/locale": "^2.0",
+        "sylius/locale": "^2.4",
         "sylius/order": "^2.0",
         "sylius/payment": "^2.0",
         "sylius/product": "^2.0",

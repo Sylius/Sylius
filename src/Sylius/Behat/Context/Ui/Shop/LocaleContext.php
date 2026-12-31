@@ -19,8 +19,8 @@ use Behat\Step\Then;
 use Behat\Step\When;
 use Sylius\Behat\Page\Shop\HomePageInterface;
 use Sylius\Behat\Service\SharedStorageInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
-use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Locale\Context\LocaleNotFoundException;
+use Sylius\Locale\Model\LocaleInterface;
 use Webmozart\Assert\Assert;
 
 final readonly class LocaleContext implements Context

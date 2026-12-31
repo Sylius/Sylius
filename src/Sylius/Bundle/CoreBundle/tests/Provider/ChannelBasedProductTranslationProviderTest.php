@@ -24,8 +24,8 @@ use Sylius\Component\Core\Model\Product;
 use Sylius\Component\Core\Model\ProductInterface;
 use Sylius\Component\Core\Model\ProductTranslation;
 use Sylius\Component\Core\Model\ProductTranslationInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Model\Locale;
+use Sylius\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Model\Locale;
 
 #[AllowMockObjectsWithoutExpectations]
 final class ChannelBasedProductTranslationProviderTest extends TestCase

@@ -1,6 +1,9 @@
 SyliusLocaleBundle
 ==================
 
+The classes of this bundle have moved to the `sylius/locale` package, in the `Sylius\Locale\Symfony` and `Sylius\Locale` namespaces.
+This package only keeps their former names until Sylius 3.0.
+
 [**Symfony**](https://symfony.com) integration of Sylius Locale management component.
 
 Sylius

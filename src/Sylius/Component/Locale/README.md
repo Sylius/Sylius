@@ -1,6 +1,8 @@
 Locale Component
 ================
 
+This package also provides its Symfony bundle, `Sylius\Locale\Symfony\SyliusLocaleBundle`.
+
 Managing different locales in PHP applications.
 
 Sylius

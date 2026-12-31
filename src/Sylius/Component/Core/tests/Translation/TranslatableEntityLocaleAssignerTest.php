@@ -18,8 +18,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Checker\CLIContextCheckerInterface;
 use Sylius\Component\Core\Translation\TranslatableEntityLocaleAssigner;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
+use Sylius\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Context\LocaleNotFoundException;
 use Sylius\Resource\Model\TranslatableInterface;
 use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
 

@@ -43,6 +43,9 @@ When working on specific areas, check these files for patterns:
 
 - Sylius is an e-commerce framework built on **Symfony**
 - Bundles and Components can be used independently
+- The bundles are being merged into their component: in the packages that have moved, the classes tied to Symfony live in
+  `Sylius\<Name>\Symfony`, the others in `Sylius\<Name>`, both under `src/Sylius/Component/<Name>/src`. The former namespaces
+  only keep stubs until Sylius 3.0: do not add code there
 - Follow the Sylius Backward Compatibility (BC) policy
 - When changing interfaces, always provide BC layer
 
@@ -152,5 +155,5 @@ When working on specific areas, check these files for patterns:
 - **Missing Doctrine mapping**: New entity properties need XML mapping in `Resources/config/doctrine/`
 - **Hardcoded strings**: Always use translation keys in templates
 - **Missing serialization groups**: API properties need proper groups in `properties/*.xml`
-- **Wrong namespace**: Components have no Symfony dependency, Bundles can
+- **Wrong namespace**: Components have no Symfony dependency, Bundles and the `Sylius\<Name>\Symfony` namespaces can
 - **Forgetting tests**: API changes need PHPUnit tests in `tests/Api/`

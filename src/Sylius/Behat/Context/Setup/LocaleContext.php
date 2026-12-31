@@ -18,8 +18,8 @@ use Behat\Step\Given;
 use Doctrine\Persistence\ObjectManager;
 use Sylius\Behat\Service\SharedStorageInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
-use Sylius\Component\Locale\Converter\LocaleConverterInterface;
-use Sylius\Component\Locale\Model\LocaleInterface;
+use Sylius\Locale\Converter\LocaleConverterInterface;
+use Sylius\Locale\Model\LocaleInterface;
 use Sylius\Resource\Doctrine\Persistence\RepositoryInterface;
 use Sylius\Resource\Factory\FactoryInterface;
 

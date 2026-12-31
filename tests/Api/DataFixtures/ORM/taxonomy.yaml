@@ -25,7 +25,7 @@ Sylius\Component\Currency\Model\Currency:
     dolar:
         code: USD
 
-Sylius\Component\Locale\Model\Locale:
+Sylius\Locale\Model\Locale:
     locale_en_us:
         code: en_US
     locale_de_de:

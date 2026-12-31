@@ -25,9 +25,9 @@ use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\CustomerInterface;
 use Sylius\Component\Core\Model\OrderInterface;
 use Sylius\Component\Currency\Model\CurrencyInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
 use Sylius\Component\Order\Context\CartContextInterface;
 use Sylius\Component\Order\Context\CartNotFoundException;
+use Sylius\Locale\Context\LocaleNotFoundException;
 use Symfony\Contracts\Service\ResetInterface;
 
 #[AllowMockObjectsWithoutExpectations]

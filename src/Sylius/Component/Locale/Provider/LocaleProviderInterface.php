@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Provider;
 
-interface LocaleProviderInterface
-{
-    /**
-     * @return string[]
-     */
-    public function getAvailableLocalesCodes(): array;
+interface_exists(\Sylius\Locale\Provider\LocaleProviderInterface::class);
 
-    public function getDefaultLocaleCode(): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Provider\LocaleProviderInterface" instead. */
+    interface LocaleProviderInterface extends \Sylius\Locale\Provider\LocaleProviderInterface
+    {
+    }
 }

@@ -18,7 +18,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ShopBundle\EventListener\OrderLocaleAssigner;
 use Sylius\Component\Core\Model\OrderInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Context\LocaleContextInterface;
 use Sylius\Resource\Symfony\EventDispatcher\GenericEvent;
 
 #[AllowMockObjectsWithoutExpectations]

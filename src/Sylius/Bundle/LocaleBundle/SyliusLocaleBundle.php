@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\LocaleBundle;
 
-use Sylius\Bundle\LocaleBundle\DependencyInjection\Compiler\CompositeLocaleContextPass;
-use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
+class_exists(\Sylius\Locale\Symfony\SyliusLocaleBundle::class);
 
-final class SyliusLocaleBundle extends AbstractResourceBundle
-{
-    public function build(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Symfony\SyliusLocaleBundle" instead. */
+    final class SyliusLocaleBundle extends \Sylius\Locale\Symfony\SyliusLocaleBundle
     {
-        parent::build($container);
-
-        $container->addCompilerPass(new CompositeLocaleContextPass());
-    }
-
-    /** @return string[] */
-    public function getSupportedDrivers(): array
-    {
-        return [
-            SyliusResourceBundle::DRIVER_DOCTRINE_ORM,
-            SyliusResourceBundle::DRIVER_DOCTRINE_MONGODB_ODM,
-        ];
-    }
-
-    protected function getModelNamespace(): string
-    {
-        return 'Sylius\Component\Locale\Model';
     }
 }

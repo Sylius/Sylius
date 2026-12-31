@@ -21,9 +21,9 @@ use Sylius\Component\Channel\Context\ChannelNotFoundException;
 use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Core\Locale\Context\StorageBasedLocaleContext;
 use Sylius\Component\Core\Locale\LocaleStorageInterface;
-use Sylius\Component\Locale\Context\LocaleContextInterface;
-use Sylius\Component\Locale\Context\LocaleNotFoundException;
-use Sylius\Component\Locale\Provider\LocaleProviderInterface;
+use Sylius\Locale\Context\LocaleContextInterface;
+use Sylius\Locale\Context\LocaleNotFoundException;
+use Sylius\Locale\Provider\LocaleProviderInterface;
 use Sylius\Resource\Exception\StorageUnavailableException;
 
 #[AllowMockObjectsWithoutExpectations]

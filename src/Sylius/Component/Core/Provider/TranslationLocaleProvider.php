@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Core\Provider;
 
-use Sylius\Component\Locale\Model\LocaleInterface;
-use Sylius\Component\Locale\Provider\LocaleCollectionProviderInterface;
+use Sylius\Locale\Model\LocaleInterface;
+use Sylius\Locale\Provider\LocaleCollectionProviderInterface;
 use Sylius\Resource\Translation\Provider\TranslationLocaleProviderInterface;
 
 final class TranslationLocaleProvider implements TranslationLocaleProviderInterface

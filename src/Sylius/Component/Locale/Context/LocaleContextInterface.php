@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Context;
 
-interface LocaleContextInterface
-{
-    /**
-     * @throws LocaleNotFoundException
-     */
-    public function getLocaleCode(): string;
+interface_exists(\Sylius\Locale\Context\LocaleContextInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Context\LocaleContextInterface" instead. */
+    interface LocaleContextInterface extends \Sylius\Locale\Context\LocaleContextInterface
+    {
+    }
 }

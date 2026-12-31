@@ -13,18 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Model;
 
-use Doctrine\Common\Collections\Collection;
+interface_exists(\Sylius\Locale\Model\LocalesAwareInterface::class);
 
-interface LocalesAwareInterface
-{
-    /**
-     * @return Collection<array-key, LocaleInterface>
-     */
-    public function getLocales(): Collection;
-
-    public function hasLocale(LocaleInterface $locale): bool;
-
-    public function addLocale(LocaleInterface $locale): void;
-
-    public function removeLocale(LocaleInterface $locale): void;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Model\LocalesAwareInterface" instead. */
+    interface LocalesAwareInterface extends \Sylius\Locale\Model\LocalesAwareInterface
+    {
+    }
 }

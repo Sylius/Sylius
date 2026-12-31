@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Tests\Sylius\Component\Locale\Converter;
+namespace Tests\Sylius\Locale\Converter;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
-use Sylius\Component\Locale\Converter\LocaleConverter;
-use Sylius\Component\Locale\Converter\LocaleConverterInterface;
+use Sylius\Locale\Converter\LocaleConverter;
+use Sylius\Locale\Converter\LocaleConverterInterface;
 
 final class LocaleConverterTest extends TestCase
 {

@@ -13,15 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Component\Locale\Converter;
 
-interface LocaleConverterInterface
-{
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function convertNameToCode(string $name, ?string $locale = null): string;
+interface_exists(\Sylius\Locale\Converter\LocaleConverterInterface::class);
 
-    /**
-     * @throws \InvalidArgumentException
-     */
-    public function convertCodeToName(string $code, ?string $locale = null): string;
+if (false) {
+    /** @deprecated since Sylius 2.4, use "\Sylius\Locale\Converter\LocaleConverterInterface" instead. */
+    interface LocaleConverterInterface extends \Sylius\Locale\Converter\LocaleConverterInterface
+    {
+    }
 }
