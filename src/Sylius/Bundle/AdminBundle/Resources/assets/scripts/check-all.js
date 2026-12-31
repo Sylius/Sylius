@@ -7,46 +7,68 @@
  * file that was distributed with this source code.
  */
 
-function syliusCheckAll(trigger) {
-    const groupName = trigger.getAttribute('data-check-all');
-    const groupItems = Array.from(document.querySelectorAll(`[data-check-all-group="${groupName}"]`));
-    const actionButtons = Array.from(document.querySelectorAll(`[data-check-all-action="${groupName}"]`));
+/*
+ * The listeners are delegated to the document and the checkboxes are resolved when the event fires,
+ * so the selection keeps working when the grid is re-rendered (e.g. by a live component).
+ */
 
-    trigger.addEventListener('change', () => {
-        const checked = groupItems.some(item => item.checked);
-        trigger.checked = !checked;
-        groupItems.forEach(item => item.checked = !checked);
-        actionButtonsRefresh();
+const getGroupItems = (groupName) => Array.from(document.querySelectorAll(`[data-check-all-group="${groupName}"]`));
+
+const refreshGroup = (groupName) => {
+    const groupItems = getGroupItems(groupName);
+    const checkedCount = groupItems.filter((item) => item.checked).length;
+
+    document.querySelectorAll(`[data-check-all="${groupName}"]`).forEach((trigger) => {
+        trigger.indeterminate = checkedCount > 0 && checkedCount < groupItems.length;
+        trigger.checked = checkedCount > 0 && checkedCount === groupItems.length;
     });
 
-    groupItems.forEach((item) => {
-        item.addEventListener('change', () => {
-            switch (groupItems.filter((filteredItem) => filteredItem.checked).length) {
-            case groupItems.length:
-                trigger.indeterminate = false;
-                trigger.checked = true;
-                break;
-            case 0:
-                trigger.indeterminate = false;
-                trigger.checked = false;
-                break;
-            default:
-                trigger.indeterminate = true;
-                trigger.checked = false;
-                break;
-            }
-            actionButtonsRefresh();
-        });
+    document.querySelectorAll(`[data-check-all-action="${groupName}"]`).forEach((button) => {
+        button.disabled = checkedCount === 0;
     });
+};
 
-    const actionButtonsRefresh = () => {
+const refreshAllGroups = () => {
+    const groupNames = new Set(
+        Array.from(document.querySelectorAll('[data-check-all], [data-check-all-group]'))
+            .map((element) => element.getAttribute('data-check-all') ?? element.getAttribute('data-check-all-group'))
+    );
+
+    groupNames.forEach(refreshGroup);
+};
+
+document.addEventListener('change', (event) => {
+    const { target } = event;
+
+    if (!(target instanceof HTMLInputElement)) {
+        return;
+    }
+
+    if (target.hasAttribute('data-check-all')) {
+        const groupName = target.getAttribute('data-check-all');
+        const groupItems = getGroupItems(groupName);
         const isAnyChecked = groupItems.some((item) => item.checked);
-        actionButtons.forEach((btn) => {
-            btn.disabled = !isAnyChecked;
-        });
-    };
-}
 
-(function() {
-    document.querySelectorAll('[data-check-all]').forEach(syliusCheckAll);
-}());
+        groupItems.forEach((item) => {
+            item.checked = !isAnyChecked;
+        });
+        refreshGroup(groupName);
+
+        return;
+    }
+
+    if (target.hasAttribute('data-check-all-group')) {
+        refreshGroup(target.getAttribute('data-check-all-group'));
+    }
+});
+
+// Live components keep the checkbox states changed by the user when they re-render, so they have to be refreshed
+document.addEventListener('live:connect', (event) => {
+    event.detail.component.on('render:finished', refreshAllGroups);
+});
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', refreshAllGroups);
+} else {
+    refreshAllGroups();
+}
