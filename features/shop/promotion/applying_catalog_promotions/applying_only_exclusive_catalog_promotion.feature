@@ -24,3 +24,11 @@ Feature: Applying only exclusive catalog promotion
         When I view product "T-Shirt"
         Then I should see the product price "$30.00"
         And I should see the product original price "$100.00"
+
+    @api @ui
+    Scenario: Applying all actions of the exclusive catalog promotion
+        Given it reduces also price by fixed "$10.00" in the "United States" channel
+        And it is enabled
+        When I view product "T-Shirt"
+        Then I should see the product price "$60.00"
+        And I should see the product original price "$100.00"

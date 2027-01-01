@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Tests\Sylius\Bundle\CoreBundle\CatalogPromotion\DiscountApplicationCriteria;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\CatalogPromotion\DiscountApplicationCriteria\ExclusiveCriteria;
 use Sylius\Bundle\PromotionBundle\DiscountApplicationCriteria\DiscountApplicationCriteriaInterface;
@@ -64,6 +65,21 @@ final class ExclusiveCriteriaTest extends TestCase
             ->method('hasExclusiveCatalogPromotionApplied')
             ->willReturn(false)
         ;
+
+        $this->assertTrue($this->exclusiveCriteria->isApplicable(
+            $catalogPromotion,
+            ['action' => $action, 'channelPricing' => $channelPricing],
+        ));
+    }
+
+    public function testReturnsTrueIfTheAppliedExclusivePromotionIsTheGivenOne(): void
+    {
+        $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
+        $action = $this->createMock(CatalogPromotionActionInterface::class);
+        $channelPricing = $this->createMock(ChannelPricingInterface::class);
+
+        $channelPricing->method('getAppliedPromotions')->willReturn(new ArrayCollection([$catalogPromotion]));
+        $channelPricing->method('hasExclusiveCatalogPromotionApplied')->willReturn(true);
 
         $this->assertTrue($this->exclusiveCriteria->isApplicable(
             $catalogPromotion,

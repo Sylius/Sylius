@@ -28,6 +28,10 @@ final class ExclusiveCriteria implements DiscountApplicationCriteriaInterface
         /** @var ChannelPricingInterface $channelPricing */
         $channelPricing = $context['channelPricing'];
 
+        if ($channelPricing->getAppliedPromotions()->contains($catalogPromotion)) {
+            return true;
+        }
+
         return !$channelPricing->hasExclusiveCatalogPromotionApplied();
     }
 }
