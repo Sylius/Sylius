@@ -45,10 +45,10 @@ final class AuthenticationFailureHandler extends DefaultAuthenticationFailureHan
                 'success' => false,
                 'message' => $this->translator?->trans(
                     $exception->getMessageKey(),
-                    [],
+                    $exception->getMessageData(),
                     'security',
                     $request->getLocale(),
-                ) ?? $exception->getMessageKey(),
+                ) ?? strtr($exception->getMessageKey(), $exception->getMessageData()),
             ], Response::HTTP_UNAUTHORIZED);
         }
 

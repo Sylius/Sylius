@@ -24,6 +24,7 @@ use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
+use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
 use Symfony\Component\Security\Http\Authentication\AuthenticationFailureHandlerInterface;
 use Symfony\Component\Security\Http\HttpUtils;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -103,6 +104,46 @@ final class AuthenticationFailureHandlerTest extends TestCase
         self::assertSame(Response::HTTP_UNAUTHORIZED, $response->getStatusCode());
         self::assertSame(
             ['success' => false, 'message' => 'Nieprawidłowe dane logowania.'],
+            json_decode($response->getContent(), true, 512, \JSON_THROW_ON_ERROR),
+        );
+    }
+
+    public function testReplacesMessagePlaceholdersForAjaxRequestWithTranslator(): void
+    {
+        $exception = new TooManyLoginAttemptsAuthenticationException(15);
+
+        /** @var TranslatorInterface&MockObject $translator */
+        $translator = $this->createMock(TranslatorInterface::class);
+        $translator
+            ->expects(self::once())
+            ->method('trans')
+            ->with($exception->getMessageKey(), $exception->getMessageData(), 'security', 'fr_FR')
+            ->willReturn('Veuillez réessayer dans 15 minutes.');
+
+        $handler = new AuthenticationFailureHandler($this->httpKernel, $this->httpUtils, [], null, $translator);
+        $this->request->expects(self::once())->method('isXmlHttpRequest')->willReturn(true);
+        $this->request->expects(self::once())->method('getLocale')->willReturn('fr_FR');
+
+        $response = $handler->onAuthenticationFailure($this->request, $exception);
+
+        self::assertSame(
+            ['success' => false, 'message' => 'Veuillez réessayer dans 15 minutes.'],
+            json_decode($response->getContent(), true, 512, \JSON_THROW_ON_ERROR),
+        );
+    }
+
+    public function testReplacesMessagePlaceholdersForAjaxRequestWithoutTranslator(): void
+    {
+        $handler = new AuthenticationFailureHandler($this->httpKernel, $this->httpUtils);
+        $this->request->expects(self::once())->method('isXmlHttpRequest')->willReturn(true);
+
+        $response = $handler->onAuthenticationFailure(
+            $this->request,
+            new TooManyLoginAttemptsAuthenticationException(15),
+        );
+
+        self::assertSame(
+            ['success' => false, 'message' => 'Too many failed login attempts, please try again in 15 minutes.'],
             json_decode($response->getContent(), true, 512, \JSON_THROW_ON_ERROR),
         );
     }
