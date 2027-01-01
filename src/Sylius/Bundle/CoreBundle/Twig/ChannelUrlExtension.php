@@ -23,24 +23,12 @@ use Twig\TwigFunction;
 
 final class ChannelUrlExtension extends AbstractExtension
 {
-    private ChannelContextInterface $channelContext;
-
-    private UrlHelper $urlHelper;
-
-    private bool $unsecuredUrls;
-
-    private ?RequestStack $requestStack;
-
     public function __construct(
-        ChannelContextInterface $channelContext,
-        UrlHelper $urlHelper,
-        bool $unsecuredUrls = false,
-        ?RequestStack $requestStack = null,
+        private ChannelContextInterface $channelContext,
+        private UrlHelper $urlHelper,
+        private bool $unsecuredUrls = false,
+        private ?RequestStack $requestStack = null,
     ) {
-        $this->channelContext = $channelContext;
-        $this->urlHelper = $urlHelper;
-        $this->unsecuredUrls = $unsecuredUrls;
-        $this->requestStack = $requestStack;
     }
 
     public function getFunctions(): array

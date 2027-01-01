@@ -21,12 +21,9 @@ use Symfony\Component\HttpKernel\KernelEvents;
 
 final class ShopCustomerAccountSubSectionCacheControlSubscriber implements EventSubscriberInterface
 {
-    /** @var SectionProviderInterface */
-    private $sectionProvider;
-
-    public function __construct(SectionProviderInterface $sectionProvider)
-    {
-        $this->sectionProvider = $sectionProvider;
+    public function __construct(
+        private SectionProviderInterface $sectionProvider,
+    ) {
     }
 
     public static function getSubscribedEvents(): array
