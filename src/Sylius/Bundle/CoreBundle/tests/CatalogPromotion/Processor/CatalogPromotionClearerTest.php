@@ -40,7 +40,7 @@ final class CatalogPromotionClearerTest extends TestCase
         $variant = $this->createMock(ProductVariantInterface::class);
         $firstChannelPricing = $this->createMock(ChannelPricingInterface::class);
         $secondChannelPricing = $this->createMock(ChannelPricingInterface::class);
-        $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
+        $catalogPromotion = $this->createStub(CatalogPromotionInterface::class);
 
         $variant->method('getChannelPricings')->willReturn(new ArrayCollection([
             $firstChannelPricing,

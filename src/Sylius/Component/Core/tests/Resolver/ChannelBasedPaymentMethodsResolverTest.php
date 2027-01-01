@@ -54,8 +54,8 @@ final class ChannelBasedPaymentMethodsResolverTest extends TestCase
 
     public function testShouldReturnPaymentMethodsMatchedForOrderChannel(): void
     {
-        $firstPaymentMethod = $this->createMock(PaymentMethodInterface::class);
-        $secondPaymentMethod = $this->createMock(PaymentMethodInterface::class);
+        $firstPaymentMethod = $this->createStub(PaymentMethodInterface::class);
+        $secondPaymentMethod = $this->createStub(PaymentMethodInterface::class);
         $this->payment->expects($this->exactly(3))->method('getOrder')->willReturn($this->order);
         $this->order->expects($this->exactly(2))->method('getChannel')->willReturn($this->channel);
         $this->paymentMethodRepository

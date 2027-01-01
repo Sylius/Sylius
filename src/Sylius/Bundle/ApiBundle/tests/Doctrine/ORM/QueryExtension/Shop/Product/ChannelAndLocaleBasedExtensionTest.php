@@ -93,7 +93,7 @@ final class ChannelAndLocaleBasedExtensionTest extends TestCase
     {
         $this->sectionProvider->method('getSection')->willReturn(new ShopApiSection());
 
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
 
         $this->queryBuilder->expects(self::never())->method('getRootAliases');
         $this->queryBuilder->expects(self::never())->method('andWhere');
@@ -111,7 +111,7 @@ final class ChannelAndLocaleBasedExtensionTest extends TestCase
     {
         $this->sectionProvider->method('getSection')->willReturn(new ShopApiSection());
 
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
 
         $this->queryNameGenerator->expects(self::exactly(2))
             ->method('generateParameterName')
@@ -219,7 +219,7 @@ final class ChannelAndLocaleBasedExtensionTest extends TestCase
     {
         $this->sectionProvider->method('getSection')->willReturn(new ShopApiSection());
 
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
 
         $this->queryBuilder->expects(self::never())->method('getRootAliases');
         $this->queryBuilder->expects(self::never())->method('andWhere');
@@ -238,7 +238,7 @@ final class ChannelAndLocaleBasedExtensionTest extends TestCase
     {
         $this->sectionProvider->method('getSection')->willReturn(new ShopApiSection());
 
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
 
         $this->queryNameGenerator->expects(self::exactly(2))
             ->method('generateParameterName')

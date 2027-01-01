@@ -30,7 +30,7 @@ final class LazyOptionTest extends TestCase
         /** @var RepositoryInterface&MockObject $repository */
         $repository = $this->createMock(RepositoryInterface::class);
         $resource = $this->createMock(ResourceInterface::class);
-        $options = $this->createMock(Options::class);
+        $options = $this->createStub(Options::class);
 
         $repository->method('findOneBy')->with(['code' => 'OBJECT_CODE'])->willReturn($resource);
 
@@ -44,8 +44,8 @@ final class LazyOptionTest extends TestCase
     {
         /** @var RepositoryInterface&MockObject $repository */
         $repository = $this->createMock(RepositoryInterface::class);
-        $resource = $this->createMock(ResourceInterface::class);
-        $options = $this->createMock(Options::class);
+        $resource = $this->createStub(ResourceInterface::class);
+        $options = $this->createStub(Options::class);
 
         $repository->method('findOneBy')->willReturnMap([
             [['code' => 'OBJECT_CODE'], $resource],
@@ -63,8 +63,8 @@ final class LazyOptionTest extends TestCase
     {
         /** @var RepositoryInterface&MockObject $repository */
         $repository = $this->createMock(RepositoryInterface::class);
-        $resource = $this->createMock(ResourceInterface::class);
-        $options = $this->createMock(Options::class);
+        $resource = $this->createStub(ResourceInterface::class);
+        $options = $this->createStub(Options::class);
 
         $repository->expects($this->never())->method('findOneBy');
 
@@ -88,7 +88,7 @@ final class LazyOptionTest extends TestCase
 
         /** @var RepositoryInterface&MockObject $repository */
         $repository = $this->createMock(RepositoryInterface::class);
-        $options = $this->createMock(Options::class);
+        $options = $this->createStub(Options::class);
 
         $repository->method('findOneBy')->with(['code' => 'OBJECT_CODE'])->willReturn(null);
         $repository->method('getClassName')->willReturn('App\\Entity');

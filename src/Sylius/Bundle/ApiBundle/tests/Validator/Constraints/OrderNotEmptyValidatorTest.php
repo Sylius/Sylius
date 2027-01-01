@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Validator\Constraints;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Cart\RemoveItemFromCart;
 use Sylius\Bundle\ApiBundle\Command\Checkout\CompleteOrder;
@@ -92,8 +93,8 @@ final class OrderNotEmptyValidatorTest extends TestCase
     {
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
-        /** @var OrderItemInterface|MockObject $orderItemMock */
-        $orderItemMock = $this->createMock(OrderItemInterface::class);
+        /** @var OrderItemInterface|Stub $orderItemMock */
+        $orderItemMock = $this->createStub(OrderItemInterface::class);
         /** @var ExecutionContextInterface|MockObject $executionContextMock */
         $executionContextMock = $this->createMock(ExecutionContextInterface::class);
         $this->orderNotEmptyValidator->initialize($executionContextMock);

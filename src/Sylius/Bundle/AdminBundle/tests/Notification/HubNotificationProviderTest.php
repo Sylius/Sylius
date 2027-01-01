@@ -215,7 +215,7 @@ final class HubNotificationProviderTest extends TestCase
             $requestFactory,
             $streamFactory,
             $cache,
-            $this->createMock(ClockInterface::class),
+            $this->createStub(ClockInterface::class),
             'https://hub.example.com',
             'prod',
             $areHubNotificationsEnabled,

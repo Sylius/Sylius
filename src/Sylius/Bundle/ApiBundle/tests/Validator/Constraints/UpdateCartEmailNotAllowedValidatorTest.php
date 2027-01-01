@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Checkout\CompleteOrder;
 use Sylius\Bundle\ApiBundle\Command\Checkout\UpdateCart;
@@ -110,8 +111,8 @@ final class UpdateCartEmailNotAllowedValidatorTest extends TestCase
         $executionContextMock = $this->createMock(ExecutionContextInterface::class);
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
-        /** @var ShopUserInterface|MockObject $shopUserMock */
-        $shopUserMock = $this->createMock(ShopUserInterface::class);
+        /** @var ShopUserInterface|Stub $shopUserMock */
+        $shopUserMock = $this->createStub(ShopUserInterface::class);
 
         $this->updateCartEmailNotAllowedValidator->initialize($executionContextMock);
         $command = new UpdateCart(email: 'shopuser@example.com', orderTokenValue: 'token');

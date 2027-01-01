@@ -15,6 +15,7 @@ namespace Tests\Sylius\Component\Core\Promotion\Filter;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
@@ -28,7 +29,7 @@ final class PriceRangeFilterTest extends TestCase
 {
     private MockObject&ProductVariantPricesCalculatorInterface $productVariantPricesCalculator;
 
-    private ChannelInterface&MockObject $channel;
+    private ChannelInterface&Stub $channel;
 
     private MockObject&OrderItemInterface $firstItem;
 
@@ -47,7 +48,7 @@ final class PriceRangeFilterTest extends TestCase
     protected function setUp(): void
     {
         $this->productVariantPricesCalculator = $this->createMock(ProductVariantPricesCalculatorInterface::class);
-        $this->channel = $this->createMock(ChannelInterface::class);
+        $this->channel = $this->createStub(ChannelInterface::class);
         $this->firstItem = $this->createMock(OrderItemInterface::class);
         $this->secondItem = $this->createMock(OrderItemInterface::class);
         $this->thirdItem = $this->createMock(OrderItemInterface::class);

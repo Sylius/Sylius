@@ -44,8 +44,8 @@ final class ActivePromotionsProviderTest extends TestCase
     public function testShouldProvideActivePromotions(): void
     {
         $promotionSubject = $this->createMock(PromotionSubjectInterface::class);
-        $promotion1 = $this->createMock(PromotionInterface::class);
-        $promotion2 = $this->createMock(PromotionInterface::class);
+        $promotion1 = $this->createStub(PromotionInterface::class);
+        $promotion2 = $this->createStub(PromotionInterface::class);
         $this->promotionRepository->expects($this->once())->method('findActive')->willReturn([$promotion1, $promotion2]);
 
         $this->assertSame([$promotion1, $promotion2], $this->provider->getPromotions($promotionSubject));

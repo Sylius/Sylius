@@ -15,6 +15,7 @@ namespace Tests\Sylius\Component\Core\Resolver;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Addressing\Matcher\ZoneMatcherInterface;
 use Sylius\Component\Addressing\Model\ZoneInterface;
@@ -45,9 +46,9 @@ final class EligibleDefaultShippingMethodResolverTest extends TestCase
 
     private MockObject&ShipmentInterface $shipment;
 
-    private MockObject&ShippingMethodInterface $firstShippingMethod;
+    private Stub&ShippingMethodInterface $firstShippingMethod;
 
-    private MockObject&ShippingMethodInterface $secondShippingMethod;
+    private Stub&ShippingMethodInterface $secondShippingMethod;
 
     private EligibleDefaultShippingMethodResolver $resolver;
 
@@ -59,8 +60,8 @@ final class EligibleDefaultShippingMethodResolverTest extends TestCase
         $this->channel = $this->createMock(ChannelInterface::class);
         $this->order = $this->createMock(OrderInterface::class);
         $this->shipment = $this->createMock(ShipmentInterface::class);
-        $this->firstShippingMethod = $this->createMock(ShippingMethodInterface::class);
-        $this->secondShippingMethod = $this->createMock(ShippingMethodInterface::class);
+        $this->firstShippingMethod = $this->createStub(ShippingMethodInterface::class);
+        $this->secondShippingMethod = $this->createStub(ShippingMethodInterface::class);
         $this->resolver = new EligibleDefaultShippingMethodResolver(
             $this->shippingMethodRepository,
             $this->shippingMethodEligibilityChecker,
@@ -100,7 +101,7 @@ final class EligibleDefaultShippingMethodResolverTest extends TestCase
     public function testShouldReturnEnabledAndEligibleShippingMethodFromShipmentOrderChannelAndShippingZoneAsDefault(): void
     {
         $shippingAddress = $this->createMock(AddressInterface::class);
-        $zone = $this->createMock(ZoneInterface::class);
+        $zone = $this->createStub(ZoneInterface::class);
         $this->shipment->expects($this->once())->method('getOrder')->willReturn($this->order);
         $this->order->expects($this->once())->method('getChannel')->willReturn($this->channel);
         $this->order->expects($this->once())->method('getShippingAddress')->willReturn($shippingAddress);

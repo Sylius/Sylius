@@ -55,7 +55,7 @@ final class AdminSectionCacheControlSubscriberTest extends TestCase
 
         $response = new Response();
 
-        $kernel = $this->createMock(HttpKernelInterface::class);
+        $kernel = $this->createStub(HttpKernelInterface::class);
         $request = new Request();
 
         $event = new ResponseEvent(
@@ -80,7 +80,7 @@ final class AdminSectionCacheControlSubscriberTest extends TestCase
 
         $response = new Response();
 
-        $kernel = $this->createMock(HttpKernelInterface::class);
+        $kernel = $this->createStub(HttpKernelInterface::class);
         $request = new Request();
 
         $event = new ResponseEvent(

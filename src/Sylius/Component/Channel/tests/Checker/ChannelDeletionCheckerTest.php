@@ -48,7 +48,7 @@ final class ChannelDeletionCheckerTest extends TestCase
     public function testShouldReturnsTrueWhenAtLeastTwoChannelsAreEnabled(): void
     {
         $channel = $this->createMock(ChannelInterface::class);
-        $anotherChannel = $this->createMock(ChannelInterface::class);
+        $anotherChannel = $this->createStub(ChannelInterface::class);
 
         $channel->expects(self::once())
             ->method('isEnabled')

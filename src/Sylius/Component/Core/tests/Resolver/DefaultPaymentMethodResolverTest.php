@@ -76,8 +76,8 @@ final class DefaultPaymentMethodResolverTest extends TestCase
 
     public function testShouldReturnFirstPaymentMethodFromAvailableWhichIsEnclosedInChannel(): void
     {
-        $firstPaymentMethod = $this->createMock(PaymentMethodInterface::class);
-        $secondPaymentMethod = $this->createMock(PaymentMethodInterface::class);
+        $firstPaymentMethod = $this->createStub(PaymentMethodInterface::class);
+        $secondPaymentMethod = $this->createStub(PaymentMethodInterface::class);
         $this->payment->expects($this->once())->method('getOrder')->willReturn($this->order);
         $this->order->expects($this->once())->method('getChannel')->willReturn($this->channel);
         $this->paymentMethodRepository

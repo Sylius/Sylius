@@ -37,7 +37,7 @@ final class ResolveOrderShipmentStateListenerTest extends TestCase
 
     public function testThrowsAnExceptionOnNonSupportedSubject(): void
     {
-        $subject = $this->createMock(\stdClass::class);
+        $subject = $this->createStub(\stdClass::class);
 
         $this->expectException(InvalidArgumentException::class);
 

@@ -19,6 +19,7 @@ use HWI\Bundle\OAuthBundle\OAuth\Response\UserResponseInterface;
 use HWI\Bundle\OAuthBundle\Security\Core\User\OAuthAwareUserProviderInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\OAuth\UserProvider;
 use Sylius\Component\Core\Model\CustomerInterface;
@@ -40,7 +41,7 @@ final class UserProviderTest extends TestCase
 
     private FactoryInterface&MockObject $userFactory;
 
-    private MockObject&UserRepositoryInterface $userRepository;
+    private Stub&UserRepositoryInterface $userRepository;
 
     private FactoryInterface&MockObject $oauthFactory;
 
@@ -58,7 +59,7 @@ final class UserProviderTest extends TestCase
     {
         $this->customerFactory = $this->createMock(FactoryInterface::class);
         $this->userFactory = $this->createMock(FactoryInterface::class);
-        $this->userRepository = $this->createMock(UserRepositoryInterface::class);
+        $this->userRepository = $this->createStub(UserRepositoryInterface::class);
         $this->oauthFactory = $this->createMock(FactoryInterface::class);
         $this->oauthRepository = $this->createMock(RepositoryInterface::class);
         $this->userManager = $this->createMock(ObjectManager::class);

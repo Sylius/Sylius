@@ -41,7 +41,7 @@ final class CollectionProviderTest extends TestCase
 
     public function testProvidesChannel(): void
     {
-        $channelMock = $this->createMock(ChannelInterface::class);
+        $channelMock = $this->createStub(ChannelInterface::class);
 
         $operation = new GetCollection(class: Channel::class);
 
@@ -89,7 +89,7 @@ final class CollectionProviderTest extends TestCase
 
     public function testThrowsAnExceptionWhenOperationIsNotInShopApiSection(): void
     {
-        $channelMock = $this->createMock(ChannelInterface::class);
+        $channelMock = $this->createStub(ChannelInterface::class);
 
         $operation = new GetCollection(class: Channel::class);
 

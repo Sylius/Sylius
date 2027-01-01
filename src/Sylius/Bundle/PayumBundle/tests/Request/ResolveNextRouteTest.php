@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\PayumBundle\Request;
 use Payum\Core\Security\TokenInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\PayumBundle\Request\ResolveNextRoute;
 use Sylius\Bundle\PayumBundle\Request\ResolveNextRouteInterface;
@@ -23,14 +24,14 @@ use Sylius\Bundle\PayumBundle\Request\ResolveNextRouteInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class ResolveNextRouteTest extends TestCase
 {
-    private MockObject&TokenInterface $token;
+    private Stub&TokenInterface $token;
 
     private ResolveNextRoute $resolveNextRoute;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->token = $this->createMock(TokenInterface::class);
+        $this->token = $this->createStub(TokenInterface::class);
         $this->resolveNextRoute = new ResolveNextRoute($this->token);
     }
 

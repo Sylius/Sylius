@@ -22,6 +22,7 @@ use Liip\ImagineBundle\Imagine\Filter\FilterConfiguration;
 use Liip\ImagineBundle\Imagine\Filter\FilterManager;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\EventListener\ImagesRemoveListener;
 use Sylius\Component\Core\Model\ImageInterface;
@@ -49,7 +50,7 @@ final class ImagesRemoveListenerTest extends TestCase
 
     private ImageInterface&MockObject $image;
 
-    private MockObject&ProductInterface $product;
+    private Stub&ProductInterface $product;
 
     private FilterConfiguration&MockObject $filterConfiguration;
 
@@ -68,7 +69,7 @@ final class ImagesRemoveListenerTest extends TestCase
         $this->entityManager = $this->createMock(EntityManagerInterface::class);
         $this->unitOfWork = $this->createMock(UnitOfWork::class);
         $this->image = $this->createMock(ImageInterface::class);
-        $this->product = $this->createMock(ProductInterface::class);
+        $this->product = $this->createStub(ProductInterface::class);
         $this->filterConfiguration = $this->createMock(FilterConfiguration::class);
     }
 

@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Serializer\Denormalizer;
 use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\SectionResolver\AdminApiSection;
 use Sylius\Bundle\ApiBundle\SectionResolver\ShopApiSection;
@@ -46,8 +47,8 @@ final class ZoneDenormalizerTest extends TestCase
 
     public function testSupportsOnlyAdminSection(): void
     {
-        /** @var ZoneInterface|MockObject $zoneMock */
-        $zoneMock = $this->createMock(ZoneInterface::class);
+        /** @var ZoneInterface|Stub $zoneMock */
+        $zoneMock = $this->createStub(ZoneInterface::class);
 
         $this->sectionProvider
             ->expects(self::exactly(2))
@@ -78,10 +79,10 @@ final class ZoneDenormalizerTest extends TestCase
 
     public function testSupportsOnlyObjectsToPopulateIsZoneInterface(): void
     {
-        /** @var ZoneInterface|MockObject $zoneMock */
-        $zoneMock = $this->createMock(ZoneInterface::class);
-        /** @var ProductInterface|MockObject $productMock */
-        $productMock = $this->createMock(ProductInterface::class);
+        /** @var ZoneInterface|Stub $zoneMock */
+        $zoneMock = $this->createStub(ZoneInterface::class);
+        /** @var ProductInterface|Stub $productMock */
+        $productMock = $this->createStub(ProductInterface::class);
 
         $this->sectionProvider->method('getSection')
             ->willReturn(new AdminApiSection());
@@ -127,8 +128,8 @@ final class ZoneDenormalizerTest extends TestCase
 
     public function testSupportsOnlyZoneInterface(): void
     {
-        /** @var ZoneInterface|MockObject $zoneMock */
-        $zoneMock = $this->createMock(ZoneInterface::class);
+        /** @var ZoneInterface|Stub $zoneMock */
+        $zoneMock = $this->createStub(ZoneInterface::class);
 
         $this->sectionProvider
             ->expects(self::exactly(2))

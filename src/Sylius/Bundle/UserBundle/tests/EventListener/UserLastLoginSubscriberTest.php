@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\UserBundle\EventListener;
 use Doctrine\Persistence\ObjectManager;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\UserBundle\Event\UserEvent;
 use Sylius\Bundle\UserBundle\EventListener\UserLastLoginSubscriber;
@@ -64,8 +65,8 @@ final class UserLastLoginSubscriberTest extends TestCase
 
     public function testUpdatesUserLastLoginOnSecurityInteractiveLogin(): void
     {
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var UserInterface&MockObject $user */
@@ -113,8 +114,8 @@ final class UserLastLoginSubscriberTest extends TestCase
 
     public function testThrowsExceptionIfSubscriberIsUsedForClassOtherThanSyliusUserInterface(): void
     {
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var SymfonyUserInterface&MockObject $user */
@@ -133,8 +134,8 @@ final class UserLastLoginSubscriberTest extends TestCase
 
     public function testSetsLastLoginWhenThereWasNoneAndIntervalIsPresentOnInteractiveLogin(): void
     {
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var UserInterface&MockObject $user */
@@ -171,8 +172,8 @@ final class UserLastLoginSubscriberTest extends TestCase
 
     public function testDoesNothingWhenTrackingIntervalIsSetAndUserWasUpdatedWithinItOnInteractiveLogin(): void
     {
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var UserInterface&MockObject $user */
@@ -210,8 +211,8 @@ final class UserLastLoginSubscriberTest extends TestCase
 
     public function testUpdatesLastLoginWhenThePreviousIsOlderThanTheIntervalOnInteractiveLogin(): void
     {
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var UserInterface&MockObject $user */

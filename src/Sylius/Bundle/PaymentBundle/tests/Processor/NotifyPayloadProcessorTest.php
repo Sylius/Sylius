@@ -50,7 +50,7 @@ final class NotifyPayloadProcessorTest extends TestCase
                 ->method('setPayload');
         }
 
-        $request = $this->createMock(Request::class);
+        $request = $this->createStub(Request::class);
 
         $notifyPayloadProcessor->process($paymentRequest, $request);
     }

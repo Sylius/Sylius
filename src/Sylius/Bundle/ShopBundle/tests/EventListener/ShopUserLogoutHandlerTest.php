@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ShopBundle\EventListener;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ShopBundle\EventListener\ShopUserLogoutHandler;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
@@ -43,8 +44,8 @@ final class ShopUserLogoutHandlerTest extends TestCase
     {
         /** @var ChannelInterface&MockObject $channel */
         $channel = $this->createMock(ChannelInterface::class);
-        /** @var LogoutEvent&MockObject $logoutEvent */
-        $logoutEvent = $this->createMock(LogoutEvent::class);
+        /** @var LogoutEvent&Stub $logoutEvent */
+        $logoutEvent = $this->createStub(LogoutEvent::class);
 
         $this->channelContext->expects($this->once())->method('getChannel')->willReturn($channel);
         $this->cartStorage->expects($this->once())->method('removeForChannel')->with($channel);

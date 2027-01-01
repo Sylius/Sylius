@@ -15,6 +15,7 @@ namespace Tests\Sylius\Component\Core\Resolver;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Addressing\Matcher\ZoneMatcherInterface;
 use Sylius\Component\Addressing\Model\ZoneInterface;
@@ -47,13 +48,13 @@ final class ZoneAndChannelBasedShippingMethodsResolverTest extends TestCase
 
     private MockObject&ShipmentInterface $shipment;
 
-    private MockObject&ZoneInterface $firstZone;
+    private Stub&ZoneInterface $firstZone;
 
-    private MockObject&ZoneInterface $secondZone;
+    private Stub&ZoneInterface $secondZone;
 
-    private MockObject&ShippingMethodInterface $firstShippingMethod;
+    private Stub&ShippingMethodInterface $firstShippingMethod;
 
-    private MockObject&ShippingMethodInterface $secondShippingMethod;
+    private Stub&ShippingMethodInterface $secondShippingMethod;
 
     private ZoneAndChannelBasedShippingMethodsResolver $resolver;
 
@@ -66,10 +67,10 @@ final class ZoneAndChannelBasedShippingMethodsResolverTest extends TestCase
         $this->address = $this->createMock(AddressInterface::class);
         $this->channel = $this->createMock(ChannelInterface::class);
         $this->shipment = $this->createMock(ShipmentInterface::class);
-        $this->firstZone = $this->createMock(ZoneInterface::class);
-        $this->secondZone = $this->createMock(ZoneInterface::class);
-        $this->firstShippingMethod = $this->createMock(ShippingMethodInterface::class);
-        $this->secondShippingMethod = $this->createMock(ShippingMethodInterface::class);
+        $this->firstZone = $this->createStub(ZoneInterface::class);
+        $this->secondZone = $this->createStub(ZoneInterface::class);
+        $this->firstShippingMethod = $this->createStub(ShippingMethodInterface::class);
+        $this->secondShippingMethod = $this->createStub(ShippingMethodInterface::class);
         $this->resolver = new ZoneAndChannelBasedShippingMethodsResolver(
             $this->shippingMethodRepository,
             $this->zoneMatcher,

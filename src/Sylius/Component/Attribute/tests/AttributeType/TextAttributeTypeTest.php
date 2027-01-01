@@ -117,7 +117,7 @@ class TextAttributeTypeTest extends TestCase
 
     public function testChecksIfAttributeValueIsValidAccordingToRequiredConstraint(): void
     {
-        $attribute = $this->createMock(AttributeInterface::class);
+        $attribute = $this->createStub(AttributeInterface::class);
         $attributeValue = $this->createMock(AttributeValueInterface::class);
         $constraintViolationBuilder = $this->createMock(ConstraintViolationBuilderInterface::class);
         $constraintViolation = $this->createMock(ConstraintViolationInterface::class);

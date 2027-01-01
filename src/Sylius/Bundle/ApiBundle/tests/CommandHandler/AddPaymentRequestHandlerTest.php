@@ -220,7 +220,7 @@ final class AddPaymentRequestHandlerTest extends TestCase
         $payment = $this->createMock(PaymentInterface::class);
         $order = $this->createMock(OrderInterface::class);
         $paymentMethod = $this->createMock(PaymentMethodInterface::class);
-        $supportedPaymentMethod = $this->createMock(PaymentMethodInterface::class);
+        $supportedPaymentMethod = $this->createStub(PaymentMethodInterface::class);
 
         $this->paymentRepository->method('findOneByOrderToken')->with(1, 'token')->willReturn($payment);
         $payment->method('getOrder')->willReturn($order);

@@ -84,7 +84,7 @@ final class EnabledProductsExtensionTest extends TestCase
     public function test_it_applies_conditions_for_customer(): void
     {
         $section = $this->createMock(ShopApiSection::class);
-        $channel = $this->createMock(ChannelInterface::class);
+        $channel = $this->createStub(ChannelInterface::class);
 
         $this->sectionProvider->method('getSection')->willReturn($section);
 

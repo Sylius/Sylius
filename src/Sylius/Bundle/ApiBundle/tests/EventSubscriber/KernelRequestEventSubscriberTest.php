@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\EventSubscriber;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\EventSubscriber\KernelRequestEventSubscriber;
 use Symfony\Component\HttpFoundation\Request;
@@ -39,8 +40,8 @@ final class KernelRequestEventSubscriberTest extends TestCase
         $eventMock = $this->createMock(RequestEvent::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        /** @var HttpKernelInterface|Stub $kernelMock */
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $eventMock->method('getRequest')->willReturn($requestMock);
 
@@ -59,8 +60,8 @@ final class KernelRequestEventSubscriberTest extends TestCase
         $eventMock = $this->createMock(RequestEvent::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        /** @var HttpKernelInterface|Stub $kernelMock */
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $this->kernelRequestEventSubscriber = new KernelRequestEventSubscriber(false, '/api/v2');
 
@@ -83,8 +84,8 @@ final class KernelRequestEventSubscriberTest extends TestCase
         $eventMock = $this->createMock(RequestEvent::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        /** @var HttpKernelInterface|Stub $kernelMock */
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $this->kernelRequestEventSubscriber = new KernelRequestEventSubscriber(false, '/api/v2');
 
@@ -107,8 +108,8 @@ final class KernelRequestEventSubscriberTest extends TestCase
         $eventMock = $this->createMock(RequestEvent::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        /** @var HttpKernelInterface|Stub $kernelMock */
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $this->kernelRequestEventSubscriber = new KernelRequestEventSubscriber(false, '/api/v2');
 

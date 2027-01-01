@@ -17,6 +17,7 @@ use Knp\Menu\FactoryInterface;
 use Knp\Menu\ItemInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Abstraction\StateMachine\StateMachineInterface;
 use Sylius\Bundle\AdminBundle\Event\OrderShowMenuBuilderEvent;
@@ -26,22 +27,22 @@ use Sylius\Component\Core\Model\OrderInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class OrderShowMenuBuilderEventTest extends TestCase
 {
-    private FactoryInterface&MockObject $factory;
+    private FactoryInterface&Stub $factory;
 
-    private ItemInterface&MockObject $menu;
+    private ItemInterface&Stub $menu;
 
-    private MockObject&OrderInterface $order;
+    private Stub&OrderInterface $order;
 
-    private MockObject&StateMachineInterface $stateMachine;
+    private Stub&StateMachineInterface $stateMachine;
 
     private OrderShowMenuBuilderEvent $event;
 
     protected function setUp(): void
     {
-        $this->factory = $this->createMock(FactoryInterface::class);
-        $this->menu = $this->createMock(ItemInterface::class);
-        $this->order = $this->createMock(OrderInterface::class);
-        $this->stateMachine = $this->createMock(StateMachineInterface::class);
+        $this->factory = $this->createStub(FactoryInterface::class);
+        $this->menu = $this->createStub(ItemInterface::class);
+        $this->order = $this->createStub(OrderInterface::class);
+        $this->stateMachine = $this->createStub(StateMachineInterface::class);
 
         $this->event = new OrderShowMenuBuilderEvent(
             $this->factory,

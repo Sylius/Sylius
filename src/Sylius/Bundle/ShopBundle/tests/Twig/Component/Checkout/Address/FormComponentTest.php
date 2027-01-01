@@ -41,12 +41,12 @@ final class FormComponentTest extends TestCase
         $this->addressRepository = $this->createMock(AddressRepositoryInterface::class);
 
         $this->formComponent = new FormComponent(
-            $this->createMock(OrderRepositoryInterface::class),
-            $this->createMock(FormFactoryInterface::class),
+            $this->createStub(OrderRepositoryInterface::class),
+            $this->createStub(FormFactoryInterface::class),
             OrderInterface::class,
             'form_type',
             $this->customerContext,
-            $this->createMock(UserRepositoryInterface::class),
+            $this->createStub(UserRepositoryInterface::class),
             $this->addressRepository,
             [new DefaultAddressFormValuesModifier()],
         );
@@ -102,12 +102,12 @@ final class FormComponentTest extends TestCase
         $this->customerContext->method('getCustomer')->willReturn($this->createCustomer($address));
 
         $formComponent = new FormComponent(
-            $this->createMock(OrderRepositoryInterface::class),
-            $this->createMock(FormFactoryInterface::class),
+            $this->createStub(OrderRepositoryInterface::class),
+            $this->createStub(FormFactoryInterface::class),
             OrderInterface::class,
             'form_type',
             $this->customerContext,
-            $this->createMock(UserRepositoryInterface::class),
+            $this->createStub(UserRepositoryInterface::class),
             null,
             [new DefaultAddressFormValuesModifier()],
         );

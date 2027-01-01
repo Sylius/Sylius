@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\UserBundle\Authentication;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\UserBundle\Authentication\AuthenticationSuccessHandler;
 use Sylius\Component\User\Model\UserInterface;
@@ -26,13 +27,13 @@ use Symfony\Component\Security\Http\HttpUtils;
 #[AllowMockObjectsWithoutExpectations]
 final class AuthenticationSuccessHandlerTest extends TestCase
 {
-    private HttpUtils&MockObject $httpUtils;
+    private HttpUtils&Stub $httpUtils;
 
     private AuthenticationSuccessHandler $authenticationSuccessHandler;
 
     protected function setUp(): void
     {
-        $this->httpUtils = $this->createMock(HttpUtils::class);
+        $this->httpUtils = $this->createStub(HttpUtils::class);
 
         $this->authenticationSuccessHandler = new AuthenticationSuccessHandler($this->httpUtils);
     }

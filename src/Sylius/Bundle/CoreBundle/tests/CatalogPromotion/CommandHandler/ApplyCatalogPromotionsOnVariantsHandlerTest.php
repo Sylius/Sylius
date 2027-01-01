@@ -55,8 +55,8 @@ final class ApplyCatalogPromotionsOnVariantsHandlerTest extends TestCase
     {
         $variantCodes = ['FIRST_VARIANT', 'SECOND_VARIANT'];
 
-        $firstPromotion = $this->createMock(CatalogPromotionInterface::class);
-        $secondPromotion = $this->createMock(CatalogPromotionInterface::class);
+        $firstPromotion = $this->createStub(CatalogPromotionInterface::class);
+        $secondPromotion = $this->createStub(CatalogPromotionInterface::class);
 
         $firstVariant = $this->createMock(ProductVariantInterface::class);
         $secondVariant = $this->createMock(ProductVariantInterface::class);

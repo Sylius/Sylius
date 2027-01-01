@@ -61,8 +61,8 @@ final class ProductTaxonAutocompleteChoiceTypeTest extends TypeTestCase
     #[Test]
     public function it_creates_new_product_taxons_based_on_given_product_and_passed_taxon_codes(): void
     {
-        $taxon = $this->createMock(TaxonInterface::class);
-        $product = $this->createMock(ProductInterface::class);
+        $taxon = $this->createStub(TaxonInterface::class);
+        $product = $this->createStub(ProductInterface::class);
 
         /** @var TaxonRepositoryInterface&MockObject $taxonRepository */
         $taxonRepository = $this->createMock(TaxonRepositoryInterface::class);
@@ -91,8 +91,8 @@ final class ProductTaxonAutocompleteChoiceTypeTest extends TypeTestCase
     #[Test]
     public function it_returns_existing_product_taxons_based_on_given_product_and_passed_taxon_codes(): void
     {
-        $taxon = $this->createMock(TaxonInterface::class);
-        $product = $this->createMock(ProductInterface::class);
+        $taxon = $this->createStub(TaxonInterface::class);
+        $product = $this->createStub(ProductInterface::class);
         $productTaxon = $this->createMock(ProductTaxonInterface::class);
 
         /** @var TaxonRepositoryInterface&MockObject $taxonRepository */
@@ -119,7 +119,7 @@ final class ProductTaxonAutocompleteChoiceTypeTest extends TypeTestCase
     public function it_returns_new_product_taxon_based_on_given_product_and_passed_taxon_code(): void
     {
         $taxon = $this->createMock(TaxonInterface::class);
-        $product = $this->createMock(ProductInterface::class);
+        $product = $this->createStub(ProductInterface::class);
 
         /** @var TaxonRepositoryInterface&MockObject $taxonRepository */
         $taxonRepository = $this->createMock(TaxonRepositoryInterface::class);
@@ -146,7 +146,7 @@ final class ProductTaxonAutocompleteChoiceTypeTest extends TypeTestCase
     public function it_returns_existing_product_taxon_based_on_given_product_and_passed_taxon_code(): void
     {
         $taxon = $this->createMock(TaxonInterface::class);
-        $product = $this->createMock(ProductInterface::class);
+        $product = $this->createStub(ProductInterface::class);
         $productTaxon = $this->createMock(ProductTaxonInterface::class);
 
         /** @var TaxonRepositoryInterface&MockObject $taxonRepository */

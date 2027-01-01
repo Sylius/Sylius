@@ -79,7 +79,7 @@ final class OrderAdjustmentsVoterTest extends TestCase
     public function testVotesGrantedWhenOrderUserMatchesTokenUser(): void
     {
         $tokenMock = $this->createMock(TokenInterface::class);
-        $adjustmentMock = $this->createMock(AdjustmentInterface::class);
+        $adjustmentMock = $this->createStub(AdjustmentInterface::class);
         $orderMock = $this->createMock(OrderInterface::class);
         $user = new ShopUser();
         $collection = new ArrayCollection([$adjustmentMock]);
@@ -107,7 +107,7 @@ final class OrderAdjustmentsVoterTest extends TestCase
     public function testVotesDeniedWhenOrderUserDoesNotMatchTokenUser(): void
     {
         $tokenMock = $this->createMock(TokenInterface::class);
-        $adjustmentMock = $this->createMock(AdjustmentInterface::class);
+        $adjustmentMock = $this->createStub(AdjustmentInterface::class);
         $orderMock = $this->createMock(OrderInterface::class);
         $tokenUser = new ShopUser();
         $orderUser = new ShopUser();
@@ -136,7 +136,7 @@ final class OrderAdjustmentsVoterTest extends TestCase
     public function testVotesGrantedWhenBothOrderAndTokenHaveNoUser(): void
     {
         $tokenMock = $this->createMock(TokenInterface::class);
-        $adjustmentMock = $this->createMock(AdjustmentInterface::class);
+        $adjustmentMock = $this->createStub(AdjustmentInterface::class);
         $orderMock = $this->createMock(OrderInterface::class);
         $collection = new ArrayCollection([$adjustmentMock]);
 

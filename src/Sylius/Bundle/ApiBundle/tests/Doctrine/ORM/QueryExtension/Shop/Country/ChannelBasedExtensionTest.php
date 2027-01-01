@@ -91,7 +91,7 @@ final class ChannelBasedExtensionTest extends TestCase
         $queryBuilder = $this->createMock(QueryBuilder::class);
         $queryNameGenerator = $this->createMock(QueryNameGeneratorInterface::class);
         $channel = $this->createMock(ChannelInterface::class);
-        $country = $this->createMock(CountryInterface::class);
+        $country = $this->createStub(CountryInterface::class);
 
         $countries = new ArrayCollection([$country]);
 

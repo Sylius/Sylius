@@ -47,9 +47,9 @@ final class ApplyLowestPriceOnChannelPricingsHandlerTest extends TestCase
 
     public function testAppliesLowestPriceBeforeDiscountOnAllGivenChannelPricings(): void
     {
-        $first = $this->createMock(ChannelPricingInterface::class);
-        $second = $this->createMock(ChannelPricingInterface::class);
-        $third = $this->createMock(ChannelPricingInterface::class);
+        $first = $this->createStub(ChannelPricingInterface::class);
+        $second = $this->createStub(ChannelPricingInterface::class);
+        $third = $this->createStub(ChannelPricingInterface::class);
 
         $this->channelPricingRepository
             ->expects($this->once())

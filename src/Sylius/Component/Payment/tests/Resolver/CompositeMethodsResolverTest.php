@@ -52,7 +52,7 @@ final class CompositeMethodsResolverTest extends TestCase
 
     public function testUsesRegistryToProvidePaymentMethodsForPayment(): void
     {
-        $paymentMethodMock = $this->createMock(PaymentMethodInterface::class);
+        $paymentMethodMock = $this->createStub(PaymentMethodInterface::class);
 
         $this->resolversRegistry
             ->expects($this->once())

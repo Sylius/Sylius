@@ -72,7 +72,7 @@ final class DefaultProductVariantResolverTest extends TestCase
     public function testReturnsFirstVariantIfProductVariantRepositoryIsInitialized(): void
     {
         $product = $this->createMock(ProductInterface::class);
-        $productVariant = $this->createMock(ProductVariantInterface::class);
+        $productVariant = $this->createStub(ProductVariantInterface::class);
 
         $product->expects($this->once())->method('getId')->willReturn(1);
         $this->productVariantRepository->expects($this->once())->method('findBy')->with([

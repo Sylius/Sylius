@@ -41,8 +41,8 @@ final class TaxonsToCodesTransformerTest extends TestCase
 
     public function testTransformsArrayOfTaxonsCodesToTaxonsCollection(): void
     {
-        $bows = $this->createMock(TaxonInterface::class);
-        $swords = $this->createMock(TaxonInterface::class);
+        $bows = $this->createStub(TaxonInterface::class);
+        $swords = $this->createStub(TaxonInterface::class);
 
         $this->taxonRepository
             ->expects($this->once())
@@ -58,7 +58,7 @@ final class TaxonsToCodesTransformerTest extends TestCase
 
     public function testTransformsOnlyExistingTaxons(): void
     {
-        $bows = $this->createMock(TaxonInterface::class);
+        $bows = $this->createStub(TaxonInterface::class);
 
         $this->taxonRepository
             ->expects($this->once())

@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\OrderBundle\Form\DataMapper;
 use ArrayIterator;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\OrderBundle\Form\DataMapper\OrderItemQuantityDataMapper;
 use Sylius\Component\Order\Model\OrderItemInterface;
@@ -49,8 +50,8 @@ final class OrderItemQuantityDataMapperTest extends TestCase
 
     public function testUsesAPropertyPathDataMapperWhileMappingDataToForms(): void
     {
-        /** @var FormInterface&MockObject $form */
-        $form = $this->createMock(FormInterface::class);
+        /** @var FormInterface&Stub $form */
+        $form = $this->createStub(FormInterface::class);
         /** @var OrderItemInterface&MockObject $orderItem */
         $orderItem = $this->createMock(OrderItemInterface::class);
 

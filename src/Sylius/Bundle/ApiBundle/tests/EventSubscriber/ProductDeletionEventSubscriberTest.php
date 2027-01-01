@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\EventSubscriber;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\EventSubscriber\ProductDeletionEventSubscriber;
 use Sylius\Component\Core\Exception\ResourceDeleteException;
@@ -44,8 +45,8 @@ final class ProductDeletionEventSubscriberTest extends TestCase
         $productMock = $this->createMock(ProductInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        /** @var HttpKernelInterface|Stub $kernelMock */
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $requestMock->expects(self::once())->method('getMethod')->willReturn(Request::METHOD_POST);
 
@@ -68,8 +69,8 @@ final class ProductDeletionEventSubscriberTest extends TestCase
         $productMock = $this->createMock(ProductInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        /** @var HttpKernelInterface|Stub $kernelMock */
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $requestMock->expects(self::once())
             ->method('getMethod')
@@ -98,8 +99,8 @@ final class ProductDeletionEventSubscriberTest extends TestCase
         $productMock = $this->createMock(ProductInterface::class);
         /** @var Request|MockObject $requestMock */
         $requestMock = $this->createMock(Request::class);
-        /** @var HttpKernelInterface|MockObject $kernelMock */
-        $kernelMock = $this->createMock(HttpKernelInterface::class);
+        /** @var HttpKernelInterface|Stub $kernelMock */
+        $kernelMock = $this->createStub(HttpKernelInterface::class);
 
         $requestMock->expects(self::once())->method('getMethod')->willReturn(Request::METHOD_DELETE);
 

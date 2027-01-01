@@ -36,7 +36,7 @@ final class ResolveOrderStateListenerTest extends TestCase
 
     public function testThrowsAnExceptionOnNonSupportedSubject(): void
     {
-        $callback = $this->createMock(stdClass::class);
+        $callback = $this->createStub(stdClass::class);
         $event = new CompletedEvent($callback, new Marking());
 
         $this->expectException(\InvalidArgumentException::class);

@@ -32,7 +32,7 @@ final class PaymentMethodChangeEventListenerTest extends TestCase
     {
         $paymentRequestCanceller = $this->createMock(PaymentRequestCancellerInterface::class);
         $payment = $this->createMock(PaymentInterface::class);
-        $oldMethod = $this->createMock(PaymentMethodInterface::class);
+        $oldMethod = $this->createStub(PaymentMethodInterface::class);
         $newMethod = $this->createMock(PaymentMethodInterface::class);
         $entityManager = $this->createMock(EntityManagerInterface::class);
         $unitOfWork = $this->createMock(UnitOfWork::class);
@@ -67,7 +67,7 @@ final class PaymentMethodChangeEventListenerTest extends TestCase
     {
         $paymentRequestCanceller = $this->createMock(PaymentRequestCancellerInterface::class);
         $nonPaymentEntity = new \stdClass();
-        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager = $this->createStub(EntityManagerInterface::class);
 
         $args = new PostUpdateEventArgs($nonPaymentEntity, $entityManager);
 
@@ -111,7 +111,7 @@ final class PaymentMethodChangeEventListenerTest extends TestCase
     {
         $paymentRequestCanceller = $this->createMock(PaymentRequestCancellerInterface::class);
         $payment = $this->createMock(PaymentInterface::class);
-        $oldMethod = $this->createMock(PaymentMethodInterface::class);
+        $oldMethod = $this->createStub(PaymentMethodInterface::class);
         $entityManager = $this->createMock(EntityManagerInterface::class);
         $unitOfWork = $this->createMock(UnitOfWork::class);
 

@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Checkout\UpdateCart;
 use Sylius\Bundle\ApiBundle\Exception\ChannelNotFoundException;
@@ -67,10 +68,10 @@ final class OrderAddressRequirementValidatorTest extends TestCase
 
     public function testDoesNothingIfBillingAndShippingAddressesAreNotProvided(): void
     {
-        /** @var OrderInterface|MockObject $orderMock */
-        $orderMock = $this->createMock(OrderInterface::class);
-        /** @var ChannelInterface|MockObject $channelMock */
-        $channelMock = $this->createMock(ChannelInterface::class);
+        /** @var OrderInterface|Stub $orderMock */
+        $orderMock = $this->createStub(OrderInterface::class);
+        /** @var ChannelInterface|Stub $channelMock */
+        $channelMock = $this->createStub(ChannelInterface::class);
         $updateCart = new UpdateCart('token');
         $this->orderAddressRequirementValidator->validate($updateCart, new OrderAddressRequirement());
         $this->context->expects(self::never())->method('addViolation')->with(self::MESSAGE, ['%addressName%' => 'billingAddress']);
@@ -79,8 +80,8 @@ final class OrderAddressRequirementValidatorTest extends TestCase
 
     public function testThrowsAnExceptionIfOrderIsNotFound(): void
     {
-        /** @var AddressInterface|MockObject $billingAddressMock */
-        $billingAddressMock = $this->createMock(AddressInterface::class);
+        /** @var AddressInterface|Stub $billingAddressMock */
+        $billingAddressMock = $this->createStub(AddressInterface::class);
         $this->orderRepository->expects(self::once())->method('findCartByTokenValue')->with('TOKEN')->willReturn(null);
         $updateCart = new UpdateCart(billingAddress: $billingAddressMock, orderTokenValue: 'TOKEN');
         self::expectException(ChannelNotFoundException::class);
@@ -91,8 +92,8 @@ final class OrderAddressRequirementValidatorTest extends TestCase
     {
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
-        /** @var AddressInterface|MockObject $billingAddressMock */
-        $billingAddressMock = $this->createMock(AddressInterface::class);
+        /** @var AddressInterface|Stub $billingAddressMock */
+        $billingAddressMock = $this->createStub(AddressInterface::class);
         $this->orderRepository->expects(self::once())->method('findCartByTokenValue')->with('TOKEN')->willReturn($orderMock);
         $orderMock->expects(self::once())->method('getChannel')->willReturn(null);
         $updateCart = new UpdateCart(billingAddress: $billingAddressMock, orderTokenValue: 'TOKEN');
@@ -106,8 +107,8 @@ final class OrderAddressRequirementValidatorTest extends TestCase
         $orderMock = $this->createMock(OrderInterface::class);
         /** @var ChannelInterface|MockObject $channelMock */
         $channelMock = $this->createMock(ChannelInterface::class);
-        /** @var AddressInterface|MockObject $shippingAddressMock */
-        $shippingAddressMock = $this->createMock(AddressInterface::class);
+        /** @var AddressInterface|Stub $shippingAddressMock */
+        $shippingAddressMock = $this->createStub(AddressInterface::class);
         $this->orderRepository->expects(self::once())->method('findCartByTokenValue')->with('TOKEN')->willReturn($orderMock);
         $orderMock->expects(self::once())->method('getChannel')->willReturn($channelMock);
         $channelMock->expects(self::once())->method('isShippingAddressInCheckoutRequired')->willReturn(true);
@@ -122,8 +123,8 @@ final class OrderAddressRequirementValidatorTest extends TestCase
         $orderMock = $this->createMock(OrderInterface::class);
         /** @var ChannelInterface|MockObject $channelMock */
         $channelMock = $this->createMock(ChannelInterface::class);
-        /** @var AddressInterface|MockObject $billingAddressMock */
-        $billingAddressMock = $this->createMock(AddressInterface::class);
+        /** @var AddressInterface|Stub $billingAddressMock */
+        $billingAddressMock = $this->createStub(AddressInterface::class);
         $this->orderRepository->expects(self::once())->method('findCartByTokenValue')->with('TOKEN')->willReturn($orderMock);
         $orderMock->expects(self::once())->method('getChannel')->willReturn($channelMock);
         $channelMock->expects(self::once())->method('isShippingAddressInCheckoutRequired')->willReturn(false);
@@ -136,8 +137,8 @@ final class OrderAddressRequirementValidatorTest extends TestCase
     {
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
-        /** @var AddressInterface|MockObject $billingAddressMock */
-        $billingAddressMock = $this->createMock(AddressInterface::class);
+        /** @var AddressInterface|Stub $billingAddressMock */
+        $billingAddressMock = $this->createStub(AddressInterface::class);
         /** @var ChannelInterface|MockObject $channelMock */
         $channelMock = $this->createMock(ChannelInterface::class);
         $this->orderRepository->expects(self::once())->method('findCartByTokenValue')->with('TOKEN')->willReturn($orderMock);
@@ -152,8 +153,8 @@ final class OrderAddressRequirementValidatorTest extends TestCase
     {
         /** @var OrderInterface|MockObject $orderMock */
         $orderMock = $this->createMock(OrderInterface::class);
-        /** @var AddressInterface|MockObject $shippingAddressMock */
-        $shippingAddressMock = $this->createMock(AddressInterface::class);
+        /** @var AddressInterface|Stub $shippingAddressMock */
+        $shippingAddressMock = $this->createStub(AddressInterface::class);
         /** @var ChannelInterface|MockObject $channelMock */
         $channelMock = $this->createMock(ChannelInterface::class);
         $this->orderRepository->expects(self::once())->method('findCartByTokenValue')->with('TOKEN')->willReturn($orderMock);

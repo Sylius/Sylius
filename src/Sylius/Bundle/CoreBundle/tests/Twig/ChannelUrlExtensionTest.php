@@ -40,7 +40,7 @@ final class ChannelUrlExtensionTest extends TestCase
         $stack->push(Request::create('https://shop.example.com'));
         $channel = new Channel();
         $channel->setHostname('example.com');
-        $extension = new ChannelUrlExtension($this->createMock(ChannelContextInterface::class), new UrlHelper($stack));
+        $extension = new ChannelUrlExtension($this->createStub(ChannelContextInterface::class), new UrlHelper($stack));
 
         $url = $extension->generateChannelUrl('/en_US/cart/', $channel);
 
@@ -53,7 +53,7 @@ final class ChannelUrlExtensionTest extends TestCase
         $stack->push(Request::create('https://shop.example.com'));
         $channel = new Channel();
         $channel->setHostname('example.com');
-        $extension = new ChannelUrlExtension($this->createMock(ChannelContextInterface::class), new UrlHelper($stack), true);
+        $extension = new ChannelUrlExtension($this->createStub(ChannelContextInterface::class), new UrlHelper($stack), true);
 
         $url = $extension->generateChannelUrl('/en_US/cart/', $channel);
 
@@ -81,7 +81,7 @@ final class ChannelUrlExtensionTest extends TestCase
         Request::setTrustedHosts(['shop\.example\.com']);
         $stack = new RequestStack();
         $stack->push(Request::create('https://shop.example.com'));
-        $channelContext = $this->createMock(ChannelContextInterface::class);
+        $channelContext = $this->createStub(ChannelContextInterface::class);
         $extension = new ChannelUrlExtension($channelContext, new UrlHelper($stack), false, $stack);
 
         $url = $extension->generateChannelUrl('/en_US/cart/');
@@ -93,7 +93,7 @@ final class ChannelUrlExtensionTest extends TestCase
     {
         $stack = new RequestStack();
         $stack->push(Request::create('https://evil.example.com'));
-        $channelContext = $this->createMock(ChannelContextInterface::class);
+        $channelContext = $this->createStub(ChannelContextInterface::class);
         $extension = new ChannelUrlExtension($channelContext, new UrlHelper($stack), false, $stack);
 
         $url = $extension->generateChannelUrl('/en_US/cart/');
@@ -106,7 +106,7 @@ final class ChannelUrlExtensionTest extends TestCase
         Request::setTrustedHosts(['shop\.example\.com']);
         $stack = new RequestStack();
         $stack->push(Request::create('https://shop.example.com'));
-        $channelContext = $this->createMock(ChannelContextInterface::class);
+        $channelContext = $this->createStub(ChannelContextInterface::class);
         $extension = new ChannelUrlExtension($channelContext, new UrlHelper($stack));
 
         $url = $extension->generateChannelUrl('/en_US/cart/');
@@ -118,7 +118,7 @@ final class ChannelUrlExtensionTest extends TestCase
     {
         Request::setTrustedHosts(['shop\.example\.com']);
         $stack = new RequestStack();
-        $channelContext = $this->createMock(ChannelContextInterface::class);
+        $channelContext = $this->createStub(ChannelContextInterface::class);
         $extension = new ChannelUrlExtension($channelContext, new UrlHelper($stack), false, $stack);
 
         $url = $extension->generateChannelUrl('/en_US/cart/');

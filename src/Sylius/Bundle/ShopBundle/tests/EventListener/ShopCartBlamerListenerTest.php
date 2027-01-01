@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ShopBundle\EventListener;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionInterface;
 use Sylius\Bundle\CoreBundle\SectionResolver\SectionProviderInterface;
@@ -74,8 +75,8 @@ final class ShopCartBlamerListenerTest extends TestCase
         $order = $this->createMock(\Sylius\Component\Order\Model\OrderInterface::class);
         /** @var ShopUserInterface&MockObject $user */
         $user = $this->createMock(ShopUserInterface::class);
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var ShopSection&MockObject $shopSection */
@@ -117,8 +118,8 @@ final class ShopCartBlamerListenerTest extends TestCase
     {
         /** @var OrderInterface&MockObject $cart */
         $cart = $this->createMock(OrderInterface::class);
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var ShopUserInterface&MockObject $user */
@@ -142,8 +143,8 @@ final class ShopCartBlamerListenerTest extends TestCase
     {
         /** @var OrderInterface&MockObject $cart */
         $cart = $this->createMock(OrderInterface::class);
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var ShopUserInterface&MockObject $user */
@@ -166,8 +167,8 @@ final class ShopCartBlamerListenerTest extends TestCase
     {
         /** @var OrderInterface&MockObject $cart */
         $cart = $this->createMock(OrderInterface::class);
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var ShopSection&MockObject $shopSection */
@@ -199,8 +200,8 @@ final class ShopCartBlamerListenerTest extends TestCase
 
     public function testDoesNothingIfThereIsNoExistingCartOnInteractiveLogin(): void
     {
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var ShopUserInterface&MockObject $user */
@@ -231,8 +232,8 @@ final class ShopCartBlamerListenerTest extends TestCase
 
     public function testDoesNothingIfTheCurrentSectionIsNotShopOnInteractiveLogin(): void
     {
-        /** @var Request&MockObject $request */
-        $request = $this->createMock(Request::class);
+        /** @var Request&Stub $request */
+        $request = $this->createStub(Request::class);
         /** @var TokenInterface&MockObject $token */
         $token = $this->createMock(TokenInterface::class);
         /** @var SectionInterface&MockObject $section */

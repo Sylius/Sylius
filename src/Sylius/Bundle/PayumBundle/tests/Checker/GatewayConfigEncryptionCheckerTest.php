@@ -26,7 +26,7 @@ final class GatewayConfigEncryptionCheckerTest extends TestCase
     #[Test]
     public function it_cannot_encrypt_when_base_class_returns_false(): void
     {
-        $gatewayConfig = $this->createMock(GatewayConfigInterface::class);
+        $gatewayConfig = $this->createStub(GatewayConfigInterface::class);
         $decoratedChecker = $this->createMock(BaseGatewayConfigEncryptionCheckerInterface::class);
         $decoratedChecker->method('isEncryptionEnabled')->willReturn(false);
 

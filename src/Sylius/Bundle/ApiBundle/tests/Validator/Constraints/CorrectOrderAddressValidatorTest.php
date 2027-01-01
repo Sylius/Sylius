@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Checkout\CompleteOrder;
 use Sylius\Bundle\ApiBundle\Command\Checkout\UpdateCart;
@@ -115,8 +116,8 @@ final class CorrectOrderAddressValidatorTest extends TestCase
         $billingAddressMock = $this->createMock(AddressInterface::class);
         /** @var AddressInterface|MockObject $shippingAddressMock */
         $shippingAddressMock = $this->createMock(AddressInterface::class);
-        /** @var CountryInterface|MockObject $usaMock */
-        $usaMock = $this->createMock(CountryInterface::class);
+        /** @var CountryInterface|Stub $usaMock */
+        $usaMock = $this->createStub(CountryInterface::class);
 
         $this->correctOrderAddressValidator->initialize($executionContextMock);
 

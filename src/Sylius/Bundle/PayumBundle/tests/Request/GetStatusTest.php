@@ -17,6 +17,7 @@ use Payum\Core\Request\GetStatusInterface;
 use Payum\Core\Security\TokenInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\PayumBundle\Request\GetStatus;
 use Sylius\Component\Core\Model\PaymentInterface;
@@ -24,14 +25,14 @@ use Sylius\Component\Core\Model\PaymentInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class GetStatusTest extends TestCase
 {
-    private MockObject&TokenInterface $token;
+    private Stub&TokenInterface $token;
 
     private GetStatus $getStatus;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->token = $this->createMock(TokenInterface::class);
+        $this->token = $this->createStub(TokenInterface::class);
         $this->getStatus = new GetStatus($this->token);
     }
 

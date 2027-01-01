@@ -91,8 +91,8 @@ final class ProductImageVariantsBelongToOwnerValidatorTest extends TestCase
 
         $image = $this->createMock(ProductImageInterface::class);
         $product = $this->createMock(ProductInterface::class);
-        $variant1 = $this->createMock(ProductVariantInterface::class);
-        $variant2 = $this->createMock(ProductVariantInterface::class);
+        $variant1 = $this->createStub(ProductVariantInterface::class);
+        $variant2 = $this->createStub(ProductVariantInterface::class);
 
         $image->method('getOwner')->willReturn($product);
         $image->method('getProductVariants')->willReturn(new ArrayCollection([$variant1, $variant2]));

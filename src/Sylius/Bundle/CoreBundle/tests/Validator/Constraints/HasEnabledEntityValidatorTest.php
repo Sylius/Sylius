@@ -147,7 +147,7 @@ final class HasEnabledEntityValidatorTest extends TestCase
         $metadata = $this->createMock(ClassMetadata::class);
         $repository = $this->createMock(ObjectRepository::class);
         $entity = $this->createMock(ToggleableInterface::class);
-        $anotherEntity = $this->createMock(ToggleableInterface::class);
+        $anotherEntity = $this->createStub(ToggleableInterface::class);
         $constraint = new HasEnabledEntity();
         $constraint->enabledPath = 'enabled';
         $constraint->objectManager = 'custom';

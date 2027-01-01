@@ -41,8 +41,8 @@ final class ProductsToCodesTransformerTest extends TestCase
 
     public function testTransformsArrayOfProductsCodesToProductsCollection(): void
     {
-        $bow = $this->createMock(ProductInterface::class);
-        $sword = $this->createMock(ProductInterface::class);
+        $bow = $this->createStub(ProductInterface::class);
+        $sword = $this->createStub(ProductInterface::class);
 
         $this->productRepository
             ->expects($this->once())
@@ -59,7 +59,7 @@ final class ProductsToCodesTransformerTest extends TestCase
 
     public function testTransformsOnlyExistingProducts(): void
     {
-        $bow = $this->createMock(ProductInterface::class);
+        $bow = $this->createStub(ProductInterface::class);
 
         $this->productRepository
             ->expects($this->once())

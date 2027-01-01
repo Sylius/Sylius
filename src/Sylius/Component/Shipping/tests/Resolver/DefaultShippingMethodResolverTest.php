@@ -15,6 +15,7 @@ namespace Tests\Sylius\Component\Shipping\Resolver;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Shipping\Exception\UnresolvedDefaultShippingMethodException;
 use Sylius\Component\Shipping\Model\ShipmentInterface;
@@ -29,9 +30,9 @@ final class DefaultShippingMethodResolverTest extends TestCase
     /** @var ShippingMethodRepositoryInterface<ShippingMethodInterface>&MockObject */
     private MockObject&ShippingMethodRepositoryInterface $shippingMethodRepository;
 
-    private MockObject&ShippingMethodInterface $firstShippingMethod;
+    private Stub&ShippingMethodInterface $firstShippingMethod;
 
-    private MockObject&ShippingMethodInterface $secondShippingMethod;
+    private Stub&ShippingMethodInterface $secondShippingMethod;
 
     private MockObject&ShipmentInterface $shipment;
 
@@ -40,8 +41,8 @@ final class DefaultShippingMethodResolverTest extends TestCase
     protected function setUp(): void
     {
         $this->shippingMethodRepository = $this->createMock(ShippingMethodRepositoryInterface::class);
-        $this->firstShippingMethod = $this->createMock(ShippingMethodInterface::class);
-        $this->secondShippingMethod = $this->createMock(ShippingMethodInterface::class);
+        $this->firstShippingMethod = $this->createStub(ShippingMethodInterface::class);
+        $this->secondShippingMethod = $this->createStub(ShippingMethodInterface::class);
         $this->shipment = $this->createMock(ShipmentInterface::class);
         $this->resolver = new DefaultShippingMethodResolver($this->shippingMethodRepository);
     }

@@ -15,6 +15,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Command\Cart\AddItemToCart;
 use Sylius\Bundle\ApiBundle\Validator\Constraints\PlacedOrderCartItemsImmutable;
@@ -75,8 +76,8 @@ final class PlacedOrderCartItemsImmutableValidatorTest extends TestCase
 
     public function testDoesNothingIfCheckoutIsNotCompleted(): void
     {
-        /** @var OrderInterface|MockObject $orderMock */
-        $orderMock = $this->createMock(OrderInterface::class);
+        /** @var OrderInterface|Stub $orderMock */
+        $orderMock = $this->createStub(OrderInterface::class);
         /** @var ExecutionContextInterface|MockObject $executionContextMock */
         $executionContextMock = $this->createMock(ExecutionContextInterface::class);
         $this->placedOrderCartItemsImmutableValidator->initialize($executionContextMock);

@@ -48,9 +48,9 @@ final class ShippingMethodsResolverTest extends TestCase
     public function testShouldReturnAllMethodsEligibleForGivenSubject(): void
     {
         $shippingSubject = $this->createMock(ShippingSubjectInterface::class);
-        $method1 = $this->createMock(ShippingMethodInterface::class);
-        $method2 = $this->createMock(ShippingMethodInterface::class);
-        $method3 = $this->createMock(ShippingMethodInterface::class);
+        $method1 = $this->createStub(ShippingMethodInterface::class);
+        $method2 = $this->createStub(ShippingMethodInterface::class);
+        $method3 = $this->createStub(ShippingMethodInterface::class);
 
         $this->shippingMethodRepository->expects($this->once())->method('findEnabledWithRules')->willReturn([
             $method1,

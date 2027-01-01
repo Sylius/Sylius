@@ -15,6 +15,7 @@ namespace Tests\Sylius\Component\Core\Statistics\Registry;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Statistics\Provider\OrdersCount\OrdersCountProviderInterface;
 use Sylius\Component\Core\Statistics\Registry\OrdersCountProviderRegistry;
@@ -23,16 +24,16 @@ use Sylius\Component\Core\Statistics\Registry\OrdersCountProviderRegistryInterfa
 #[AllowMockObjectsWithoutExpectations]
 final class OrdersCountProviderRegistryTest extends TestCase
 {
-    private MockObject&OrdersCountProviderInterface $firstProvider;
+    private Stub&OrdersCountProviderInterface $firstProvider;
 
-    private MockObject&OrdersCountProviderInterface $secondProvider;
+    private Stub&OrdersCountProviderInterface $secondProvider;
 
     private OrdersCountProviderRegistryInterface $registry;
 
     protected function setUp(): void
     {
-        $this->firstProvider = $this->createMock(OrdersCountProviderInterface::class);
-        $this->secondProvider = $this->createMock(OrdersCountProviderInterface::class);
+        $this->firstProvider = $this->createStub(OrdersCountProviderInterface::class);
+        $this->secondProvider = $this->createStub(OrdersCountProviderInterface::class);
 
         $this->registry = new OrdersCountProviderRegistry(new \ArrayIterator([
             'first' => $this->firstProvider,

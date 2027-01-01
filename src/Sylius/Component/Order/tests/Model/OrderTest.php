@@ -297,8 +297,8 @@ final class OrderTest extends TestCase
 
     public function testReturnsAdjustmentsRecursively(): void
     {
-        $itemAdjustment1Mock = $this->createMock(AdjustmentInterface::class);
-        $itemAdjustment2Mock = $this->createMock(AdjustmentInterface::class);
+        $itemAdjustment1Mock = $this->createStub(AdjustmentInterface::class);
+        $itemAdjustment2Mock = $this->createStub(AdjustmentInterface::class);
 
         $this->item1->expects($this->once())->method('setOrder')->with($this->order);
         $this->item1->expects($this->once())->method('getTotal')->willReturn(100);

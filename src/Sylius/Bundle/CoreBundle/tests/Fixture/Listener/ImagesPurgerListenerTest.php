@@ -34,7 +34,7 @@ final class ImagesPurgerListenerTest extends TestCase
 
     public function testRemovesImagesBeforeFixtureSuite(): void
     {
-        $suite = $this->createMock(SuiteInterface::class);
+        $suite = $this->createStub(SuiteInterface::class);
 
         $this->filesystem->expects($this->once())->method('remove')->with('/media');
         $this->filesystem->expects($this->once())->method('mkdir')->with('/media');

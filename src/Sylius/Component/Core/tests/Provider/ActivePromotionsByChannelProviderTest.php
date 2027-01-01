@@ -15,6 +15,7 @@ namespace Tests\Sylius\Component\Core\Provider;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Core\Model\OrderInterface;
@@ -33,9 +34,9 @@ final class ActivePromotionsByChannelProviderTest extends TestCase
 
     private ChannelInterface&MockObject $channel;
 
-    private MockObject&PromotionInterface $firstPromotion;
+    private Stub&PromotionInterface $firstPromotion;
 
-    private MockObject&PromotionInterface $secondPromotion;
+    private Stub&PromotionInterface $secondPromotion;
 
     private MockObject&PromotionCouponInterface $coupon;
 
@@ -47,8 +48,8 @@ final class ActivePromotionsByChannelProviderTest extends TestCase
     {
         $this->promotionRepository = $this->createMock(PromotionRepositoryInterface::class);
         $this->channel = $this->createMock(ChannelInterface::class);
-        $this->firstPromotion = $this->createMock(PromotionInterface::class);
-        $this->secondPromotion = $this->createMock(PromotionInterface::class);
+        $this->firstPromotion = $this->createStub(PromotionInterface::class);
+        $this->secondPromotion = $this->createStub(PromotionInterface::class);
         $this->coupon = $this->createMock(PromotionCouponInterface::class);
         $this->subject = $this->createMock(OrderInterface::class);
         $this->provider = new ActivePromotionsByChannelProvider($this->promotionRepository);

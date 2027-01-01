@@ -38,7 +38,7 @@ final class MinimumPriceCriteriaTest extends TestCase
     public function testReturnsFalseIfChannelPriceIsAlreadyMinimum(): void
     {
         $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
-        $action = $this->createMock(CatalogPromotionActionInterface::class);
+        $action = $this->createStub(CatalogPromotionActionInterface::class);
         $channelPricing = $this->createMock(ChannelPricingInterface::class);
 
         $channelPricing->expects($this->once())->method('getPrice')->willReturn(300);
@@ -53,7 +53,7 @@ final class MinimumPriceCriteriaTest extends TestCase
     public function testReturnsTrueIfChannelPriceIsNotMinimum(): void
     {
         $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
-        $action = $this->createMock(CatalogPromotionActionInterface::class);
+        $action = $this->createStub(CatalogPromotionActionInterface::class);
         $channelPricing = $this->createMock(ChannelPricingInterface::class);
 
         $channelPricing->expects($this->once())->method('getPrice')->willReturn(300);
@@ -68,7 +68,7 @@ final class MinimumPriceCriteriaTest extends TestCase
     public function testThrowsExceptionIfChannelPricingIsNotProvided(): void
     {
         $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
-        $action = $this->createMock(CatalogPromotionActionInterface::class);
+        $action = $this->createStub(CatalogPromotionActionInterface::class);
 
         $this->expectException(InvalidArgumentException::class);
 
@@ -78,7 +78,7 @@ final class MinimumPriceCriteriaTest extends TestCase
     public function testThrowsExceptionIfChannelPricingIsNotInstanceOfChannelPricing(): void
     {
         $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
-        $action = $this->createMock(CatalogPromotionActionInterface::class);
+        $action = $this->createStub(CatalogPromotionActionInterface::class);
 
         $this->expectException(InvalidArgumentException::class);
 

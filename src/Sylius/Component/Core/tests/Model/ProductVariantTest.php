@@ -326,7 +326,7 @@ final class ProductVariantTest extends TestCase
 
     public function testShouldReturnChannelPricingAppliedPromotions(): void
     {
-        $catalogPromotion = $this->createMock(CatalogPromotionInterface::class);
+        $catalogPromotion = $this->createStub(CatalogPromotionInterface::class);
         $this->channel->expects($this->exactly(2))->method('getCode')->willReturn('WEB');
         $this->channelPricing->expects($this->once())->method('setProductVariant')->with($this->productVariant);
         $this->channelPricing->expects($this->once())->method('getChannelCode')->willReturn('WEB');

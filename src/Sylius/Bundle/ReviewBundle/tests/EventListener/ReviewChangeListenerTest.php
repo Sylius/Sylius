@@ -18,6 +18,7 @@ use Doctrine\ORM\Event\PreRemoveEventArgs;
 use Doctrine\Persistence\Event\LifecycleEventArgs;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ReviewBundle\EventListener\ReviewChangeListener;
 use Sylius\Bundle\ReviewBundle\Updater\ReviewableRatingUpdaterInterface;
@@ -64,8 +65,8 @@ final class ReviewChangeListenerTest extends TestCase
 
     public function testRemovesAReviewFromAReviewSubjectOnThePreRemoveEvent(): void
     {
-        /** @var EntityManagerInterface&MockObject $entityManager */
-        $entityManager = $this->createMock(EntityManagerInterface::class);
+        /** @var EntityManagerInterface&Stub $entityManager */
+        $entityManager = $this->createStub(EntityManagerInterface::class);
 
         $preRemoveEventArgs = new PreRemoveEventArgs($this->review, $entityManager);
 

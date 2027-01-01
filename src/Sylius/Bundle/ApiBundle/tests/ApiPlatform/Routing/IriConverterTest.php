@@ -19,6 +19,7 @@ use ApiPlatform\Metadata\ResourceClassResolverInterface;
 use ApiPlatform\Metadata\UrlGeneratorInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\ApiPlatform\Routing\IriConverter;
 use Sylius\Bundle\ApiBundle\Provider\PathPrefixProviderInterface;
@@ -36,7 +37,7 @@ final class IriConverterTest extends TestCase
 
     private MockObject&OperationResolverInterface $operationResolver;
 
-    private MockObject&RouterInterface $router;
+    private Stub&RouterInterface $router;
 
     private MockObject&ResourceClassResolverInterface $resourceClassResolver;
 
@@ -50,7 +51,7 @@ final class IriConverterTest extends TestCase
         $this->decoratedIriConverter = $this->createMock(IriConverterInterface::class);
         $this->pathPrefixProvider = $this->createMock(PathPrefixProviderInterface::class);
         $this->operationResolver = $this->createMock(OperationResolverInterface::class);
-        $this->router = $this->createMock(RouterInterface::class);
+        $this->router = $this->createStub(RouterInterface::class);
         $this->resourceClassResolver = $this->createMock(ResourceClassResolverInterface::class);
         $this->iriConverter = new IriConverter(
             $this->decoratedIriConverter,

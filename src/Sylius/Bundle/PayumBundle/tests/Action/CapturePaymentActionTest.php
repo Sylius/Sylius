@@ -19,6 +19,7 @@ use Payum\Core\GatewayInterface;
 use Payum\Core\Request\Capture;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\PayumBundle\Action\CapturePaymentAction;
 use Sylius\Bundle\PayumBundle\Provider\PaymentDescriptionProviderInterface;
@@ -28,7 +29,7 @@ use Sylius\Component\Core\Model\PaymentInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class CapturePaymentActionTest extends TestCase
 {
-    private MockObject&PaymentDescriptionProviderInterface $paymentDescriptionProvider;
+    private Stub&PaymentDescriptionProviderInterface $paymentDescriptionProvider;
 
     private CapturePaymentAction $capturePaymentAction;
 
@@ -37,7 +38,7 @@ final class CapturePaymentActionTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->paymentDescriptionProvider = $this->createMock(PaymentDescriptionProviderInterface::class);
+        $this->paymentDescriptionProvider = $this->createStub(PaymentDescriptionProviderInterface::class);
         $this->capturePaymentAction = new CapturePaymentAction($this->paymentDescriptionProvider);
         $this->capture = $this->createMock(Capture::class);
     }
