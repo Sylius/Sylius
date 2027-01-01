@@ -25,7 +25,7 @@ final class ChannelBasedPercentageDiscountConfigurationType extends AbstractType
     {
         $resolver->setDefaults([
             'entry_type' => PercentageDiscountConfigurationType::class,
-            'entry_options' => fn (ChannelInterface $channel) => [
+            'entry_options' => fn (ChannelInterface $channel): array => [
                 'label' => $channel->getName(),
             ],
         ]);

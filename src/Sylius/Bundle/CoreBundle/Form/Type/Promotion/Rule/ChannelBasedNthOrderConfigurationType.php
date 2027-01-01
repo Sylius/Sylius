@@ -24,7 +24,7 @@ final class ChannelBasedNthOrderConfigurationType extends AbstractType
     {
         $resolver->setDefaults([
             'entry_type' => NthOrderConfigurationType::class,
-            'entry_options' => fn (ChannelInterface $channel) => [
+            'entry_options' => fn (ChannelInterface $channel): array => [
                 'label' => $channel->getName(),
             ],
         ]);

@@ -196,8 +196,8 @@ final class SalesStatisticsProviderTest extends TestCase
             ->expects($this->once())
             ->method('get')
             ->with(
-                $this->callback(fn (string $key) => str_starts_with($key, 'sylius_sales_statistics.day.')),
-                $this->callback(fn (callable $callback) => true),
+                $this->callback(fn (string $key): bool => str_starts_with($key, 'sylius_sales_statistics.day.')),
+                $this->callback(fn (callable $callback): true => true),
             )
             ->willReturn([
                 ['period' => '2024-01-01', 'total' => 999],

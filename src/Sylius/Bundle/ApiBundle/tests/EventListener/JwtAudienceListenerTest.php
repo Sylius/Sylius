@@ -142,7 +142,7 @@ final class JwtAudienceListenerTest extends TestCase
 
         $this->firewallMap
             ->method('getFirewallConfig')
-            ->willReturnCallback(fn (Request $request) => new FirewallConfig(
+            ->willReturnCallback(fn (Request $request): FirewallConfig => new FirewallConfig(
                 $request === $apiRequest ? 'api_shop' : 'shop',
                 'security.user_checker',
             ))

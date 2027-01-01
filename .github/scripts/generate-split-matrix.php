@@ -66,6 +66,6 @@ if (is_dir($abstractionPath)) {
     }
 }
 
-usort($packages, fn ($a, $b) => $a['repository'] <=> $b['repository']);
+usort($packages, fn ($a, $b): int => $a['repository'] <=> $b['repository']);
 
 echo json_encode($packages, JSON_UNESCAPED_SLASHES);

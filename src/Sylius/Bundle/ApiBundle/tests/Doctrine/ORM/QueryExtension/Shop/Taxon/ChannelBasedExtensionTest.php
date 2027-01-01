@@ -97,7 +97,7 @@ final class ChannelBasedExtensionTest extends TestCase
         $menuTaxon->method('getCode')->willReturn('code');
         $this->queryNameGenerator->expects(self::exactly(2))
             ->method('generateParameterName')
-            ->with($this->callback(fn ($param) => $param === 'parentCode' || $param === 'enabled'))
+            ->with($this->callback(fn ($param): bool => $param === 'parentCode' || $param === 'enabled'))
             ->willReturnCallback(fn ($param) => $param);
         $this->queryBuilder->expects(self::once())
             ->method('getRootAliases')

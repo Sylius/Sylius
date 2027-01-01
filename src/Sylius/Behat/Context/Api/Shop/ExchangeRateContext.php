@@ -53,7 +53,7 @@ final readonly class ExchangeRateContext implements Context
     public function iShouldNotSeeSourceCurrencyToTargetCurrencyExchangeRate(string $sourceCurrency, string $targetCurrency): void
     {
         Assert::throws(
-            fn () => $this->getExchangeRateByTargetCurrency($sourceCurrency, $targetCurrency),
+            fn (): array => $this->getExchangeRateByTargetCurrency($sourceCurrency, $targetCurrency),
             \RuntimeException::class,
             sprintf('Cannot find %s/%s exchange rate.', $sourceCurrency, $targetCurrency),
         );

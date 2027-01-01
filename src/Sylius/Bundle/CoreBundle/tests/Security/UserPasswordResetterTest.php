@@ -60,7 +60,7 @@ final class UserPasswordResetterTest extends TestCase
 
         $user->expects($this->once())
             ->method('isPasswordRequestNonExpired')
-            ->with($this->callback(fn (\DateInterval $interval) => $interval->format('%d') === '5'))
+            ->with($this->callback(fn (\DateInterval $interval): bool => $interval->format('%d') === '5'))
             ->willReturn(true)
         ;
 
@@ -93,7 +93,7 @@ final class UserPasswordResetterTest extends TestCase
 
         $user->expects($this->once())
             ->method('isPasswordRequestNonExpired')
-            ->with($this->callback(fn (\DateInterval $interval) => $interval->format('%d') === '5'))
+            ->with($this->callback(fn (\DateInterval $interval): bool => $interval->format('%d') === '5'))
             ->willReturn(false)
         ;
 

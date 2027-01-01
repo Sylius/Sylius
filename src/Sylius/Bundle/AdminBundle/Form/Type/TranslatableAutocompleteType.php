@@ -48,8 +48,8 @@ final class TranslatableAutocompleteType extends AbstractType
         });
 
         $resolver->setAllowedTypes('entity_fields', ['array', 'null']);
-        $resolver->setNormalizer('entity_fields', fn (Options $options, ?array $entityFields) => array_map(
-            fn (string $field) => self::ENTITY_ALIAS . '.' . $field,
+        $resolver->setNormalizer('entity_fields', fn (Options $options, ?array $entityFields): array => array_map(
+            fn (string $field): string => self::ENTITY_ALIAS . '.' . $field,
             $entityFields ?? [],
         ));
 
@@ -57,8 +57,8 @@ final class TranslatableAutocompleteType extends AbstractType
             return $options['extra_options']['translation_fields'] ?? ['name'];
         });
         $resolver->setAllowedTypes('translation_fields', 'array');
-        $resolver->setNormalizer('translation_fields', fn (Options $options, array $translationFields) => array_map(
-            fn (string $field) => self::TRANSLATION_ALIAS . '.' . $field,
+        $resolver->setNormalizer('translation_fields', fn (Options $options, array $translationFields): array => array_map(
+            fn (string $field): string => self::TRANSLATION_ALIAS . '.' . $field,
             $translationFields,
         ));
 
@@ -68,7 +68,7 @@ final class TranslatableAutocompleteType extends AbstractType
         $resolver->setDefault('filter_query', null);
         $resolver->setNormalizer(
             'filter_query',
-            fn (Options $options, ?callable $filterQuery) => $this->normalizeFilterQuery($options, $filterQuery),
+            fn (Options $options, ?callable $filterQuery): callable => $this->normalizeFilterQuery($options, $filterQuery),
         );
     }
 

@@ -59,7 +59,7 @@ final class ZoneMatcher implements ZoneMatcherInterface
 
         return array_filter(
             $zonesWithParents,
-            fn (ZoneInterface $zone) => $zone->getScope() === $scope || $zone->getScope() === Scope::ALL,
+            fn (ZoneInterface $zone): bool => $zone->getScope() === $scope || $zone->getScope() === Scope::ALL,
         );
     }
 

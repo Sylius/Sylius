@@ -25,7 +25,7 @@ final class ChannelBasedCartQuantityConfigurationType extends AbstractType
     {
         $resolver->setDefaults([
             'entry_type' => CartQuantityConfigurationType::class,
-            'entry_options' => fn (ChannelInterface $channel) => [
+            'entry_options' => fn (ChannelInterface $channel): array => [
                 'label' => $channel->getName(),
             ],
         ]);

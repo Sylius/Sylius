@@ -75,7 +75,7 @@ final class CancelShipmentListenerTest extends TestCase
 
         $this->stateMachine
             ->method('can')
-            ->willReturnCallback(fn ($shipment) => in_array($shipment, [$shipment1, $shipment2], true))
+            ->willReturnCallback(fn ($shipment): bool => in_array($shipment, [$shipment1, $shipment2], true))
         ;
 
         $this->stateMachine

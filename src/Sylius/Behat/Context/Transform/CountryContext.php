@@ -50,7 +50,7 @@ final class CountryContext implements Context
     public function getCountriesByNames(string ...$countryNames): array
     {
         $countryCodes = $countryNames;
-        array_walk($countryCodes, fn (&$item) => $item = $this->countryNameConverter->convertToCode($item));
+        array_walk($countryCodes, fn (&$item): string => $item = $this->countryNameConverter->convertToCode($item));
 
         return $this->countryRepository->findBy(['code' => $countryCodes]);
     }

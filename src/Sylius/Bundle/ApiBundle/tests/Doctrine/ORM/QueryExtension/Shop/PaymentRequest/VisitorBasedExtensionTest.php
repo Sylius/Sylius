@@ -97,7 +97,7 @@ final class VisitorBasedExtensionTest extends TestCase
 
         $nameGenerator->expects($this->exactly(4))
             ->method('generateJoinAlias')
-            ->willReturnCallback(fn (string $alias) => $alias);
+            ->willReturnCallback(fn (string $alias): string => $alias);
 
         $nameGenerator->expects($this->once())
             ->method('generateParameterName')
@@ -140,7 +140,7 @@ final class VisitorBasedExtensionTest extends TestCase
 
         $expr->expects($this->exactly(2))
             ->method('isNull')
-            ->willReturnCallback(fn (string $arg) => $arg . ' IS NULL');
+            ->willReturnCallback(fn (string $arg): string => $arg . ' IS NULL');
 
         $expr->expects($this->once())
             ->method('isNotNull')

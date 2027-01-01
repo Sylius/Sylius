@@ -214,12 +214,12 @@ class DashboardPage extends SyliusPage implements DashboardPageInterface
     {
         sleep(1); // we need to sleep, as sometimes the check below is executed faster than the form sets the busy attribute
         $liveElement = $this->getElement('statistics_component');
-        $liveElement->waitFor(2500, fn () => !$liveElement->hasAttribute('busy'));
+        $liveElement->waitFor(2500, fn (): bool => !$liveElement->hasAttribute('busy'));
     }
 
     private function waitForElement(string $element): void
     {
         $liveElement = $this->getElement($element);
-        $liveElement->waitFor(2500, fn () => !$liveElement->hasAttribute('busy'));
+        $liveElement->waitFor(2500, fn (): bool => !$liveElement->hasAttribute('busy'));
     }
 }
