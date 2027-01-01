@@ -164,6 +164,47 @@ final class InForTaxonsScopeVariantCheckerTest extends TestCase
         $this->assertFalse($checker->inScope($scope, $variant));
     }
 
+    public function testSkipsTaxonsThatNoLongerExist(): void
+    {
+        $scope = $this->createMock(CatalogPromotionScopeInterface::class);
+        $variant = $this->createMock(ProductVariantInterface::class);
+        $product = $this->createMock(ProductInterface::class);
+        $taxon = $this->createMock(TaxonInterface::class);
+
+        $this->taxonRepository
+            ->method('findOneBy')
+            ->willReturnCallback(fn (array $criteria) => 'EXISTING_TAXON' === $criteria['code'] ? $taxon : null)
+        ;
+        $this->taxonTreeRepository->method('children')->with($taxon)->willReturn([]);
+
+        $scope->method('getConfiguration')->willReturn(['taxons' => ['DELETED_TAXON', 'EXISTING_TAXON']]);
+
+        $variant->method('getProduct')->willReturn($product);
+        $product->method('getTaxons')->willReturn(new ArrayCollection([$taxon]));
+        $taxon->method('getCode')->willReturn('EXISTING_TAXON');
+
+        $this->assertTrue($this->inForTaxonsScopeVariantChecker->inScope($scope, $variant));
+    }
+
+    public function testReturnsFalseIfNoneOfTheConfiguredTaxonsExists(): void
+    {
+        $scope = $this->createMock(CatalogPromotionScopeInterface::class);
+        $variant = $this->createMock(ProductVariantInterface::class);
+        $product = $this->createMock(ProductInterface::class);
+        $taxon = $this->createMock(TaxonInterface::class);
+
+        $this->taxonRepository->method('findOneBy')->with(['code' => 'DELETED_TAXON'])->willReturn(null);
+        $this->taxonTreeRepository->expects($this->never())->method('children');
+
+        $scope->method('getConfiguration')->willReturn(['taxons' => ['DELETED_TAXON']]);
+
+        $variant->method('getProduct')->willReturn($product);
+        $product->method('getTaxons')->willReturn(new ArrayCollection([$taxon]));
+        $taxon->method('getCode')->willReturn('OTHER_TAXON');
+
+        $this->assertFalse($this->inForTaxonsScopeVariantChecker->inScope($scope, $variant));
+    }
+
     public function testThrowsExceptionIfScopeDoesNotContainsProductConfiguration(): void
     {
         $scope = $this->createMock(CatalogPromotionScopeInterface::class);

@@ -41,9 +41,11 @@ final class InForTaxonsScopeVariantChecker implements VariantInScopeCheckerInter
 
         $promotionTaxons = $configuration['taxons'];
         foreach ($scope->getConfiguration()['taxons'] as $taxonCode) {
-            /** @var TaxonInterface $taxon */
+            /** @var TaxonInterface|null $taxon */
             $taxon = $this->taxonRepository->findOneBy(['code' => $taxonCode]);
-            Assert::notNull($taxon, sprintf('Taxon with code "%s" does not exist', $taxonCode));
+            if (null === $taxon) {
+                continue;
+            }
 
             $promotionTaxons = array_merge($promotionTaxons, $this->getTaxonChildrenCodes($taxon));
         }
