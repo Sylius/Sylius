@@ -86,7 +86,7 @@ final class PaymentWorkflowTest extends KernelTestCase
         $cancelListeners = $dispatcher->getListeners('workflow.sylius_payment.completed.cancel');
 
         $listenerClasses = array_map(
-            static fn (mixed $listener): string => is_array($listener) ? get_class($listener[0]) : get_class($listener),
+            static fn (mixed $listener): string => is_array($listener) ? $listener[0]::class : $listener::class,
             $cancelListeners,
         );
 
@@ -107,7 +107,7 @@ final class PaymentWorkflowTest extends KernelTestCase
         $failListeners = $dispatcher->getListeners('workflow.sylius_payment.completed.fail');
 
         $listenerClasses = array_map(
-            static fn (mixed $listener): string => is_array($listener) ? get_class($listener[0]) : get_class($listener),
+            static fn (mixed $listener): string => is_array($listener) ? $listener[0]::class : $listener::class,
             $failListeners,
         );
 
