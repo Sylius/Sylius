@@ -16,6 +16,7 @@ namespace Tests\Sylius\Bundle\ApiBundle\Mapper;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\ApiBundle\Mapper\AddressMapper;
+use Sylius\Component\Core\Model\Address;
 use Sylius\Component\Core\Model\AddressInterface;
 
 final class AddressMapperTest extends TestCase
@@ -66,6 +67,7 @@ final class AddressMapperTest extends TestCase
         /** @var AddressInterface|MockObject $targetAddressMock */
         $targetAddressMock = $this->createMock(AddressInterface::class);
 
+        $currentAddressMock->method('getCountryCode')->willReturn('US');
         $targetAddressMock->expects(self::once())->method('getFirstName')->willReturn('John');
         $targetAddressMock->expects(self::once())->method('getLastName')->willReturn('Doe');
         $targetAddressMock->expects(self::once())->method('getCompany')->willReturn('CocaCola');
@@ -119,5 +121,22 @@ final class AddressMapperTest extends TestCase
         $currentAddressMock->expects(self::once())->method('setProvinceName')->with('East');
 
         self::assertSame($currentAddressMock, $this->addressMapper->mapExisting($currentAddressMock, $targetAddressMock));
+    }
+
+    public function testClearsTheProvinceIfTheCountryChangesAndTheNewAddressHasNoProvince(): void
+    {
+        $currentAddress = new Address();
+        $currentAddress->setCountryCode('US');
+        $currentAddress->setProvinceCode('US-AZ');
+        $currentAddress->setProvinceName('Arizona');
+
+        $targetAddress = new Address();
+        $targetAddress->setCountryCode('DE');
+
+        $this->addressMapper->mapExisting($currentAddress, $targetAddress);
+
+        self::assertSame('DE', $currentAddress->getCountryCode());
+        self::assertNull($currentAddress->getProvinceCode());
+        self::assertNull($currentAddress->getProvinceName());
     }
 }

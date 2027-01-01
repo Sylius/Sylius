@@ -618,6 +618,48 @@ final class CartTest extends JsonApiTestCase
     }
 
     #[Test]
+    public function it_clears_the_province_when_the_country_of_an_address_changes(): void
+    {
+        $this->setUpDefaultPutHeaders();
+
+        $this->loadFixturesFromFiles([
+            'channel/channel.yaml',
+            'cart.yaml',
+            'country.yaml',
+            'shipping_method.yaml',
+            'payment_method.yaml',
+        ]);
+
+        $tokenValue = $this->pickUpCart();
+        $this->addItemToCart('MUG_BLUE', 3, $tokenValue);
+
+        $address = [
+            'firstName' => 'Jane',
+            'lastName' => 'Doe',
+            'city' => 'Cheyenne',
+            'street' => 'Top secret',
+            'postcode' => '82001',
+        ];
+
+        $this->requestPut(
+            uri: sprintf('/api/v2/shop/orders/%s', $tokenValue),
+            body: ['email' => 'jane@email.com', 'billingAddress' => $address + ['countryCode' => 'US', 'provinceCode' => 'US-WY']],
+        );
+        $order = json_decode($this->client->getResponse()->getContent(), true);
+        $this->assertSame('US-WY', $order['billingAddress']['provinceCode']);
+        $this->assertSame('US-WY', $order['shippingAddress']['provinceCode']);
+
+        $this->requestPut(
+            uri: sprintf('/api/v2/shop/orders/%s', $tokenValue),
+            body: ['email' => 'jane@email.com', 'billingAddress' => $address + ['countryCode' => 'DE']],
+        );
+        $order = json_decode($this->client->getResponse()->getContent(), true);
+        $this->assertSame('DE', $order['billingAddress']['countryCode']);
+        $this->assertNull($order['billingAddress']['provinceCode']);
+        $this->assertNull($order['shippingAddress']['provinceCode']);
+    }
+
+    #[Test]
     public function it_does_not_allow_to_change_email_as_a_shop_user(): void
     {
         $this->setUpDefaultPutHeaders();
