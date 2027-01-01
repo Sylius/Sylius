@@ -59,3 +59,7 @@
         }
     }
 }
+
+:active > [data-loading] > .sylius-shop-loader {
+    pointer-events: none;
+}
