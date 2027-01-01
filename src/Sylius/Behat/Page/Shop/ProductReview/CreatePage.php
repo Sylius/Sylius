@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Behat\Page\Shop\ProductReview;
 
+use Behat\Mink\Driver\PantherDriver;
+use Facebook\WebDriver\WebDriverBy;
 use Sylius\Behat\Page\Shop\Page;
 use Sylius\Behat\Service\DriverHelper;
 use Webmozart\Assert\Assert;
@@ -54,6 +56,23 @@ class CreatePage extends Page implements CreatePageInterface
         $this->getElement('add')->press();
 
         DriverHelper::waitForPageToLoad($this->getSession());
+    }
+
+    public function submitReviewRightAfterTypingAuthor(string $author): void
+    {
+        $driver = $this->getDriver();
+        Assert::isInstanceOf($driver, PantherDriver::class);
+
+        $this->waitForElementUpdate('author');
+        $webDriver = $driver->getClient()->getWebDriver();
+        $webDriver->findElement(WebDriverBy::cssSelector('[data-test-author-email]'))->sendKeys($author);
+
+        $button = $webDriver->findElement(WebDriverBy::cssSelector('[data-test-add]'));
+        $webDriver->getMouse()->mouseDown($button->getCoordinates());
+        usleep(20000);
+        $webDriver->getMouse()->mouseUp();
+
+        DriverHelper::waitForElement($this->getSession(), '[data-test-sylius-flash-message]');
     }
 
     public function getRateValidationMessage(): string

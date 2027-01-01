@@ -27,6 +27,8 @@ interface CreatePageInterface extends PageInterface
 
     public function submitReview(): void;
 
+    public function submitReviewRightAfterTypingAuthor(string $author): void;
+
     public function getRateValidationMessage(): string;
 
     public function getTitleValidationMessage(): string;

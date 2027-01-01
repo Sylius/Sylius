@@ -16,3 +16,11 @@ Feature: Adding product review as a guest
         And I add it
         Then I should be notified that my review is waiting for the acceptation
         And the "Never again" product review of "Necronomicon" product should not be visible for customers
+
+    @no-api @ui @javascript
+    Scenario: Adding a product review right after filling in the last field
+        When I want to review product "Necronomicon"
+        And I leave a comment "I'm never gonna read this terrible book again.", titled "Never again"
+        And I rate it with 1 point
+        And I enter "castiel@heaven.com" as my email and add it right away
+        Then I should be notified that my review is waiting for the acceptation

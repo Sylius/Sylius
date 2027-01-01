@@ -89,6 +89,14 @@ final class ProductReviewContext implements Context
     }
 
     /**
+     * @When I enter :author as my email and add it right away
+     */
+    public function iEnterMyEmailAndAddItRightAway(string $author): void
+    {
+        $this->createPage->submitReviewRightAfterTypingAuthor($author);
+    }
+
+    /**
      * @Then I should be notified that my review is waiting for the acceptation
      */
     public function iShouldBeNotifiedThatMyReviewIsWaitingForTheAcceptation(): void
