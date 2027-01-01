@@ -27,7 +27,7 @@ use Symfony\Component\HttpFoundation\Request;
 #[AllowMockObjectsWithoutExpectations]
 final class CollectionProviderTest extends TestCase
 {
-    private const IDENTIFIER = 'id';
+    private const string IDENTIFIER = 'id';
 
     private RepositoryInterface $repository;
 

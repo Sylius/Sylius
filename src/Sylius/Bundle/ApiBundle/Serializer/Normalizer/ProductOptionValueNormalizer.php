@@ -24,7 +24,7 @@ final class ProductOptionValueNormalizer implements NormalizerInterface, Normali
 {
     use NormalizerAwareTrait;
 
-    private const ALREADY_CALLED = 'sylius_product_option_value_normalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_product_option_value_normalizer_already_called';
 
     public function __construct(private readonly TranslatableEntityLocaleAssignerInterface $translatableEntityLocaleAssigner)
     {

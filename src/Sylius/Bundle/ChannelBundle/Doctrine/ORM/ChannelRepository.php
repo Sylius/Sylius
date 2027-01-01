@@ -25,7 +25,7 @@ use Sylius\Component\Channel\Repository\ChannelRepositoryInterface;
  */
 class ChannelRepository extends EntityRepository implements ChannelRepositoryInterface
 {
-    private const ORDER_BY = ['id' => 'ASC'];
+    private const array ORDER_BY = ['id' => 'ASC'];
 
     public function findOneByHostname(string $hostname): ?ChannelInterface
     {

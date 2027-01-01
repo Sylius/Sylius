@@ -20,7 +20,7 @@ use Doctrine\ORM\QueryBuilder;
 
 final class TranslationOrderNameAndLocaleFilter extends AbstractFilter
 {
-    private const ALLOWED_DIRECTIONS = ['asc', 'desc'];
+    private const array ALLOWED_DIRECTIONS = ['asc', 'desc'];
 
     protected function filterProperty(
         string $property,

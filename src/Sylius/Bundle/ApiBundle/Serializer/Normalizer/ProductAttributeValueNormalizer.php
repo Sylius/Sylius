@@ -27,7 +27,7 @@ final class ProductAttributeValueNormalizer implements NormalizerInterface, Norm
 {
     use NormalizerAwareTrait;
 
-    private const ALREADY_CALLED = 'sylius_product_attribute_value_normalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_product_attribute_value_normalizer_already_called';
 
     public function __construct(
         private LocaleProviderInterface $localeProvider,

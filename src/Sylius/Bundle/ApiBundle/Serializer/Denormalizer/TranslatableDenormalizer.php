@@ -25,7 +25,7 @@ final class TranslatableDenormalizer implements DenormalizerInterface, Denormali
 {
     use DenormalizerAwareTrait;
 
-    private const ALREADY_CALLED = 'sylius_translatable_denormalizer_already_called_for_%s';
+    private const string ALREADY_CALLED = 'sylius_translatable_denormalizer_already_called_for_%s';
 
     public function __construct(
         private TranslationLocaleProviderInterface $localeProvider,

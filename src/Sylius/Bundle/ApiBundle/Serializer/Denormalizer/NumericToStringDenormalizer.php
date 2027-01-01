@@ -22,7 +22,7 @@ final class NumericToStringDenormalizer implements DenormalizerInterface, Denorm
 {
     use DenormalizerAwareTrait;
 
-    private const ALREADY_CALLED = 'sylius_numeric_to_string_denormalizer_already_called_for_%s';
+    private const string ALREADY_CALLED = 'sylius_numeric_to_string_denormalizer_already_called_for_%s';
 
     public function __construct(
         private readonly string $resourceClass,

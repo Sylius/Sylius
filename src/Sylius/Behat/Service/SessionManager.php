@@ -18,7 +18,7 @@ use Symfony\Component\Security\Core\Exception\TokenNotFoundException;
 
 final class SessionManager implements SessionManagerInterface
 {
-    private const SESSION_CHROME_HEADLESS_SECOND = 'chrome_headless_second_session';
+    private const string SESSION_CHROME_HEADLESS_SECOND = 'chrome_headless_second_session';
 
     public function __construct(
         private Mink $mink,

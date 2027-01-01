@@ -24,7 +24,7 @@ use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 
 final class FormComponentTest extends TestCase
 {
-    private const FORM_NAME = 'sylius_admin_promotion';
+    private const string FORM_NAME = 'sylius_admin_promotion';
 
     private MockObject&RepositoryInterface $repository;
 

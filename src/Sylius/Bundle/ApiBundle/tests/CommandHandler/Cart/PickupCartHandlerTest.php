@@ -58,7 +58,7 @@ final class PickupCartHandlerTest extends TestCase
 
     use MessageHandlerAttributeTrait;
 
-    private const TOKEN_LENGTH = 20;
+    private const int TOKEN_LENGTH = 20;
 
     protected function setUp(): void
     {

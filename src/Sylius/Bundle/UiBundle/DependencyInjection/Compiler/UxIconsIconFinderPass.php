@@ -31,11 +31,11 @@ final class UxIconsIconFinderPass implements CompilerPassInterface
      * Symfony UX Icons 3.0 introduced a chain of icon finders, and the Twig-backed one moved from
      * ".ux_icons.icon_finder" to ".ux_icons.template_icon_finder".
      */
-    private const ICON_FINDER_IDS = ['.ux_icons.template_icon_finder', '.ux_icons.icon_finder'];
+    private const array ICON_FINDER_IDS = ['.ux_icons.template_icon_finder', '.ux_icons.icon_finder'];
 
-    private const NATIVE_FILESYSTEM_LOADER_ID = 'twig.loader.native_filesystem';
+    private const string NATIVE_FILESYSTEM_LOADER_ID = 'twig.loader.native_filesystem';
 
-    private const ENVIRONMENT_ID = 'sylius_ui.ux_icons.twig_environment';
+    private const string ENVIRONMENT_ID = 'sylius_ui.ux_icons.twig_environment';
 
     public function process(ContainerBuilder $container): void
     {

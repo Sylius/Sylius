@@ -25,13 +25,13 @@ use Webmozart\Assert\Assert;
 
 final class CreateAdminUserContext implements Context
 {
-    private const CREATE_ADMIN_USER = 'sylius:admin-user:create';
+    private const string CREATE_ADMIN_USER = 'sylius:admin-user:create';
 
-    private const ADMINISTRATION_ACCESS = '0';
+    private const string ADMINISTRATION_ACCESS = '0';
 
-    private const API_ACCESS = '1';
+    private const string API_ACCESS = '1';
 
-    private const BOTH_ACCESS_LEVELS = '0,1';
+    private const string BOTH_ACCESS_LEVELS = '0,1';
 
     private Application $application;
 

@@ -21,7 +21,7 @@ use Twig\TwigFunction;
 
 final class RedirectPathExtension extends AbstractExtension
 {
-    private const NUMBER_OF_ROUTE_PROPERTIES = 3;
+    private const int NUMBER_OF_ROUTE_PROPERTIES = 3;
 
     public function __construct(
         private FilterStorageInterface $filterStorage,

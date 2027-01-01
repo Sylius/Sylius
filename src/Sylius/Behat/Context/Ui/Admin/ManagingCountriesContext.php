@@ -28,7 +28,7 @@ use Webmozart\Assert\Assert;
 
 final class ManagingCountriesContext implements Context
 {
-    private const MAX_PROVINCE_CODE_LENGTH = 255;
+    private const int MAX_PROVINCE_CODE_LENGTH = 255;
 
     public function __construct(
         private IndexPageInterface $indexPage,

@@ -35,7 +35,7 @@ final class CatalogPromotionScopeTypeValidatorTest extends TestCase
     /** @var CatalogPromotionScopeInterface&MockObject */
     private CatalogPromotionScopeInterface $scope;
 
-    private const SCOPE_TYPES = [
+    private const array SCOPE_TYPES = [
         'test',
         'another_test',
     ];

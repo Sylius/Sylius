@@ -28,9 +28,9 @@ class FormComponent
 {
     use LiveCollectionTrait;
 
-    private const RULES_PROPERTY_PATH = '[rules]';
+    private const string RULES_PROPERTY_PATH = '[rules]';
 
-    private const ACTIONS_PROPERTY_PATH = '[actions]';
+    private const string ACTIONS_PROPERTY_PATH = '[actions]';
 
     /** @use ResourceFormComponentTrait<PromotionInterface> */
     use ResourceFormComponentTrait {

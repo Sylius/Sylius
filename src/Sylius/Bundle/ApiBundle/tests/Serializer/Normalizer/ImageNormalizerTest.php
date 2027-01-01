@@ -37,7 +37,7 @@ final class ImageNormalizerTest extends TestCase
 
     private ImageNormalizer $imageNormalizer;
 
-    private const DEFAULT_FILTER = 'default';
+    private const string DEFAULT_FILTER = 'default';
 
     protected function setUp(): void
     {

@@ -22,7 +22,7 @@ use Symfony\Component\Filesystem\Filesystem;
 
 final class GenerateEncryptionKeyCommandTest extends KernelTestCase
 {
-    private const ENCRYPTION_KEY_PATH = __DIR__ . '/config/test.key';
+    private const string ENCRYPTION_KEY_PATH = __DIR__ . '/config/test.key';
 
     private CommandTester $commandTester;
 

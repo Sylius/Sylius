@@ -26,9 +26,9 @@ final class JwtAudienceTest extends JsonApiTestCase
 {
     use UserLoginTrait;
 
-    private const SHARED_EMAIL = 'shared@example.com';
+    private const string SHARED_EMAIL = 'shared@example.com';
 
-    private const FIXTURES = ['authentication/admin_and_shop_user_sharing_an_email.yaml'];
+    private const array FIXTURES = ['authentication/admin_and_shop_user_sharing_an_email.yaml'];
 
     #[Test]
     public function it_accepts_an_administrator_token_on_the_admin_api(): void

@@ -35,7 +35,7 @@ final class CatalogPromotionActionTypeValidatorTest extends TestCase
     /** @var CatalogPromotionActionInterface&MockObject */
     private CatalogPromotionActionInterface $action;
 
-    private const ACTION_TYPES = [
+    private const array ACTION_TYPES = [
         'test',
         'another_test',
     ];

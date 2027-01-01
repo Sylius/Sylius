@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Request;
 
 final class HostnameBasedRequestResolver implements RequestResolverInterface
 {
-    private const LOCALHOST_EQUIVALENTS = ['localhost', '127.0.0.1', '::1'];
+    private const array LOCALHOST_EQUIVALENTS = ['localhost', '127.0.0.1', '::1'];
 
     public function __construct(private ChannelRepositoryInterface $channelRepository)
     {

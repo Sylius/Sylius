@@ -19,7 +19,7 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 final readonly class CommandNormalizer implements NormalizerInterface
 {
-    private const ALREADY_CALLED = 'sylius_command_normalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_command_normalizer_already_called';
 
     public function __construct(private NormalizerInterface $objectNormalizer)
     {

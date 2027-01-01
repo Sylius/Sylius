@@ -27,7 +27,7 @@ use Symfony\Component\Security\Http\Event\LogoutEvent;
 #[AllowMockObjectsWithoutExpectations]
 final class UserImpersonatorSubscriberTest extends TestCase
 {
-    private const FIREWALL_NAME = 'test';
+    private const string FIREWALL_NAME = 'test';
 
     private UserImpersonatorSubscriber $subscriber;
 

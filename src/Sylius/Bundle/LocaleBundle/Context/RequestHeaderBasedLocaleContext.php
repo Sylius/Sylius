@@ -26,7 +26,7 @@ use Symfony\Contracts\Service\ResetInterface;
  */
 final class RequestHeaderBasedLocaleContext implements LocaleContextInterface, ResetInterface
 {
-    private const NO_CODE_VALID_STUB = 'no_Code';
+    private const string NO_CODE_VALID_STUB = 'no_Code';
 
     /** @var array<array-key, string> */
     private array $availableLocalesCodes = [];

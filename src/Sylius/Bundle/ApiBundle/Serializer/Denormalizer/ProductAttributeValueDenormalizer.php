@@ -28,7 +28,7 @@ final class ProductAttributeValueDenormalizer implements DenormalizerInterface, 
 {
     use DenormalizerAwareTrait;
 
-    private const ALREADY_CALLED = 'sylius_product_attribute_value_denormalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_product_attribute_value_denormalizer_already_called';
 
     public function __construct(
         private IriConverterInterface $iriConverter,

@@ -25,7 +25,7 @@ final class PromotionUsageLimitConcurrencyTest extends JsonApiTestCase
 {
     use OrderPlacerTrait;
 
-    private const COUPON_CODE = 'XYZ2';
+    private const string COUPON_CODE = 'XYZ2';
 
     protected function setUp(): void
     {

@@ -23,7 +23,7 @@ final class TranslatableLocaleKeyDenormalizer implements DenormalizerInterface, 
 {
     use DenormalizerAwareTrait;
 
-    private const ALREADY_CALLED = 'sylius_translatable_locale_key_denormalizer_already_called_for_%s';
+    private const string ALREADY_CALLED = 'sylius_translatable_locale_key_denormalizer_already_called_for_%s';
 
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {

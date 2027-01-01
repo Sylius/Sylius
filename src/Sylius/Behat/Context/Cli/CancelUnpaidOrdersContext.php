@@ -25,7 +25,7 @@ use Webmozart\Assert\Assert;
 
 final class CancelUnpaidOrdersContext implements Context
 {
-    private const CANCEL_UNPAID_ORDERS_COMMAND = 'sylius:cancel-unpaid-orders';
+    private const string CANCEL_UNPAID_ORDERS_COMMAND = 'sylius:cancel-unpaid-orders';
 
     private Application $application;
 

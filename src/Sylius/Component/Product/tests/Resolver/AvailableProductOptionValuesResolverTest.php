@@ -27,9 +27,9 @@ use Sylius\Component\Product\Resolver\AvailableProductOptionValuesResolverInterf
 #[AllowMockObjectsWithoutExpectations]
 final class AvailableProductOptionValuesResolverTest extends TestCase
 {
-    private const PRODUCT_CODE = 'PRODUCT_CODE';
+    private const string PRODUCT_CODE = 'PRODUCT_CODE';
 
-    private const PRODUCT_OPTION_CODE = 'PRODUCT_OPTION_CODE';
+    private const string PRODUCT_OPTION_CODE = 'PRODUCT_OPTION_CODE';
 
     private MockObject&ProductInterface $product;
 

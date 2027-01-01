@@ -24,7 +24,7 @@ use Sylius\Component\Core\Statistics\Provider\OrdersTotals\YearBasedOrdersTotalP
 #[AllowMockObjectsWithoutExpectations]
 final class YearBasedOrdersTotalProviderTest extends TestCase
 {
-    private const GROUP_SELECT = [
+    private const array GROUP_SELECT = [
         'year' => 'YEAR(o.checkoutCompletedAt) AS year',
     ];
 

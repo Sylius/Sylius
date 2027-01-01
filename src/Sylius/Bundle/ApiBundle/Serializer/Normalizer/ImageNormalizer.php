@@ -29,7 +29,7 @@ class ImageNormalizer implements NormalizerInterface, NormalizerAwareInterface
 
     public const FILTER_QUERY_PARAMETER = 'imageFilter';
 
-    private const ALREADY_CALLED = 'sylius_image_normalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_image_normalizer_already_called';
 
     public function __construct(
         private readonly CacheManager $cacheManager,

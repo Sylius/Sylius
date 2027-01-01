@@ -29,9 +29,9 @@ use Symfony\Component\Console\Tester\CommandTester;
 #[AllowMockObjectsWithoutExpectations]
 final class ChangeAdminUserPasswordCommandTest extends TestCase
 {
-    private const EMAIL = 'sylius@example.com';
+    private const string EMAIL = 'sylius@example.com';
 
-    private const PASSWORD = 'Password';
+    private const string PASSWORD = 'Password';
 
     private CommandTester $command;
 

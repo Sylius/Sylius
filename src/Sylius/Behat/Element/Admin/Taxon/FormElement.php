@@ -28,7 +28,7 @@ class FormElement extends BaseFormElement implements FormElementInterface
     use ChecksCodeImmutability;
     use SpecifiesItsField;
 
-    private const TOM_SELECT_INITIALIZATION_TIMEOUT = 5000;
+    private const int TOM_SELECT_INITIALIZATION_TIMEOUT = 5000;
 
     public function __construct(
         Session $session,

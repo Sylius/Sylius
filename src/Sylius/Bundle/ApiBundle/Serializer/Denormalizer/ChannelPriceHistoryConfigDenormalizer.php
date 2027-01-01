@@ -26,7 +26,7 @@ final class ChannelPriceHistoryConfigDenormalizer implements DenormalizerInterfa
 {
     use DenormalizerAwareTrait;
 
-    private const ALREADY_CALLED = 'sylius_channel_price_history_config_denormalizer_already_called';
+    private const string ALREADY_CALLED = 'sylius_channel_price_history_config_denormalizer_already_called';
 
     /**
      * @param FactoryInterface<ChannelPriceHistoryConfigInterface> $channelPriceHistoryConfigFactory

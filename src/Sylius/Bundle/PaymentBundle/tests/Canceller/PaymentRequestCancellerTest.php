@@ -26,9 +26,9 @@ use Sylius\Component\Payment\Repository\PaymentRequestRepositoryInterface;
 #[AllowMockObjectsWithoutExpectations]
 final class PaymentRequestCancellerTest extends TestCase
 {
-    private const STATE_MACHINE_GRAPH = 'sylius_payment_request';
+    private const string STATE_MACHINE_GRAPH = 'sylius_payment_request';
 
-    private const CANCEL_TRANSITION = 'cancel';
+    private const string CANCEL_TRANSITION = 'cancel';
 
     private MockObject&PaymentRequestRepositoryInterface $paymentRequestRepository;
 

@@ -24,7 +24,7 @@ use Sylius\Component\Core\Statistics\Provider\OrdersCount\OrdersCountProviderInt
 #[AllowMockObjectsWithoutExpectations]
 final class DayBasedOrdersCountProviderTest extends TestCase
 {
-    private const GROUP_SELECT = [
+    private const array GROUP_SELECT = [
         'year' => 'YEAR(o.checkoutCompletedAt) AS year',
         'month' => 'MONTH(o.checkoutCompletedAt) AS month',
         'day' => 'DAY(o.checkoutCompletedAt) AS day',

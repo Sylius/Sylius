@@ -23,7 +23,7 @@ use Webmozart\Assert\Assert;
 
 final class NavbarNotificationsContext implements Context
 {
-    private const NOTIFICATIONS_ENABLED_ENV = 'TEST_SYLIUS_ADMIN_NOTIFICATIONS_ENABLED';
+    private const string NOTIFICATIONS_ENABLED_ENV = 'TEST_SYLIUS_ADMIN_NOTIFICATIONS_ENABLED';
 
     public function __construct(
         private readonly DashboardPageInterface $dashboardPage,
