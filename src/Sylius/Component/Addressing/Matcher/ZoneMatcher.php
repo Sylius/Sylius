@@ -40,12 +40,11 @@ final class ZoneMatcher implements ZoneMatcherInterface
             return $zoneByCountry;
         }
 
-        $zoneByMember = $this->zoneRepository->findOneByAddressAndType($address, ZoneInterface::TYPE_ZONE, $scope);
-        if (null !== $zoneByMember) {
-            return $zoneByMember;
-        }
+        // Only zones that consist of other zones are left here, the repository can't match them by the address itself
+        $zones = $this->matchAll($address, $scope);
+        usort($zones, static fn (ZoneInterface $a, ZoneInterface $b): int => $b->getPriority() <=> $a->getPriority());
 
-        return null;
+        return $zones[0] ?? null;
     }
 
     public function matchAll(AddressInterface $address, ?string $scope = null): array

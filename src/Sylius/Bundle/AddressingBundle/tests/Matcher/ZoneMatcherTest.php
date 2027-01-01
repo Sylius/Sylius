@@ -69,6 +69,19 @@ final class ZoneMatcherTest extends KernelTestCase
         $this->assertArrayHasKey('VISEGRAD_GROUP', $matchedZones);
     }
 
+    #[Test]
+    public function it_matches_a_zone_consisting_of_zones_with_another_scope(): void
+    {
+        $address = new Address();
+        $address->setCountryCode('DE');
+
+        $zoneMatcher = self::getContainer()->get('sylius.matcher.zone');
+
+        $this->assertSame('DE_SHIPPING', $zoneMatcher->match($address, 'shipping')?->getCode());
+        $this->assertSame('DACH_TAX', $zoneMatcher->match($address, 'tax')?->getCode());
+        $this->assertNull($zoneMatcher->match($address, 'custom'));
+    }
+
     private function loadFixtures(): void
     {
         /** @var LoaderInterface $fixtureLoader */
