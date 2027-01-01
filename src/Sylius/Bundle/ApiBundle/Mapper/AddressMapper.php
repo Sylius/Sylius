@@ -19,16 +19,19 @@ final readonly class AddressMapper implements AddressMapperInterface
 {
     public function mapExisting(AddressInterface $currentAddress, AddressInterface $targetAddress): AddressInterface
     {
+        $countryCode = $targetAddress->getCountryCode();
+        $countryChanged = $currentAddress->getCountryCode() !== $countryCode;
+
         $currentAddress->setFirstName($targetAddress->getFirstName());
         $currentAddress->setLastName($targetAddress->getLastName());
         $currentAddress->setCompany($targetAddress->getCompany());
         $currentAddress->setStreet($targetAddress->getStreet());
-        $currentAddress->setCountryCode($targetAddress->getCountryCode());
+        $currentAddress->setCountryCode($countryCode);
         $currentAddress->setCity($targetAddress->getCity());
         $currentAddress->setPostcode($targetAddress->getPostcode());
         $currentAddress->setPhoneNumber($targetAddress->getPhoneNumber());
 
-        if (null !== $targetAddress->getProvinceCode() || null !== $targetAddress->getProvinceName()) {
+        if ($countryChanged || null !== $targetAddress->getProvinceCode() || null !== $targetAddress->getProvinceName()) {
             $currentAddress->setProvinceCode($targetAddress->getProvinceCode());
             $currentAddress->setProvinceName($targetAddress->getProvinceName());
         }
