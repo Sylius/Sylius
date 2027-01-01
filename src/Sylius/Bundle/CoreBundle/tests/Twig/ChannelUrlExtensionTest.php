@@ -44,7 +44,7 @@ final class ChannelUrlExtensionTest extends TestCase
 
         $url = $extension->generateChannelUrl('/en_US/cart/', $channel);
 
-        self::assertEquals('https://example.com/en_US/cart/', $url);
+        self::assertSame('https://example.com/en_US/cart/', $url);
     }
 
     public function testGenerateChannelUrlUnsecured(): void
@@ -57,7 +57,7 @@ final class ChannelUrlExtensionTest extends TestCase
 
         $url = $extension->generateChannelUrl('/en_US/cart/', $channel);
 
-        self::assertEquals('http://example.com/en_US/cart/', $url);
+        self::assertSame('http://example.com/en_US/cart/', $url);
     }
 
     public function testGenerateChannelUrlUsingChannelContext(): void
@@ -73,7 +73,7 @@ final class ChannelUrlExtensionTest extends TestCase
 
         $url = $extension->generateChannelUrl('/en_US/cart/');
 
-        self::assertEquals('https://example.com/en_US/cart/', $url);
+        self::assertSame('https://example.com/en_US/cart/', $url);
     }
 
     public function testGenerateChannelUrlUsingRequestHostnameWhenTrustedHostsConfigured(): void
@@ -86,7 +86,7 @@ final class ChannelUrlExtensionTest extends TestCase
 
         $url = $extension->generateChannelUrl('/en_US/cart/');
 
-        self::assertEquals('https://shop.example.com/en_US/cart/', $url);
+        self::assertSame('https://shop.example.com/en_US/cart/', $url);
     }
 
     public function testGenerateChannelUrlFailsSafeWhenTrustedHostsNotConfigured(): void
@@ -98,7 +98,7 @@ final class ChannelUrlExtensionTest extends TestCase
 
         $url = $extension->generateChannelUrl('/en_US/cart/');
 
-        self::assertEquals('/en_US/cart/', $url);
+        self::assertSame('/en_US/cart/', $url);
     }
 
     public function testGenerateChannelUrlFailsSafeWhenRequestStackIsNotInjected(): void
@@ -111,7 +111,7 @@ final class ChannelUrlExtensionTest extends TestCase
 
         $url = $extension->generateChannelUrl('/en_US/cart/');
 
-        self::assertEquals('/en_US/cart/', $url);
+        self::assertSame('/en_US/cart/', $url);
     }
 
     public function testGenerateChannelUrlFailsSafeWhenNoMainRequest(): void
@@ -123,6 +123,6 @@ final class ChannelUrlExtensionTest extends TestCase
 
         $url = $extension->generateChannelUrl('/en_US/cart/');
 
-        self::assertEquals('/en_US/cart/', $url);
+        self::assertSame('/en_US/cart/', $url);
     }
 }

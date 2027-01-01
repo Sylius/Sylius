@@ -141,7 +141,11 @@ final class AtomicOrderPromotionsUsageModifierTest extends TestCase
             ->expects($this->once())
             ->method('fetchAllAssociative')
             ->with($this->stringContains('FOR UPDATE'), $this->callback(
-                static fn (array $params): bool => 3 === $params['customerId'] && 7 === $params['couponId'],
+                static function (array $params): bool {
+                    self::assertSame(3, $params['customerId']);
+                    self::assertSame(7, $params['couponId']);
+                    return true;
+                },
             ))
             ->willReturn([['id' => 10]])
         ;

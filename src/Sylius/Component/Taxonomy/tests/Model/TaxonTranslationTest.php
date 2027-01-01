@@ -45,14 +45,14 @@ final class TaxonTranslationTest extends TestCase
     {
         $this->taxonTranslation->setName('Brand');
 
-        $this->assertEquals('Brand', $this->taxonTranslation->getName());
+        $this->assertSame('Brand', $this->taxonTranslation->getName());
     }
 
     public function testShouldReturnNameWhenConvertedToString(): void
     {
         $this->taxonTranslation->setName('Brand');
 
-        $this->assertEquals('Brand', (string) $this->taxonTranslation);
+        $this->assertSame('Brand', (string) $this->taxonTranslation);
     }
 
     public function testShouldHaveNoDescriptionByDefault(): void
@@ -64,7 +64,7 @@ final class TaxonTranslationTest extends TestCase
     {
         $this->taxonTranslation->setDescription('This is a list of brands.');
 
-        $this->assertEquals('This is a list of brands.', $this->taxonTranslation->getDescription());
+        $this->assertSame('This is a list of brands.', $this->taxonTranslation->getDescription());
     }
 
     public function testShouldHaveNoSlugByDefault(): void
@@ -76,6 +76,6 @@ final class TaxonTranslationTest extends TestCase
     {
         $this->taxonTranslation->setSlug('t-shirts');
 
-        $this->assertEquals('t-shirts', $this->taxonTranslation->getSlug());
+        $this->assertSame('t-shirts', $this->taxonTranslation->getSlug());
     }
 }

@@ -60,7 +60,7 @@ final class EligibleCatalogPromotionsProcessorTest extends WebTestCase
         );
 
         foreach ($actualDateTimes as $actualDateTime) {
-            $this->assertTrue(in_array($actualDateTime, $expectedDateTimes));
+            $this->assertContainsEquals($actualDateTime, $expectedDateTimes);
         }
 
         unlink($dateFilePath);
@@ -89,7 +89,7 @@ final class EligibleCatalogPromotionsProcessorTest extends WebTestCase
             $actualDateTimes[] = $eligibleCatalogPromotion->getEndDate();
         }
 
-        $this->assertTrue(($expectedDateTimes == $actualDateTimes));
+        $this->assertEquals($expectedDateTimes, $actualDateTimes);
 
         unlink($dateFilePath);
     }

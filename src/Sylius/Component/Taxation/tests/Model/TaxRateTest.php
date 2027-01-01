@@ -88,14 +88,14 @@ final class TaxRateTest extends TestCase
 
     public function testShouldHaveAmountEqualToZeroByDefault(): void
     {
-        $this->assertEquals(0.00, $this->taxRate->getAmount());
+        $this->assertSame(0.00, $this->taxRate->getAmount());
     }
 
     public function testShouldAmountBeMutable(): void
     {
         $this->taxRate->setAmount(0.23);
 
-        $this->assertEquals(0.23, $this->taxRate->getAmount());
+        $this->assertSame(0.23, $this->taxRate->getAmount());
     }
 
     #[DataProvider('provideAmountData')]
@@ -103,7 +103,7 @@ final class TaxRateTest extends TestCase
     {
         $this->taxRate->setAmount($amount);
 
-        $this->assertEquals($expectedPercentage, $this->taxRate->getAmountAsPercentage());
+        $this->assertSame($expectedPercentage, $this->taxRate->getAmountAsPercentage());
     }
 
     /** @return iterable<float[]> */

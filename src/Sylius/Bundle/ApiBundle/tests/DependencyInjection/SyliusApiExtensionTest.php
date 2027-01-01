@@ -169,9 +169,9 @@ final class SyliusApiExtensionTest extends AbstractExtensionTestCase
 
         $apiPlatformConfig = $this->container->getExtensionConfig('api_platform')[0];
 
-        $this->assertSame($apiPlatformConfig['mapping']['paths'], [
+        $this->assertSame([
             __DIR__ . '../../Resources/config/api_platform',
-        ]);
+        ], $apiPlatformConfig['mapping']['paths']);
     }
 
     #[Test]

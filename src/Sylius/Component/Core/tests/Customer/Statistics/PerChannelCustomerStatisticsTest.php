@@ -49,7 +49,7 @@ final class PerChannelCustomerStatisticsTest extends TestCase
 
     public function testShouldHaveAverageValueOfOrder(): void
     {
-        $this->assertEquals(2000, $this->statistics->getAverageOrderValue());
+        $this->assertSame(2000, $this->statistics->getAverageOrderValue());
     }
 
     public function testShouldHaveZeroAverageOrderValueWhenOrderCountIsZero(): void

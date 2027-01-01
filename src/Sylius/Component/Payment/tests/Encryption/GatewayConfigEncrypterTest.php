@@ -295,11 +295,10 @@ final class GatewayConfigEncrypterTest extends TestCase
             ->expects($this->once())
             ->method('setConfig')
             ->with($this->callback(function (array $config): bool {
-                return
-                    isset($config['key']) &&
-                    $config['key'] instanceof \stdClass &&
-                    $config['key']->foo === 'bar'
-                ;
+                $this->assertArrayHasKey('key', $config);
+                $this->assertInstanceOf(\stdClass::class, $config['key']);
+                $this->assertSame('bar', $config['key']->foo);
+                return true;
             }));
 
         $gatewayConfigEncrypter->decrypt($gatewayConfig);
@@ -327,7 +326,9 @@ final class GatewayConfigEncrypterTest extends TestCase
             ->expects($this->once())
             ->method('setConfig')
             ->with($this->callback(function (array $config): bool {
-                return isset($config['key']) && $config['key'] instanceof \__PHP_Incomplete_Class;
+                $this->assertArrayHasKey('key', $config);
+                $this->assertInstanceOf(\__PHP_Incomplete_Class::class, $config['key']);
+                return true;
             }));
 
         $gatewayConfigEncrypter->decrypt($gatewayConfig);

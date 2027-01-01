@@ -101,8 +101,14 @@ final class CatalogPromotionApplicatorTest extends TestCase
             ->expects($this->exactly(2))
             ->method('applyDiscountOnChannelPricing')
             ->with(
-                $this->callback(fn ($promo) => $promo === $catalogPromotion),
-                $this->callback(fn ($action) => $action === $catalogPromotionAction),
+                $this->callback(function ($promo) use ($catalogPromotion): bool {
+                    $this->assertSame($catalogPromotion, $promo);
+                    return true;
+                }),
+                $this->callback(function ($action) use ($catalogPromotionAction): bool {
+                    $this->assertSame($catalogPromotionAction, $action);
+                    return true;
+                }),
                 $this->callback(
                     fn ($channelPricing) => $channelPricing === $firstChannelPricing || $channelPricing === $secondChannelPricing,
                 ),

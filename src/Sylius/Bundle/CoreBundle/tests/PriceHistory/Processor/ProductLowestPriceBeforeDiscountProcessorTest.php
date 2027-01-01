@@ -131,8 +131,11 @@ final class ProductLowestPriceBeforeDiscountProcessorTest extends TestCase
         $this->logEntryRepository
             ->expects($this->once())
             ->method('findLowestPriceInPeriod')
-            ->with(1234, $channelPricing, $this->callback(fn ($value) => $value instanceof \DateTimeInterface &&
-                $value->format('Y-m-d') === $expectedStartDate->format('Y-m-d')))
+            ->with(1234, $channelPricing, $this->callback(function ($value) use ($expectedStartDate): bool {
+                $this->assertInstanceOf(\DateTimeInterface::class, $value);
+                $this->assertSame($expectedStartDate->format('Y-m-d'), $value->format('Y-m-d'));
+                return true;
+            }))
             ->willReturn(6900)
         ;
 
