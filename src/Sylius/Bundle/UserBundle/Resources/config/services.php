@@ -71,7 +71,7 @@ return static function (ContainerConfigurator $container) {
     $services
         ->set('sylius.authentication.failure_handler', AuthenticationFailureHandler::class)
         ->parent('security.authentication.failure_handler')
-        ->args([service('translator')])
+        ->arg('$translator', service('translator'))
     ;
 
     $services
