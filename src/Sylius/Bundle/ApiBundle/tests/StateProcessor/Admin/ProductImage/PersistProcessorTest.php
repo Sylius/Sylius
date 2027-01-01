@@ -217,6 +217,46 @@ final class PersistProcessorTest extends TestCase
         $this->persistProcessor->process(null, $operation, [], ['request' => $requestMock]);
     }
 
+    public function testDoesNotValidateTheFileBeforeCreatingAProductImageIfTheProductImageClassIsNotPassed(): void
+    {
+        /** @var Request|MockObject $requestMock */
+        $requestMock = $this->createMock(Request::class);
+        /** @var FileBag|MockObject $filesMock */
+        $filesMock = $this->createMock(FileBag::class);
+        /** @var ProductImageInterface|MockObject $productImageMock */
+        $productImageMock = $this->createMock(ProductImageInterface::class);
+
+        $operation = new Post(validationContext: ['groups' => ['sylius']]);
+
+        $file = new \SplFileInfo(__FILE__);
+
+        $filesMock->expects(self::once())->method('get')->with('file')->willReturn($file);
+
+        $requestMock->attributes = new ParameterBag(['code' => 'code']);
+        $requestMock->files = $filesMock;
+        $requestMock->request = new InputBag(['type' => 'type']);
+
+        $this->validator->expects(self::never())->method('startContext');
+
+        $this->productImageCreator->expects(self::once())
+            ->method('create')
+            ->with('code', $file, 'type', ['productVariants' => []])
+            ->willReturn($productImageMock);
+
+        $this->validator->expects(self::once())
+            ->method('validate')
+            ->with($productImageMock, null, ['sylius'])
+            ->willReturn(new ConstraintViolationList());
+
+        $this->processor->expects(self::once())
+            ->method('process')
+            ->with($productImageMock, $operation, [], ['request' => $requestMock]);
+
+        $persistProcessor = new PersistProcessor($this->processor, $this->productImageCreator, $this->validator);
+
+        $persistProcessor->process(null, $operation, [], ['request' => $requestMock]);
+    }
+
     public function testThrowsAnExceptionForDeleteOperation(): void
     {
         $deleteOperation = new Delete();

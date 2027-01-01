@@ -29,7 +29,7 @@ final readonly class PersistProcessor implements ProcessorInterface
         private ProcessorInterface $processor,
         private ImageCreatorInterface $productImageCreator,
         private ValidatorInterface $validator,
-        private string $productImageClass,
+        private ?string $productImageClass = null,
     ) {
     }
 
@@ -40,14 +40,16 @@ final readonly class PersistProcessor implements ProcessorInterface
         $file = $context['request']->files->get('file');
         $validationGroups = $operation->getValidationContext()['groups'] ?? [];
 
-        $violations = $this->validator
-            ->startContext()
-            ->atPath('file')
-            ->validatePropertyValue($this->productImageClass, 'file', $file, $validationGroups)
-            ->getViolations()
-        ;
-        if (0 !== \count($violations)) {
-            throw new ValidationException($violations);
+        if (null !== $this->productImageClass) {
+            $violations = $this->validator
+                ->startContext()
+                ->atPath('file')
+                ->validatePropertyValue($this->productImageClass, 'file', $file, $validationGroups)
+                ->getViolations()
+            ;
+            if (0 !== \count($violations)) {
+                throw new ValidationException($violations);
+            }
         }
 
         $image = $this->productImageCreator->create(
