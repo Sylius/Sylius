@@ -1,6 +1,6 @@
 Sylius\Component\Addressing\Model\Country:
-    country_PL:
-        code: PL
+    country_{PL, DE}:
+        code: <current()>
 
 Sylius\Component\Addressing\Model\Province:
     province_{MA, LD, MZ, DS}:
@@ -16,6 +16,10 @@ Sylius\Component\Addressing\Model\ZoneMember:
         code: PL
     member_visegrad_group:
         code: "VISEGRAD_GROUP"
+    member_germany:
+        code: DE
+    member_{germany_shipping, germany_shipping_dach}:
+        code: "DE_SHIPPING"
 
 Sylius\Component\Addressing\Model\Zone:
     zone_poland:
@@ -40,3 +44,22 @@ Sylius\Component\Addressing\Model\Zone:
         type: zone
         members: ["@member_poland_nato"]
         scope: 'shipping'
+    zone_germany_shipping:
+        code: DE_SHIPPING
+        name: Germany Shipping
+        type: country
+        members: ["@member_germany"]
+        scope: 'shipping'
+    zone_eu_tax:
+        code: EU_TAX
+        name: European Union Tax
+        type: zone
+        members: ["@member_germany_shipping"]
+        scope: 'tax'
+    zone_dach_tax:
+        code: DACH_TAX
+        name: DACH Tax
+        type: zone
+        members: ["@member_germany_shipping_dach"]
+        scope: 'tax'
+        priority: 1
