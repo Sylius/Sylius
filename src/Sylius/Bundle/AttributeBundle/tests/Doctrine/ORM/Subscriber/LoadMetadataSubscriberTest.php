@@ -136,7 +136,7 @@ final class LoadMetadataSubscriberTest extends TestCase
 
         $this->metadata->expects(self::exactly(2))
             ->method('mapManyToOne')
-            ->willReturnCallback(function ($mapping) use ($subjectMapping, $attributeMapping) {
+            ->willReturnCallback(function ($mapping) use ($subjectMapping, $attributeMapping): void {
                 static $callCount = 0;
                 ++$callCount;
 

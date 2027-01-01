@@ -20,7 +20,7 @@ use Sylius\Bundle\PaymentBundle\Checker\PaymentRequestDuplicationChecker;
 use Sylius\Bundle\PaymentBundle\Checker\PaymentRequestDuplicationCheckerInterface;
 use Sylius\Component\Payment\Checker\PaymentMethodGatewayFactoryCheckerInterface;
 
-return static function (ContainerConfigurator $container) {
+return static function (ContainerConfigurator $container): void {
     $services = $container->services();
 
     $services

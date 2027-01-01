@@ -26,7 +26,7 @@ use Sylius\Component\Promotion\Checker\Eligibility\PromotionSubjectCouponEligibi
 use Sylius\Component\Promotion\Checker\Eligibility\PromotionUsageLimitEligibilityChecker;
 use Sylius\Component\Promotion\Checker\Eligibility\WithoutOwnAdjustmentsPromotionEligibilityChecker;
 
-return static function (ContainerConfigurator $container) {
+return static function (ContainerConfigurator $container): void {
     $services = $container->services();
 
     $services

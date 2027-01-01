@@ -152,7 +152,7 @@ final class LoadMetadataSubscriberTest extends TestCase
         $callCount = 0;
         $this->metadata->expects(self::exactly(2))
             ->method('mapManyToOne')
-            ->willReturnCallback(function ($params) use (&$callCount, $expectedCalls) {
+            ->willReturnCallback(function ($params) use (&$callCount, $expectedCalls): void {
                 self::assertEquals($expectedCalls[$callCount], $params);
                 ++$callCount;
             });

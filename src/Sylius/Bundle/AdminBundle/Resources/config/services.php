@@ -31,7 +31,7 @@ use Sylius\Component\Attribute\AttributeType\SelectAttributeType;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpClient\Psr18Client;
 
-return static function (ContainerConfigurator $container) {
+return static function (ContainerConfigurator $container): void {
     $container->import('services/*.php');
     $container->import('services/product/*.php');
     $container->import('services/twig/*.php');
