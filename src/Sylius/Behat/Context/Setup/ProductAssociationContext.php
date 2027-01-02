@@ -98,9 +98,7 @@ final class ProductAssociationContext implements Context
      */
     private function createProductAssociationType($name, $code = null)
     {
-        if (null === $code) {
-            $code = $this->generateCodeFromName($name);
-        }
+        $code ??= $this->generateCodeFromName($name);
 
         /** @var ProductAssociationTypeInterface $productAssociationType */
         $productAssociationType = $this->productAssociationTypeFactory->createNew();

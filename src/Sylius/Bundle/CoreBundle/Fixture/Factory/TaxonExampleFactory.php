@@ -62,10 +62,8 @@ class TaxonExampleFactory extends AbstractExampleFactory implements ExampleFacto
         /** @var TaxonInterface|null $taxon */
         $taxon = $this->taxonRepository->findOneBy(['code' => $options['code']]);
 
-        if (null === $taxon) {
-            /** @var TaxonInterface $taxon */
-            $taxon = $this->taxonFactory->createNew();
-        }
+        /** @var TaxonInterface $taxon */
+        $taxon ??= $this->taxonFactory->createNew();
 
         $taxon->setCode($options['code']);
 

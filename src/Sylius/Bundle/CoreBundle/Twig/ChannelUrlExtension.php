@@ -52,9 +52,7 @@ final class ChannelUrlExtension extends AbstractExtension
 
     public function generateChannelUrl(string $path, ?ChannelInterface $channel = null): string
     {
-        if (null === $channel) {
-            $channel = $this->channelContext->getChannel();
-        }
+        $channel ??= $this->channelContext->getChannel();
 
         if (null !== $channel->getHostname()) {
             return ($this->unsecuredUrls ? 'http://' : 'https://') . $channel->getHostname() . $path;
