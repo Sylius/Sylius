@@ -46,7 +46,7 @@ final readonly class ResendVerificationEmailHandler
         /** @var ShopUserInterface|null $user */
         $user = $this->shopUserRepository->findOneByEmail($command->email);
 
-        if (null === $user || $user->isVerified() || false === $user->isEnabled()) {
+        if (null === $user || $user->isVerified()) {
             return;
         }
 
