@@ -43,3 +43,12 @@ Feature: Resending a verification email
         And I resend the verification email from the login page
         Then I should be notified that the verification email has been sent to the provided address
         And a verification email should have been sent to "shop@example.com"
+
+    @ui @email @no-api
+    Scenario: Resending a verification email to a newly registered customer
+        Given on this channel account verification is required
+        And I register with email "ghastly@bespoke.com" and password "suitsarelife"
+        When I log in as "ghastly@bespoke.com" with "suitsarelife" password
+        And I resend the verification email from the login page
+        Then I should be notified that the verification email has been sent to the provided address
+        And 2 emails should be sent to "ghastly@bespoke.com"
