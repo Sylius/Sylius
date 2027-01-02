@@ -28,7 +28,7 @@ final class OrderPaymentsExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sylius_order_can_be_paid', [$this, 'allNewPaymentsCanBePaid']),
+            new TwigFunction('sylius_order_can_be_paid', $this->allNewPaymentsCanBePaid(...)),
         ];
     }
 

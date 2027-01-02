@@ -30,8 +30,8 @@ final class LocaleExtension extends AbstractExtension
     public function getFilters(): array
     {
         return [
-            new TwigFilter('sylius_locale_name', [$this, 'convertCodeToName']),
-            new TwigFilter('sylius_locale_country', [$this, 'getCountryCode']),
+            new TwigFilter('sylius_locale_name', $this->convertCodeToName(...)),
+            new TwigFilter('sylius_locale_country', $this->getCountryCode(...)),
         ];
     }
 

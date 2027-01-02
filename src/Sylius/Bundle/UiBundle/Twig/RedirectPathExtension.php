@@ -32,7 +32,7 @@ final class RedirectPathExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sylius_generate_redirect_path', [$this, 'generateRedirectPath']),
+            new TwigFunction('sylius_generate_redirect_path', $this->generateRedirectPath(...)),
         ];
     }
 

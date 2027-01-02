@@ -26,7 +26,7 @@ final class BundleLoadedCheckerExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sylius_bundle_loaded_checker', [$this, 'isBundleLoaded']),
+            new TwigFunction('sylius_bundle_loaded_checker', $this->isBundleLoaded(...)),
         ];
     }
 
